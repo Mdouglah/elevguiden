@@ -205,7 +205,9 @@ module.exports = async function handler(req, res) {
         'x-api-key': process.env.ANTHROPIC_API_KEY,
         'anthropic-version': '2023-06-01'
       },
-      body: JSON.stringify({ model: MODEL, max_tokens: 400, stream: true, system, messages: [{ role: 'user', content: user }] })
+      // Modellen tänker innan den svarar, och tänkandet räknas mot max_tokens. Med för lågt tak
+      // tar tänkandet hela taket och svaret blir tomt. Låg effort håller tänkandet kort.
+      body: JSON.stringify({ model: MODEL, max_tokens: 1500, output_config: { effort: 'low' }, stream: true, system, messages: [{ role: 'user', content: user }] })
     });
     if (!r.ok || !r.body) {
       // Logga bara statuskod och feltyp, aldrig felmeddelandets text
