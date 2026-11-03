@@ -189,10 +189,7 @@ Object.assign(CONTENT, {
       lv('Grund','Do eller does?', DO, doQ),
       lv('Fördjupning','Frågeord: what, where, when, who, why och how', WH, whQ),
       { ...lv('Utmaning','Rätt ordföljd i frågor, plus en skrivuppgift', QF, qfQ),
-        writing:{
-          task:'Skriv 6–8 frågor på engelska som du skulle vilja ställa till en ny klasskompis. Använd olika frågeord och både do och does.',
-          check:['Har du skrivit 6–8 frågor?','Använder du olika frågeord, till exempel what, where och why?','Står do eller does före subjektet, och verbet i grundform efter?','Slutar varje fråga med frågetecken?'],
-        }}
+        }
     ]
   }
 });

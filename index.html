@@ -592,6 +592,14 @@ const CONTENT = {};
 <script src="sprak7.js"></script>
 <script src="sprak8.js"></script>
 <script src="sprak9.js"></script>
+<script src="skrivuppgifter.js"></script>
+<script>
+/* Koppla varje skrivuppgift till sin nivå. Id:t är årskurs-ämne-område-nivå (se skrivuppgifter.js). */
+for (const [id, w] of Object.entries(SKRIVUPPGIFTER)) {
+  const i = id.lastIndexOf('-'), c = CONTENT[id.slice(0, i)], lv = c && c.levels[Number(id.slice(i + 1))];
+  if (lv) lv.writing = w; else console.warn('Skrivuppgiften har ett id som inte finns i appen:', id);
+}
+</script>
 <script>
 /* ==========================================================
    FRAMSTEG (sparas bara i webbläsaren)

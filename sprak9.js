@@ -152,10 +152,7 @@ Object.assign(CONTENT, {
       lv('Grund','Vad betyder orden i uppgifterna?', SO_GRUND, SQ),
       lv('Fördjupning','Vilket svar gör det uppgiften ber om?', SO_FORD, SQ),
       { ...lv('Utmaning','Utvecklade svar och ord inför nationella provet', SO_UTM, SQ),
-        writing:{
-          task:'Välj en bok, film eller serie du kan bra. Skriv 5–8 meningar där du jämför två personer i den. Visa både likheter och skillnader, och motivera med exempel.',
-          check:['Tar du upp minst en likhet och en skillnad?','Ger du exempel på det du påstår?','Använder du ord som både, men, däremot och eftersom?','Börjar meningarna med stor bokstav och slutar med punkt?'],
-        }}
+        }
     ]
   },
   '9-svenska-norden':{
@@ -195,10 +192,7 @@ Object.assign(CONTENT, {
       lv('Grund','Länder, huvudstäder och högtider', EW_GRUND, EQ),
       lv('Fördjupning','Brittisk och amerikansk engelska', EW_FORD, EQ),
       { ...lv('Utmaning','Engelska som världsspråk', EW_UTM, EQ),
-        writing:{
-          task:'Skriv 6–10 meningar på engelska: Which English-speaking country would you like to visit, and why? Skriv vad du vet om landet och vad du skulle vilja se eller göra där.',
-          check:['Säger du vilket land du väljer?','Förklarar du varför, till exempel med because?','Har du med något du vet om landet?','Börjar varje mening med stor bokstav och slutar med punkt?'],
-        }}
+        }
     ]
   }
 });

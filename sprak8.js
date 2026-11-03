@@ -154,10 +154,7 @@ Object.assign(CONTENT, {
       lv('Grund','Hitta fakta i texten', SF_GRUND, SQ),
       lv('Fördjupning','Stycken, nyckelord och textens syfte', SF_FORD, SQ),
       { ...lv('Utmaning','Skriv en bra sammanfattning', SF_UTM, (...x) => tq(SQ(...x), BIN)),
-        writing:{
-          task:'Skriv en sammanfattning på 50–80 ord av texten ”Bina och maten vi äter”. Använd egna ord och ta bara med det viktigaste.',
-          check:['Är sammanfattningen 50–80 ord?','Har du med det viktigaste: varför bin behövs, varför de minskar och vad man kan göra?','Har du skrivit med egna ord, utan att kopiera hela meningar?','Har du låtit bli att skriva egna åsikter?'],
-        }}
+        }
     ]
   },
   '8-svenska-presentera':{
@@ -171,10 +168,7 @@ Object.assign(CONTENT, {
       lv('Grund','Förbered dig och håll presentationen', TA_GRUND, SQ),
       lv('Fördjupning','Bilder, respons och att lyssna', TA_FORD, SQ),
       { ...lv('Utmaning','Retorik, mottagare och en egen inledning', TA_UTM, SQ),
-        writing:{
-          task:'Skriv inledningen till en presentation om något du kan mycket om, 60–120 ord. Börja med något som väcker intresse, och berätta vad presentationen ska handla om.',
-          check:['Börjar du med något som väcker intresse, som en fråga eller ett överraskande faktum?','Berättar du vad presentationen ska handla om?','Passar orden för dem som ska lyssna?','Är det lätt att säga högt, med korta meningar?'],
-        }}
+        }
     ]
   },
   '8-engelska-horforstaelse':{

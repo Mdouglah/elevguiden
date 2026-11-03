@@ -461,10 +461,7 @@ Object.assign(CONTENT, {
       {name:'Grund', desc:'Timmar på ett läsår, skoltimmar totalt och årslön', make:()=>mix([SKT.g1,SKT.g2,SKT.g3],8)},
       {name:'Fördjupning', desc:'Lön under arbetslivet och värdet av en skoltimme', make:()=>mix([SKT.f1,SKT.f2,SKT.f3],8)},
       {name:'Utmaning', desc:'Extra lön, skatt och att motivera ditt svar, plus en skrivuppgift', make:()=>mix([SKT.u1,SKT.u2,SKT.u3],8),
-        writing:{
-          task:'Räkna ut vad din egen skoltimme kan vara värd. Välj ett yrke du är intresserad av, ta reda på ungefär vad det ger i lön och visa din uträkning steg för steg. Skriv sedan 3–5 meningar där du motiverar: Är en skoltimme värd mer än pengarna? Varför?',
-          check:['Har du skrivit vilket yrke och vilken månadslön du räknar med?','Visar du uträkningen steg för steg: lön under arbetslivet, antal skoltimmar och division?','Har du räknat med antal år i arbete och antal skoltimmar?','Motiverar du ditt svar med minst ett skäl som inte handlar om pengar?'],
-        }}
+        }
     ]
   },
   '8-engelska-fler-verbtider':{
@@ -479,10 +476,7 @@ Object.assign(CONTENT, {
       {name:'Fördjupning', desc:'Present perfect eller past simple', make:()=>shuffle(EN8_FORD).slice(0,8).map(x=>enQ(x[0],x[1],x[2],x[3],enSig(x[4],x[5]),x[5]))},
       {name:'Utmaning', desc:'Skriv rätt form själv, plus en skrivuppgift', make:()=>shuffle(EN8_UTM).slice(0,8).map(it=>
         textQ({ instr:'Skriv verbet i rätt form. Ibland behövs två ord, till exempel is reading.', prompt:it.s, lang:'en', answer:it.a, accept:it.acc, hints:it.h, solution:fill(it.s, it.a) })),
-        writing:{
-          task:'Skriv 5–8 meningar på engelska om något du har gjort i år och något du gjorde förra sommaren. Använd både present perfect (I have …) och past simple (I went …).',
-          check:['Har du skrivit 5–8 meningar?','Har du med både present perfect, som I have tried, och past simple, som I went?','Använder du past simple när du säger exakt när något hände?','Börjar varje mening med stor bokstav och slutar med punkt?'],
-        }}
+        }
     ]
   },
   '8-engelska-faktatext':{
@@ -497,10 +491,7 @@ Object.assign(CONTENT, {
       {name:'Grund', desc:'Hitta fakta i texten', make:()=>shuffle(FR_GRUND).map(x=>FR(...x))},
       {name:'Fördjupning', desc:'Syfte, ord i sammanhang och slutsatser', make:()=>shuffle(FR_FORD).map(x=>FR(...x))},
       {name:'Utmaning', desc:'Textens uppbyggnad, fakta och åsikter, plus en skrivuppgift', make:()=>shuffle(FR_UTM).map(x=>FR(...x)),
-        writing:{
-          task:'Skriv 5–8 meningar på engelska: Ge råd till en kompis som sover för lite. Använd minst två fakta från texten ”Why Do We Need Sleep?”.',
-          check:['Har du skrivit 5–8 meningar?','Har du med minst två fakta från texten?','Ger du tydliga råd, till exempel You should … eller Try to …?','Börjar varje mening med stor bokstav och slutar med punkt?'],
-        }}
+        }
     ]
   },
   '8-engelska-beskrivande':{
@@ -514,10 +505,7 @@ Object.assign(CONTENT, {
       {name:'Grund', desc:'Sinnen, adjektiv och starka ord', make:()=>shuffle(EB_GRUND).map(x=>EB(...x))},
       {name:'Fördjupning', desc:'Ordföljd, sambandsord och en bra inledning', make:()=>shuffle(EB_FORD).map(x=>EB(...x))},
       {name:'Utmaning', desc:'Visa känslor, ordna texten och skriv en egen beskrivning', make:()=>shuffle(EB_UTM).map(x=>EB(...x)),
-        writing:{
-          task:'Skriv 80–150 ord på engelska där du beskriver en plats som är viktig för dig. Hjälp läsaren att se, höra och känna platsen.',
-          check:['Använder du minst tre sinnen?','Har du med exakta adjektiv och verb, till exempel huge, whispered och tiptoed?','Står adjektiven före substantivet, som a quiet street?','Har texten en tydlig början och ett tydligt slut?'],
-        }}
+        }
     ]
   },
   '8-svenska-satsdelar':{
@@ -544,10 +532,7 @@ Object.assign(CONTENT, {
       {name:'Grund', desc:'Vad en utredande text är och hur den börjar och slutar', make:()=>shuffle(UT_GRUND).map(x=>UQ(...x))},
       {name:'Fördjupning', desc:'Orsaker, konsekvenser, perspektiv och sambandsord', make:()=>shuffle(UT_FORD).map(x=>UQ(...x))},
       {name:'Utmaning', desc:'Frågeställning, slutsats och källor, plus en egen text', make:()=>shuffle(UT_UTM).map(x=>UQ(...x)),
-        writing:{
-          task:'Skriv en utredande text på 200–350 ord. Välj en frågeställning, till exempel ”Varför sover många unga för lite?” eller ”Vilka följder får det att använda mobilen mycket?”. Ha en inledning med frågeställning, minst två orsaker eller konsekvenser, och en avslutning med en slutsats.',
-          check:['Har du en inledning med en tydlig frågeställning?','Tar du upp minst två orsaker, konsekvenser eller perspektiv, gärna i egna stycken?','Skriver du sakligt, utan överdrifter?','Använder du sambandsord som eftersom, därför, å andra sidan och sammanfattningsvis?','Har du en avslutning med en slutsats?'],
-        }}
+        }
     ]
   },
   '8-svenska-kallkritik':{
@@ -561,10 +546,7 @@ Object.assign(CONTENT, {
       {name:'Grund', desc:'Vad källkritik är och de viktigaste frågorna', make:()=>shuffle(KK_GRUND).map(x=>KQ(...x))},
       {name:'Fördjupning', desc:'Klickbeten, falska konton och gamla bilder', make:()=>shuffle(KK_FORD).map(x=>KQ(...x))},
       {name:'Utmaning', desc:'Granska tre källor, plus en skrivuppgift', make:()=>shuffle(KK_UTM).map(x=>withText(KQ(...x), KK_TEXT)),
-        writing:{
-          task:'Tänk på de tre källorna om energidrycker: reklam från ett företag (A), en uppdaterad text från en myndighet (B) och en kommentar under en video (C). Skriv 4–6 meningar: Vilken källa skulle du använda i ett skolarbete, och varför? Använd minst ett av orden äkthet, tid, beroende eller tendens.',
-          check:['Säger du tydligt vilken källa du väljer?','Förklarar du varför, med minst ett källkritiskt ord?','Förklarar du också varför du inte väljer de andra källorna?','Börjar meningarna med stor bokstav och slutar med punkt?'],
-        }}
+        }
     ]
   }
 });

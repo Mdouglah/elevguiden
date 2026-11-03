@@ -471,10 +471,7 @@ Object.assign(CONTENT, {
               if (it.a===it.base && r===it.sform) return 'Rätt tid! Men subjektet är flera, och då får verbet inget -s.';
             }
             return null; } })),
-        writing:{
-          task:'Skriv 5–8 meningar på engelska om vad du gjorde förra helgen. Använd preteritum (past simple).',
-          check:['Har du skrivit 5–8 meningar?','Står verben i preteritum, till exempel went, played och saw?','Har du använt tidsord som first, then och after that?','Börjar varje mening med stor bokstav och slutar med punkt?'],
-        }}
+        }
     ]
   },
   '7-engelska-vardagsord':{
@@ -519,10 +516,7 @@ Object.assign(CONTENT, {
         ENR('What do you think Maya will do on Thursday?',['Go to the football training','Stay at home','Move back to Gothenburg'],['Vad bjöd Leo in henne till?','Hon log och tänkte att orten kanske inte var så dålig. Vad gör hon troligen?'],'Hon går troligen på fotbollsträningen.'),
         ENR('Which title would also fit the text?',['A Good First Day','The Lost Ball','A Rainy Holiday'],['Vad handlar hela texten om?','Hur var Mayas första dag, till slut?'],'A Good First Day passar, eftersom dagen slutade bra trots en jobbig start.')
       ],
-        writing:{
-          task:'Skriv 4–6 meningar på engelska: Beskriv en gång när du var ny någonstans, eller hur du kan hjälpa en ny elev att känna sig välkommen.',
-          check:['Har du skrivit 4–6 meningar?','Svarar du på frågan?','Står verben i rätt tidsform, till exempel preteritum när du berättar om något som har hänt?','Börjar varje mening med stor bokstav och slutar med punkt?'],
-        }}
+        }
     ]
   },
   '7-svenska-lasforstaelse':{
@@ -553,10 +547,7 @@ Object.assign(CONTENT, {
         SV('Varför tror du att författaren låter det börja regna?',['Det gör läget jobbigare och visar att Noah hjälper till trots allt.','Det förklarar varför bussen var sen.','Det visar att berättelsen utspelar sig på hösten.'],['Hur påverkar regnet Noahs situation?','Om allt redan är jobbigt och Noah ändå hjälper, vad säger det om honom?'],'Regnet gör allt jobbigare. Att Noah hjälper till ändå visar vilken sorts person han är.'),
         SV('Vem berättar historien?',['En berättare som står utanför och berättar om Noah.','Noah själv, i jag-form.','Margit, i jag-form.'],['Vilka ord används om Noah i texten: han eller jag?','Det står till exempel ”Noah hade” och ”han sprang”.'],'En berättare som står utanför händelserna. Texten säger han om Noah, inte jag.')
       ],
-        writing:{
-          task:'Skriv 4–6 meningar: Vad tror du att Noah lärde sig den dagen? Använd minst ett exempel från texten för att visa vad du menar.',
-          check:['Svarar du på frågan om vad Noah lärde sig?','Har du med minst ett exempel från texten?','Använder du ord som eftersom, därför eller till exempel för att förklara?','Börjar meningarna med stor bokstav och slutar med punkt?'],
-        }}
+        }
     ]
   },
   '7-svenska-ordklasser':{
@@ -583,10 +574,7 @@ Object.assign(CONTENT, {
       {name:'Grund', desc:'Berättelsens delar', make:()=>shuffle(BT_GRUND).map(f=>f())},
       {name:'Fördjupning', desc:'Gestalta, skapa spänning och välj rätt ord', make:()=>shuffle(BT_FORD).map(f=>f())},
       {name:'Utmaning', desc:'Tidsform, berättarperspektiv och en egen berättelse', make:()=>shuffle(BT_UTM).map(f=>f()),
-        writing:{
-          task:'Skriv en berättelse på 150–300 ord. Den ska ha en inledning, ett problem, en höjdpunkt och en avslutning. Välj själv: en dag då allt gick fel, eller en hemlighet som avslöjas.',
-          check:['Har berättelsen inledning, problem, höjdpunkt och avslutning?','Visar du känslor genom vad personerna gör, och inte bara genom att säga dem?','Håller du dig till samma tidsform, oftast preteritum?','Börjar du ett nytt stycke när något nytt händer?'],
-        }}
+        }
     ]
   }
 });
