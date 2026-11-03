@@ -474,7 +474,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv 5–8 meningar på engelska om vad du gjorde förra helgen. Använd preteritum (past simple).',
           check:['Har du skrivit 5–8 meningar?','Står verben i preteritum, till exempel went, played och saw?','Har du använt tidsord som first, then och after that?','Börjar varje mening med stor bokstav och slutar med punkt?'],
-          focus:'Fokusera på om verben står i preteritum. Om något verb är fel, visa ett exempel ur elevens text och hur det blir rätt. Citera engelska ord på engelska.'
         }}
     ]
   },
@@ -523,7 +522,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv 4–6 meningar på engelska: Beskriv en gång när du var ny någonstans, eller hur du kan hjälpa en ny elev att känna sig välkommen.',
           check:['Har du skrivit 4–6 meningar?','Svarar du på frågan?','Står verben i rätt tidsform, till exempel preteritum när du berättar om något som har hänt?','Börjar varje mening med stor bokstav och slutar med punkt?'],
-          focus:'Fokusera på om eleven svarar på uppgiften och skriver begripliga meningar på engelska. Kommentera en eller två saker i språket, som verbformer, och visa hur det blir rätt med exempel ur elevens text. Citera engelska ord på engelska.'
         }}
     ]
   },
@@ -558,7 +556,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv 4–6 meningar: Vad tror du att Noah lärde sig den dagen? Använd minst ett exempel från texten för att visa vad du menar.',
           check:['Svarar du på frågan om vad Noah lärde sig?','Har du med minst ett exempel från texten?','Använder du ord som eftersom, därför eller till exempel för att förklara?','Börjar meningarna med stor bokstav och slutar med punkt?'],
-          focus:'Fokusera på om eleven svarar på frågan och stödjer sitt svar med exempel från texten ”Sista bussen”, där Noah missar bussen, hjälper en äldre kvinna som heter Margit och till slut tycker att det var den bästa bussen han missat.'
         }}
     ]
   },
@@ -589,7 +586,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv en berättelse på 150–300 ord. Den ska ha en inledning, ett problem, en höjdpunkt och en avslutning. Välj själv: en dag då allt gick fel, eller en hemlighet som avslöjas.',
           check:['Har berättelsen inledning, problem, höjdpunkt och avslutning?','Visar du känslor genom vad personerna gör, och inte bara genom att säga dem?','Håller du dig till samma tidsform, oftast preteritum?','Börjar du ett nytt stycke när något nytt händer?'],
-          focus:'Fokusera på berättelsens uppbyggnad (inledning, problem, höjdpunkt, avslutning) och på gestaltning. Ge ett konkret exempel ur elevens text på något som fungerar bra och ett på något som kan bli bättre, med förslag på hur.'
         }}
     ]
   }

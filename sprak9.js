@@ -155,7 +155,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Välj en bok, film eller serie du kan bra. Skriv 5–8 meningar där du jämför två personer i den. Visa både likheter och skillnader, och motivera med exempel.',
           check:['Tar du upp minst en likhet och en skillnad?','Ger du exempel på det du påstår?','Använder du ord som både, men, däremot och eftersom?','Börjar meningarna med stor bokstav och slutar med punkt?'],
-          focus:'Fokusera på om eleven verkligen jämför, alltså visar både likheter och skillnader, och om påståendena stöds med exempel. Ge ett konkret exempel ur elevens text på något som fungerar och ett förslag på hur ett svar kan utvecklas.'
         }}
     ]
   },
@@ -199,7 +198,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv 6–10 meningar på engelska: Which English-speaking country would you like to visit, and why? Skriv vad du vet om landet och vad du skulle vilja se eller göra där.',
           check:['Säger du vilket land du väljer?','Förklarar du varför, till exempel med because?','Har du med något du vet om landet?','Börjar varje mening med stor bokstav och slutar med punkt?'],
-          focus:'Fokusera på om eleven väljer ett land, motiverar valet och skriver begripliga meningar på engelska. Kommentera ett par saker i språket med exempel ur elevens text och visa hur de blir rätt. Citera engelska ord på engelska.'
         }}
     ]
   }

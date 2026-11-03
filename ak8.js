@@ -404,7 +404,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv 5–8 meningar på engelska om något du har gjort i år och något du gjorde förra sommaren. Använd både present perfect (I have …) och past simple (I went …).',
           check:['Har du skrivit 5–8 meningar?','Har du med både present perfect, som I have tried, och past simple, som I went?','Använder du past simple när du säger exakt när något hände?','Börjar varje mening med stor bokstav och slutar med punkt?'],
-          focus:'Fokusera på om eleven använder present perfect och past simple på rätt ställen. Om något verb är fel, visa ett exempel ur elevens text och hur det blir rätt. Citera engelska ord på engelska.'
         }}
     ]
   },
@@ -423,7 +422,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv 5–8 meningar på engelska: Ge råd till en kompis som sover för lite. Använd minst två fakta från texten ”Why Do We Need Sleep?”.',
           check:['Har du skrivit 5–8 meningar?','Har du med minst två fakta från texten?','Ger du tydliga råd, till exempel You should … eller Try to …?','Börjar varje mening med stor bokstav och slutar med punkt?'],
-          focus:'Fokusera på om eleven ger tydliga råd och använder fakta från texten, som att tonåringar behöver åtta till tio timmars sömn, att hjärnan sparar minnen under sömnen och att skärmar kan försvåra insomningen. Kommentera ett par saker i språket med exempel ur elevens text. Citera engelska ord på engelska.'
         }}
     ]
   },
@@ -441,7 +439,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv 80–150 ord på engelska där du beskriver en plats som är viktig för dig. Hjälp läsaren att se, höra och känna platsen.',
           check:['Använder du minst tre sinnen?','Har du med exakta adjektiv och verb, till exempel huge, whispered och tiptoed?','Står adjektiven före substantivet, som a quiet street?','Har texten en tydlig början och ett tydligt slut?'],
-          focus:'Fokusera på hur levande beskrivningen är: användningen av sinnena, exakta ordval och adjektivens placering. Visa ett konkret exempel ur elevens text på något som fungerar och ett förslag på hur en mening kan bli mer levande. Citera engelska ord på engelska.'
         }}
     ]
   },
@@ -472,7 +469,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv en utredande text på 200–350 ord. Välj en frågeställning, till exempel ”Varför sover många unga för lite?” eller ”Vilka följder får det att använda mobilen mycket?”. Ha en inledning med frågeställning, minst två orsaker eller konsekvenser, och en avslutning med en slutsats.',
           check:['Har du en inledning med en tydlig frågeställning?','Tar du upp minst två orsaker, konsekvenser eller perspektiv, gärna i egna stycken?','Skriver du sakligt, utan överdrifter?','Använder du sambandsord som eftersom, därför, å andra sidan och sammanfattningsvis?','Har du en avslutning med en slutsats?'],
-          focus:'Fokusera på textens struktur (inledning med frågeställning, stycken med orsaker eller konsekvenser, avslutning med slutsats), på saklig ton och på sambandsord. Ge ett konkret exempel ur elevens text på något som fungerar och ett på något som kan förbättras.'
         }}
     ]
   },
@@ -490,7 +486,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Tänk på de tre källorna om energidrycker: reklam från ett företag (A), en uppdaterad text från en myndighet (B) och en kommentar under en video (C). Skriv 4–6 meningar: Vilken källa skulle du använda i ett skolarbete, och varför? Använd minst ett av orden äkthet, tid, beroende eller tendens.',
           check:['Säger du tydligt vilken källa du väljer?','Förklarar du varför, med minst ett källkritiskt ord?','Förklarar du också varför du inte väljer de andra källorna?','Börjar meningarna med stor bokstav och slutar med punkt?'],
-          focus:'Fokusera på om eleven väljer en rimlig källa och motiverar valet med källkritiska begrepp. Källa A är reklam från ett energidrycksföretag, källa B är en uppdaterad text från en myndighet som avråder unga från energidrycker, och källa C är en kommentar från en privatperson. Ge ett konkret exempel ur elevens text på något som fungerar och något som kan bli tydligare.'
         }}
     ]
   }

@@ -192,7 +192,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv 6–8 frågor på engelska som du skulle vilja ställa till en ny klasskompis. Använd olika frågeord och både do och does.',
           check:['Har du skrivit 6–8 frågor?','Använder du olika frågeord, till exempel what, where och why?','Står do eller does före subjektet, och verbet i grundform efter?','Slutar varje fråga med frågetecken?'],
-          focus:'Fokusera på om frågorna är rätt byggda: do eller does före subjektet och verbet i grundform, eller omvänd ordföljd med am, is, are och can. Om något är fel, visa ett exempel ur elevens text och hur det blir rätt. Citera engelska ord på engelska.'
         }}
     ]
   }

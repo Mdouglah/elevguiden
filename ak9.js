@@ -480,7 +480,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv 120–200 ord på engelska: Should students be allowed to use their phones during breaks? Ge din åsikt, minst två argument och ett motargument som du bemöter.',
           check:['Står din åsikt tydligt i början, till exempel In my opinion …?','Har du minst två argument med sambandsord som firstly och furthermore?','Tar du upp ett motargument och bemöter det, till exempel Some people say … but …?','Har du en avslutning som börjar med till exempel To sum up?'],
-          focus:'Fokusera på om eleven har en tydlig åsikt, minst två argument, ett bemött motargument och en avslutning, och på sambandsorden. Kommentera ett par saker i språket med exempel ur elevens text och visa hur de blir rätt. Citera engelska ord på engelska.'
         }}
     ]
   },
@@ -497,7 +496,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv 5–8 meningar på engelska: Vad skulle du göra om du fick bestämma över din skola i en vecka? Använd if-satser, till exempel If I were the principal, I would …',
           check:['Har du skrivit 5–8 meningar?','Använder du would i dina meningar?','Står if-satsen i preteritum, till exempel If I were eller If I had?','Börjar varje mening med stor bokstav och slutar med punkt?'],
-          focus:'Fokusera på om eleven använder andra konditionalis rätt: preteritum i if-satsen och would i den andra delen. Om något är fel, visa ett exempel ur elevens text och hur det blir rätt. Citera engelska ord på engelska.'
         }},
       {name:'Utmaning', desc:'Passiv form', make:()=>shuffle(EN9_UTM).slice(0,8).map(x=>enQ(...x))}
     ]
@@ -517,7 +515,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv 6–10 meningar på engelska. Tänk dig att du är Omar och skriv ett kort brev till Greta om ett nytt ställe som cykeln har tagit dig till.',
           check:['Börjar brevet med en hälsning, som Dear Greta?','Beskriver du platsen så att Greta kan se den framför sig?','Står verben i rätt tidsform, till exempel past simple när du berättar vad du gjorde?','Avslutar du brevet på ett vänligt sätt?'],
-          focus:'Fokusera på om eleven skriver ett begripligt brev i Omars roll till Greta, en äldre kvinna som tidigare ägde cykeln, och beskriver en plats levande. Kommentera ett par saker i språket, som verbformer, med exempel ur elevens text. Citera engelska ord på engelska.'
         }}
     ]
   },
@@ -535,7 +532,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv en insändare på 150–300 ord. Välj en tes, till exempel ”Skolan bör ha mobilfria lektioner” eller ”Alla elever borde få en sovmorgon i veckan”. Ha med minst två argument, ett motargument som du bemöter och en avslutning.',
           check:['Står tesen tydligt i inledningen?','Har du minst två argument, gärna i egna stycken?','Tar du upp ett motargument och bemöter det?','Upprepar du tesen i avslutningen?','Skriver du sakligt, utan personangrepp och överdrifter?'],
-          focus:'Fokusera på textens uppbyggnad (tes, argument, bemött motargument, avslutning), på hur övertygande argumenten är och på saklig ton. Ge ett konkret exempel ur elevens text på något som fungerar och ett på något som kan bli starkare.'
         }}
     ]
   },
@@ -554,7 +550,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv en kort analys på 150–250 ord: Vad handlar novellen ”Ljuset i fönstret” om på djupet, och vad kan lampan betyda? Använd minst två exempel eller citat från texten.',
           check:['Skriver du om temat, alltså vad novellen handlar om på djupet?','Förklarar du vad lampan kan stå för?','Har du med minst två exempel eller citat från texten?','Använder du ord som visar att du tolkar, till exempel ”det kan betyda” eller ”det visar att”?'],
-          focus:'Fokusera på om eleven tolkar novellens tema (ensamhet och gemenskap) och lampan som symbol, och stödjer tolkningen med exempel ur texten ”Ljuset i fönstret”, där Elin, som är ensam efter en flytt, hjälper den gamle grannen Arvid när hans lampa slocknar. Ge ett konkret exempel ur elevens text på något som fungerar och något som kan utvecklas.'
         }}
     ]
   },

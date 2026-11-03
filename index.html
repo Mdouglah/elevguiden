@@ -1546,7 +1546,7 @@ function next(){
 }
 
 async function askFeedback(){
-  const c = content(), w = c.levels[S.level].writing, dk = `${areaKey()}-${S.level}`;
+  const dk = `${areaKey()}-${S.level}`;
   const text = (S.drafts[dk] || '').trim();
   const btn = document.getElementById('fbBtn');
   if (countWords(text) < 15) { setFeedback('Skriv lite mer först, minst 15 ord, så kan du få bättre feedback.'); return; }
@@ -1555,7 +1555,7 @@ async function askFeedback(){
   const out = document.getElementById('fb').lastChild;
   out.textContent = 'Läser …';
   try {
-    await aiFeedback({ type:'writing', subject:S.subject, grade:S.grade, task:w.task, focus:w.focus, text }, t => { out.textContent = t; });
+    await aiFeedback({ type:'writing', subject:S.subject, grade:S.grade, uppgift:dk, text }, t => { out.textContent = t; });
   } catch (e) {
     out.textContent = e.code === 'rate_limited' ? 'Många ber om feedback just nu. Vänta en minut och försök igen.' : 'Feedbacken kunde inte hämtas. Använd checklistan ovanför så länge, och försök igen om en stund.';
   } finally {

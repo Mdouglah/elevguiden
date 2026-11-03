@@ -157,7 +157,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv en sammanfattning på 50–80 ord av texten ”Bina och maten vi äter”. Använd egna ord och ta bara med det viktigaste.',
           check:['Är sammanfattningen 50–80 ord?','Har du med det viktigaste: varför bin behövs, varför de minskar och vad man kan göra?','Har du skrivit med egna ord, utan att kopiera hela meningar?','Har du låtit bli att skriva egna åsikter?'],
-          focus:'Fokusera på om sammanfattningen tar med textens viktigaste delar (bin pollinerar växter som ger ungefär en tredjedel av vår mat, antalet bin minskar på grund av färre ängar, bekämpningsmedel och klimatet, och alla kan hjälpa till genom att låta det blomma eller bygga bihotell), om den är skriven med egna ord och om den saknar egna åsikter. Ge ett konkret exempel ur elevens text.'
         }}
     ]
   },
@@ -175,7 +174,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Skriv inledningen till en presentation om något du kan mycket om, 60–120 ord. Börja med något som väcker intresse, och berätta vad presentationen ska handla om.',
           check:['Börjar du med något som väcker intresse, som en fråga eller ett överraskande faktum?','Berättar du vad presentationen ska handla om?','Passar orden för dem som ska lyssna?','Är det lätt att säga högt, med korta meningar?'],
-          focus:'Fokusera på om inledningen väcker intresse, om den talar om vad presentationen ska handla om och om den passar att säga högt. Ge ett konkret exempel ur elevens text på något som fungerar och ett förslag på hur början kan bli ännu mer fångande.'
         }}
     ]
   },
