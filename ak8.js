@@ -464,7 +464,6 @@ Object.assign(CONTENT, {
         writing:{
           task:'Räkna ut vad din egen skoltimme kan vara värd. Välj ett yrke du är intresserad av, ta reda på ungefär vad det ger i lön och visa din uträkning steg för steg. Skriv sedan 3–5 meningar där du motiverar: Är en skoltimme värd mer än pengarna? Varför?',
           check:['Har du skrivit vilket yrke och vilken månadslön du räknar med?','Visar du uträkningen steg för steg: lön under arbetslivet, antal skoltimmar och division?','Har du räknat med antal år i arbete och antal skoltimmar?','Motiverar du ditt svar med minst ett skäl som inte handlar om pengar?'],
-          focus:'Det här är en matteuppgift med motivering. Fokusera på om eleven visar en tydlig uträkning (månadslön · 12 · antal år i arbete, delat med antal skoltimmar) och om räkningen stämmer, och på hur väl eleven motiverar sitt svar. Värdera aldrig elevens yrkesval eller lönenivå. Ge ett konkret exempel ur elevens text på något som fungerar och något som kan bli tydligare.'
         }}
     ]
   },

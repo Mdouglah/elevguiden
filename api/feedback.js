@@ -61,6 +61,10 @@ const UPPGIFTER = {
     task: 'Skriv inledningen till en presentation om något du kan mycket om, 60–120 ord. Börja med något som väcker intresse, och berätta vad presentationen ska handla om.',
     focus: 'Fokusera på om inledningen väcker intresse, om den talar om vad presentationen ska handla om och om den passar att säga högt. Ge ett konkret exempel ur elevens text på något som fungerar och ett förslag på hur början kan bli ännu mer fångande.'
   },
+  '8-matte-skoltimme-2': {
+    task: 'Räkna ut vad din egen skoltimme kan vara värd. Välj ett yrke du är intresserad av, ta reda på ungefär vad det ger i lön och visa din uträkning steg för steg. Skriv sedan 3–5 meningar där du motiverar: Är en skoltimme värd mer än pengarna? Varför?',
+    focus: 'Det här är en matteuppgift med motivering. Fokusera på om eleven visar en tydlig uträkning (månadslön · 12 · antal år i arbete, delat med antal skoltimmar) och om räkningen stämmer, och på hur väl eleven motiverar sitt svar. Värdera aldrig elevens yrkesval eller lönenivå. Ge ett konkret exempel ur elevens text på något som fungerar och något som kan bli tydligare.'
+  },
   '9-engelska-argumentera-2': {
     task: 'Skriv 120–200 ord på engelska: Should students be allowed to use their phones during breaks? Ge din åsikt, minst två argument och ett motargument som du bemöter.',
     focus: 'Fokusera på om eleven har en tydlig åsikt, minst två argument, ett bemött motargument och en avslutning, och på sambandsorden. Kommentera ett par saker i språket med exempel ur elevens text och visa hur de blir rätt. Citera engelska ord på engelska.'
