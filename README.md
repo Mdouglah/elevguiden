@@ -1,9 +1,18 @@
 # Elevguiden
 
-Ett verktyg från Norvay för elever i åk 7–9: öva svenska, engelska och matte i egen takt, och lär dig mer om vänskap, att be om hjälp, grupptryck, livet på nätet och studieteknik.
+Ett verktyg från Norvay för elever i åk 4–9: öva i skolämnena i egen takt, och lär dig mer om vänskap, att be om hjälp, grupptryck, livet på nätet, studieteknik och att våga göra fel.
 
-- `index.html` – hela appen (ingen byggprocess)
-- `api/feedback.js` – serverfunktion för AI-feedback på skrivuppgifter (kräver miljövariabeln `ANTHROPIC_API_KEY` i Vercel)
+Elevguiden använder ingen AI och ingen databas, och inget skickas från appen.
+
+- `index.html` – appen (ingen byggprocess)
+- `innehall/struktur.js` – ramen: årskurs, ämne, område och delar. Skapas från Lektionsguiden med `node scripts/bygg-struktur.mjs` (ändra inte för hand). En del = en lektion i Lektionsguiden, med samma id och titel.
+- `innehall/register.js` – vilka områden som har innehåll. Övriga visas som "Kommer snart".
+- `innehall/<ämne>-ak<årskurs>.js` – innehållet, en fil per ämne och årskurs (till exempel `innehall/matematik-ak7.js`)
+- `innehall/verktyg.js` – gemensamma verktyg för uppgifterna
+- `innehall/livsteman.js` – Livet i skolan
+- `scripts/kontrollera-elevguiden.mjs` – kontrollerar allt innehåll: `node scripts/kontrollera-elevguiden.mjs`
+- `content/` – planen och status för arbetet
+- `gammalt/` – innehållet från förra versionen, som flyttas in i den nya formen omgång för omgång
 - `fonts/` – typsnitten DM Sans och Newsreader, lokalt
 
-Elevens framsteg sparas bara i webbläsaren (localStorage, nyckeln `elevguiden-v2`). Ljust eller mörkt läge sparas under `norvay-tema`. Text i skrivuppgifter och meddelanden skickas till Anthropic för att skapa feedback och sparas inte av appen.
+Elevens framsteg och texten i skrivuppgifterna sparas bara i webbläsaren (localStorage, nyckeln `elevguiden-v3`). Den gamla nyckeln `elevguiden-v2` läses en gång (Livet i skolan och övade dagar) men ändras aldrig. Ljust eller mörkt läge sparas i kakan `norvay-tema`. Besöksstatistik räknas med Umami utan kakor och utan att följa personer.

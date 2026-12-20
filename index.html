@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Elevguiden – öva och väx i din egen takt | Norvay</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f5f3ec' stroke='%23123f37' stroke-width='1.5'/%3E%3Ctext x='16' y='21' font-family='Georgia,serif' font-size='15' text-anchor='middle' fill='%23123f37'%3EN%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Elevguiden från Norvay: öva svenska, engelska och matte i din egen takt, och lär dig mer om vänskap, att be om hjälp och livet på nätet.">
+<meta name="description" content="Elevguiden från Norvay: öva i skolämnena i årskurs 4–9 i din egen takt, och lär dig mer om vänskap, att be om hjälp och livet på nätet.">
 <style>
 /* Lokala typsnitt (inga anrop till Google) */
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-sans-latin-400-normal.woff2) format('woff2')}
@@ -443,6 +443,36 @@ textarea:focus{border-color:var(--n-accent);outline:none}
       :root,:root[data-theme="dark"]{--n-bg:#fff;--n-surface:#fff;--n-ink:#000;--n-ink-soft:#333;--n-line:#ccc;--n-tint:#eee;--n-accent:#000;--n-on-accent:#fff}
   .n-theme,.actions,.crumbs,.backbtn{display:none!important}
 }
+
+/* ---------- Nya Elevguiden: ordförklaringar, skrivmodul, Kommer snart ---------- */
+.grades{grid-template-columns:repeat(3,1fr)}
+.subj.soon{background:transparent;border:1.5px dashed var(--n-line)}
+.subj.soon .subj-ic{background:var(--n-tint);color:var(--n-ink-soft)}
+.subj.soon .t{color:var(--n-ink-soft)}
+.subj.soon:hover{border-color:var(--n-ink-soft);transform:none;box-shadow:none}
+.row .s.delar{margin-top:2px}
+.ord{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--n-terracotta-soft)}
+.ord:hover,.ord[aria-expanded="true"]{color:var(--n-accent)}
+.ord-f{display:block;margin:6px 0 10px;padding:8px 14px;border-left:4px solid var(--n-terracotta-soft);background:var(--n-surface);border-radius:0 var(--n-radius-sm) var(--n-radius-sm) 0;font-size:.95rem}
+.forkl p{margin:0 0 10px;max-width:60ch}
+.forkl .example{margin-top:14px}
+.goal-line{margin:0 0 14px;color:var(--n-ink-soft)}
+.box-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.box-head > :first-child{flex:1;min-width:0}
+.box-head .speak{flex:none}
+.speak.liten{margin-top:0;padding:4px 10px;font-size:.8rem}
+.chk{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--n-accent)}
+.model{margin-top:18px}
+.model p{margin:0;max-width:62ch;white-space:pre-wrap}
+.ex-box{margin-top:12px;padding:12px 18px;background:var(--n-surface);border:1px solid var(--n-line);border-left:4px solid var(--n-terracotta-soft);border-radius:var(--n-radius-sm);max-width:62ch}
+.area-sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 18px}
+.vkd-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:4px 0 22px;padding:20px 24px}
+.vkd-card p{margin:0;max-width:48ch}
+.tone-scope[data-tone] .vkd-card,.tone-scope[data-tone] .forkl{background:var(--t-bg);border-color:transparent}
+.tone-scope[data-tone] .forkl .speak{background:var(--n-surface)}
+@media print{ .ord{text-decoration:none} }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="2e81b730-fb1d-4183-9323-de51c8949318" data-tag="elevguiden" data-do-not-track="true"></script>
 </head>
@@ -453,161 +483,61 @@ textarea:focus{border-color:var(--n-accent);outline:none}
   <main class="main" id="app"></main>
 
   <footer class="n-footer">
-    <p>Sparas bara i den här webbläsaren: hur långt du har kommit i skolämnena och i Livet i skolan. Det du väljer i situationerna och det du skriver i skrivuppgifter och meddelanden sparas inte. När du ber om feedback skickas texten till en AI-tjänst som skriver svaret, men den sparas inte av Elevguiden.</p>
+    <p>Sparas bara i den här webbläsaren: hur långt du har kommit i skolämnena och i Livet i skolan, och det du skriver i skrivuppgifterna. Inget av det skickas någonstans. Det du väljer i situationerna och meddelanden du skriver i Livet i skolan sparas inte.</p>
     <p>Ett verktyg från <a href="https://norvayapp.se">Norvay</a> · <a href="https://norvayapp.se/integritet">Integritet</a> · <a href="mailto:kontakt@norvayapp.se">kontakt@norvayapp.se</a></p>
   </footer>
 </div>
 
+<script src="innehall/verktyg.js"></script>
+<script src="innehall/struktur.js"></script>
+<script src="innehall/register.js"></script>
+<script src="innehall/livsteman.js"></script>
 <script>
 /* ==========================================================
-   HJÄLPFUNKTIONER
-   Används av innehållsfilerna ak7.js, ak8.js och ak9.js
-   och av matte7.js, matte8.js och matte9.js,
-   som laddas direkt efter det här skriptet.
+   ELEVGUIDEN – APPEN
+   Ramen (årskurs, ämne, område, del) kommer från innehall/struktur.js,
+   som skapas från Lektionsguiden. Innehållet laddas från en fil per ämne
+   och årskurs när eleven öppnar ämnet. Inget skickas från appen:
+   allt sparas bara i webbläsaren (localStorage, nyckeln elevguiden-v3).
    ========================================================== */
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
-const pick = a => a[Math.floor(Math.random()*a.length)];
-const shuffle = a => { const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; };
-const fmt = n => String(Math.round(n*1000)/1000).replace('.', ',');
-const gcd = (a,b) => b ? gcd(b, a % b) : Math.abs(a);
-const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const near = (a,b) => Math.abs(a-b) < 1e-6;
-/* Förkortat bråk som text, till exempel 2/6 -> 1/3 */
-const fracStr = (n,d) => { const g = gcd(n,d); return d/g === 1 ? `${n/g}` : `${n/g}/${d/g}`; };
-const simp = (n,d) => { const s = fracStr(n,d); return s === `${n}/${d}` ? '' : ` = ${s}`; };
-/* 1x skrivs som x */
-const cx = n => n === 1 ? 'x' : `${n}x`;
-/* Byter ut luckan ___ (och ett eventuellt (verb)) mot svaret */
-const fill = (s, a) => s.replace(/___( \(\w+\))?/, a);
-/* Stora tal med mellanrum: 45000 -> 45 000 */
-const numSp = n => fmt(n).replace(/^(-?\d+)/, m => m.replace(/\B(?=(\d{3})+(?!\d))/g, ' '));
-/* Negativa tal med riktigt minustecken: -4 -> −4 */
-const negStr = n => n < 0 ? '−' + fmt(-n) : fmt(n);
-/* Exponenter som små siffror: 10 och 4 -> 10⁴ */
-const supStr = n => String(n).split('').map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
-/* Lista med "och" sist: 3, 5 och 8 */
-const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' och ' + a[a.length - 1];
 
-/* Tolkar tal: 12 / 0,25 / 150 kr / 25 % / 3/4 / x = 5 / −4 / 12 cm */
-function parseNum(raw){
-  const s = String(raw).toLowerCase().replace(/[−–]/g,'-')
-    .replace(/kr|%|procent|poäng|grader|timmar|liter|meter|gram|°c|°|st/g,'')
-    .replace(/[\s ]/g,'').replace(/,/g,'.')
-    .replace(/(cm³|cm²|dm³|m³|m²|km|cm|dm|m|g|l|h)$/,'')
-    .replace(/^[a-z]=/,'');
-  const f = s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
-  if (f) { const d = parseFloat(f[2]); return d ? parseFloat(f[1]) / d : NaN; }
-  if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
-  return parseFloat(s);
+/* ---------- Innehållsfilerna (laddas från appens egen adress) ---------- */
+const laddade = {};
+function filnyckel(ak, amne){ return `${ak}-${amne}`; }
+function harInnehall(ak, amne, om){ const l = INNEHALLSFILER[filnyckel(ak, amne)]; return !!l && l.includes(om); }
+function laddaFil(ak, amne){
+  const k = filnyckel(ak, amne);
+  if (!INNEHALLSFILER[k]) return Promise.resolve();
+  if (laddade[k]) return laddade[k];
+  laddade[k] = new Promise(res => {
+    const s = document.createElement('script');
+    s.src = `innehall/${amne}-ak${ak}.js`;
+    s.onload = () => res(); s.onerror = () => { delete laddade[k]; res(); };
+    document.head.appendChild(s);
+  });
+  return laddade[k];
 }
-function parseFrac(raw){
-  const m = String(raw).replace(/\s/g,'').match(/^(\d+)\/(\d+)$/);
-  return m ? {n:+m[1], d:+m[2]} : null;
-}
-const norm = s => String(s).toLowerCase().trim().replace(/\s+/g,' ').replace(/[.!?]+$/,'');
+function omradet(ak=S.grade, amne=S.subject, om=S.area){ return INNEHALL[`${ak}|${amne}|${om}`]; }
+function amneObj(id){ return AMNEN.find(a => a.id === id); }
+function omradeInfo(ak=S.grade, amne=S.subject, om=S.area){ return ((STRUKTUR[ak] || {})[amne] || []).find(o => o.id === om); }
+function delInfo(id=S.del){ const o = omradeInfo(); return o && o.delar.find(d => d.id === id); }
 
-/* Frågebyggare
-   diagnose(raw) returnerar en förklaring av ett vanligt fel, eller null */
-function numQ(o){
-  const wrongs = (o.wrongs || []).filter(x => !near(x[0], o.answer));
-  return { kind:'number', instr:'Skriv svaret som ett tal.', ...o,
-    diagnose: raw => { const v = parseNum(raw); const w = wrongs.find(x => near(x[0], v)); return w ? w[1] : null; } };
-}
-function fracQ(o){ return { kind:'fraction', instr:'Skriv svaret som ett bråk, till exempel 2/3.', ...o }; }
-function textQ(o){ return { kind:'text', accept:[], ...o }; }
-function choiceQ(o){ return { kind:'choice', ...o, options: shuffle(o.options) }; }
-function mix(gens, n){ const out=[]; for(let i=0;i<n;i++) out.push(gens[i % gens.length]()); return shuffle(out); }
-
-/* Enkla figurer till geometrin. Färgen följer temat, även i nattläge. */
-const FIG = {
-  rect(a, b, u='cm'){ return `<svg viewBox="0 0 270 150" role="img" aria-label="En rektangel som är ${a} ${u} lång och ${b} ${u} bred"><rect x="30" y="20" width="170" height="90" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="115" y="136" text-anchor="middle">${a} ${u}</text><text x="210" y="70">${b} ${u}</text></svg>`; },
-  square(s, u='cm'){ return `<svg viewBox="0 0 270 150" role="img" aria-label="En kvadrat där varje sida är ${s} ${u}"><rect x="60" y="15" width="100" height="100" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="110" y="138" text-anchor="middle">${s} ${u}</text><text x="170" y="70">${s} ${u}</text></svg>`; },
-  tri(b, h, u='cm'){ return `<svg viewBox="0 0 270 150" role="img" aria-label="En triangel med basen ${b} ${u} och höjden ${h} ${u}"><polygon points="30,110 210,110 90,20" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="90" y1="20" x2="90" y2="110" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><text x="120" y="136" text-anchor="middle">${b} ${u}</text><text x="97" y="74">${h} ${u}</text></svg>`; }
-};
-
-/* ==========================================================
-   ÄMNEN OCH OMRÅDEN
-   Fördelningen kan ändras här om lärarna vill flytta ett område.
-   Ordningen följer Lgr22. Matte: tal först, sedan algebra, samband, geometri
-   och sist statistik och sannolikhet. Svenska: läsa, språket, skriva och tala.
-   Engelska: lyssna och läsa, ord och fraser, grammatik och sist skriva.
-   I åk 8 ligger ”Vad är din skoltimme värd?” sist i matten, som en
-   avslutning där flera räknesätt används i ett vardagsproblem.
-   ========================================================== */
-const SUBJECTS = { svenska:{name:'Svenska'}, engelska:{name:'Engelska'}, matte:{name:'Matematik'} };
-const ORDER = ['svenska','engelska','matte'];
-const AREAS = {
-  7:{
-    svenska:[['lasforstaelse','Läsförståelse: berättande text'],['ordforrad','Ordförråd: synonymer, motsatsord och uttryck'],['ordklasser','Ordklasser'],['stavning','Stavning och skiljetecken'],['berattande','Skriva berättande text']],
-    engelska:[['vardagsord','Vardagsord'],['horforstaelse','Hörförståelse: vardagsengelska'],['korta-texter','Läsa och förstå korta texter'],['verbtider','Presens och preteritum'],['fragor','Ställa frågor: do, does och frågeord']],
-    matte:[['tal','Tal: decimaltal, negativa tal och räkneordning'],['brak','Bråk'],['procent','Procent'],['monster','Algebra: mönster och uttryck'],['geometri','Geometri: area och omkrets'],['medelvarde','Statistik: medelvärde, median och typvärde']]
-  },
-  8:{
-    svenska:[['sammanfatta','Läsa faktatext och sammanfatta'],['kallkritik','Källkritisk läsning'],['satsdelar','Satsdelar'],['utredande','Skriva utredande text'],['presentera','Tala inför andra']],
-    engelska:[['horforstaelse','Hörförståelse: meddelanden och instruktioner'],['faktatext','Läsa faktatext'],['fraser','Vardagsfraser och artighet'],['fler-verbtider','Fler verbtider'],['beskrivande','Skriva beskrivande text']],
-    matte:[['potenser','Tal: potenser och grundpotensform'],['algebra','Algebra och uttryck'],['ekvationer','Ekvationer'],['proportionalitet','Proportionalitet och skala'],['volym','Geometri: volym och vinklar'],['statistik','Statistik'],['skoltimme','Vad är din skoltimme värd?']]
-  },
-  9:{
-    svenska:[['analys','Analysera skönlitteratur'],['skolord','Skolord: förstå vad uppgiften ber om'],['sprakriktighet','Språkriktighet'],['argumenterande','Skriva argumenterande text'],['norden','Språken i Sverige och Norden']],
-    engelska:[['horforstaelse','Hörförståelse: nyheter och intervjuer'],['langre-texter','Läsa längre texter'],['varlden','Engelska i världen'],['grammatik','Avancerad grammatik'],['argumentera','Argumentera på engelska']],
-    matte:[['rotter','Tal: kvadratrötter och grundpotensform'],['forandringsfaktor','Procent och förändringsfaktor'],['funktioner','Funktioner'],['pythagoras','Geometri: Pythagoras sats och likformighet'],['sannolikhet','Sannolikhet'],['problemlosning','Problemlösning inför nationella provet']]
-  }
-};
-
-/* ==========================================================
-   ENGELSKA: GEMENSAMMA REGLER (används i åk 8 och 9)
-   ========================================================== */
-const EN_RULE = {
-  cont:'Det händer just nu. Då använder du am, is eller are + verbet med -ing.',
-  simple:'Det är en vana eller något som alltid gäller. Då använder du present simple. Med he, she och it får verbet -s.',
-  perf:'Det har hänt fram till nu, och det sägs inte exakt när. Då använder du have eller has + verbets tredje form.',
-  past:'Det sägs exakt när det hände, och det är avslutat. Då använder du past simple.',
-  part:'Efter have eller has kommer verbets tredje form, till exempel seen, eaten eller written.',
-  comp_short:'Korta adjektiv får -er när du jämför två saker och -est när något är mest av alla. Ibland dubbleras sista bokstaven: big, bigger.',
-  comp_long:'Långa adjektiv får more och most framför sig, till exempel more interesting och most famous.',
-  comp_irr:'Good och bad är oregelbundna: good, better, best och bad, worse, worst.',
-  cond0:'Om något alltid gäller, som ett faktum, står båda delarna i presens.',
-  cond1:'Om något är troligt: presens i if-satsen och will i den andra delen. Det står aldrig will direkt efter if.',
-  cond2:'Om något är tänkt eller osannolikt: preteritum i if-satsen och would i den andra delen.',
-  pass:'Passiv form bildas med en form av be + verbets tredje form. Tiden syns på be: is, was eller will be.'
-};
-function enQ(s, ans, w1, w2, h1, type){
-  return choiceQ({ instr:'Välj rätt form.', prompt:s, lang:'en', options:[ans,w1,w2], answer:ans,
-    hints:[h1, EN_RULE[type]], solution:fill(s, ans), diagnose: () => EN_RULE[type] });
-}
-const enSig = (sig, type) => type === 'part'
-  ? `Titta på ordet ”${sig}” före luckan. Vilken form av verbet kommer efter det?`
-  : `Titta på ”${sig}”. Säger det att något händer just nu, brukar hända, har hänt fram till nu eller hände vid en viss tidpunkt?`;
-
-/* Alla färdiga områden. Fylls på av ak7.js, ak8.js, ak9.js och matte7.js, matte8.js, matte9.js. */
-const CONTENT = {};
-</script>
-<script src="ak7.js"></script>
-<script src="ak8.js"></script>
-<script src="ak9.js"></script>
-<script src="matte7.js"></script>
-<script src="matte8.js"></script>
-<script src="matte9.js"></script>
-<script src="sprak7.js"></script>
-<script src="sprak8.js"></script>
-<script src="sprak9.js"></script>
-<script src="skrivuppgifter.js"></script>
-<script>
-/* Koppla varje skrivuppgift till sin nivå. Id:t är årskurs-ämne-område-nivå (se skrivuppgifter.js). */
-for (const [id, w] of Object.entries(SKRIVUPPGIFTER)) {
-  const i = id.lastIndexOf('-'), c = CONTENT[id.slice(0, i)], lv = c && c.levels[Number(id.slice(i + 1))];
-  if (lv) lv.writing = w; else console.warn('Skrivuppgiften har ett id som inte finns i appen:', id);
-}
-</script>
-<script>
-/* ==========================================================
-   FRAMSTEG (sparas bara i webbläsaren)
-   ========================================================== */
-const STORE = 'elevguiden-v2';
-const freshProgress = () => ({ areas:{}, last:null, daily:null, days:[], life:{} });
+/* ---------- Framsteg (sparas bara i webbläsaren) ---------- */
+const STORE = 'elevguiden-v3';
+const freshProgress = () => ({ omraden:{}, last:null, daily:null, days:[], life:{} });
 let progress = freshProgress();
-try { const p = JSON.parse(localStorage.getItem(STORE)); if (p && p.areas) progress = p; } catch(e) {}
+try { const p = JSON.parse(localStorage.getItem(STORE)); if (p && p.omraden) progress = p; } catch(e) {}
+/* Första gången: hur långt eleven har kommit i Livet i skolan och vilka dagar eleven har övat
+   läses från den gamla nyckeln. Den gamla nyckeln läses bara och ändras aldrig. */
+if (!progress.flyttat) {
+  try { const g = JSON.parse(localStorage.getItem('elevguiden-v2'));
+    if (g && g.life && !Object.keys(progress.life).length) progress.life = g.life;
+    if (g && Array.isArray(g.days) && !progress.days.length) progress.days = g.days.slice(-60);
+  } catch(e) {}
+  progress.flyttat = true;
+}
+function saveProgress(){ try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch(e) {} }
+const today = () => new Date().toISOString().slice(0,10);
 function markPracticed(){
   if (!Array.isArray(progress.days)) progress.days = [];
   const t = today(); if (!progress.days.includes(t)) progress.days.push(t);
@@ -618,42 +548,29 @@ function weekDays(){
   for (let i = 0; i < 7; i++) { const d = new Date(now); d.setDate(now.getDate() - dow + i); out.push(d.toISOString().slice(0,10)); }
   return out;
 }
-function saveProgress(){ try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch(e) {} }
-const PASS = 0.8;
-function areaKey(g=S.grade, s=S.subject, a=S.area){ return `${g}-${s}-${a}`; }
-function prog(k){ return progress.areas[k] || (progress.areas[k] = {best:[], forced:[]}); }
-function passed(k, i){ const b = progress.areas[k] && progress.areas[k].best[i]; return !!b && b.score / b.total >= PASS; }
-function unlocked(k, i){ return i === 0 || passed(k, i-1) || !!(progress.areas[k] && progress.areas[k].forced[i]); }
-const today = () => new Date().toISOString().slice(0,10);
-/* Områdesnamn kan innehålla bindestreck, till exempel fler-verbtider */
-function labelFor(k){ const [g,s,...rest] = k.split('-'); const a = rest.join('-'); const t = AREAS[g][s].find(x => x[0] === a); return `Åk ${g}, ${SUBJECTS[s].name}: ${t ? t[1] : ''}`; }
+function okey(ak=S.grade, amne=S.subject, om=S.area){ return `${ak}|${amne}|${om}`; }
+function oprog(k=okey()){ return progress.omraden[k] || (progress.omraden[k] = { vkd:null, delar:{} }); }
+/* En dels framsteg: spar = spåret (1–3, syns aldrig), i = hur många uppgifter som är gjorda i omgången,
+   basta = flest stjärnor hittills, klar = delen är gjord minst en gång */
+function dprog(id=S.del, k=okey()){ const o = oprog(k); return o.delar[id] || (o.delar[id] = { spar:null, i:0, basta:0, klar:false }); }
+/* Stjärnor efter hur stor del av uppgifterna som är gjorda: en tredjedel, två tredjedelar, alla */
+function starsFor(i, n){ return !n ? 0 : i >= n ? 3 : i * 3 >= n * 2 ? 2 : i * 3 >= n ? 1 : 0; }
+function delStars(id, k=okey()){ const p = (progress.omraden[k] || {delar:{}}).delar[id]; if (!p) return 0; const c = INNEHALL[k]; const n = c && c.delar[id] ? c.delar[id].antal : 8; return Math.max(p.basta || 0, starsFor(p.i || 0, n)); }
+/* Delar som finns i Lektionsguiden men ännu inte har innehåll räknas inte */
+function delarMedInnehall(ak, amne, om){ const info = omradeInfo(ak, amne, om), c = INNEHALL[okey(ak, amne, om)]; return info ? info.delar.filter(d => !c || c.delar[d.id]) : []; }
+function areaStars(ak, amne, om){ const k = okey(ak, amne, om), delar = delarMedInnehall(ak, amne, om); return [delar.reduce((s, d) => s + delStars(d.id, k), 0), delar.length * 3]; }
 
-/* ==========================================================
-   AI-FEEDBACK (bara på skrivuppgifter)
-   ========================================================== */
-/* Skickar elevens text till appens egen serverfunktion (api/feedback.js),
-   som anropar Claude. Svaret strömmas, så att texten syns direkt. */
-async function aiFeedback(payload, onText){
-  const res = await fetch('/api/feedback', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
-  if (!res.ok || !res.body) { const err = new Error('http ' + res.status); err.code = res.status === 429 ? 'rate_limited' : 'error'; throw err; }
-  const reader = res.body.getReader(), dec = new TextDecoder();
-  let text = '';
-  for (;;) { const { done, value } = await reader.read(); if (done) break; text += dec.decode(value, { stream:true }); onText(text); }
-  return text;
-}
-
-/* ==========================================================
-   UPPLÄSNING
-   ========================================================== */
+/* ---------- Uppläsning: bara röster som finns på enheten ----------
+   Bara röster med localService === true används, så att ingen text skickas
+   till Google eller någon annan. Finns ingen sådan röst döljs knappen. */
 const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-/* Väljer den bästa rösten för språket som finns på enheten, inte bara den första i listan:
-   rätt land först (sv-SE eller en-GB), sedan röster av hög kvalitet (Natural, Online, Neural,
-   Enhanced, Premium), gärna en kvinnoröst. Vid lika poäng behålls enhetens egen ordning. */
-const VOICE_QUALITY = /natural|online|neural|enhanced|förbättrad|premium|wavenet/i;
-const VOICE_FEMALE = /sofie|hillevi|klara|alva|hedvig|astrid|ingrid|google svenska|\bfemale\b/i;
-const VOICE_MALE = /bengt|mattias|oskar|\bmale\b/i;
-function bestVoice(voices, lang){
-  const prefix = lang === 'en' ? 'en' : 'sv', exact = lang === 'en' ? 'en-gb' : 'sv-se';
+const LANGS = { sv:'sv-SE', en:'en-GB', es:'es-ES', de:'de-DE', fr:'fr-FR' };
+const VOICE_QUALITY = /natural|neural|enhanced|förbättrad|premium/i;
+const VOICE_FEMALE = /sofie|hillevi|klara|alva|hedvig|astrid|ingrid|\bfemale\b/i;
+let voices = [];
+function loadVoices(){ if (!canSpeak) return; const v = window.speechSynthesis.getVoices().filter(x => x.localService === true); const changed = v.length !== voices.length; voices = v; if (changed) render(); }
+function bestVoice(lang){
+  const exact = (LANGS[lang] || 'sv-SE').toLowerCase(), prefix = exact.slice(0, 2);
   let best = null, bestScore = -1;
   for (const v of voices) {
     const l = (v.lang || '').toLowerCase().replace('_', '-');
@@ -662,8 +579,6 @@ function bestVoice(voices, lang){
     if (l === exact) s += 4;
     if (VOICE_QUALITY.test(v.name)) s += 8;
     if (VOICE_FEMALE.test(v.name)) s += 3;
-    if (VOICE_MALE.test(v.name)) s -= 2;
-    if (!v.localService) s += 1;
     if (s > bestScore) { best = v; bestScore = s; }
   }
   return best;
@@ -672,274 +587,75 @@ function speak(text, lang){
   if (!canSpeak) return;
   const ss = window.speechSynthesis;
   if (ss.speaking) { ss.cancel(); return; }
+  const v = bestVoice(lang); if (!v) return;
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang === 'en' ? 'en-GB' : 'sv-SE';
-  const v = bestVoice(ss.getVoices(), lang);
-  if (v) u.voice = v;
-  u.rate = 0.9;
+  u.lang = LANGS[lang] || 'sv-SE'; u.voice = v; u.rate = 0.9;
   ss.speak(u);
 }
 function stopSpeech(){ if (canSpeak) window.speechSynthesis.cancel(); }
+/* Texterna som knapparna läser upp samlas här vid varje ritning av sidan */
+let SAY = [];
+const plain = t => String(t).replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g, '$1');
+function speakBtn(text, lang='sv', label='Lyssna', cls=''){
+  if (!canSpeak || !bestVoice(lang)) return '';
+  SAY.push([plain(text), lang]);
+  return `<button class="speak ${cls}" data-act="speak" data-v="${SAY.length - 1}">${SPEAKER}<span>${label}</span></button>`;
+}
 
-/* ==========================================================
-   LIVET I SKOLAN
-   Situationerna har inga poäng. Elevens val och texter sparas aldrig.
-   good: true  -> ”Det här brukar fungera bra”
-   good: false -> ”Tänk ett varv till”
-   ========================================================== */
-const THEMES = [
-  {
-    id:'hjalp', title:'Att be om hjälp', badge:'Hj',
-    lead:'Alla behöver hjälp ibland. Att be om det är ett tecken på att du tar ansvar, inte på att du är svag.',
-    facts:[
-      {h:'Vem gör vad på skolan?', list:[
-        ['Mentorn','Din första kontakt. Mentorn har koll på hur det går för dig i alla ämnen och kan hjälpa dig att prata med andra lärare.'],
-        ['Ämnesläraren','Fråga när du inte förstår en uppgift, behöver mer tid eller vill veta vad som krävs i ämnet.'],
-        ['Kuratorn','Dit kan du gå om du är ledsen eller orolig, har det jobbigt med kompisar eller hemma, eller bara behöver prata. Kuratorn har tystnadsplikt, men om någon far illa måste kuratorn se till att det kommer fram hjälp.'],
-        ['Skolsköterskan','För frågor om hälsa, sömn, ont i magen eller huvudet, eller när kroppen inte känns bra.'],
-        ['Specialpedagogen','Hjälper till om skolarbetet är svårt på ett sätt som inte går över, till exempel med läsning, skrivning eller koncentration.']
-      ]},
-      {h:'Så ber du om hjälp', steps:['Välj ett bra tillfälle, till exempel efter lektionen, eller skriv ett meddelande.','Säg kort vad det gäller.','Säg vad du behöver: en förklaring, mer tid eller ett samtal.','Tacka. Det gör det lättare nästa gång.']}
-    ],
-    scenarios:[
-      {s:'Läraren har gått igenom en uppgift, men du förstod ingenting. Alla andra verkar sätta igång direkt.', c:[
-        ['Jag sitter tyst och hoppas att jag fattar senare.', false, 'Det är vanligt att göra så, men det brukar bli svårare ju längre man väntar. Och du är nästan aldrig den enda som inte förstod.'],
-        ['Jag räcker upp handen eller går fram och säger: ”Jag förstod inte riktigt. Kan du förklara en gång till?”', true, 'Det är precis vad lärare vill att du ska göra. Att fråga är en del av att lära sig.'],
-        ['Jag frågar bänkkompisen först, och om det inte hjälper frågar jag läraren.', true, 'Bra! En kompis kan ofta hjälpa snabbt. Gå vidare till läraren om ni båda är osäkra.']]},
-      {s:'Du har sovit dåligt i flera veckor och är trött i skolan. Du vet inte vem du ska prata med.', c:[
-        ['Jag pratar med skolsköterskan.', true, 'Skolsköterskan kan hjälpa dig att förstå varför du sover dåligt och vad du kan göra åt det.'],
-        ['Jag väntar, det går säkert över.', false, 'Ibland gör det det, men flera veckor är länge. Sömnen påverkar både humöret och skolarbetet, så det är värt att ta upp med någon.'],
-        ['Jag berättar för min mentor att jag är trött.', true, 'En bra start. Mentorn kan ta hänsyn till det och hjälpa dig vidare till skolsköterskan eller kuratorn.']]},
-      {s:'Du ligger efter i flera ämnen och känner dig stressad. Det känns pinsamt att säga det.', c:[
-        ['Jag skriver ett kort meddelande till min mentor och ber om ett samtal.', true, 'Ett meddelande kan vara lättare än att säga det öga mot öga. Mentorn kan hjälpa dig att göra en plan, ett ämne i taget.'],
-        ['Jag försöker ta ikapp allt själv på en helg.', false, 'Det är modigt, men det brukar bli för mycket på en gång. Med hjälp av en vuxen kan du välja vad som är viktigast först.'],
-        ['Jag slutar bry mig om ämnena där jag ligger efter.', false, 'Det kan kännas skönt en stund, men då växer högen. Det är aldrig för sent att be om hjälp, även om det känns så.']]}
-    ],
-    exercise:{type:'message', title:'Skriv ett meddelande', task:'Skriv ett kort meddelande till din mentor eller en lärare där du ber om hjälp. Det kan gälla en uppgift du inte förstår, att du behöver mer tid eller att du vill prata.',
-      template:'Hej [namn]!\nJag behöver hjälp med … \nSkulle vi kunna prata en stund på … ?\nTack!\n[ditt namn]',
-      check:['Hälsar du och skriver vem det är till?','Står det tydligt vad det gäller?','Står det vad du vill ha hjälp med, eller när ni kan ses?','Avslutar du vänligt?']}
-  },
-  {
-    id:'vanskap', title:'Vänskap och konflikter', badge:'Vä',
-    lead:'Vänner är viktiga, men alla vänskaper har sina gupp. Det går att lära sig att reda ut dem.',
-    facts:[
-      {h:'Ny i klassen?', p:'Många känner sig osäkra i början av högstadiet, även de som ser självsäkra ut. Små saker hjälper: säg hej, fråga något om den andra, eller sätt dig bredvid någon ny.'},
-      {h:'Fyra steg för att reda ut ett bråk', steps:['Vänta tills ni båda är lugna.','Berätta hur du upplevde det. Säg ”jag blev ledsen när …” istället för ”du är så dum”.','Lyssna på hur den andra upplevde det.','Kom överens om hur ni gör nästa gång.']},
-      {h:'Ett bra förlåt', p:'Säg vad du gjorde, att du förstår att det sårade och vad du ska göra annorlunda. Ett förlåt med ”men” efteråt låter ofta som en bortförklaring.'},
-      {h:'Konflikt eller mobbning?', p:'En konflikt är ett bråk mellan två som är ungefär lika starka. Mobbning är när någon gång på gång blir illa behandlad och har svårt att försvara sig. Mobbning ska alltid berättas för en vuxen, och skolan måste enligt lag ta tag i det.'}
-    ],
-    scenarios:[
-      {s:'Din bästa kompis har börjat hänga mer med några andra och svarar inte lika snabbt på dina meddelanden.', c:[
-        ['Jag frågar lugnt: ”Jag har saknat dig lite. Är allt okej mellan oss?”', true, 'Ärligt och vänligt. Ofta finns det en enkel förklaring, och din kompis får chansen att berätta.'],
-        ['Jag slutar också svara, så får hen se hur det känns.', false, 'Förståeligt, men tystnad gör det oftast värre. Din kompis kanske inte ens vet att du är ledsen.'],
-        ['Jag försöker lära känna de nya kompisarna också.', true, 'En bra tanke. En vänskap kan rymma fler personer, och du kanske får nya vänner på köpet.']]},
-      {s:'Du och en klasskompis bråkade på rasten. Ni sa saker som ni inte menade.', c:[
-        ['Jag går fram nästa dag och säger: ”Jag sa dumma saker igår. Förlåt. Kan vi prata?”', true, 'Starkt gjort. Den som tar första steget gör det ofta lättare för båda.'],
-        ['Jag berättar för alla andra vad hen sa.', false, 'Då sprids bråket och blir större, och det blir svårare att bli sams.'],
-        ['Jag låtsas som om ingenting har hänt.', false, 'Ibland lägger sig ett bråk av sig självt, men ofta ligger det kvar och skaver. Ett kort samtal kan lösa mycket.']]},
-      {s:'Du ser att en elev i klassen ofta sitter ensam och blir retad av några andra.', c:[
-        ['Jag säger till en vuxen på skolan vad jag har sett.', true, 'Det är inte att skvallra. Det är att hjälpa någon som kanske inte orkar säga det själv.'],
-        ['Jag frågar eleven om hen vill sitta med mig.', true, 'En liten handling kan betyda enormt mycket för den som är utanför.'],
-        ['Jag håller mig utanför. Det är inte mitt problem.', false, 'Det är lätt att tänka så, men den som blir retad märker vilka som tittar bort. Du behöver inte lösa allt själv, men att säga till en vuxen gör skillnad.']]}
-    ],
-    exercise:{type:'reflect', title:'Fundera på', questions:['Vad gör en bra vän, tycker du?','Tänk på ett bråk som löste sig bra. Vad var det som hjälpte?','Finns det någon i din klass som du skulle kunna vara lite extra snäll mot?']}
-  },
-  {
-    id:'grupptryck', title:'Grupptryck och att säga nej', badge:'Ne',
-    lead:'Att vilja höra till är mänskligt. Men du har rätt att säga nej, även till dina vänner.',
-    facts:[
-      {h:'Vad är grupptryck?', p:'Det är när du känner att du måste göra som de andra för att inte hamna utanför, fast du egentligen inte vill. Det kan gälla allt från kläder till att skolka, snusa eller vara elak mot någon.'},
-      {h:'Sätt att säga nej', steps:['Säg det kort och tydligt: ”Nej, jag är inte sugen.” Du behöver inte förklara dig.','Föreslå något annat: ”Ska vi inte göra så här istället?”','Gå därifrån om det behövs.','Skyll gärna på en vuxen: ”Mina föräldrar skulle bli galna.” Det fungerar ofta.']},
-      {h:'Riktiga vänner', p:'En riktig vän respekterar ditt nej. Om någon bara vill vara med dig när du gör som hen säger, är det värt att fundera på om det är en bra vänskap.'}
-    ],
-    scenarios:[
-      {s:'Några kompisar ska skolka från sista lektionen och tycker att du ska följa med.', c:[
-        ['Jag säger: ”Nej, jag stannar. Vi ses efter skolan!”', true, 'Kort och vänligt. Du säger nej till skolket, inte till vänskapen.'],
-        ['Jag följer med för att inte verka tråkig.', false, 'Det är lätt hänt, men frånvaro gör att du missar saker, och skolan hör av sig hem. Nästa gång blir det också svårare att säga nej.'],
-        ['Jag hittar på en ursäkt, som att jag har ett prov.', true, 'Det fungerar ofta i stunden. Öva gärna också på att säga ett rakt nej, för det blir lättare för varje gång.']]},
-      {s:'I en gruppchatt börjar alla skriva elaka saker om en elev som inte är med i chatten. Någon frågar vad du tycker.', c:[
-        ['Jag skriver: ”Kom igen, det där är inte okej.”', true, 'Modigt. Ofta är det fler som håller med dig, men som inte vågar säga något först.'],
-        ['Jag skickar en skrattande emoji för att inte sticka ut.', false, 'Då blir du en del av det, även om du inte menar något illa. Den som blir utpekad kan få se chatten senare.'],
-        ['Jag lämnar chatten och berättar för en vuxen.', true, 'Bra. Du behöver inte stå emot ensam. En vuxen kan hjälpa till att stoppa det.']]},
-      {s:'En äldre elev bjuder dig på snus och säger att alla gör det.', c:[
-        ['Jag säger: ”Nej tack, det är inget för mig.”', true, 'Tydligt och enkelt. Du behöver inte förklara mer än så.'],
-        ['Jag tar det för att inte verka barnslig.', false, 'Många börjar just så. Nikotin skapar snabbt ett beroende, och det är mycket svårare att sluta än att låta bli att börja.'],
-        ['Jag säger att jag har lovat min tränare att inte snusa.', true, 'Smart. När du hänvisar till något du bryr dig om blir nejet lättare att säga.']]}
-    ],
-    exercise:{type:'reflect', title:'Hitta ditt eget nej', questions:['I vilken situation är det svårast för dig att säga nej?','Vilken mening skulle du kunna säga då? Säg den tyst för dig själv några gånger.','Vem i din närhet respekterar alltid ditt nej?']}
-  },
-  {
-    id:'natet', title:'Livet på nätet', badge:'Nä',
-    lead:'Mobilen är en stor del av livet. Det mesta är roligt, men en del saker är bra att ha koll på.',
-    facts:[
-      {h:'Tänk innan du delar', p:'Det du lägger upp kan sparas, skärmdumpas och spridas, även om det försvinner efter en stund. Fråga dig: skulle jag vara okej med att hela skolan såg det här?'},
-      {h:'Bilder på andra', p:'Fråga alltid innan du lägger upp en bild eller film på någon annan. Att sprida nakenbilder på någon är ett allvarligt brott, även om personen själv skickade bilden till dig.'},
-      {h:'Om någon är elak mot dig', steps:['Svara inte.','Ta skärmdumpar, så att du har bevis.','Blockera och anmäl kontot i appen.','Berätta för en vuxen du litar på.']},
-      {h:'Någon du bara känner från nätet', p:'Var försiktig med personliga uppgifter, bilder och att träffas. Om någon ber dig hålla er kontakt hemlig, ber om bilder eller får dig att känna dig obekväm: säg till en vuxen du litar på. Det är aldrig ditt fel.'}
-    ],
-    scenarios:[
-      {s:'Någon lägger upp en bild på dig som du tycker är pinsam, och folk börjar kommentera.', c:[
-        ['Jag ber personen ta bort bilden, och säger till en vuxen om den inte tas bort.', true, 'Bra. Du har rätt att bestämma över bilder på dig själv.'],
-        ['Jag lägger upp en pinsam bild på den personen tillbaka.', false, 'Det är förståeligt att vilja ge igen, men då blir det två som blir sårade, och bråket växer.'],
-        ['Jag anmäler bilden i appen.', true, 'Bra. De flesta appar tar bort bilder som delas utan lov. Berätta också gärna för en vuxen.']]},
-      {s:'Någon du har chattat med i ett spel i några veckor ber om en bild på dig och säger att ni ska hålla det hemligt.', c:[
-        ['Jag säger nej, slutar svara och berättar för en vuxen jag litar på.', true, 'Precis rätt. När någon ber dig hålla något hemligt för vuxna är det en varningssignal. Du gör ingenting fel genom att berätta.'],
-        ['Jag skickar en bild. Hen verkar ju schysst.', false, 'Det är lätt att lita på någon man har pratat länge med, men man kan aldrig veta vem som finns bakom skärmen. En bild man har skickat går inte att ta tillbaka.'],
-        ['Jag frågar varför hen vill ha den.', false, 'Det är bra att vara misstänksam, men du behöver inte förhandla. Ett nej räcker, och det är klokt att prata med en vuxen.']]},
-      {s:'Du får ett hotfullt meddelande från ett konto du inte känner igen.', c:[
-        ['Jag tar en skärmdump, blockerar kontot och visar en vuxen.', true, 'Precis så. Då har du bevis, och en vuxen kan hjälpa dig att avgöra om det ska polisanmälas.'],
-        ['Jag svarar och säger åt dem att sluta.', false, 'Det är lätt att vilja svara, men det ger ofta mer av samma sak. Spara bevis och prata med en vuxen.'],
-        ['Jag raderar meddelandet och försöker glömma det.', false, 'Det kan kännas skönt, men då försvinner bevisen. Ta en skärmdump först, och berätta för någon.']]}
-    ],
-    exercise:{type:'reflect', title:'Fundera på', questions:['Hur mycket tid lägger du på mobilen en vanlig dag? Känns det lagom?','Vilka appar får dig att må bra, och vilka får dig att må sämre?','Vem skulle du prata med om något hände på nätet?']},
-    extraHelp:'Polisen: ring 114 14 om du vill anmäla något som inte är akut, till exempel hot eller näthat.'
-  },
-  {
-    id:'studieteknik', title:'Studieteknik', badge:'St',
-    lead:'Att plugga är också något man kan lära sig. Med rätt knep går det snabbare och känns lättare.',
-    facts:[
-      {h:'Testa dig själv istället för att läsa om', p:'Att läsa samma text många gånger känns som att plugga, men det fastnar dåligt. Stäng boken och försök förklara eller skriva ner det du minns. Det är jobbigare, men du lär dig mycket mer.'},
-      {h:'Lite, men ofta', p:'Tre gånger 20 minuter på olika dagar ger mer än en hel kväll före provet. Hjärnan behöver tid, och sömn, för att spara det du lär dig.'},
-      {h:'Korta pass med fokus', p:'Lägg mobilen i ett annat rum. Plugga i 20–25 minuter och ta sedan en kort paus. Det kallas ibland för pomodoro-tekniken.'},
-      {h:'Sömn är också plugg', p:'Det du lär dig under dagen sparas medan du sover. En natts sömn före provet är värd mer än en sen kväll med boken.'}
-    ],
-    scenarios:[
-      {s:'Du har ett prov om en vecka och vet inte var du ska börja.', c:[
-        ['Jag delar upp området i små delar och pluggar en del varje dag.', true, 'Ett bra upplägg. Prova pluggplanen längre ner, så får du hjälp att dela upp det.'],
-        ['Jag pluggar allt kvällen före.', false, 'Det är vanligt, men stress och trötthet gör att du minns mindre. Lite varje dag fungerar bättre.'],
-        ['Jag frågar läraren vad som är viktigast att kunna.', true, 'Smart! Då vet du vad du ska lägga mest tid på.']]},
-      {s:'Du sätter dig med läxan, men mobilen plingar hela tiden.', c:[
-        ['Jag lägger mobilen i ett annat rum i 25 minuter.', true, 'Det fungerar bäst. Efteråt kan du kolla allt i lugn och ro under pausen.'],
-        ['Jag svarar snabbt på allt och fortsätter sedan.', false, 'Varje avbrott gör att hjärnan måste starta om. Det tar längre tid än man tror att komma tillbaka in i uppgiften.'],
-        ['Jag stänger av ljudet men har mobilen bredvid mig.', false, 'Bättre än ingenting, men bara att se mobilen kan locka. Avstånd hjälper mest.']]},
-      {s:'Du har läst igenom texten tre gånger, men känner ändå att du inte kan något.', c:[
-        ['Jag stänger boken och försöker skriva ner allt jag minns.', true, 'Ett av de bästa sätten att lära sig. Kolla sedan vad du missade, och gör om det.'],
-        ['Jag läser den en fjärde gång.', false, 'Att läsa om känns tryggt, men det är inte så effektivt. Prova att testa dig själv istället.'],
-        ['Jag förklarar för någon hemma vad texten handlar om.', true, 'Bra! Kan du förklara något för någon annan, har du förstått det.']]}
-    ],
-    exercise:{type:'plan', title:'Gör en pluggplan'}
-  },
-  {
-    id:'vagafel', title:'Våga göra fel', badge:'Vå',
-    lead:'Ingen lär sig något nytt utan att göra fel på vägen. Ett fel svar betyder inte att du är dålig. Det visar vad du kan titta närmare på.',
-    facts:[
-      {h:'Fel svar är information', p:'När du ser var det blev fel och rättar det, lär du dig ofta mer än om du hade gissat rätt direkt. Felet visar precis vilket steg du behöver öva på. Därför är det värt att titta på dina fel i stället för att gömma dem.'},
-      {h:'Varje försök räknas', p:'Även de bästa jägarna i naturen misslyckas för det mesta. Ett lejon som jagar ensamt lyckas ungefär en gång på fem eller sex försök. En isbjörn som jagar säl lyckas ungefär en gång på tio. Vargar som jagar älg kan behöva femton försök eller fler. De slutar inte för att det blev fel, och det behöver inte du heller göra.'},
-      {h:'När det känns tungt', steps:['Dela upp uppgiften i små steg och börja med det första.','Gör ett försök, även om du är osäker. Ett fel svar är bättre än inget svar.','Titta på var det blev fel. Vilket steg var det?','Försök igen, gärna på ett nytt sätt.']},
-      {h:'Fastna? Fråga!', p:'Att be om hjälp är inte att ge upp. Det är ett sätt att fortsätta. Fråga en lärare, en kompis eller någon hemma, och visa hur du har tänkt, även om det blev fel. Då blir det lättare för den andra att hjälpa dig.'}
-    ],
-    scenarios:[
-      {s:'Du får tillbaka ett matteprov och ser att du har fått fel på flera uppgifter.', c:[
-        ['Jag tittar på uppgifterna och försöker se var det blev fel.', true, 'Precis så. Felen visar vad du behöver öva på, och nästa gång har du redan lärt dig något nytt.'],
-        ['Jag stoppar ner provet i väskan och tittar aldrig på det igen.', false, 'Det är lätt att vilja glömma det som gick dåligt, men då försvinner chansen att lära sig av det.'],
-        ['Jag ber läraren förklara en av uppgifterna jag fick fel på.', true, 'Bra. Läraren kan visa var det blev fel, och då är det lättare att göra rätt nästa gång.']]},
-      {s:'På engelskan ska alla läsa en mening högt. Du är rädd att uttala något fel och att någon ska skratta.', c:[
-        ['Jag läser ändå. Om något blir fel rättar jag mig och fortsätter.', true, 'Modigt. Alla som lär sig ett nytt språk säger fel ibland, och det är så man blir bättre.'],
-        ['Jag säger att jag har ont i halsen.', false, 'Det kan kännas skönt i stunden, men rädslan brukar växa när man undviker det. Varje gång du vågar blir det lite lättare.'],
-        ['Jag säger till läraren efteråt att jag tycker det är jobbigt att läsa högt.', true, 'Bra att säga till. Läraren kan hjälpa dig att öva, till exempel i en mindre grupp först.']]},
-      {s:'Du har försökt lösa samma uppgift fyra gånger, och det blir fel varje gång.', c:[
-        ['Jag ger upp. Jag är bara dålig på det här.', false, 'Det är lätt att tänka så när det känns tungt. Men fyra försök betyder att du kämpar, inte att du är dålig. Ett lejon behöver ofta fler försök än så.'],
-        ['Jag ber en lärare eller kompis om hjälp och visar hur jag har tänkt.', true, 'Precis. När du visar hur du har tänkt kan den andra se var det blev fel och hjälpa dig vidare.'],
-        ['Jag tar en kort paus, läser en ledtråd eller ett exempel och försöker igen.', true, 'Bra. Ibland behöver hjärnan en paus, och en ledtråd kan visa vägen.']]}
-    ],
-    exercise:{type:'reflect', title:'Fundera på', questions:['Tänk på något du kan i dag som du inte kunde förut, till exempel att cykla, simma eller ett spel. Hur många försök tror du att det tog?','Vad brukar du säga till dig själv när något blir fel? Vad skulle du säga till en kompis i samma läge?','Vem kan du fråga när du har fastnat på något?']}
-  }
-];
-const HELP = [
-  ['På skolan','Kontakta skolkuratorn på din skola. Kuratorn finns där för att lyssna och hjälpa dig, både med det som händer i skolan och med annat. Du kan också prata med din mentor eller skolsköterskan.'],
-  ['BRIS','Ring 116 111 eller chatta på bris.se. För dig under 18 år. Det är gratis, och du behöver inte säga vem du är.'],
-  ['Vid fara','Ring 112.']
-];
-/* Kunskapsfrågor till spelet i Livet i skolan. Första alternativet är rätt. */
-const LIFE_QUIZ = {
-  hjalp:[
-    ['Vem är oftast din första kontakt på skolan?',['Mentorn','Skolsköterskan','Rektorn'],'Mentorn har koll på hur det går för dig i alla ämnen och kan hjälpa dig vidare.'],
-    ['Du har ofta ont i magen och sover dåligt. Vem kan hjälpa dig med det?',['Skolsköterskan','Ämnesläraren','Specialpedagogen'],'Skolsköterskan hjälper till med frågor om hälsa, sömn och kroppen.'],
-    ['Du är ledsen och orolig för något hemma. Vem kan du prata med?',['Kuratorn','Ingen, det är privat','Vaktmästaren'],'Kuratorn finns där för att lyssna, både om skolan och om annat.'],
-    ['Vad är ett bra första steg när du ber om hjälp?',['Välja ett bra tillfälle och säga kort vad det gäller','Vänta tills det blir riktigt jobbigt','Skicka ett argt meddelande'],'Ett bra tillfälle och ett kort, tydligt besked gör det lättare för den du frågar.']
-  ],
-  vanskap:[
-    ['Vad är skillnaden mellan en konflikt och mobbning?',['Mobbning är när någon gång på gång blir illa behandlad och har svårt att försvara sig','Det är samma sak','En konflikt är alltid värre'],'En konflikt är ett bråk mellan två som är ungefär lika starka. Mobbning upprepas, och den som utsätts har svårt att försvara sig.'],
-    ['Vad är ett bra sätt att börja när ni ska reda ut ett bråk?',['Vänta tills ni båda är lugna','Säga allt direkt medan du är arg','Berätta för alla andra först'],'När båda är lugna blir det lättare att lyssna på varandra.'],
-    ['Vilken mening är ett bra förlåt?',['Förlåt att jag sa så. Jag förstår att det sårade dig.','Förlåt, men det var du som började.','Förlåt om du blev ledsen.'],'Ett bra förlåt säger vad du gjorde och att du förstår att det sårade, utan ”men”.'],
-    ['Vad måste skolan göra om någon blir mobbad?',['Ta tag i det, eftersom det står i lagen','Låta eleverna lösa det själva','Ingenting, det är föräldrarnas sak'],'Enligt lagen måste skolan agera när någon blir kränkt eller mobbad.']
-  ],
-  grupptryck:[
-    ['Vad är grupptryck?',['När du känner att du måste göra som de andra fast du inte vill','När man spelar i ett lag','När man pratar högt i en grupp'],'Grupptryck är känslan av att behöva göra som andra för att inte hamna utanför.'],
-    ['Måste du förklara varför du säger nej?',['Nej, ett kort nej räcker','Ja, alltid','Bara om det är en vuxen som frågar'],'Du har rätt att säga nej utan att förklara dig.'],
-    ['Vad gör en riktig vän när du säger nej?',['Respekterar ditt nej','Blir arg och slutar prata med dig','Tjatar tills du säger ja'],'En riktig vän respekterar ditt nej.'],
-    ['Varför är det lättare att aldrig börja snusa än att sluta?',['Nikotin gör att man snabbt blir beroende','Snus är dyrt','Det är förbjudet att sluta'],'Nikotin skapar snabbt ett beroende, och det är svårt att sluta.']
-  ],
-  natet:[
-    ['Vad gör du först om någon är elak mot dig på nätet?',['Svarar inte, tar skärmdumpar och berättar för en vuxen','Svarar lika elakt tillbaka','Raderar allt direkt'],'Spara bevis, svara inte och berätta för en vuxen du litar på.'],
-    ['Får du lägga upp en bild på en kompis utan att fråga?',['Nej, fråga alltid först','Ja, om bilden är snygg','Ja, om ni är vänner'],'Alla har rätt att bestämma över bilder på sig själva.'],
-    ['Någon du bara känner från nätet vill att ni håller er kontakt hemlig. Vad betyder det?',['Det är en varningssignal, och du bör prata med en vuxen','Att personen är snäll','Ingenting särskilt'],'Den som ber dig hålla hemligheter för vuxna kan vilja dig illa. Det är aldrig ditt fel.'],
-    ['Vilket nummer ringer du för att anmäla något till polisen som inte är akut?',['114 14','112','116 111'],'114 14 är polisens nummer för sådant som inte är akut. 112 är vid fara, och 116 111 är BRIS.']
-  ],
-  studieteknik:[
-    ['Vilket är det bästa sättet att plugga?',['Testa dig själv, till exempel genom att skriva ner det du minns','Läsa samma text många gånger','Plugga hela natten före provet'],'Att testa sig själv gör att kunskapen fastnar mycket bättre än att läsa om.'],
-    ['Hur långt är ett bra fokuspass?',['20–25 minuter, sedan en kort paus','Fem timmar i sträck','Två minuter'],'Korta pass med pauser hjälper dig att hålla fokus.'],
-    ['Varför är sömn viktig före ett prov?',['Det du har lärt dig sparas medan du sover','Man blir längre','Det spelar ingen roll'],'Hjärnan sparar det du har lärt dig medan du sover.'],
-    ['Var är det bäst att ha mobilen när du pluggar?',['I ett annat rum','Bredvid dig med ljudet på','I handen'],'Avstånd till mobilen hjälper mest, eftersom bara att se den kan locka.']
-  ],
-  vagafel:[
-    ['Vad kan ett fel svar visa dig?',['Vad du behöver titta närmare på','Att du är dålig på ämnet','Att du ska sluta försöka'],'Ett fel svar visar vilket steg du behöver öva på. Det säger ingenting om hur smart du är.'],
-    ['Ungefär hur ofta lyckas ett lejon som jagar ensamt?',['En gång på fem eller sex försök','Varje gång','En gång på hundra försök'],'Även ett lejon misslyckas för det mesta. Det fortsätter ändå att försöka.'],
-    ['Du har fastnat på en uppgift länge. Vad är ett bra nästa steg?',['Be en lärare eller kompis om hjälp och visa hur du har tänkt','Låtsas att uppgiften inte finns','Skriva vilket svar som helst'],'Att be om hjälp är ett sätt att fortsätta, inte att ge upp.'],
-    ['Vad är ett bra sätt att ta sig an en svår uppgift?',['Dela upp den i små steg','Göra allt på en gång','Vänta tills den känns lätt'],'Små steg gör en svår uppgift lättare att börja med, och lättare att se var det blir fel.']
-  ]
-};
-function makePlan(n){
-  const days = [];
-  const m = Math.max(0, n - 2), parts = Math.max(1, Math.ceil(m / 2));
-  for (let j = 0; j < m; j++) {
-    days.push(j % 2 === 0
-      ? (parts === 1 ? 'Läs igenom området och skriv en kort sammanfattning med egna ord.' : `Läs del ${j/2 + 1} av ${parts} och skriv en kort sammanfattning med egna ord.`)
-      : (parts === 1 ? 'Testa dig själv: stäng boken, skriv ner det du minns och kolla sedan vad du missade.' : `Testa dig själv på del ${(j+1)/2}: stäng boken, skriv ner det du minns och kolla sedan vad du missade.`));
-  }
-  if (n >= 2) days.push(n === 2 ? 'Gå igenom hela området och testa dig själv: förklara, skriv ner eller gör uppgifter.' : 'Testa dig själv på allt: förklara högt, skriv ner det du minns eller gör gamla uppgifter.');
-  days.push('Kort repetition, cirka 20 minuter, av det som fortfarande känns svårt. Lägg dig i tid.');
-  return days;
+/* ---------- Ordförklaringar: [[ord]] eller [[visat ord|nyckel]] i texten ---------- */
+function rik(text, ord){
+  let forklaring = '';
+  const html = esc(text).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, vis, nyck) => {
+    const k = (nyck || vis).toLowerCase(), f = ord && ord[k];
+    if (!f) return vis;
+    const open = S.ordOpen === k;
+    if (open) forklaring = `<span class="ord-f" role="note"><strong>${esc(cap(k))}:</strong> ${esc(f)}</span>`;
+    return `<button class="ord" data-act="ord" data-v="${esc(k)}" aria-expanded="${open}">${vis}</button>`;
+  });
+  /* Förklaringen visas efter stycket, så att meningen inte delas */
+  return html + forklaring;
 }
 
 /* ==========================================================
    TILLSTÅND OCH NAVIGERING
    ========================================================== */
-const S = { view:'home', grade:null, subject:null, area:null, level:0, R:null, showText:true, drafts:{}, theme:null, picks:{}, planDays:7, planSubject:'', tstep:0, tq:null, justFinished:false };
+const S = { view:'home', grade:null, subject:null, area:null, del:null, R:null, theme:null, picks:{}, planDays:7, planSubject:'', tstep:0, tq:null, justFinished:false, drafts:{}, ordOpen:null, efterVkd:null };
 const $app = document.getElementById('app');
-const BADGE = { svenska:'Sv', engelska:'En', matte:'Ma' };
-/* Färgtoner från Norvays palett: salvia, sand, lila, rosa och dimma */
-const TONE_SUBJ = { svenska:'sand', engelska:'lila', matte:'sage' };
-const TONE_GRADE = { 7:'sage', 8:'sand', 9:'lila' };
+/* Färgtoner från Norvays palett */
+const TONE_GROUP = { sprak:'sand', matte:'sage', no:'dimma', so:'lila', teknik:'blush', ovrigt:'sage' };
+const toneFor = id => { const a = amneObj(id); if (!a) return 'sage'; return a.lang !== 'sv' ? 'lila' : TONE_GROUP[a.grupp] || 'sage'; };
+const TONE_GRADE = { 4:'sage', 5:'sand', 6:'lila', 7:'sage', 8:'sand', 9:'lila' };
 const TONE_THEME = { hjalp:'sage', vanskap:'blush', grupptryck:'lila', natet:'dimma', studieteknik:'sand', vagafel:'sage' };
 function viewTone(){
   if (S.view === 'theme') return TONE_THEME[S.theme];
-  if (S.view === 'quiz' || S.view === 'result') { if (S.R && S.R.mode === 'daily') return 'sage'; }
-  if (['areas','area','quiz','result','write'].includes(S.view) && S.subject) return TONE_SUBJ[S.subject];
+  if (S.R && S.R.mode === 'daily' && ['quiz','result'].includes(S.view)) return 'sage';
+  if (['areas','area','del','quiz','result','write','vkdKlar'].includes(S.view) && S.subject) return toneFor(S.subject);
   return '';
 }
 const SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
-/* Ikoner för ämnena, stjärnor och pokal */
+const SV_ICON = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ICON = {
-  svenska:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/><path d="M8 8h7M8 12h5"/></svg>',
-  engelska:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
-  matte:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1M14.5 12h1M8.5 16h1M14.5 16h1"/></svg>'
+  sprak: SV_ICON('<path d="M4 19V6a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/><path d="M8 8h7M8 12h5"/>'),
+  varld: SV_ICON('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+  matte: SV_ICON('<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1M14.5 12h1M8.5 16h1M14.5 16h1"/>'),
+  no: SV_ICON('<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/>'),
+  so: SV_ICON('<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2Z"/><path d="M9 4v14M15 6v14"/>'),
+  teknik: SV_ICON('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>'),
+  ovrigt: SV_ICON('<circle cx="12" cy="12" r="9"/>')
 };
+const iconFor = id => { const a = amneObj(id); if (!a) return ICON.ovrigt; return a.lang !== 'sv' ? ICON.varld : ICON[a.grupp] || ICON.ovrigt; };
 const STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg>';
 const TROPHY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 21h8M9.5 17h5v4h-5Z"/></svg>';
-/* Stjärnor för en nivå: halva rätt ger en, klarad nivå (80 %) ger två och alla rätt ger tre */
-function starsFor(b){ if (!b || !b.total) return 0; const r = b.score / b.total; return r >= 1 ? 3 : r >= PASS ? 2 : r >= 0.5 ? 1 : 0; }
 function starRow(n){ return `<span class="stars" role="img" aria-label="${n} av 3 stjärnor">${[0,1,2].map(i => `<span class="${i < n ? '' : 'off'}">${STAR}</span>`).join('')}</span>`; }
 
-/* Webbläsarens tillbaka-knapp: varje sida i appen sparas som ett steg i webbläsarens historik.
-   Bara i minnet medan sidan är öppen. Inget sparas eller skickas någonstans. */
+/* Webbläsarens tillbaka-knapp: varje sida sparas som ett steg i historiken (bara i minnet) */
 const HIST = [];
 let hIdx = 0;
-const snap = () => ({ view:S.view, grade:S.grade, subject:S.subject, area:S.area, level:S.level, theme:S.theme, picks:S.picks, R:S.R, tstep:S.tstep, tq:S.tq });
+const snap = () => ({ view:S.view, grade:S.grade, subject:S.subject, area:S.area, del:S.del, theme:S.theme, picks:S.picks, R:S.R, tstep:S.tstep, tq:S.tq, efterVkd:S.efterVkd });
 let enterTimer = null;
 function show(){ $app.classList.add('enter'); render(); window.scrollTo(0,0); clearTimeout(enterTimer); enterTimer = setTimeout(() => $app.classList.remove('enter'), 900); }
 function go(view, patch={}, replace=false){
-  stopSpeech(); Object.assign(S, patch, {view});
+  stopSpeech(); Object.assign(S, patch, {view, ordOpen:null});
   try {
     if (replace) { HIST[hIdx] = snap(); history.replaceState({eg:hIdx}, ''); }
     else { HIST.length = hIdx + 1; HIST.push(snap()); hIdx++; history.pushState({eg:hIdx}, ''); }
@@ -948,33 +664,25 @@ function go(view, patch={}, replace=false){
 }
 window.addEventListener('popstate', e => {
   const i = e.state && typeof e.state.eg === 'number' && HIST[e.state.eg] ? e.state.eg : 0;
-  hIdx = i; stopSpeech(); Object.assign(S, HIST[i] || {view:'home', grade:null, subject:null, area:null}); show();
+  hIdx = i; stopSpeech(); Object.assign(S, HIST[i] || {view:'home', grade:null, subject:null, area:null, del:null}, {ordOpen:null});
+  /* En påbörjad omgång fortsätter från det som är sparat */
+  if (S.view === 'quiz' && S.R && S.R.mode === 'del') { S.view = 'del'; S.R = null; }
+  if (S.view === 'quiz' && S.R && S.R.mode === 'vkd') { S.view = 'area'; S.R = null; }
+  show();
 });
-/* Om det inte finns något att backa till i historiken: gå till sidan ovanför */
 function parentView(){
   switch (S.view) {
-    case 'subjects': return ['school', {subject:null, area:null}];
-    case 'areas': return ['subjects', {area:null}];
-    case 'area': case 'write': return ['area', {}];
-    case 'quiz': case 'result': return S.R && S.R.mode === 'daily' ? ['home', {}] : ['area', {}];
+    case 'subjects': return ['school', {subject:null, area:null, del:null}];
+    case 'areas': return ['subjects', {area:null, del:null}];
+    case 'area': case 'vkdKlar': return ['areas', {del:null}];
+    case 'del': return ['area', {del:null}];
+    case 'quiz': case 'result': return S.R && S.R.mode === 'daily' ? ['home', {}] : S.R && S.R.mode === 'vkd' ? ['area', {}] : ['del', {}];
+    case 'write': return ['del', {}];
     case 'theme': return ['life', {}];
-    default: return ['home', {grade:null, subject:null, area:null}];
+    default: return ['home', {grade:null, subject:null, area:null, del:null}];
   }
 }
-function goBack(){
-  if (hIdx > 0) { history.back(); return; }
-  const [v, p] = S.view === 'area' ? ['areas', {}] : parentView();
-  go(v, p);
-}
-function areaTitle(){ const a = AREAS[S.grade] && AREAS[S.grade][S.subject] && AREAS[S.grade][S.subject].find(x => x[0] === S.area); return a ? a[1] : ''; }
-function content(){ return CONTENT[areaKey()]; }
-function dailyPool(){
-  const pool = [];
-  for (const k in progress.areas) { const c = CONTENT[k]; if (c) c.levels.forEach((_, i) => { if (passed(k, i)) pool.push([k, i]); }); }
-  return pool;
-}
-/* Matteövningar: ledande frågor vid fel svar och räknade försök */
-const isMathQ = q => !!q && q.subj === 'matte';
+function goBack(){ if (hIdx > 0) { history.back(); return; } const [v, p] = parentView(); go(v, p); }
 
 /* ==========================================================
    VYER
@@ -990,44 +698,48 @@ function crumbs(){
   else {
     parts.push('<button data-act="school">Skolämnen</button>');
     if (S.grade) parts.push(S.view === 'subjects' ? `<span class="here">Åk ${S.grade}</span>` : `<button data-act="toSubjects">Åk ${S.grade}</button>`);
-    if (S.subject && S.view !== 'subjects') parts.push(S.view === 'areas' ? `<span class="here">${SUBJECTS[S.subject].name}</span>` : `<button data-act="toAreas">${SUBJECTS[S.subject].name}</button>`);
-    if (S.area && !['subjects','areas'].includes(S.view)) parts.push(S.view === 'area' ? `<span class="here">${esc(areaTitle())}</span>` : `<button data-act="toArea">${esc(areaTitle())}</button>`);
+    if (S.subject && S.view !== 'subjects') parts.push(S.view === 'areas' ? `<span class="here">${esc(amneObj(S.subject).namn)}</span>` : `<button data-act="toAreas">${esc(amneObj(S.subject).namn)}</button>`);
+    const oi = omradeInfo();
+    if (S.area && oi && !['subjects','areas'].includes(S.view)) parts.push(S.view === 'area' ? `<span class="here">${esc(oi.namn)}</span>` : `<button data-act="toArea">${esc(oi.namn)}</button>`);
+    const di = delInfo();
+    if (S.del && di && ['del','quiz','result','write'].includes(S.view) && !(S.R && S.R.mode === 'vkd' && S.view === 'quiz')) parts.push(S.view === 'del' ? `<span class="here">${esc(di.titel)}</span>` : `<button data-act="toDel">${esc(di.titel)}</button>`);
   }
   return `<button class="backbtn" data-act="back" aria-label="Tillbaka till föregående sida"><span aria-hidden="true">←</span> Tillbaka</button>
     <nav class="crumbs" aria-label="Var du är">${parts.join('<span aria-hidden="true">›</span>')}</nav>`;
 }
 
-function speakBtn(src, label='Lyssna'){
-  return canSpeak ? `<button class="speak" data-act="speak" data-src="${src}">${SPEAKER}<span>${label}</span></button>` : '';
+/* Delar som är gjorda minst en gång, för repetitionen Dagens fem */
+function dailyPool(){
+  const pool = [];
+  for (const k in progress.omraden) { const c = INNEHALL[k]; if (!c) continue;
+    for (const id in progress.omraden[k].delar) if (progress.omraden[k].delar[id].klar && c.delar[id]) pool.push([k, id]); }
+  return pool;
 }
+function labelFor(k, id){ const [ak, amne, om] = k.split('|'); const info = omradeInfo(+ak, amne, om); const d = info && info.delar.find(x => x.id === id); return `Åk ${ak}, ${amneObj(amne).namn}: ${d ? d.titel : ''}`; }
 
 function viewHome(){
   const cards = [];
-  const L = progress.last;
-  if (L && CONTENT[`${L.g}-${L.s}-${L.a}`]) {
-    const t = AREAS[L.g][L.s].find(x => x[0] === L.a)[1];
-    cards.push(`<button class="home-card" data-tone="sand" data-act="resume"><span class="k">Fortsätt där du var</span><span class="h">${esc(t)}</span><span class="s">Åk ${L.g}, ${SUBJECTS[L.s].name}</span></button>`);
-  }
+  const L = progress.last, li = L && omradeInfo(L.g, L.s, L.a);
+  if (li && harInnehall(L.g, L.s, L.a)) cards.push(`<button class="home-card" data-tone="sand" data-act="resume"><span class="k">Fortsätt där du var</span><span class="h">${esc(li.namn)}</span><span class="s">Åk ${L.g}, ${esc(amneObj(L.s).namn)}</span></button>`);
   if (dailyPool().length) {
     const done = progress.daily && progress.daily.date === today();
     cards.push(`<button class="home-card" data-tone="sage" data-act="daily"><span class="k">Repetition</span><span class="h">Dagens fem</span>
-      <span class="s">${done ? 'Klart för idag. Du kan köra en runda till om du vill.' : 'Fem blandade frågor från det du redan har klarat. Repetition gör att du minns längre.'}</span></button>`);
+      <span class="s">${done ? 'Klart för i dag. Du kan köra en runda till om du vill.' : 'Fem blandade uppgifter från det du redan har gjort. Repetition gör att du minns längre.'}</span></button>`);
   }
-  const any = Object.keys(progress.areas).some(k => progress.areas[k].best.some(Boolean));
   const days = Array.isArray(progress.days) ? progress.days : [];
   if (days.length) {
-    const wk = weekDays(), t = today(), count = wk.filter(d => days.includes(d)).length;
-    const names = ['M','T','O','T','F','L','S'];
+    const wk = weekDays(), t = today(), count = wk.filter(d => days.includes(d)).length, names = ['M','T','O','T','F','L','S'];
     cards.push(`<div class="home-card week" data-tone="lila" role="group" aria-label="Din vecka: du har övat ${count} av 7 dagar"><span class="k">Din vecka</span>
       <span class="dots">${wk.map((d, i) => `<span class="dot ${days.includes(d) ? 'on' : ''} ${d === t ? 'today' : ''}"><i></i><b>${names[i]}</b></span>`).join('')}</span>
       <span class="s">${count === 1 ? 'Du har övat 1 dag den här veckan.' : `Du har övat ${count} dagar den här veckan.`} Lite ofta är bättre än mycket sällan.</span></div>`);
   }
+  const any = Object.values(progress.omraden).some(o => Object.values(o.delar).some(d => d.i || d.klar));
   return `<header class="n-hero">
     <svg class="hero-circle" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
       <circle class="circle-line" pathLength="1" cx="60" cy="60" r="52" fill="none" stroke="currentColor" style="color:var(--n-accent)" stroke-width="1.6" stroke-linecap="round" transform="rotate(-90 60 60)"/>
       <circle class="circle-dot" cx="97" cy="23" r="8" style="fill:var(--n-terracotta-soft)"/>
     </svg>
-    <p class="hero-for">Elevguiden, för elever i årskurs 7–9</p>
+    <p class="hero-for">Elevguiden, för elever i årskurs 4–9</p>
     <h1 class="n-h n-h1 rot-h" aria-label="Bli lite bättre varje dag">Bli lite bättre på <span class="rot" aria-hidden="true"><em id="rotWord">matte</em></span></h1>
     <p class="hero-lede">Här kan du öva i skolämnena och lära dig mer om livet runt omkring skolan. Välj vad du vill göra i dag.</p>
   </header>
@@ -1035,7 +747,7 @@ function viewHome(){
     <button class="mode mode--filled" data-act="school">
       <span class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5Z"/><path d="M12 6v13.5"/></svg></span>
       <span class="mode-title">Skolämnen</span>
-      <span class="mode-desc">Öva svenska, engelska och matte på din nivå. Du får ledtrådar när du fastnar.</span>
+      <span class="mode-desc">Öva i skolämnena i din egen takt. Du får ledtrådar när du fastnar.</span>
       <span class="mode-go">Välj årskurs <span aria-hidden="true">→</span></span>
     </button>
     <button class="mode" data-tone="blush" data-act="life">
@@ -1046,22 +758,236 @@ function viewHome(){
     </button>
   </div>
   ${cards.length ? `<div class="home-cards">${cards.join('')}</div>` : ''}
-  <p class="n-small" style="margin-top:28px;max-width:62ch">Du behöver inte logga in. Hur långt du har kommit i skolämnena sparas bara i den här webbläsaren, och ingen annan kan se det.${any ? ' <button class="textlink" data-act="progress" style="padding:0">Se mina framsteg</button>' : ''}</p>`;
+  <p class="n-small" style="margin-top:28px;max-width:62ch">Du behöver inte logga in. Hur långt du har kommit sparas bara i den här webbläsaren, och ingen annan kan se det.${any ? ' <button class="textlink" data-act="progress" style="padding:0">Se mina framsteg</button>' : ''}</p>`;
 }
 
 function viewSchool(){
   return `<div class="page-head"><h1 class="n-h n-h2">Skolämnen</h1>
-    <p class="n-lead">Öva svenska, engelska och matte. Vilken årskurs går du i?</p></div>
-  <div class="grades">${[7,8,9].map(g => `<button class="grade" data-tone="${TONE_GRADE[g]}" data-act="grade" data-v="${g}"><span class="num">${g}</span><span class="lbl">årskurs</span></button>`).join('')}</div>`;
+    <p class="n-lead">Vilken årskurs går du i?</p></div>
+  <div class="grades">${[4,5,6,7,8,9].map(g => `<button class="grade" data-tone="${TONE_GRADE[g]}" data-act="grade" data-v="${g}"><span class="num">${g}</span><span class="lbl">årskurs</span></button>`).join('')}</div>`;
 }
-/* ---------- Livet i skolan som spel: fyra steg per tema ---------- */
+
+function viewSubjects(){
+  const amnen = AMNEN.filter(a => STRUKTUR[S.grade] && STRUKTUR[S.grade][a.id]);
+  return `<div class="page-head"><h1 class="n-h n-h2">Årskurs ${S.grade}</h1>
+    <p class="n-lead">Vilket ämne vill du öva på?</p></div>
+  <div class="subj-grid">${amnen.map(a => {
+    const omr = STRUKTUR[S.grade][a.id], klara = omr.filter(o => harInnehall(S.grade, a.id, o.id));
+    let st = 0, max = 0; for (const o of klara) { const [s, m] = areaStars(S.grade, a.id, o.id); st += s; max += m; }
+    return `<button class="subj ${klara.length ? '' : 'soon'}" data-tone="${toneFor(a.id)}" data-act="subject" data-v="${a.id}">
+      <span class="subj-ic">${iconFor(a.id)}</span>
+      <span class="t">${esc(a.namn)}</span>
+      <span class="s">${klara.length ? `${klara.length} av ${omr.length} områden att öva på · ${st} av ${max} stjärnor` : 'Kommer snart'}</span>
+      ${klara.length ? `<span class="mini" aria-hidden="true"><span style="width:${max ? st / max * 100 : 0}%"></span></span>` : ''}</button>`;
+  }).join('')}</div>`;
+}
+
+function ring(done, total){
+  const C = 2 * Math.PI * 18, f = total ? done / total : 0;
+  return `<span class="ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="ring-bg"/><circle cx="22" cy="22" r="18" class="ring-fg" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - f)}" transform="rotate(-90 22 22)"/></svg><b>${done}/${total}</b></span>`;
+}
+function viewAreas(){
+  const omr = STRUKTUR[S.grade][S.subject];
+  return `<div class="page-head"><h1 class="n-h n-h2">${esc(amneObj(S.subject).namn)}</h1>
+    <p class="n-lead">Områdena är desamma som på lektionerna och står i samma ordning. Börja uppifrån, eller välj det du behöver.</p></div>
+  <div class="list">${omr.map((o, n) => {
+    const delar = o.delar.map(d => d.titel).join(' · ');
+    if (!harInnehall(S.grade, S.subject, o.id) || !omradet(S.grade, S.subject, o.id))
+      return `<button class="row" disabled><span class="stop" aria-hidden="true">${n + 1}</span><span class="txt"><span class="t">${esc(o.namn)}</span><span class="s">Kommer snart</span><span class="s delar">${esc(delar)}</span></span></button>`;
+    const [s, m] = areaStars(S.grade, S.subject, o.id), all = s === m;
+    return `<button class="row" data-act="area" data-v="${o.id}"><span class="stop ${all ? 'done' : ''}" aria-hidden="true">${all ? '✓' : n + 1}</span>
+      <span class="txt"><span class="t">${esc(o.namn)}</span><span class="s">${o.delar.length === 1 ? '1 del' : `${o.delar.length} delar`}: ${esc(delar)}</span></span>
+      <span class="ring-wrap" aria-label="${s} av ${m} stjärnor">${ring(s, m)}</span></button>`;
+  }).join('')}</div>`;
+}
+
+/* Nästa del att göra i området: den första som inte är klar */
+function nastaDel(){ const delar = delarMedInnehall(S.grade, S.subject, S.area), k = okey(); return (delar.find(d => !(progress.omraden[k] && progress.omraden[k].delar[d.id] && progress.omraden[k].delar[d.id].klar)) || delar[0]).id; }
+function viewArea(){
+  const info = omradeInfo(), c = omradet(), k = okey(), v = (progress.omraden[k] || {}).vkd;
+  const [s, m] = areaStars(S.grade, S.subject, S.area), next = nastaDel();
+  const vkdKlar = v && v.klar;
+  const vkd = vkdKlar ? '' : `<div class="n-card vkd-card"><p><strong>Vad kan du redan?</strong> ${v && v.i ? `Du har svarat på ${v.i} av ${c.vadKanDu.length} korta frågor. Fortsätt där du slutade.` : `Börja med ${c.vadKanDu.length} korta frågor. Det finns ingen tid och inga poäng. Svara så gott du kan.`}</p>
+    <button class="n-btn" data-act="vkd">${v && v.i ? 'Fortsätt' : 'Sätt igång'}</button></div>`;
+  const rows = info.delar.map((d, n) => {
+    if (!c.delar[d.id]) return `<button class="row" disabled><span class="stop" aria-hidden="true">${n + 1}</span><span class="txt"><span class="t">${esc(d.titel)}</span><span class="s">Kommer snart</span></span></button>`;
+    const p = (progress.omraden[k] || {delar:{}}).delar[d.id] || {}, st = delStars(d.id), antal = c.delar[d.id].antal;
+    const chip = p.klar ? 'Klar' : p.i ? `Fortsätt, ${p.i} av ${antal} gjorda` : (vkdKlar && d.id === next ? 'Börja här' : '');
+    return `<button class="row" data-act="del" data-v="${d.id}"><span class="stop ${p.klar ? 'done' : ''}" aria-hidden="true">${p.klar ? '✓' : n + 1}</span>
+      <span class="txt"><span class="t">${esc(d.titel)}${chip && !p.klar ? `<span class="next-chip">${chip}</span>` : ''}</span><span class="s">${esc(d.mal)}</span>${starRow(st)}</span><span class="go" aria-hidden="true">›</span></button>`;
+  }).join('');
+  return `<div class="page-head"><h1 class="n-h n-h2">${esc(info.namn)}</h1>
+    <p class="n-lead">Varje del hör ihop med en lektion i skolan och har samma namn.</p></div>
+  ${vkd}
+  <div class="area-sum"><span class="stars" aria-hidden="true">${STAR}</span><strong>${s} av ${m} stjärnor</strong></div>
+  <div class="list">${rows}</div>
+  <details class="n-card intro how"><summary>Så fungerar det</summary>
+    <p>Varje del börjar med en kort förklaring. Sedan gör du uppgifter i din egen takt. Det finns ingen tid.</p>
+    <p>Om du svarar fel får du en ledtråd. Ett fel svar visar vad du kan titta närmare på. Försök igen så många gånger du vill.</p>
+    <p>Du får en stjärna när du har gjort en tredjedel av uppgifterna i en del, två stjärnor vid två tredjedelar och tre stjärnor när delen är klar.</p>
+  </details>`;
+}
+
+function viewDel(){
+  const c = omradet(), D = c.delar[S.del], di = delInfo(), p = dprog(), ab = amneObj(S.subject).lang;
+  const spoken = [...D.forklaring, D.exempel ? `${D.exempel.titel}. ${D.exempel.steg.join(' ')}` : ''].join(' ');
+  const vkdKlar = oprog().vkd && oprog().vkd.klar;
+  const start = !vkdKlar ? `<button class="n-btn" data-act="vkd">Sätt igång</button><span class="n-small">Först några korta frågor om hela området.</span>`
+    : p.i ? `<button class="n-btn" data-act="start">Fortsätt med uppgifterna</button><span class="n-small">Du har gjort ${p.i} av ${D.antal}.</span>`
+    : `<button class="n-btn" data-act="start">${p.klar ? 'Gör uppgifterna igen' : 'Sätt igång med uppgifterna'}</button>`;
+  return `<div class="page-head"><h1 class="n-h n-h2">${esc(di.titel)}</h1>
+    <p class="goal-line">Det här övar du på: ${esc(di.mal)}</p></div>
+  <section class="n-card forkl"><div class="box-head"><h2 class="n-h n-h3" style="margin:0 0 10px">Så här fungerar det</h2>${speakBtn(spoken, 'sv')}</div>
+    ${D.forklaring.map(t => `<p>${rik(t, D.ord)}</p>`).join('')}
+    ${D.exempel ? `<div class="example"><strong>${esc(D.exempel.titel)}</strong><ol>${D.exempel.steg.map(s => `<li>${rik(s, D.ord)}</li>`).join('')}</ol></div>` : ''}
+    ${Object.keys(D.ord || {}).length ? `<p class="n-small" style="margin:12px 0 0">Tryck på ett understruket ord för att se vad det betyder.</p>` : ''}
+  </section>
+  <div class="actions">${start}</div>
+  ${D.skriv ? `<section class="n-card" style="margin-top:22px"><h2 class="n-h n-h3" style="margin:0 0 6px">Skrivuppgift</h2><p style="margin:0 0 12px;max-width:60ch">${esc(D.skriv.uppgift)}</p><button class="n-btn n-btn--ghost" data-act="write">${p.skriv && p.skriv.text ? 'Fortsätt skriva' : 'Gör skrivuppgiften'}</button></section>` : ''}`;
+}
+
+function viewQuiz(){
+  const R = S.R, q = R.q, n = R.n, vkd = R.mode === 'vkd';
+  const head = R.mode === 'daily' ? 'Dagens fem' : vkd ? 'Vad kan du redan?' : esc(delInfo().titel);
+  const lang = q.lang || 'sv';
+  let answer;
+  if (q.kind === 'choice') {
+    answer = `<div class="opts" role="group" aria-label="Svarsalternativ">${q.options.map((o, idx) => {
+      let cls = '', dis = '';
+      if (R.done && o === q.answer && !vkd) cls = 'right';
+      else if (R.wrong.includes(idx)) { cls = 'wrong' + (R.fx === 'shake' && R.shakeIdx === idx ? ' shake' : ''); dis = 'disabled'; }
+      if (R.done) dis = 'disabled';
+      return `<button class="opt ${cls}" data-act="pick" data-v="${idx}" aria-pressed="${R.picked === idx}" ${dis} ${q.lang && q.lang !== 'sv' ? `lang="${q.lang}"` : ''}>${esc(o)}</button>`;
+    }).join('')}</div>`;
+  } else {
+    answer = `<label class="lbl-field" for="ans">Ditt svar</label>
+      <input id="ans" class="answer${R.fx === 'shake' ? ' shake' : ''}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(R.input)}" ${R.done ? 'disabled' : ''}>`;
+  }
+  const actions = [];
+  if (vkd) {
+    actions.push(`<button class="n-btn" data-act="check" ${q.kind === 'choice' && R.picked == null ? 'disabled' : ''}>Nästa</button>`);
+    actions.push(`<button class="textlink" data-act="vetinte">Jag vet inte än</button>`);
+  } else if (!R.done) {
+    actions.push(`<button class="n-btn" data-act="check" ${q.kind === 'choice' && R.picked == null ? 'disabled' : ''}>Kontrollera</button>`);
+    if (R.hints < q.hints.length) actions.push(`<button class="n-btn n-btn--ghost" data-act="hint">Visa ledtråd ${R.hints + 1} av ${q.hints.length}</button>`);
+    if (R.hints >= q.hints.length || R.tries >= 2) actions.push(`<button class="textlink" data-act="reveal">Visa lösningen</button>`);
+  } else {
+    actions.push(`<button class="n-btn" data-act="next" id="nextBtn">${R.i < n - 1 ? 'Nästa uppgift' : 'Klart!'}</button>`);
+  }
+  const tryInfo = !vkd && R.tries && !R.done ? ` · Försök ${R.tries + 1}` : '';
+  const sayQ = `${q.instr || ''} ${q.prompt}${q.kind === 'choice' ? ' ' + q.options.map((o, i) => `${i + 1}: ${o}.`).join(' ') : ''}`;
+  const listen = q.audio ? `<div class="listen">${canSpeak && bestVoice(lang)
+      ? `${speakBtn(q.audio, lang, 'Lyssna')}<span class="n-small">Lyssna så många gånger du vill.</span>`
+      : `<p style="margin:0" lang="${lang}">${esc(q.audio)}</p>`}</div>` : '';
+  return `<div class="qhead"><span>${head}${tryInfo}</span><span>${vkd ? 'Fråga' : 'Uppgift'} ${R.i + 1} av ${n}</span></div>
+    <div class="bar" aria-hidden="true"><span style="width:${(R.i / n) * 100}%"></span></div>
+    ${q.meta ? `<p class="meta">${esc(q.meta)}</p>` : ''}
+    <div class="q-anim q-panel" data-q="${R.i}">
+    <p class="instr">${esc(q.instr || '')}</p>
+    ${listen}
+    <div class="prompt-row"><p class="prompt" ${lang !== 'sv' ? `lang="${lang}"` : ''}>${esc(q.prompt)}</p>${speakBtn(sayQ, lang === 'sv' ? 'sv' : lang)}</div>
+    ${q.figure ? `<div class="figure">${q.figure}</div>` : ''}
+    ${answer}
+    <div class="actions">${actions.join('')}</div>
+    ${q.hints.slice(0, R.hints).map((h, i) => `<div class="hint"><div class="box-head"><span><strong>Ledtråd ${i + 1}:</strong> ${esc(h)}</span>${speakBtn(h, 'sv', 'Lyssna', 'liten')}</div></div>`).join('')}
+    ${R.feedback ? `<div class="msg ${R.feedback.type}" role="status">${esc(R.feedback.text)}</div>` : ''}
+    ${R.revealed ? `<div class="n-card n-card--tint solution"><div class="box-head"><span><strong>Lösning:</strong> ${esc(q.solution)}</span>${speakBtn(q.solution, 'sv', 'Lyssna', 'liten')}</div></div>` : ''}
+    </div>
+    ${vkd ? '<p class="n-small" style="margin-top:14px">Det här är inget prov. Svara så gott du kan.</p>' : ''}`;
+}
+
+function reviewBlock(){
+  const missed = S.R.log.filter(x => !x.ok);
+  if (!missed.length) return '';
+  return `<details class="n-card review"><summary>Uppgifter att titta på igen (${missed.length})</summary>
+    ${missed.map(x => `<div class="review-item"><p class="p" ${x.q.lang && x.q.lang !== 'sv' ? `lang="${x.q.lang}"` : ''}>${esc(x.q.prompt)}</p><p class="n-small" style="margin:4px 0 0">Lösning: ${esc(x.q.solution)}</p></div>`).join('')}
+  </details>`;
+}
+function persistLine(){
+  const n = (S.R && S.R.persist) || 0;
+  if (!n) return '';
+  return `<p style="max-width:56ch;margin:12px 0 0">På ${n === 1 ? '1 uppgift' : `${n} uppgifter`} gav du inte upp och kom fram till rätt svar efter flera försök. Det är så man lär sig.</p>`;
+}
+function viewResult(){
+  const R = S.R;
+  if (R.mode === 'daily') {
+    return `<div class="page-head"><span class="n-chip">Dagens fem</span>
+      <h1 class="n-h n-h2" style="margin-top:14px">Bra jobbat!</h1>
+      <p style="max-width:56ch;margin:0">Att repetera lite varje dag gör att kunskaperna sitter kvar längre.</p>
+      ${persistLine()}
+      <div class="actions"><button class="n-btn" data-act="daily">Fem uppgifter till</button><button class="textlink" data-act="home">Till startsidan</button></div>
+      ${reviewBlock()}</div>`;
+  }
+  const delar = delarMedInnehall(S.grade, S.subject, S.area), idx = delar.findIndex(d => d.id === S.del), next = delar[idx + 1], D = omradet().delar[S.del];
+  const actions = [];
+  if (D.skriv) actions.push(`<button class="n-btn" data-act="write">Gör skrivuppgiften</button>`);
+  if (next) actions.push(`<button class="n-btn ${D.skriv ? 'n-btn--ghost' : ''}" data-act="del" data-v="${next.id}">Nästa del: ${esc(next.titel)}</button>`);
+  actions.push(`<button class="n-btn n-btn--ghost" data-act="start">Gör uppgifterna igen</button>`);
+  actions.push(`<button class="textlink" data-act="toArea">Tillbaka till området</button>`);
+  return `<div class="page-head"><span class="n-chip">${esc(delInfo().titel)}</span>
+    <h1 class="n-h n-h2" style="margin-top:14px">Delen är klar!</h1>
+    <div class="big-stars">${starRow(3)}</div>
+    <p style="max-width:56ch;margin:0">Du har gjort alla ${R.n} uppgifterna. Bra jobbat!</p>
+    ${persistLine()}
+    <div class="actions">${actions.join('')}</div>
+    ${reviewBlock()}</div>`;
+}
+function viewVkdKlar(){
+  const delar = delarMedInnehall(S.grade, S.subject, S.area), target = S.efterVkd && delar.find(d => d.id === S.efterVkd) || delar.find(d => d.id === nastaDel());
+  return `<div class="page-head"><span class="n-chip">Vad kan du redan?</span>
+    <h1 class="n-h n-h2" style="margin-top:14px">Tack! Nu kan du sätta igång.</h1>
+    <p style="max-width:56ch;margin:0">Det du redan kan är en bra start, och resten lär du dig nu. Varje del börjar med en kort förklaring.</p>
+    <div class="actions"><button class="n-btn" data-act="del" data-v="${target.id}">Börja med ${esc(target.titel)}</button><button class="textlink" data-act="toArea">Till området</button></div></div>`;
+}
+
+/* ---------- Skrivuppgifter: modelltext och checklista, utan AI ---------- */
+const countWords = t => (t.trim().match(/\S+/g) || []).length;
+function viewWrite(){
+  const D = omradet().delar[S.del], w = D.skriv, p = dprog(), sp = p.spar || 1;
+  const s = p.skriv || (p.skriv = { text:'', klar:false, bock:[], ex:false });
+  const modell = w.modell[sp] || w.modell[1];
+  const check = s.klar
+    ? `<ul class="chk">${w.checklista.map((x, i) => `<li><label><input type="checkbox" data-act="bock" data-v="${i}" ${s.bock[i] ? 'checked' : ''}><span>${esc(x)}</span></label></li>`).join('')}</ul>`
+    : `<ul class="check">${w.checklista.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  return `<div class="page-head"><h1 class="n-h n-h2">Skrivuppgift</h1><p class="goal-line">${esc(delInfo().titel)}</p></div>
+    <section class="n-card"><div class="story-head"><p class="task">${esc(w.uppgift)}</p>${speakBtn(w.uppgift)}</div>
+      <div class="box-head"><strong>Checklista</strong>${speakBtn(w.checklista.join(' '), 'sv', 'Lyssna', 'liten')}</div>${s.klar ? '<p class="n-small" style="margin:2px 0 6px">Bocka av det som finns i din text.</p>' : ''}${check}</section>
+    <div style="margin-top:24px">
+      <label class="lbl-field" for="draft">Din text</label>
+      <textarea id="draft">${esc(s.text)}</textarea>
+      <p class="n-small" id="wc" style="margin:6px 0 0">${countWords(s.text)} ord</p>
+      <p class="n-small" style="margin:2px 0 0">Texten sparas bara i den här webbläsaren. Skriv inte ditt namn eller andra personliga uppgifter.</p>
+    </div>
+    <div class="actions">${s.klar ? '' : `<button class="n-btn" data-act="klar">Jag är klar</button>`}
+      <button class="n-btn n-btn--ghost" data-act="visaex" aria-expanded="${!!s.ex}">${s.ex ? 'Dölj exemplet' : 'Visa ett exempel'}</button>
+      <button class="textlink" data-act="toDel">Tillbaka till delen</button></div>
+    <p class="msg bad" id="skrivMsg" role="status" hidden></p>
+    ${s.ex ? `<div class="ex-box"><div class="box-head"><span>${esc(w.exempel)}</span>${speakBtn(w.exempel, 'sv', 'Lyssna', 'liten')}</div></div>` : ''}
+    ${s.klar ? `<section class="n-card n-card--tint model"><div class="box-head"><h2 class="n-h n-h3" style="margin:0 0 8px">Så här kan en text se ut</h2>${speakBtn(modell)}</div>
+      <p>${esc(modell)}</p>
+      <p class="n-small" style="margin:12px 0 0">Jämför med din egen text. Bocka av checklistan ovanför. Du kan fortsätta skriva och ändra i din text.</p></section>` : ''}`;
+}
+
+function viewProgress(){
+  const rows = [];
+  for (const k of Object.keys(progress.omraden)) {
+    const [ak, amne, om] = k.split('|'), info = omradeInfo(+ak, amne, om);
+    if (!info) continue;
+    const chips = delarMedInnehall(+ak, amne, om).map(d => { const st = delStars(d.id, k); return st ? `<span class="n-chip">${esc(d.titel)}: ${st} av 3 stjärnor</span>` : `<span class="chip-off">${esc(d.titel)}</span>`; }).join('');
+    rows.push(`<div class="prog-row"><div><strong>${esc(info.namn)}</strong><div class="n-small">Åk ${ak}, ${esc(amneObj(amne).namn)}</div></div><div class="chips">${chips}</div></div>`);
+  }
+  const life = THEMES.map(t => lifeP(t.id).done ? `<span class="n-chip">${esc(t.title)}: ${lifeStars(t.id)} av 3 stjärnor</span>` : `<span class="chip-off">${esc(t.title)}</span>`).join('');
+  return `<div class="page-head"><h1 class="n-h n-h2">Mina framsteg</h1>
+    <p class="n-lead">Det här syns bara i den här webbläsaren.</p></div>
+    ${rows.length ? `<section class="n-card">${rows.join('')}</section>` : ''}
+    <section class="n-card" style="margin-top:14px"><div class="prog-row"><div><strong>Livet i skolan</strong><div class="n-small">Teman i mål</div></div><div class="chips">${life}</div></div></section>`;
+}
+
+/* ---------- Livet i skolan som spel: fyra steg per tema (innehållet i innehall/livsteman.js) ---------- */
 function lifeP(id){ if (!progress.life) progress.life = {}; return progress.life[id] || (progress.life[id] = {}); }
-/* Stjärnor för ett tema: 4 poäng i testet och 3 i situationerna. 7 ger tre stjärnor, 5–6 två och resten en. */
 function lifeStars(id){ const p = lifeP(id); if (!p.done) return 0; const pts = (p.quiz || 0) + (p.scen || 0); return pts >= 7 ? 3 : pts >= 5 ? 2 : 1; }
 function newTq(id){ return { qs: LIFE_QUIZ[id].map(([p, opts, why]) => ({ p, opts: shuffle(opts), ans: opts[0], why })), i:0, score:0, tries:0, wrong:[], done:false, finished:false, msg:null }; }
-/* Poäng i situationerna: bara elevens första val i varje situation räknas */
 function scenScore(t){ return t.scenarios.reduce((s, sc, i) => { const a = S.picks[`${t.id}-${i}`]; return s + (a && a.length && sc.c[a[0]][1] ? 1 : 0); }, 0); }
-
 function viewLife(){
   const doneN = THEMES.filter(t => lifeP(t.id).done).length, all = doneN === THEMES.length;
   const stars = THEMES.reduce((s, t) => s + lifeStars(t.id), 0);
@@ -1079,219 +1005,6 @@ function viewLife(){
       <span class="go" aria-hidden="true">›</span></button>`; }).join('')}</div>
   <p class="n-small" style="margin-top:24px;max-width:62ch">Bara hur långt du har kommit och dina stjärnor sparas, i den här webbläsaren. Det du väljer i situationerna och det du skriver sparas aldrig.</p>`;
 }
-
-function subjProgress(g, s){
-  let done = 0, total = 0;
-  for (const [id] of AREAS[g][s]) { const k = `${g}-${s}-${id}`, c = CONTENT[k]; if (!c) continue; total += c.levels.length; done += c.levels.filter((_, i) => passed(k, i)).length; }
-  return [done, total];
-}
-function viewSubjects(){
-  return `<div class="page-head"><h1 class="n-h n-h2">Årskurs ${S.grade}</h1>
-    <p class="n-lead">Vilket ämne vill du öva på?</p></div>
-  <div class="subj-grid">${ORDER.map(s => {
-    const areas = AREAS[S.grade][s], ready = areas.filter(a => CONTENT[`${S.grade}-${s}-${a[0]}`]).length, [d, t] = subjProgress(S.grade, s);
-    return `<button class="subj" data-tone="${TONE_SUBJ[s]}" data-act="subject" data-v="${s}">
-      <span class="subj-ic">${ICON[s]}</span>
-      <span class="t">${SUBJECTS[s].name}</span>
-      <span class="s">${ready ? `${ready} områden · ${d} av ${t} nivåer klarade` : 'Områdena kommer snart'}</span>
-      <span class="mini" aria-hidden="true"><span style="width:${t ? d / t * 100 : 0}%"></span></span></button>`;
-  }).join('')}</div>`;
-}
-
-function ring(done, total){
-  const C = 2 * Math.PI * 18, f = total ? done / total : 0;
-  return `<span class="ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="ring-bg"/><circle cx="22" cy="22" r="18" class="ring-fg" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - f)}" transform="rotate(-90 22 22)"/></svg><b>${done}/${total}</b></span>`;
-}
-function viewAreas(){
-  const areas = AREAS[S.grade][S.subject];
-  /* Nästa område att öva på: det första i ordningen som inte är helt klart */
-  const next = areas.find(([id]) => { const k = areaKey(S.grade, S.subject, id), c = CONTENT[k]; return c && c.levels.some((_, i) => !passed(k, i)); });
-  return `<div class="page-head"><h1 class="n-h n-h2">${SUBJECTS[S.subject].name}</h1>
-    <p class="n-lead">Områdena står i en ordning som är bra att öva i. Börja uppifrån, eller välj det du behöver.</p></div>
-  <div class="list">${areas.map(([id, title], n) => {
-    const k = areaKey(S.grade, S.subject, id), c = CONTENT[k];
-    if (!c) return `<button class="row" disabled><span class="stop" aria-hidden="true">${n + 1}</span><span class="txt"><span class="t">${esc(title)}</span><span class="s">Kommer snart</span></span></button>`;
-    const done = c.levels.filter((_, i) => passed(k, i)).length, all = done === c.levels.length;
-    return `<button class="row" data-act="area" data-v="${id}"><span class="stop ${all ? 'done' : ''}" aria-hidden="true">${all ? '✓' : n + 1}</span>
-      <span class="txt"><span class="t">${esc(title)}${next && next[0] === id ? '<span class="next-chip">Nästa</span>' : ''}</span>
-      <span class="s">${done ? `Du har klarat ${done} av ${c.levels.length} nivåer` : `${c.levels.length} nivåer, från lätt till svår`}</span></span>${ring(done, c.levels.length)}</button>`;
-  }).join('')}</div>`;
-}
-
-function storyBlock(t){
-  return `<details class="n-card text" ${S.showText ? 'open' : ''}><summary>Texten: ${esc(t.title)}</summary>
-    <div class="story" ${t.lang === 'en' ? 'lang="en"' : ''}><div class="story-head"><h3 class="n-h n-h3">${esc(t.title)}</h3>${speakBtn('story','Lyssna på texten')}</div>${t.paras.map(p => `<p>${esc(p)}</p>`).join('')}</div></details>`;
-}
-
-function viewArea(){
-  const c = content(), k = areaKey();
-  const tried = (progress.areas[k] && progress.areas[k].best.some(Boolean));
-  const firstOpen = c.levels.findIndex((_, i) => unlocked(k, i) && !passed(k, i));
-  const steps = c.levels.map((lv, i) => {
-    const b = progress.areas[k] && progress.areas[k].best[i];
-    if (!unlocked(k, i)) {
-      return `<div class="step locked" style="--i:${i}"><span class="name">${lv.name}</span><span class="d">${esc(lv.desc)}</span>
-        <span class="lockinfo">Klara ${c.levels[i-1].name.toLowerCase()} först</span>
-        <button class="try" data-act="force" data-v="${i}">Jag vill prova ändå</button></div>`;
-    }
-    const status = passed(k, i) ? `Klarad, ${b.score} av ${b.total}` : (b ? `Bästa: ${b.score} av ${b.total}` : (i === firstOpen ? 'Börja här' : 'Öppen'));
-    return `<button class="step ${passed(k, i) ? 'done' : ''}" style="--i:${i}" data-act="start" data-v="${i}">
-      <span class="name">${lv.name}</span><span class="d">${esc(lv.desc)}</span>${b ? starRow(starsFor(b)) : ''}<span class="n-chip st">${status}</span></button>`;
-  }).join('');
-  /* Nivåerna kommer först, så att eleven kan börja direkt. Förklaringen finns i en ruta som går att fälla ut. */
-  return `<div class="page-head"><h1 class="n-h n-h2">${esc(areaTitle())}</h1>
-    <p class="n-lead" style="margin:0">Välj en nivå och sätt igång. Du får ledtrådar om du fastnar.</p></div>
-  <div class="stairs">${steps}</div>
-  <p class="n-small" style="margin:12px 0 0">Du klarar en nivå med minst 80 % rätt på första försöket. Alla rätt ger tre stjärnor.</p>
-  ${!tried ? `<div class="n-card n-card--tint diag-card"><p><strong>Osäker på var du ska börja?</strong> Gör ett kort test med ${c.levels.length * 2} frågor, så föreslår vi en nivå.</p>
-    <button class="n-btn n-btn--ghost" data-act="diag">Gör testet</button></div>` : ''}
-  <details class="n-card intro how"><summary>Så fungerar det, med ett exempel</summary>
-    <div class="story-head"><span></span>${speakBtn('intro')}</div>${c.intro.map(p => `<p>${esc(p)}</p>`).join('')}
-    <div class="example"><strong>${esc(c.example.title)}</strong><ol>${c.example.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
-  </details>
-  ${c.text ? `<p class="n-small" style="margin:12px 0 0">Texten ”${esc(c.text.title)}” visas när du börjar öva.</p>` : ''}`;
-}
-
-function viewQuiz(){
-  const R = S.R, q = R.qs[R.i], n = R.qs.length, diag = R.mode === 'diag';
-  const head = R.mode === 'daily' ? 'Dagens fem' : diag ? 'Var ska du börja?' : content().levels[S.level].name;
-  let answer;
-  if (q.kind === 'choice') {
-    answer = `<div class="opts" role="group" aria-label="Svarsalternativ">${q.options.map((o, idx) => {
-      let cls = '', dis = '';
-      if (R.done && o === q.answer) cls = 'right';
-      else if (R.wrong.includes(idx)) { cls = 'wrong' + (R.fx === 'shake' && R.shakeIdx === idx ? ' shake' : ''); dis = 'disabled'; }
-      if (R.done) dis = 'disabled';
-      return `<button class="opt ${cls}" data-act="pick" data-v="${idx}" aria-pressed="${R.picked === idx}" ${dis}>${esc(o)}</button>`;
-    }).join('')}</div>`;
-  } else {
-    answer = `<label class="lbl-field" for="ans">Ditt svar</label>
-      <input id="ans" class="answer${R.fx === 'shake' ? ' shake' : ''}" autocomplete="off" autocapitalize="off" spellcheck="false" ${q.kind !== 'text' ? 'inputmode="text"' : ''} value="${esc(R.input)}" ${R.done ? 'disabled' : ''}>`;
-  }
-  const actions = [];
-  if (!R.done) {
-    actions.push(`<button class="n-btn" data-act="check" ${q.kind === 'choice' && R.picked == null ? 'disabled' : ''}>Kontrollera</button>`);
-    if (!diag && R.hints < q.hints.length) actions.push(`<button class="n-btn n-btn--ghost" data-act="hint">Visa ledtråd ${R.hints + 1} av ${q.hints.length}</button>`);
-    if (!diag && (R.hints >= q.hints.length || R.tries >= 2)) actions.push(`<button class="textlink" data-act="reveal">Visa lösningen</button>`);
-  } else {
-    actions.push(`<button class="n-btn" data-act="next" id="nextBtn">${R.i < n - 1 ? 'Nästa fråga' : 'Se resultatet'}</button>`);
-  }
-  const pts = diag ? '' : ` · <span class="pts" aria-label="${R.score} poäng">${STAR}${R.score}</span>`;
-  /* I matten syns vilket försök eleven är på, så att varje försök räknas */
-  const tryInfo = !diag && isMathQ(q) && R.tries && !R.done ? ` · Försök ${R.tries + 1}` : '';
-  const listen = q.audio ? `<div class="listen">${canSpeak
-      ? `<button class="n-btn" data-act="speak" data-src="audio">${SPEAKER}<span>Lyssna</span></button><span class="n-small">Lyssna så många gånger du vill.</span>`
-      : `<p style="margin:0" lang="en">${esc(q.audio)}</p>`}</div>` : '';
-  return `<div class="qhead"><span>${head}${pts}${tryInfo}</span><span>Fråga ${R.i + 1} av ${n}</span></div>
-    <div class="bar" aria-hidden="true"><span style="width:${(R.i / n) * 100}%"></span></div>
-    ${q.text ? storyBlock(q.text) : ''}
-    ${q.meta ? `<p class="meta">${esc(q.meta)}</p>` : ''}
-    <div class="q-anim q-panel" data-q="${R.i}">
-    <p class="instr">${esc(q.instr)}</p>
-    ${listen}
-    <div class="prompt-row"><p class="prompt" ${q.lang === 'en' ? 'lang="en"' : ''}>${esc(q.prompt)}</p>${speakBtn('prompt', q.audio ? 'Frågan' : 'Lyssna')}</div>
-    ${q.figure ? `<div class="figure">${q.figure}</div>` : ''}
-    ${answer}
-    <div class="actions">${actions.join('')}</div>
-    ${q.hints.slice(0, R.hints).map((h, i) => `<div class="hint"><strong>Ledtråd ${i + 1}:</strong> ${esc(h)}</div>`).join('')}
-    ${R.feedback ? `<div class="msg ${R.feedback.type}" role="status">${esc(R.feedback.text)}</div>` : ''}
-    ${R.revealed ? `<div class="n-card n-card--tint solution"><strong>Lösning:</strong> ${esc(q.solution)}</div>` : ''}
-    </div>`;
-}
-
-function reviewBlock(){
-  const missed = S.R.log.filter(x => !x.ok);
-  if (!missed.length) return '';
-  return `<details class="n-card review"><summary>Frågor att titta på igen (${missed.length})</summary>
-    ${missed.map(x => `<div class="review-item"><p class="p" ${x.q.lang === 'en' ? 'lang="en"' : ''}>${esc(x.q.prompt)}</p><p class="n-small" style="margin:4px 0 0">Lösning: ${esc(x.q.solution)}</p></div>`).join('')}
-  </details>`;
-}
-/* Beröm för frågor där eleven inte gav upp och fick rätt efter flera försök (matte) */
-function persistLine(){
-  const n = (S.R && S.R.persist) || 0;
-  if (!n) return '';
-  return `<p style="max-width:56ch;margin:12px 0 0">På ${n === 1 ? '1 fråga' : `${n} frågor`} gav du inte upp och kom fram till rätt svar efter flera försök. Det är så man lär sig.</p>`;
-}
-
-function viewResult(){
-  const R = S.R, n = R.qs.length;
-  if (R.mode === 'daily') {
-    return `<div class="page-head"><span class="n-chip">Dagens fem</span>
-      <p class="score"><span class="big">${R.score}</span><span class="n-lead" style="margin:0">av ${n} rätt på första försöket</span></p>
-      <p style="max-width:56ch;margin:0">Bra jobbat! Att repetera lite varje dag gör att kunskaperna sitter kvar längre.</p>
-      ${persistLine()}
-      <div class="actions"><button class="n-btn" data-act="daily">Fem frågor till</button><button class="textlink" data-act="home">Till startsidan</button></div>
-      ${reviewBlock()}</div>`;
-  }
-  const c = content();
-  if (R.mode === 'diag') {
-    let s = 0;
-    if (R.lvl[0] === 2) { s = 1; if (R.lvl[1] === 2) s = 2; }
-    const lv = c.levels[s];
-    const why = s === 0 ? 'Grund är en bra start. Där bygger du upp det som de andra nivåerna behöver.'
-      : s === 1 ? 'Du klarade grunderna i testet, så du kan hoppa direkt till fördjupning.'
-      : 'Du klarade både grund och fördjupning i testet. Prova utmaningen!';
-    return `<div class="page-head"><span class="n-chip">Förslag</span>
-      <h1 class="n-h n-h2" style="margin-top:14px">Börja på ${lv.name.toLowerCase()}</h1>
-      <p style="max-width:56ch;margin:0">${why} Du fick ${R.score} av ${n} rätt i testet.</p>
-      <div class="actions"><button class="n-btn" data-act="start" data-v="${s}">Börja på ${lv.name.toLowerCase()}</button><button class="textlink" data-act="toArea">Välj själv</button></div></div>`;
-  }
-  const lv = c.levels[S.level];
-  const ok = R.score / n >= PASS, need = Math.ceil(n * PASS), next = c.levels[S.level + 1];
-  const actions = [];
-  if (ok && next) actions.push(`<button class="n-btn" data-act="start" data-v="${S.level + 1}">Gå vidare till ${next.name.toLowerCase()}</button>`);
-  if (lv.writing) actions.push(`<button class="n-btn ${ok && next ? 'n-btn--ghost' : ''}" data-act="write">Gör skrivuppgiften</button>`);
-  actions.push(`<button class="n-btn n-btn--ghost" data-act="start" data-v="${S.level}">Öva igen</button>`);
-  actions.push(`<button class="textlink" data-act="toArea">Tillbaka till nivåerna</button>`);
-  return `<div class="page-head"><span class="n-chip">${lv.name}</span>
-    <p class="score"><span class="big">${R.score}</span><span class="n-lead" style="margin:0">av ${n} rätt på första försöket</span></p>
-    <div class="big-stars">${starRow(starsFor({score:R.score, total:n}))}</div>
-    <p style="max-width:56ch;margin:0">${ok
-      ? (next ? 'Bra jobbat! Du har klarat nivån och kan gå vidare.' : 'Bra jobbat! Du har klarat den svåraste nivån i det här området.')
-      : `För att klara nivån behöver du ${need} rätt. Titta på frågorna nedanför och öva igen. Varje försök gör dig säkrare.`}</p>
-    ${persistLine()}
-    <div class="actions">${actions.join('')}</div>
-    ${reviewBlock()}</div>`;
-}
-
-function viewWrite(){
-  const c = content(), w = c.levels[S.level].writing, dk = `${areaKey()}-${S.level}`;
-  const draft = S.drafts[dk] || '';
-  return `<div class="page-head"><h1 class="n-h n-h2">Skrivuppgift</h1></div>
-    <section class="n-card"><div class="story-head"><p class="task">${esc(w.task)}</p>${speakBtn('task')}</div>
-      <strong>Checklista</strong><ul class="check">${w.check.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>
-    ${c.text ? `<div style="margin-top:16px">${storyBlock(c.text)}</div>` : ''}
-    <div style="margin-top:24px">
-      <label class="lbl-field" for="draft">Din text</label>
-      <textarea id="draft">${esc(draft)}</textarea>
-      <p class="n-small" id="wc" style="margin:6px 0 0">${countWords(draft)} ord</p>
-      <p class="n-small" style="margin:2px 0 0">Skriv inte ditt namn eller andra personliga uppgifter i texten.</p>
-    </div>
-    <div class="actions"><button class="n-btn" data-act="feedback" id="fbBtn">Få feedback på texten</button>
-      <button class="textlink" data-act="toArea">Tillbaka till nivåerna</button></div>
-    <div class="n-card n-card--tint feedback" id="fb" role="status" hidden></div>`;
-}
-const countWords = t => (t.trim().match(/\S+/g) || []).length;
-
-function viewProgress(){
-  const rows = [];
-  for (const g of [7,8,9]) for (const s of ORDER) for (const [id, title] of AREAS[g][s]) {
-    const k = `${g}-${s}-${id}`, c = CONTENT[k];
-    if (!c) continue;
-    const chips = c.levels.map((lv, i) => {
-      const b = progress.areas[k] && progress.areas[k].best[i];
-      return passed(k, i) ? `<span class="n-chip">${lv.name}: klarad</span>` : b ? `<span class="chip-off">${lv.name}: ${b.score} av ${b.total}</span>` : `<span class="chip-off">${lv.name}</span>`;
-    }).join('');
-    rows.push(`<div class="prog-row"><div><strong>${esc(title)}</strong><div class="n-small">Åk ${g}, ${SUBJECTS[s].name}</div></div><div class="chips">${chips}</div></div>`);
-  }
-  const life = THEMES.map(t => lifeP(t.id).done ? `<span class="n-chip">${esc(t.title)}: ${lifeStars(t.id)} av 3 stjärnor</span>` : `<span class="chip-off">${esc(t.title)}</span>`).join('');
-  return `<div class="page-head"><h1 class="n-h n-h2">Mina framsteg</h1>
-    <p class="n-lead">Det här syns bara i den här webbläsaren.</p></div>
-    <section class="n-card">${rows.join('')}</section>
-    <section class="n-card" style="margin-top:14px"><div class="prog-row"><div><strong>Livet i skolan</strong><div class="n-small">Teman i mål</div></div><div class="chips">${life}</div></div></section>
-    <div class="actions"><button class="n-btn n-btn--ghost" data-act="reset">Börja om från noll</button></div>`;
-}
-
 function themeObj(){ return THEMES.find(t => t.id === S.theme); }
 function helpBox(t){
   const rows = HELP.map(([h, p]) => `<li><strong>${h}:</strong> ${esc(p)}</li>`);
@@ -1310,7 +1023,7 @@ function factBlock(f){
 function scenBlock(t, si){
   const sc = t.scenarios[si], key = `${t.id}-${si}`, chosen = S.picks[key] || [];
   return `<article class="n-card scen">
-    <div class="story-head"><p class="situation">${esc(sc.s)}</p>${speakBtn('scen-' + si)}</div>
+    <div class="story-head"><p class="situation">${esc(sc.s)}</p>${speakBtn(`${sc.s} Vad gör du? ${sc.c.map((c, i) => `Val ${i + 1}: ${c[0]}`).join(' ')}`)}</div>
     <p class="n-small" style="margin:0 0 10px">Vad gör du? Välj det som ligger närmast. Du kan sedan titta på de andra valen också.</p>
     <div class="choices">${sc.c.map(([txt, good, resp], ci) => {
       const open = chosen.includes(ci);
@@ -1332,12 +1045,11 @@ function exerciseBlock(t){
       <strong>Checklista</strong><ul class="check">${ex.check.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <label class="lbl-field" for="draft" style="margin-top:16px">Ditt meddelande</label>
       <textarea id="draft" data-key="${dk}" style="min-height:10rem">${esc(draft)}</textarea>
-      <p class="n-small" style="margin:6px 0 0">Meddelandet sparas inte och skickas inte härifrån. Kopiera det och skicka det själv när du är nöjd.</p>
-      <div class="actions"><button class="n-btn" data-act="msgfeedback" id="fbBtn">Få tips på meddelandet</button><button class="n-btn n-btn--ghost" data-act="copy">Kopiera texten</button></div>
-      <div class="n-card n-card--tint feedback" id="fb" role="status" hidden></div></section>`;
+      <p class="n-small" style="margin:6px 0 0">Meddelandet sparas inte och skickas inte härifrån. Läs igenom det med checklistan. Kopiera det sedan och skicka det själv när du är nöjd.</p>
+      <div class="actions"><button class="n-btn" data-act="copy">Kopiera texten</button></div></section>`;
   }
   if (ex.type === 'plan') {
-    const days = makePlan(S.planDays), n = days.length;
+    const days = makePlan(S.planDays);
     return `<section class="n-card exercise"><h2 class="n-h n-h3">${esc(ex.title)}</h2>
       <p style="margin:0 0 14px;max-width:60ch">Välj hur många dagar det är kvar till provet, så får du en plan med ett kort pass per dag, 20–30 minuter.</p>
       <div class="plan-form">
@@ -1361,7 +1073,7 @@ function lifeQuizBlock(t){
   const q = Q.qs[Q.i];
   return `<section class="q-panel q-anim" data-q="${Q.i}"><div class="qhead" style="padding-top:0"><span>Testa dig · <span class="pts" aria-label="${Q.score} poäng">${STAR}${Q.score}</span></span><span>Fråga ${Q.i + 1} av ${n}</span></div>
     <div class="bar" aria-hidden="true"><span style="width:${Q.i / n * 100}%"></span></div>
-    <div class="prompt-row"><p class="prompt">${esc(q.p)}</p>${speakBtn('tq')}</div>
+    <div class="prompt-row"><p class="prompt">${esc(q.p)}</p>${speakBtn(q.p)}</div>
     <div class="opts" role="group" aria-label="Svarsalternativ">${q.opts.map((o, idx) => {
       let cls = '', dis = '';
       if (Q.done && o === q.ans) cls = 'right';
@@ -1404,7 +1116,7 @@ function viewTheme(){
   }
   else body = finishBlock(t) + `<div style="margin-top:16px">${exerciseBlock(t)}</div>`;
   return `<div class="page-head theme-hero"><span class="theme-badge" aria-hidden="true">${t.badge}</span><h1 class="n-h n-h2">${esc(t.title)}</h1>
-    <div class="story-head"><p class="n-lead">${esc(t.lead)}</p>${speakBtn('lead')}</div>
+    <div class="story-head"><p class="n-lead">${esc(t.lead)}</p>${speakBtn(`${t.title}. ${t.lead}`)}</div>
     <a class="textlink" href="#hjalp" data-act="tohelp" style="padding:0">Behöver du prata med någon?</a></div>
   ${tabs}
   ${body}
@@ -1412,11 +1124,12 @@ function viewTheme(){
 }
 
 function render(){
-  const v = { home:viewHome, subjects:viewSubjects, areas:viewAreas, area:viewArea, quiz:viewQuiz, result:viewResult, write:viewWrite, progress:viewProgress, theme:viewTheme, school:viewSchool, life:viewLife }[S.view];
+  SAY = [];
+  /* Om innehållet inte finns (till exempel efter tillbaka i webbläsaren) visas området eller ämnet */
+  if (['area','del','quiz','result','write','vkdKlar'].includes(S.view) && !(S.R && S.R.mode === 'daily') && !omradet()) S.view = S.grade && S.subject ? 'areas' : 'home';
+  const v = { home:viewHome, subjects:viewSubjects, areas:viewAreas, area:viewArea, del:viewDel, quiz:viewQuiz, result:viewResult, vkdKlar:viewVkdKlar, write:viewWrite, progress:viewProgress, theme:viewTheme, school:viewSchool, life:viewLife }[S.view] || viewHome;
   const tone = viewTone();
   $app.innerHTML = crumbs() + `<div class="tone-scope"${tone ? ` data-tone="${tone}"` : ''}>${v()}</div>`;
-  const d = $app.querySelector('details.text');
-  if (d) d.addEventListener('toggle', () => { S.showText = d.open; });
   if (S.view === 'quiz') {
     const inp = document.getElementById('ans'), nb = document.getElementById('nextBtn');
     if (inp && !S.R.done) inp.focus({preventScroll:true});
@@ -1425,15 +1138,12 @@ function render(){
     if (fx === 'small' || fx === 'big') { const m = $app.querySelector('.msg.ok'); if (m) confetti(m, fx === 'big' ? 40 : 16); }
   }
   if (S.view === 'home') startRotator();
-  if (S.view === 'result' && S.R && S.R.mode === 'level' && S.R.score / S.R.qs.length >= PASS) {
-    const b = $app.querySelector('.score .big'); if (b) setTimeout(() => confetti(b, 70), 250);
-  }
-  if (S.view === 'result') countUp($app.querySelector('.score .big'));
+  if (S.view === 'result' && S.R && S.R.mode === 'del') { const b = $app.querySelector('.big-stars'); if (b) setTimeout(() => confetti(b, 70), 250); }
   if (S.view === 'theme' && S.justFinished) { S.justFinished = false; const tr = $app.querySelector('.finish .trophy'); if (tr) setTimeout(() => confetti(tr, 70), 250); }
   if (S.view === 'theme' && S.tq && S.tstep === 1) { const nb = document.getElementById('nextBtn'); if (nb) nb.focus({preventScroll:true}); }
 }
 
-/* ---------- Liv i appen: konfetti, uppräkning och ord som byts ---------- */
+/* ---------- Liv i appen: konfetti och ord som byts ---------- */
 const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
 function confetti(el, n){
   if (reduceMotion || !el || !el.animate) return;
@@ -1454,20 +1164,12 @@ function confetti(el, n){
     ], { duration: 900 + Math.random() * 600, easing:'cubic-bezier(.2,.7,.3,1)', fill:'forwards' }).onfinish = () => p.remove();
   }
 }
-function countUp(el){
-  if (!el || reduceMotion) return;
-  const to = +el.textContent; if (!to) return;
-  const t0 = performance.now(), dur = 600;
-  const step = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
-  el.textContent = '0'; requestAnimationFrame(step);
-}
-const ROT_WORDS = ['matte','engelska','svenska','att be om hjälp','att säga nej','att plugga smart','att vara en bra vän'];
+const ROT_WORDS = ['matte','svenska','engelska','NO och SO','att be om hjälp','att säga nej','att plugga smart','att vara en bra vän'];
 let rotTimer = null, rotIdx = 0;
 function startRotator(){
   clearInterval(rotTimer); clearTimeout(rotTimer);
   const el = document.getElementById('rotWord');
   if (!el || reduceMotion) return;
-  /* Lugnt tempo: första ordet står kvar längre, sedan byts ordet var fjärde sekund */
   const swap = () => {
     const w = document.getElementById('rotWord');
     if (!w) { clearInterval(rotTimer); return; }
@@ -1476,60 +1178,82 @@ function startRotator(){
   };
   rotTimer = setTimeout(() => { swap(); rotTimer = setInterval(swap, 4000); }, 5000);
 }
-function setFeedback(text){
-  const fb = document.getElementById('fb');
-  if (!fb) return;
-  fb.hidden = false;
-  fb.innerHTML = '<strong>Feedback</strong><span></span>';
-  fb.lastChild.textContent = text;
-}
 
 /* ==========================================================
-   ÖVNINGSLOGIK
+   MOTORN
+   Spåret (1, 2 eller 3) sparas i tysthet per del och syns aldrig för eleven.
+   - Två fel i rad efter en ledtråd: nästa uppgift kommer från spåret under.
+   - Tre rätt i rad på första försöket: nästa uppgift kommer från spåret över.
+   Alla spår har lika många uppgifter per omgång och samma stjärnregel.
    ========================================================== */
-function newRound(qs, mode){
-  return { qs, mode, i:0, score:0, tries:0, hints:0, revealed:false, done:false, picked:null, wrong:[], input:'', feedback:null, firstOk:false, log:[], lvl:[0,0,0], streak:0, fx:null, persist:0 };
-}
-/* När en ny runda startas från en resultatsida ersätts den i historiken, så att tillbaka går till nivåerna */
+function newRound(mode, n){ return { mode, n, i:0, q:null, tries:0, hints:0, revealed:false, done:false, picked:null, wrong:[], input:'', feedback:null, firstOk:false, log:[], streak:0, felEfterLedtrad:0, fx:null, persist:0, kor:{}, svar:[] }; }
+function resetQ(){ Object.assign(S.R, { tries:0, hints:0, revealed:false, done:false, picked:null, wrong:[], input:'', feedback:null, firstOk:false, felEfterLedtrad:0 }); }
 const inRound = () => ['quiz','result'].includes(S.view);
-function startLevel(i){
-  const c = content(), rep = inRound();
-  S.level = i;
-  const qs = c.levels[i].make(); qs.forEach(q => { q.text = q.text || c.text; q.subj = S.subject; });
-  S.R = newRound(qs, 'level');
-  go('quiz', {}, rep);
+/* Nästa uppgift i spåret: alla uppgifter i spåret används innan någon kommer igen */
+function nastaUppgift(D, spar){
+  const R = S.R, pool = D.spar[spar];
+  if (!R.kor[spar] || !R.kor[spar].length) R.kor[spar] = shuffle(pool.map((_, i) => i));
+  const q = pool[R.kor[spar].pop()]();
+  q.subj = S.subject;
+  return q;
 }
-function startDiag(){
-  const c = content(), qs = [], rep = inRound();
-  c.levels.forEach((lv, i) => shuffle(lv.make()).slice(0, 2).forEach(q => { q.lvl = i; q.text = c.text; qs.push(q); }));
-  S.R = newRound(qs, 'diag');
-  go('quiz', {}, rep);
+function startDel(){
+  const D = omradet().delar[S.del], p = dprog();
+  if (!p.spar) p.spar = 1;
+  if (p.i >= D.antal) p.i = 0;
+  S.R = newRound('del', D.antal);
+  S.R.i = p.i;
+  S.R.q = nastaUppgift(D, p.spar);
+  go('quiz', {}, inRound());
+}
+/* "Vad kan du redan?": fortsätter där eleven slutade */
+function startVkd(){
+  const c = omradet(), o = oprog();
+  if (!o.vkd) o.vkd = { i:0, svar:[], klar:false };
+  if (o.vkd.klar) return go('area');
+  S.R = newRound('vkd', c.vadKanDu.length);
+  S.R.i = o.vkd.i;
+  const item = c.vadKanDu[S.R.i];
+  S.R.q = item.uppgift(); S.R.q.subj = S.subject;
+  saveProgress();
+  go('quiz', {}, inRound());
+}
+/* Spåret per del efter "Vad kan du redan?". Frågorna gås igenom från det första spåret och uppåt.
+   Spåret blir det högsta spår där eleven svarat rätt utan fel före. Är första svaret fel blir det
+   spåret under frågans spår (minst 1). */
+function sattSpar(c, svar){
+  const k = okey();
+  for (const del of Object.keys(c.delar)) {
+    const mina = svar.filter(s => s.del === del).sort((a, b) => a.spar - b.spar);
+    let t = null;
+    for (const s of mina) { if (s.ok) t = s.spar; else { if (t === null) t = Math.max(1, s.spar - 1); break; } }
+    const p = dprog(del, k);
+    if (!p.spar || (!p.i && !p.klar)) p.spar = t || 1;
+  }
 }
 function startDaily(){
   const pool = dailyPool(); if (!pool.length) return;
-  const qs = [], seen = new Set(), rep = inRound();
+  const qs = [], seen = new Set();
   for (let t = 0; qs.length < 5 && t < 40; t++) {
-    const [k, i] = pick(pool); const c = CONTENT[k];
-    const q = pick(c.levels[i].make());
+    const [k, id] = pick(pool), c = INNEHALL[k], D = c.delar[id], sp = (progress.omraden[k].delar[id].spar) || 1;
+    const q = pick(D.spar[sp])();
     if (seen.has(q.prompt)) continue;
-    seen.add(q.prompt); q.meta = labelFor(k); q.text = c.text; q.subj = k.split('-')[1]; qs.push(q);
+    seen.add(q.prompt); q.meta = labelFor(k, id); q.subj = k.split('|')[1]; qs.push(q);
   }
-  S.R = newRound(qs, 'daily');
-  go('quiz', {}, rep);
+  S.R = newRound('daily', qs.length); S.R.qs = qs; S.R.q = qs[0];
+  go('quiz', {}, inRound());
 }
-function resetQ(){ Object.assign(S.R, { tries:0, hints:0, revealed:false, done:false, picked:null, wrong:[], input:'', feedback:null, firstOk:false }); }
 
 function isCorrect(q, raw){
   if (q.kind === 'choice') return raw === q.answer;
   if (q.kind === 'number') {
     const v = parseNum(raw);
     if (near(v, q.answer)) return true;
-    /* Avrundat decimalsvar på bråk som inte går jämnt ut, till exempel 0,83 för 5/6 */
     const dec = String(raw).match(/[.,](\d+)/);
     return !!dec && dec[1].length >= 2 && Math.round(q.answer * 1000) % 10 !== 0 && Math.abs(v - q.answer) < 0.006;
   }
   if (q.kind === 'fraction') { const f = parseFrac(raw); return !!f && f.n === q.answer.n && f.d === q.answer.d; }
-  return [q.answer, ...q.accept].map(norm).includes(norm(raw));
+  return [q.answer, ...(q.accept || [])].map(norm).includes(norm(raw));
 }
 function explain(q, raw){
   if (q.kind === 'fraction') {
@@ -1540,169 +1264,120 @@ function explain(q, raw){
   }
   return q.diagnose ? q.diagnose(raw) : null;
 }
-
+function readAnswer(){
+  const R = S.R, q = R.q;
+  if (q.kind === 'choice') return R.picked == null ? null : q.options[R.picked];
+  const raw = document.getElementById('ans').value; R.input = raw;
+  if (!raw.trim()) { R.feedback = {type:'bad', text:'Skriv ett svar först.'}; render(); return null; }
+  if (q.kind === 'number' && isNaN(parseNum(raw))) { R.feedback = {type:'bad', text:'Skriv svaret som ett tal, till exempel 12, 0,25 eller -4.'}; render(); return null; }
+  if (q.kind === 'fraction' && !parseFrac(raw)) { R.feedback = {type:'bad', text:'Skriv svaret som ett bråk, till exempel 2/3.'}; render(); return null; }
+  return raw;
+}
+function vkdSvar(ok){
+  const R = S.R, c = omradet(), o = oprog(), item = c.vadKanDu[R.i];
+  o.vkd.svar.push({ del:item.del, spar:item.spar, ok });
+  o.vkd.i = R.i + 1;
+  if (o.vkd.i >= c.vadKanDu.length) { o.vkd.klar = true; sattSpar(c, o.vkd.svar); markPracticed(); saveProgress(); go('vkdKlar', {}, true); return; }
+  saveProgress();
+  R.i++; resetQ(); R.q = c.vadKanDu[R.i].uppgift(); R.q.subj = S.subject;
+  stopSpeech(); render(); window.scrollTo(0,0);
+}
 function check(){
-  const R = S.R, q = R.qs[R.i];
-  let raw;
-  if (q.kind === 'choice') {
-    if (R.picked == null) return;
-    raw = q.options[R.picked];
-  } else {
-    raw = document.getElementById('ans').value;
-    R.input = raw;
-    if (!raw.trim()) { R.feedback = {type:'bad', text:'Skriv ett svar först.'}; return render(); }
-    if (q.kind === 'number' && isNaN(parseNum(raw))) { R.feedback = {type:'bad', text:'Skriv svaret som ett tal, till exempel 12, 0,25 eller 3/4.'}; return render(); }
-    if (q.kind === 'fraction' && !parseFrac(raw)) { R.feedback = {type:'bad', text:'Skriv svaret som ett bråk, till exempel 2/3.'}; return render(); }
-  }
+  const R = S.R, q = R.q, raw = readAnswer();
+  if (raw == null) return;
   const ok = isCorrect(q, raw);
-
-  if (R.mode === 'diag') {
-    if (ok) { R.score++; R.lvl[q.lvl]++; }
-    R.feedback = ok ? {type:'ok', text:'Rätt!'} : {type:'bad', text:'Inte rätt den här gången. Det gör inget, testet visar bara var du ska börja.'};
-    if (!ok && q.kind === 'choice') R.wrong.push(R.picked);
-    R.done = true;
-    return render();
-  }
-
-  const math = isMathQ(q);
+  if (R.mode === 'vkd') return vkdSvar(ok);
+  const p = R.mode === 'del' ? dprog() : null;
   if (ok) {
-    if (R.tries === 0) { R.score++; R.firstOk = true; R.streak++; }
-    else { R.streak = 0; if (math) R.persist = (R.persist || 0) + 1; }
-    const streakMsg = R.streak >= 3 ? ` ${R.streak} rätt i rad!` : '';
+    if (R.tries === 0) { R.firstOk = true; R.streak++; }
+    else { R.streak = 0; R.persist++; }
     let text;
-    if (R.tries === 0) text = pick(['Rätt på första försöket!','Rätt! Snyggt tänkt.','Precis rätt!','Snyggt!','Där satt den!']) + streakMsg;
-    else if (math) {
-      const n = R.tries + 1;
-      text = `Rätt på försök ${n}! Bra att du inte gav upp.` + (n <= 4 ? ' Ett lejon som jagar ensamt behöver ofta fler försök än så.' : ' Varje fel på vägen hjälpte dig hit.');
-    }
-    else text = 'Rätt! Bra att du inte gav upp.';
+    if (R.tries === 0) text = pick(['Rätt på första försöket!','Rätt! Snyggt tänkt.','Precis rätt!','Snyggt!','Där satt den!']);
+    else { const n = R.tries + 1; text = `Rätt på försök ${n}! Bra att du inte gav upp.` + (n <= 4 ? ' Ett lejon som jagar ensamt behöver ofta fler försök än så.' : ' Varje fel på vägen hjälpte dig hit.'); }
     R.feedback = {type:'ok', text};
     R.done = true;
-    R.fx = R.tries === 0 ? (R.streak >= 3 ? 'big' : 'small') : (math ? 'small' : null);
+    R.fx = R.tries === 0 ? 'small' : 'small';
+    /* Tre rätt i rad på första försöket: nästa uppgift från spåret över */
+    if (p && R.streak >= 3) { if (p.spar < 3) p.spar++; R.streak = 0; saveProgress(); }
   } else {
+    if (R.hints > 0) R.felEfterLedtrad++;
     R.tries++; R.streak = 0; R.fx = 'shake';
     if (q.kind === 'choice') { R.shakeIdx = R.picked; R.wrong.push(R.picked); R.picked = null; }
-    const why = explain(q, raw);
-    if (math) {
-      /* Matte: nästa ledtråd visas direkt som en ledande fråga */
-      const more = R.hints < q.hints.length;
-      if (more) R.hints++;
-      const lead = R.tries === 1 ? 'Inte riktigt, men ett fel svar visar vad du kan titta närmare på.' : `Försök ${R.tries} blev inte heller rätt. Det gör inget, du lär dig av varje försök.`;
-      const tail = more ? 'Läs ledtråden nedanför och försök igen.' : 'Försök igen, eller titta på lösningen.';
-      R.feedback = {type:'bad', text: why ? `${why} ${tail}` : `${lead} ${tail}`};
-    } else {
-      const tail = R.hints < q.hints.length ? 'Försök igen, eller ta en ledtråd.' : 'Försök igen, eller titta på lösningen.';
-      R.feedback = {type:'bad', text: why ? `${why} ${tail}` : `Inte riktigt. ${tail}`};
-    }
+    /* Två fel i rad efter ledtråd: nästa uppgift från spåret under */
+    if (p && R.felEfterLedtrad === 2) { if (p.spar > 1) p.spar--; saveProgress(); }
+    const why = explain(q, raw), more = R.hints < q.hints.length;
+    if (more) R.hints++;
+    const lead = R.tries === 1 ? 'Inte riktigt, men ett fel svar visar vad du kan titta närmare på.' : 'Inte än. Det gör inget, du lär dig av varje försök.';
+    const tail = more ? 'Läs ledtråden nedanför och försök igen.' : 'Försök igen, eller titta på lösningen.';
+    R.feedback = {type:'bad', text: why ? `${why} ${tail}` : `${lead} ${tail}`};
   }
   render();
 }
-
 function next(){
   const R = S.R;
-  if (R.mode !== 'diag') R.log.push({ q: R.qs[R.i], ok: R.firstOk });
-  if (R.i < R.qs.length - 1) { R.i++; resetQ(); stopSpeech(); render(); window.scrollTo(0,0); return; }
-  if (R.mode === 'level') {
-    const k = areaKey(), p = prog(k), n = R.qs.length, b = p.best[S.level];
-    if (!b || R.score / n > b.score / b.total) p.best[S.level] = {score:R.score, total:n};
-  } else if (R.mode === 'diag') {
-    let s = 0; if (R.lvl[0] === 2) { s = 1; if (R.lvl[1] === 2) s = 2; }
-    const p = prog(areaKey()); for (let i = 1; i <= s; i++) p.forced[i] = true;
-  } else if (R.mode === 'daily') {
-    progress.daily = { date: today(), done: true };
+  R.log.push({ q:R.q, ok:R.firstOk });
+  if (R.mode === 'daily') {
+    if (R.i < R.n - 1) { R.i++; resetQ(); R.q = R.qs[R.i]; stopSpeech(); render(); window.scrollTo(0,0); return; }
+    progress.daily = { date: today(), done:true }; markPracticed(); saveProgress(); go('result', {}, true); return;
   }
-  markPracticed();
+  const D = omradet().delar[S.del], p = dprog();
+  p.i = R.i + 1; markPracticed();
+  if (p.i >= R.n) { p.klar = true; p.basta = 3; p.i = 0; saveProgress(); go('result', {}, true); return; }
   saveProgress();
-  /* Resultatet ersätter frågorna i historiken, så att tillbaka går till nivåerna */
-  go('result', {}, true);
-}
-
-async function askFeedback(){
-  const dk = `${areaKey()}-${S.level}`;
-  const text = (S.drafts[dk] || '').trim();
-  const btn = document.getElementById('fbBtn');
-  if (countWords(text) < 15) { setFeedback('Skriv lite mer först, minst 15 ord, så kan du få bättre feedback.'); return; }
-  btn.disabled = true; btn.textContent = 'Läser din text …';
-  setFeedback('');
-  const out = document.getElementById('fb').lastChild;
-  out.textContent = 'Läser …';
-  try {
-    await aiFeedback({ type:'writing', subject:S.subject, grade:S.grade, uppgift:dk, text }, t => { out.textContent = t; });
-  } catch (e) {
-    out.textContent = e.code === 'rate_limited' ? 'Många ber om feedback just nu. Vänta en minut och försök igen.' : 'Feedbacken kunde inte hämtas. Använd checklistan ovanför så länge, och försök igen om en stund.';
-  } finally {
-    btn.disabled = false; btn.textContent = 'Få ny feedback';
-  }
-}
-
-async function askMsgFeedback(){
-  const t = themeObj(), dk = 'msg-' + t.id;
-  const text = (S.drafts[dk] ?? t.exercise.template).trim();
-  const btn = document.getElementById('fbBtn');
-  if (countWords(text) < 6 || text.includes('…') || /\[(namn|ditt namn)\]/.test(text)) { setFeedback('Skriv klart ditt meddelande först. Byt ut punkterna mot dina egna ord.'); return; }
-  btn.disabled = true; btn.textContent = 'Läser ditt meddelande …';
-  setFeedback('');
-  const out = document.getElementById('fb').lastChild;
-  out.textContent = 'Läser …';
-  try {
-    await aiFeedback({ type:'message', text }, s => { out.textContent = s; });
-  } catch (e) {
-    out.textContent = e.code === 'rate_limited' ? 'Många ber om tips just nu. Vänta en minut och försök igen.' : 'Tipsen kunde inte hämtas. Läs igenom meddelandet med checklistan, och försök igen om en stund.';
-  } finally {
-    btn.disabled = false; btn.textContent = 'Få nya tips';
-  }
-}
-
-function speakSrc(src){
-  if (S.view === 'theme') {
-    const t = themeObj();
-    if (src === 'lead') return [`${t.title}. ${t.lead}`, 'sv'];
-    if (src.startsWith('scen-')) { const sc = t.scenarios[+src.slice(5)]; return [`${sc.s} Vad gör du? ${sc.c.map((c, i) => `Val ${i + 1}: ${c[0]}`).join(' ')}`, 'sv']; }
-  }
-  if (src === 'tq' && S.tq) return [S.tq.qs[S.tq.i].p, 'sv'];
-  if (src === 'audio') return [S.R.qs[S.R.i].audio, 'en'];
-  if (src === 'prompt') { const q = S.R.qs[S.R.i]; return q.lang === 'en' ? [q.prompt.replace(/___/g, ' … '), 'en'] : [`${q.instr} ${q.prompt}`, 'sv']; }
-  const c = content() || {};
-  if (src === 'story') { const t = (S.R && S.view === 'quiz' && S.R.qs[S.R.i].text) || c.text; return [`${t.title}. ${t.paras.join(' ')}`, t.lang === 'en' ? 'en' : 'sv']; }
-  if (src === 'intro') return [c.intro.join(' '), 'sv'];
-  if (src === 'task') return [c.levels[S.level].writing.task, 'sv'];
-  return ['', 'sv'];
+  R.i++; resetQ(); R.q = nastaUppgift(D, p.spar);
+  stopSpeech(); render(); window.scrollTo(0,0);
 }
 
 /* ==========================================================
    HÄNDELSER
    ========================================================== */
+async function oppnaAmne(ak, amne, patch={}){ await laddaFil(ak, amne); go('areas', {grade:ak, subject:amne, area:null, del:null, ...patch}); }
+async function oppnaOmrade(ak, amne, om){
+  await laddaFil(ak, amne);
+  progress.last = {g:ak, s:amne, a:om}; saveProgress();
+  go('area', {grade:ak, subject:amne, area:om, del:null});
+}
 $app.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b || b.disabled) return;
   const v = b.dataset.v;
   switch (b.dataset.act) {
     case 'back': goBack(); break;
-    case 'home': go('home', {grade:null, subject:null, area:null}); break;
-    case 'grade': go('subjects', {grade:+v, subject:null, area:null}); break;
-    case 'toSubjects': go('subjects', {subject:null, area:null}); break;
-    case 'subject': go('areas', {subject:v, area:null}); break;
-    case 'toAreas': go('areas', {area:null}); break;
-    case 'area': progress.last = {g:S.grade, s:S.subject, a:v}; saveProgress(); go('area', {area:v, showText:true}); break;
-    case 'resume': { const L = progress.last; go('area', {grade:+L.g, subject:L.s, area:L.a, showText:true}); break; }
-    case 'toArea': go('area'); break;
-    case 'force': prog(areaKey()).forced[+v] = true; saveProgress(); render(); break;
-    case 'start': startLevel(+v); break;
-    case 'diag': startDiag(); break;
+    case 'home': go('home', {grade:null, subject:null, area:null, del:null}); break;
+    case 'school': go('school', {grade:null, subject:null, area:null, del:null}); break;
+    case 'grade': go('subjects', {grade:+v, subject:null, area:null, del:null}); break;
+    case 'toSubjects': go('subjects', {subject:null, area:null, del:null}); break;
+    case 'subject': oppnaAmne(S.grade, v); break;
+    case 'toAreas': go('areas', {area:null, del:null}); break;
+    case 'area': oppnaOmrade(S.grade, S.subject, v); break;
+    case 'resume': { const L = progress.last; oppnaOmrade(+L.g, L.s, L.a); break; }
+    case 'toArea': go('area', {del:null}); break;
+    case 'toDel': go('del'); break;
+    case 'vkd': S.efterVkd = S.view === 'del' ? S.del : null; startVkd(); break;
+    case 'del': {
+      const vk = oprog().vkd;
+      if (!(vk && vk.klar)) { S.del = v; S.efterVkd = v; startVkd(); break; }
+      go('del', {del:v}); break;
+    }
+    case 'start': startDel(); break;
     case 'daily': startDaily(); break;
     case 'progress': go('progress'); break;
-    case 'reset':
-      if (confirm('Vill du ta bort alla dina framsteg? Det går inte att ångra.')) { progress = freshProgress(); saveProgress(); go('home', {grade:null, subject:null, area:null}); }
-      break;
+    case 'ord': S.ordOpen = S.ordOpen === v ? null : v; render(); { const el = $app.querySelector(`.ord[data-v="${CSS.escape(v)}"]`); if (el) el.focus({preventScroll:true}); } break;
     case 'pick': S.R.picked = +v; S.R.feedback = null; render(); break;
     case 'check': check(); break;
+    case 'vetinte': vkdSvar(false); break;
     case 'hint': { const inp = document.getElementById('ans'); if (inp) S.R.input = inp.value; S.R.hints++; render(); break; }
-    case 'reveal': S.R.revealed = true; S.R.done = true; S.R.feedback = null; render(); break;
+    case 'reveal': {
+      /* Visa lösningen efter en ledtråd räknas som två fel efter ledtråd: nästa uppgift från spåret under */
+      if (S.R.mode === 'del' && S.R.hints > 0 && S.R.felEfterLedtrad < 2) { const p = dprog(); if (p.spar > 1) p.spar--; S.R.felEfterLedtrad = 2; saveProgress(); }
+      S.R.revealed = true; S.R.done = true; S.R.feedback = null; S.R.streak = 0; render(); break; }
     case 'next': next(); break;
     case 'write': go('write'); break;
-    case 'feedback': askFeedback(); break;
+    case 'klar': { const s = dprog().skriv; if (countWords(s.text) < 5) { const m = document.getElementById('skrivMsg'); m.hidden = false; m.textContent = 'Skriv några meningar först. Titta på checklistan, eller tryck på Visa ett exempel.'; break; }
+      s.klar = true; markPracticed(); saveProgress(); render(); break; }
+    case 'visaex': { const s = dprog().skriv; s.ex = !s.ex; saveProgress(); render(); break; }
+    case 'bock': { const s = dprog().skriv; s.bock[+v] = b.checked; saveProgress(); break; }
     case 'theme': go('theme', {theme:v, picks:{}, tstep:0, tq:newTq(v)}); break;
-    /* Spelet i Livet i skolan */
     case 'tstep': { if (+v >= 1) { lifeP(S.theme).learn = true; saveProgress(); } go('theme', {tstep:+v}, true); break; }
     case 'tqpick': { const Q = S.tq, q = Q.qs[Q.i], idx = +v;
       if (q.opts[idx] === q.ans) { if (Q.tries === 0) Q.score++; Q.done = true; Q.msg = {type:'ok', text:`${Q.tries === 0 ? 'Rätt!' : 'Rätt! Bra att du inte gav upp.'} ${q.why}`}; }
@@ -1716,16 +1391,14 @@ $app.addEventListener('click', e => {
     case 'tfinish': { const t = themeObj(), p = lifeP(t.id); p.scen = Math.max(p.scen || 0, scenScore(t)); p.done = true; markPracticed(); saveProgress();
       S.justFinished = true; go('theme', {tstep:3}, true); break; }
     case 'treplay': go('theme', {theme:S.theme, picks:{}, tstep:0, tq:newTq(S.theme)}, true); break;
-    case 'school': go('school', {grade:null, subject:null, area:null}); break;
     case 'life': go('life'); break;
     case 'choose': { const [si, ci] = v.split('-').map(Number); const key = `${S.theme}-${si}`; const arr = S.picks[key] || (S.picks[key] = []); if (!arr.includes(ci)) arr.push(ci); render(); const el = $app.querySelector(`[data-v="${v}"]`); if (el) el.focus({preventScroll:true}); break; }
     case 'tohelp': e.preventDefault(); document.getElementById('hjalp').scrollIntoView({behavior:'smooth'}); break;
-    case 'msgfeedback': askMsgFeedback(); break;
     case 'copy': { const ta = document.getElementById('draft'); const done = () => { b.textContent = 'Kopierat!'; setTimeout(() => { b.textContent = 'Kopiera texten'; }, 2000); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, () => { ta.select(); try { document.execCommand('copy'); done(); } catch(_) {} });
       else { ta.select(); try { document.execCommand('copy'); done(); } catch(_) {} } break; }
     case 'print': window.print(); break;
-    case 'speak': { const [t, l] = speakSrc(b.dataset.src); speak(t, l); break; }
+    case 'speak': { const s = SAY[+v]; if (s) speak(s[0], s[1]); break; }
   }
 });
 $app.addEventListener('change', e => {
@@ -1734,12 +1407,15 @@ $app.addEventListener('change', e => {
 $app.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'ans') { e.preventDefault(); check(); }
 });
+let sparTimer = null;
 $app.addEventListener('input', e => {
   if (e.target.id === 'planSubject') { S.planSubject = e.target.value; const h = $app.querySelector('.exercise h3'); if (h) h.textContent = S.planSubject ? 'Plan: ' + S.planSubject : 'Din plan'; return; }
   if (e.target.id === 'draft') {
-    S.drafts[e.target.dataset.key || `${areaKey()}-${S.level}`] = e.target.value;
-    const wc = document.getElementById('wc');
-    if (wc) wc.textContent = `${countWords(e.target.value)} ord`;
+    if (e.target.dataset.key) { S.drafts[e.target.dataset.key] = e.target.value; return; }
+    /* Skrivuppgiften: texten sparas bara i webbläsaren */
+    const s = dprog().skriv; s.text = e.target.value;
+    const wc = document.getElementById('wc'); if (wc) wc.textContent = `${countWords(s.text)} ord`;
+    clearTimeout(sparTimer); sparTimer = setTimeout(saveProgress, 400);
   }
 });
 
@@ -1760,17 +1436,21 @@ function paintThemeBtn(){
   themeBtn.setAttribute('aria-pressed', String(dark));
 }
 themeBtn.addEventListener('click', () => {
-  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  sparaTema(next);
+  const nt = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', nt);
+  sparaTema(nt);
   paintThemeBtn();
 });
 paintThemeBtn();
 
 /* Startsidan blir första steget i historiken */
+saveProgress();
 HIST[0] = snap();
 try { history.replaceState({eg:0}, ''); } catch(e) {}
 render();
+if (canSpeak) { loadVoices(); window.speechSynthesis.addEventListener('voiceschanged', loadVoices); }
+/* Innehållet för områden som eleven redan har övat i laddas, så att Dagens fem och Fortsätt fungerar */
+Promise.all(Object.keys(progress.omraden).map(k => { const [ak, amne] = k.split('|'); return laddaFil(+ak, amne); })).then(() => { if (S.view === 'home') render(); });
 </script>
 </body>
 </html>

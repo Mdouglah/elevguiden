@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "elevguiden", "runtimeExecutable": "node", "runtimeArgs": ["scripts/forhandsvisa.mjs"], "port": 5180 }
+  ]
+}
