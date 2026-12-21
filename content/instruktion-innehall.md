@@ -1,0 +1,112 @@
+# Instruktion för den som skriver innehåll till Elevguiden (omgång 2–14)
+
+Du skriver innehåll för ett eller flera **områden** i nya Elevguiden. Det är en övningsapp för elever i åk 4–9. Den har ingen AI och skickar ingenting. Den anpassar sig tyst efter eleven. Allt skrivs på svenska (i engelska: uppgifterna på engelska, se nedan).
+
+## Läs först
+1. `content/plan-hela-elevguiden.md`, avsnitt C (motorn) och H (kvalitet).
+2. `innehall/matematik-ak7.js`, det färdiga exemplet. Följ dess form exakt.
+3. `innehall/verktyg.js`, där frågebyggarna finns: `numQ`, `choiceQ`, `textQ`, `fracQ` och `fast`, figurerna `FIG.rect`, `FIG.square`, `FIG.tri`, `FIG.tallinje` och `FIG.lastext`, samt hjälpfunktionerna `rnd`, `pick`, `shuffle`, `fmt`, `numSp`, `negStr`, `negPar`, `supStr`, `andList` och `gcd`.
+4. `innehall/struktur.js`. Där finns områdets exakta **namn** och varje dels exakta **id** och **titel**. Dessa ska stå exakt likadant i din fil och i samma ordning.
+5. Lektionsguidens lektion för varje del: `../LektionsGuiden/content/lektioner/<ämne>/<del-id>.json`. Läs `snabbvy` (mål, kärna), `nyckelord` och `elevmaterial`. Delen i Elevguiden ska öva **just det** som lektionen lär ut, med samma ord. Eleven ska kunna öva vidare på det klassen gick igenom.
+6. För åk 7–9: titta i `gammalt/` (gamla innehållet). Finns det uppgiftsfunktioner eller fasta uppgifter som passar en del, ska du flytta in dem och anpassa dem till den nya formen. Kasta inget bra. Skriv i din rapport vad du har flyttat från `gammalt/`.
+
+## Filen du skriver
+- Skriv **en fil per område** i den mapp som står i ditt uppdrag, med namnet `<ämne>-ak<åk>-<områdes-id>.js`.
+- Lägg hela filen i `(function(){ … })();` så att namnen inte krockar med andra områden. Inuti anropar du `omrade({ arskurs, amne, omrade, namn, vadKanDu:[…], delar:{…} })` en gång.
+- Ändra **inga andra filer** i repot. Spara inte (ingen git commit).
+
+## Uppbyggnaden av en del
+```js
+'<del-id>': {
+  titel: '<exakt titel från struktur.js>',
+  forklaring: ['2–4 korta stycken. Ord eleven kan trycka på skrivs [[ord]] eller [[visat ord|nyckel]].'],
+  exempel: { titel: 'Exempel: …', steg: ['steg 1', 'steg 2', '…'] },
+  ord: { 'nyckel': 'Kort förklaring på enkel svenska.' },   // nycklar med små bokstäver
+  antal: 8,                                                 // uppgifter per omgång
+  spar: { 1: [ … ], 2: [ … ], 3: [ … ] },                   // lika många i varje spår
+  skriv: { … }                                              // valfritt, se nedan
+}
+```
+
+### De tre spåren (eleven ser dem aldrig)
+- **Spår 1:** för elever som behöver mer stöd. Det är samma innehåll som i årskursen, men mer konkret, med mindre tal, ett steg i taget och tydliga ledtrådar. Det ska inte vara barnsligt.
+- **Spår 2:** det lektionen siktar på i årskursen.
+- **Spår 3:** för elever som ligger före. Här finns flera steg, att resonera, att generalisera, att hitta felet och att jämföra metoder. Det ska vara högre tänkande, inte bara större tal.
+- Uppgifterna ska **se likadana ut** i alla spår: samma sorts fråga, samma längd på texten och lika många uppgifter.
+
+### Matematik
+- Varje uppgift är en **funktion som slumpar nya tal**. Ha **4 funktioner per spår** (minst 3), lika många i alla spår.
+- Varje uppgift har:
+  - `hints`: två ledtrådar. Den första är en **ledande fråga**. Den andra är ett konkret steg.
+  - `solution`: hela lösningen.
+  - Vanliga fel: med `wrongs: [[felsvar, 'förklaring som slutar med en ledande fråga']]` (numQ) eller `diagnose` (choiceQ).
+- choiceQ ska ha minst 3 alternativ som alla är olika, och rätt svar ska finnas bland dem.
+- Svaren ska alltid vara rimliga tal. Svaret får inte bli negativt om uppgiften inte gäller negativa tal. Inga bråk med oändliga decimaler i numQ (använd fracQ). Kontrollera att filter och slump aldrig ger en tom lista.
+- Så skrivs matematiken:
+  - Gånger skrivs `·`. Delat skrivs som i Lektionsguiden: `/` i åk 4–6 (till exempel 24 / 6) och `:` i åk 7–9.
+  - Minus i uppgiftstext skrivs `−` (eleven skriver `-`).
+  - Decimaltal skrivs med komma via `fmt` och stora tal med mellanrum via `numSp`.
+- fracQ kräver att eleven svarar med **förkortat** bråk. Skriv det i `instr` ("Förkorta så långt det går.") eller använd numQ eller choiceQ.
+- Figurer:
+  - Inline-SVG i fältet `figure`, med `viewBox`, `role="img"` och en `aria-label` som beskriver det som syns.
+  - Använd bara `currentColor`, `fill="none"` och `var(--n-terracotta-soft)` som färger, så att figuren syns i nattläge.
+  - Rita egna hjälpfunktioner i din fil vid behov (diagram, koordinatsystem, vinklar, klockor). Svaret får inte gå att läsa direkt i figuren om inte uppgiften är att läsa av.
+- Skrivuppgift i matematik: högst en per område, och bara där det är naturligt att förklara eller motivera. Den ger inga stjärnor.
+
+### Svenska och engelska (fasta uppgifter)
+- Ha **minst 9 fasta uppgifter per spår och del**, lika många i alla spår. Skriv varje uppgift med `fast({ kind:'choice', instr, prompt, options, answer, hints, solution })`. `kind:'text'` (med `answer` och `accept: [varianter]`) går också, men bara när svaret är ett kort, entydigt ord.
+- Varje uppgift har ledtrådar, där den första är en ledande fråga, och en lösning som förklarar varför.
+  - Bra felförklaring: `diagnose: () => 'Titta på … Vilket ord visar …?'`.
+  - Lägg `diagnose` utanför `fast` om du behöver det. `fast` kopierar alla fält.
+- Lästexter:
+  - Lästexter visas med `figure: FIG.lastext('Rubrik', ['stycke 1', 'stycke 2'])`. I engelska lägger du till `'en'` som tredje argument.
+  - **Skriv egna texter.** Citera aldrig böcker, sångtexter eller artiklar.
+  - Fakta ska vara korrekta.
+  - Håll texterna korta (40–120 ord).
+- I engelska:
+  - `prompt`, `options` och lästexter skrivs på brittisk engelska.
+  - `instr`, `hints`, `solution` och `forklaring` skrivs på enkel svenska. Ett engelskt ord får stå inom citattecken.
+  - Hörövningar: fältet `audio: 'Text som läses upp på engelska.'` Om enheten saknar röst visas texten i stället, så uppgiften ska fungera även då.
+- Skrivuppgift (`skriv`): ta med en i delar där lektionen handlar om att skriva eller tala (referat, argumenterande text, nyhetsartikel, formellt mejl, tal och liknande).
+  ```js
+  skriv: { uppgift: 'Vad eleven ska skriva, kort och tydligt (3–8 meningar).',
+           checklista: ['3–5 punkter eleven kan bocka av själv'],
+           exempel: 'Ett kort exempel för den som inte kommer igång (1–2 meningar).',
+           modell: { 1: 'Modelltext, kort och enkel.', 2: 'Modelltext som motsvarar målet.', 3: 'Modelltext med mer djup.' } }
+  ```
+
+### "Vad kan du redan?" (`vadKanDu`)
+- 6–8 frågor: `{ del:'<del-id>', spar:1|2|3, uppgift: <samma sorts funktion som i delen> }`.
+- **Alla delar** i området ska vara med, och **alla tre spår**.
+- Frågorna ska stå i ordning från spår 1 till spår 3, så att spåret aldrig går nedåt i listan.
+- Område med 6 delar, till exempel: del1 s1, del2 s1, del3 s1, del4 s2, del5 s2, del6 s3, del1 s3, del3 s3. Område med 2 delar: som i exemplet åk 7.
+- Använd gärna samma funktioner som i spåren (till exempel `R.plusGanger`).
+
+## Språk och ton (norvay-pedagogik, avsnitt 8)
+- Följande ord får **aldrig** stå i något eleven ser: lätt, lätta, lättare, lättast, svår, svåra, svårare, svårast, grund, grundnivå, fördjupning, fördjupa, utmaning, utmanande, nivå, nivån, nivåer, spår, spåret, spåren, extra, bonus. Kontrollskriptet stoppar dem. Skriv om meningen, till exempel med "knepig" eller "klurig".
+- Bemöt fel lugnt: "Inte riktigt. Titta på …". Skriv aldrig "Fel!" och aldrig "Du borde kunna".
+- Åk 4–6: korta meningar, och förklara ämnesord direkt.
+- Åk 7–9: saklig ton, inget barnsligt beröm.
+- Använd påhittade namn med blandat ursprung (Amira, Elias, Noah, Sara, Liam, Hiba, Omar, Maja och liknande). Använd inga verkliga personer, utom historiska författare och liknande i svenska.
+- Känslighet:
+  - Undvik exempel som pekar ut kroppar, vikt, pengabrist i familjen, död, sjukdom eller familjeformer på ett sätt som kan göra ont.
+  - Neutrala vardagsexempel fungerar bäst.
+- Korrekt och kort svenska. Kontrollera stavning.
+- Inga nätverksanrop, inga adresser, inga externa bilder och inga personuppgifter.
+
+## Kontrollera innan du lämnar
+1. Kör `node scripts/kontrollera-elevguiden.mjs --fil <din fil>` från repots rot tills det står **"Allt godkänt."** Varningar om livstemana gör inget.
+2. Skriv ett eget litet node-skript i en **egen undermapp** (till exempel med ditt områdes namn), så att du inte skriver över andra agenters filer. Det ska ladda `innehall/verktyg.js` och din fil och skriva ut 5 exempel från varje uppgiftsfunktion.
+3. Läs exemplen som en lärare.
+   - Stämmer svaret?
+   - Är ledtrådarna hjälpsamma?
+   - Är texten naturlig?
+   - Kan rätt svar bli dubbelt?
+   - Kan talen bli konstiga, som 0, 1 eller orimliga priser?
+4. Rätta allt du hittar.
+
+## Rapport (ditt sista svar)
+- Vilka filer du har skrivit, och vilka delar varje fil har.
+- Vad du har flyttat från `gammalt/` (åk 7–9).
+- Frågor till Mustafa, om något måste avgöras av honom, till exempel något som eleverna ser. Skriv annars "Inga frågor".
+- Max 15 rader.

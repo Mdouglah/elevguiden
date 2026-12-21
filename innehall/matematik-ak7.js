@@ -2,9 +2,12 @@
    ELEVGUIDEN – MATEMATIK ÅRSKURS 7
    Områden och delar som i Lektionsguiden (se innehall/struktur.js).
    Varje del har uppgifter i tre spår (1, 2, 3). Eleven ser aldrig spåret.
-   Varje uppgift är en funktion som ger nya tal varje gång.
-   Delat skrivs med : som i Lektionsguidens lektioner.
+   Varje område ligger i en egen funktion, så att namnen inte krockar.
+   Skapas och uppdateras med: node scripts/sla-ihop.mjs
    ========================================================== */
+
+/* === OMRÅDE: taluppfattning-och-tals-anvandning === */
+/* Delat skrivs med : som i Lektionsguidens lektioner. */
 (function(){
 
 const NEG_INSTR = 'Skriv svaret som ett tal. Minustecken skriver du med -.';
@@ -240,3 +243,4 @@ omrade({
 });
 
 })();
+/* === SLUT: taluppfattning-och-tals-anvandning === */

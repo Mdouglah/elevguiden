@@ -8,6 +8,10 @@
 // - koden gör nätverksanrop (fetch, XMLHttpRequest, externa skript) eller nämner API-nycklar
 // - en skrivuppgift saknar modelltext eller checklista
 // Livstemana (innehall/livsteman.js) görs om i omgång 14. Till dess ger nivåord där bara en varning.
+//
+// Kontrollera en lös fil (till exempel ett område som ännu inte är ihopslaget med ämnets fil):
+//   node scripts/kontrollera-elevguiden.mjs --fil <sökväg till filen> [--fil <fler>]
+// Filen kontrolleras som om den stod i register.js, med samma regler.
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,7 +19,10 @@ import vm from "node:vm";
 import { lasLektionsguiden } from "./lektionsguiden.mjs";
 
 const rot = fileURLToPath(new URL("..", import.meta.url));
-const lg = resolve(process.argv[2] || join(rot, "..", "LektionsGuiden"));
+const argv = process.argv.slice(2), losa = [];
+for (let i = 0; i < argv.length; i++) if (argv[i] === "--fil") losa.push(resolve(argv[++i]));
+const lgArg = argv.filter((a, i) => a !== "--fil" && argv[i - 1] !== "--fil")[0];
+const lg = resolve(lgArg || join(rot, "..", "LektionsGuiden"));
 const fel = [], varningar = [];
 const stopp = (s) => fel.push(s), varna = (s) => varningar.push(s);
 
@@ -65,16 +72,31 @@ function kollaUppgift(q, var_) {
 }
 function kortaOrd(text) { return [...String(text).matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)].map((m) => (m[2] || m[1]).toLowerCase()); }
 
-for (const [nyckel, omradesIds] of Object.entries(INNEHALLSFILER)) {
-  const [ak, amne] = [nyckel.split("-")[0], nyckel.split("-").slice(1).join("-")];
-  const fil = `innehall/${amne}-ak${ak}.js`;
-  if (!existsSync(join(rot, fil))) { stopp(`register.js nämner ${fil}, men filen finns inte`); continue; }
+const attKolla = Object.entries(INNEHALLSFILER).map(([nyckel, omradesIds]) => ({ nyckel, omradesIds, sokvag: null }));
+for (const p of losa) attKolla.push({ nyckel: null, omradesIds: null, sokvag: p });
+for (const { nyckel, omradesIds, sokvag } of attKolla) {
+  let ak, amne, fil, kod;
+  if (sokvag) {
+    fil = sokvag;
+    if (!existsSync(fil)) { stopp(`Filen ${fil} finns inte`); continue; }
+    kod = readFileSync(fil, "utf8");
+  } else {
+    [ak, amne] = [nyckel.split("-")[0], nyckel.split("-").slice(1).join("-")];
+    fil = `innehall/${amne}-ak${ak}.js`;
+    if (!existsSync(join(rot, fil))) { stopp(`register.js nämner ${fil}, men filen finns inte`); continue; }
+    kod = lasa(fil);
+  }
   const fore = new Set(Object.keys(INNEHALL));
-  try { vm.runInContext(lasa(fil), ctx, { filename: fil }); } catch (e) { stopp(`${fil} går inte att läsa: ${e.message}`); continue; }
+  try { vm.runInContext(kod, ctx, { filename: fil }); } catch (e) { stopp(`${fil} går inte att läsa: ${e.message}`); continue; }
   const nya = Object.keys(INNEHALL).filter((k) => !fore.has(k));
+  if (sokvag) {
+    if (!nya.length) { stopp(`${fil} lägger inte in något område med omrade({...})`); continue; }
+    [ak, amne] = nya[0].split("|");
+    for (const k of Object.keys(INNEHALL)) if (fore.has(k) && nya.includes(k)) stopp(`${fil}: området ${k} finns redan`);
+  }
   const iFilen = nya.map((k) => k.split("|")[2]);
   for (const k of nya) { const [a2, m2] = k.split("|"); if (a2 !== ak || m2 !== amne) stopp(`${fil} lägger in ett område för fel ämne eller årskurs: ${k}`); }
-  if (JSON.stringify([...iFilen].sort()) !== JSON.stringify([...omradesIds].sort())) stopp(`register.js (${omradesIds.join(", ")}) stämmer inte med områdena i ${fil} (${iFilen.join(", ")})`);
+  if (!sokvag && JSON.stringify([...iFilen].sort()) !== JSON.stringify([...omradesIds].sort())) stopp(`register.js (${omradesIds.join(", ")}) stämmer inte med områdena i ${fil} (${iFilen.join(", ")})`);
   const ramAmne = (STRUKTUR[ak] || {})[amne];
   if (!ramAmne) { stopp(`${fil}: ämnet ${amne} finns inte i åk ${ak} i Lektionsguiden`); continue; }
   const arMatte = amne === "matematik";
@@ -153,8 +175,8 @@ const NAT = [
   [/\bEventSource\b/, "EventSource"], [/\bimport\s*\(/, "import()"], [/['"`]\/?api\//, "anrop till /api/"],
   [/anthropic|api[_ -]?key|api-nyckel|sk-ant|openai/i, "API-nyckel eller AI-tjänst"],
 ];
-for (const f of kodfiler) {
-  const t = lasa(f);
+for (const f of [...kodfiler, ...losa]) {
+  const t = losa.includes(f) ? readFileSync(f, "utf8") : lasa(f);
   for (const [re, namn] of NAT) if (re.test(t)) stopp(`${f}: ${namn}`);
   for (const m of t.matchAll(/<script[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)) if (/^(https?:)?\/\//.test(m[1]) && m[1] !== UMAMI) stopp(`${f}: externt skript ${m[1]}`);
   for (const m of t.matchAll(/\.src\s*=\s*([`'"])(.*?)\1/g)) if (!/^innehall\//.test(m[2])) stopp(`${f}: laddar ett skript som inte ligger i appen (${m[2]})`);

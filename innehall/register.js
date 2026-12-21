@@ -3,8 +3,10 @@
    En innehållsfil per ämne och årskurs: innehall/<ämne>-ak<årskurs>.js.
    Här står vilka områden varje fil innehåller. Områden som inte står här
    visas gråa med "Kommer snart". Kontrollskriptet ser till att listan
-   stämmer med filerna.
+   stämmer med filerna. Skrivs av: node scripts/sla-ihop.mjs
    ========================================================== */
 const INNEHALLSFILER = {
+  '4-matematik': ['taluppfattning-och-tals-anvandning', 'algebra', 'geometri', 'sannolikhet-och-statistik', 'samband-och-forandring', 'problemlosning'],
+  '5-matematik': ['taluppfattning-och-tals-anvandning', 'algebra', 'geometri', 'sannolikhet-och-statistik', 'samband-och-forandring', 'problemlosning'],
   '7-matematik': ['taluppfattning-och-tals-anvandning']
 };

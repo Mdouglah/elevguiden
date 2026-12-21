@@ -2,8 +2,8 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-20 (omgång 1 klar på grenen `ny-elevguiden` – väntar på Mustafas synpunkter)
-**Skillen:** norvay-pedagogik 1.13 (kontots version).
+**Senast uppdaterad:** 2026-12-21 (omgång 2 och 3 klara – matematik åk 4 och 5 – inte sparade i git än)
+**Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
 - ~~**Omgång 1 – hela appen**~~ (klar 2026-12-20, grenen `ny-elevguiden`). **STANNA: vänta på Mustafas synpunkter på förhandsvisningen innan omgång 2.**
@@ -16,7 +16,12 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Andra blicken (en agent som inte skrivit innehållet, alla uppgiftsfunktioner körda 20 000 gånger): rättat – växeluppgiften kunde ge negativt svar, Alex svar kunde råka vara rätt, appen kraschade om Lektionsguiden får en ny del (visas nu som "Kommer snart", kontrollskriptet varnar), "Visa lösningen" efter ledtråd räknas nu som signal för spåret under, tre svarsalternativ i stället för två, felförklaringarna slutar med en ledande fråga, "Försök N blev inte heller rätt" är bytt mot "Inte än". Kvar som förut: meningen om lejonet som behöver flera försök (från temat Våga göra fel) – se fråga 10.
   - Förhandsvisning testad i mobilstorlek, ljust och mörkt läge: startsidan, åk 4 (allt Kommer snart), åk 7 matematik, "Vad kan du redan?", båda delarna, byte av spår, stjärnor, resultat och skrivuppgiften. Inga fel i konsolen, inga anrop utanför appen.
   - Det gamla innehållet ligger i `gammalt/` (ak7–9, matte7–9, sprak7–9, skrivuppgifter, engelska regler). Det laddas inte av appen men används när innehållet flyttas in i omgång 2–13. Inget är slängt.
-- **Omgång 2–7:** matematik åk 4, 5, 6, 7 (resten), 8, 9. Inte påbörjad.
+- ~~**Omgång 2 – matematik åk 4**~~ och ~~**omgång 3 – matematik åk 5**~~ (klara 2026-12-21): alla 6 områden och 36 delar per årskurs, i `innehall/matematik-ak4.js` och `innehall/matematik-ak5.js`.
+  - Skrivna av underagenter som en fil per område i `arbete/delar/`, ihopslagna med `node scripts/sla-ihop.mjs` (flyttade sedan till `arbete/klara/`). `arbete/` sparas inte i git. OBS: rättningarna nedan är gjorda direkt i `innehall/`, så filerna i `arbete/klara/` är gamla och ska inte slås ihop igen.
+  - Andra blicken (864 uppgiftsfunktioner, 2 000 körningar var): inga räknefel. Rättat: "1 + plural" (till exempel "1 kulor"), lösningar som sa "det första problemet" trots blandade alternativ, orimliga tal (bord 9 m på skala 1:100, gem som väger 10 g, myra 4,5 cm, 5 dl ris per person, joggning 24 km/h), "en tåg", "en suddgummi", "skola b", "hon" för namngivna elever i uppgifterna, ett programmeringsalternativ som också var rätt.
+  - Appen: stora tal (1 000) bryts inte längre mellan två rader (hårt mellanrum när text visas; elevens egen text ändras inte – `esc` och `escRaw` i verktyg.js).
+  - Förhandsvisning: åk 4 och 5 i mobilstorlek, ljust och mörkt läge, "Vad kan du redan?", en del med ledtråd och felsvar. Inga fel i konsolen, inga anrop utanför appen.
+- **Omgång 4–7:** matematik åk 6, 7 (resten), 8, 9. Inte påbörjad.
 - **Omgång 8–10:** svenska åk 7, 8, 9. Inte påbörjad.
 - **Omgång 11–13:** engelska åk 7, 8, 9. Inte påbörjad.
 - **Omgång 14:** livstemana. Inte påbörjad.
@@ -34,17 +39,22 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - Förhandsvisning lokalt: `node scripts/forhandsvisa.mjs` (http://localhost:5180), finns i `.claude/launch.json`.
 
 ## Frågor till Mustafa
-1. **Knappen "Börja om från noll"** under Mina framsteg är borttagen, eftersom beslut A7 säger att det inte ska finnas någon knapp för att börja om. Är det rätt?
-2. **"Vad kan du redan?"** visar inte rätt eller fel efter varje fråga – eleven går bara vidare. Det finns en knapp "Jag vet inte än" för den som inte vill gissa. Går det bra?
-3. **Klickar eleven på en del innan "Vad kan du redan?" är gjord** kommer frågorna först, och sedan kommer eleven till den del hen valde. Går det bra?
-4. **Skrivuppgift i matte:** delen *I vilken ordning räknar vi?* har en skrivuppgift (förklara för en kompis varför 3 + 4 · 5 = 23) för att visa skrivmodulen. Skrivuppgifter ger inga stjärnor. Går det bra?
-5. **Siffran för rätt svar** (stjärnan med poäng i frågans överkant) och meddelandet "3 rätt i rad!" är borttagna, så att inget räknar poäng eller visar nivå. Resultatsidan visar stjärnor och hur många uppgifter som är gjorda. Går det bra?
-6. **Inför bytet (avsnitt G):** startsidans kort och integritetssidan i `norvayplattform` behöver ny text (åk 4–9, ingen AI, texten i skrivuppgifterna sparas i webbläsaren). Metabeskrivningen i appen säger redan åk 4–9. Ändras i samma veva som bytet – efter Mustafas ja.
-7. **Umami** finns kvar (plattformsregel). Det räknar besök utan kakor, men det är ett anrop från sidan. Ska texten "Inget skickas från appen" formuleras som "Inget av det du gör eller skriver skickas någonstans"? (Sidfoten säger i dag så.)
-8. **Uppläsningen** visas bara där enheten har en egen röst för språket. På en del Chromebooks och Android-telefoner finns bara röster som går via internet, och då syns ingen knapp. Ska det stå något om det för eleven?
-9. **ANTHROPIC_API_KEY** i Vercel kan tas bort efter bytet (Mustafa gör det själv).
-10. **Lejonet:** efter rätt svar på andra–fjärde försöket står "Ett lejon som jagar ensamt behöver ofta fler försök än så" (som i dag, kopplat till temat Våga göra fel). Granskningen tyckte att bilden kan vara svår att förstå. Ska den vara kvar?
+Svar 2026-12-20 på fråga 1–10 (genomförda):
+1. "Börja om från noll" förblir borttagen.
+2. "Vad kan du redan?" utan rätt/fel och med "Jag vet inte än": behålls.
+3. Klick på en del före "Vad kan du redan?": behålls.
+4. Skrivuppgift i matte utan stjärnor: behålls. Efter omgång 2–7 ska jag rapportera om eleverna gör den (se nedan).
+5. Poängsiffran och "3 rätt i rad!" förblir borttagna.
+6. Startsidans kort och integritetssidan ändras samma dag som bytet. Texterna är klara i `content/texter-till-plattformen.md`.
+7. Ny formulering överallt: "Inget av det du gör eller skriver skickas någonstans" (sidfoten, README och texterna till plattformen). Meningen om att besök räknas utan kakor ligger i `texter-till-plattformen.md` (avsnitt 6) och läggs in på integritetssidan vid bytet, eftersom fråga 6 säger att plattformens texter ändras då.
+8. Ingen text till eleven. En rad om uppläsningen finns i README och i stegen i startsidans kort (texter-till-plattformen.md).
+9. Mustafa tar bort ANTHROPIC_API_KEY samma dag som bytet.
+10. Lejonet är borttaget ur återkopplingen. Texten är nu "Rätt på försök N! Bra att du inte gav upp." Lejonet finns kvar i temat Våga göra fel.
+
+Öppna frågor:
+13. **Ordet "påhittad"** (ett påhittat recept, en påhittad buss) står i många uppgifter i åk 4–5 för att visa att fakta inte är verkliga. Granskaren tycker att det låter stelt. Ska det bort, eller stå kvar?
+11. **Delad skoldator:** spåren sparas i webbläsaren. På en dator som flera elever delar ärver nästa elev den förras spår i tysthet. Ingen ändring görs nu.
+12. **Används skrivuppgifterna?** Appen skickar ingenting, så det går inte att se om elever gör skrivuppgifterna. Umami räknar bara sidbesök. Förslag: fråga några lärare, eller låt Umami räkna en händelse "skrivuppgift klar" utan innehåll. Det kräver ditt ja, eftersom det är en ny sak som skickas.
 
 ## Förslag till skillen
-- Avsnitt 8 (bemötande i digitalt material): lägg till mönstret **tyst nivåanpassning** – tre osynliga spår per moment, lika många uppgifter och samma stjärnregel i alla spår, byte av spår efter regelbaserade signaler (två fel efter ledtråd ned, tre rätt i rad upp), och en kort ingång "Vad kan du redan?" utan resultat på slutet.
-- Fil 19 (digitala lektioner): skrivuppgifter utan AI – checklista som syns hela tiden, modelltext i tre versioner som visas först när eleven säger "Jag är klar", eleven bockar av mot sin egen text.
+- Godkända 2026-12-20 och inlagda i projektkopian (LektionsGuiden/.claude/skills/norvay-pedagogik), som nu har version 1.17: mönstret tyst nivåanpassning i avsnitt 8 och skrivuppgifter utan AI i fil 19 G16.

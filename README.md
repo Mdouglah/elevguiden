@@ -2,7 +2,7 @@
 
 Ett verktyg från Norvay för elever i åk 4–9: öva i skolämnena i egen takt, och lär dig mer om vänskap, att be om hjälp, grupptryck, livet på nätet, studieteknik och att våga göra fel.
 
-Elevguiden använder ingen AI och ingen databas, och inget skickas från appen.
+Elevguiden använder ingen AI och ingen databas. Inget av det eleven gör eller skriver skickas någonstans.
 
 - `index.html` – appen (ingen byggprocess)
 - `innehall/struktur.js` – ramen: årskurs, ämne, område och delar. Skapas från Lektionsguiden med `node scripts/bygg-struktur.mjs` (ändra inte för hand). En del = en lektion i Lektionsguiden, med samma id och titel.
@@ -16,3 +16,5 @@ Elevguiden använder ingen AI och ingen databas, och inget skickas från appen.
 - `fonts/` – typsnitten DM Sans och Newsreader, lokalt
 
 Elevens framsteg och texten i skrivuppgifterna sparas bara i webbläsaren (localStorage, nyckeln `elevguiden-v3`). Den gamla nyckeln `elevguiden-v2` läses en gång (Livet i skolan och övade dagar) men ändras aldrig. Ljust eller mörkt läge sparas i kakan `norvay-tema`. Besöksstatistik räknas med Umami utan kakor och utan att följa personer.
+
+Uppläsning: knappen Lyssna använder bara röster som finns på enheten, så att ingen text skickas till någon tjänst. På enheter som bara har röster via internet (till exempel en del Chromebooks och Android-telefoner) syns därför ingen knapp.

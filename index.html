@@ -232,6 +232,10 @@ a{color:inherit}
 .figure{max-width:280px;margin:-6px 0 18px;color:var(--n-accent)}
 .figure svg{display:block;width:100%;height:auto}
 .figure text{fill:var(--n-ink);font-family:var(--n-font-body);font-size:14px}
+.figure:has(.lastext){max-width:none}
+.lastext{color:var(--n-ink);background:var(--n-tint);border-left:4px solid var(--n-accent);border-radius:10px;padding:12px 16px;line-height:1.6}
+.lastext h3{font-family:var(--n-font-display);font-size:1.05rem;margin:0 0 6px}
+.lastext p{margin:0 0 8px}.lastext p:last-child{margin:0}
 .opts{display:grid;gap:10px;max-width:520px}
 .opt{font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--n-surface);border:1.5px solid var(--n-line);border-radius:var(--n-radius-sm);padding:12px 16px;transition:border-color .15s,background .15s}
 .opt:hover:not([disabled]){border-color:var(--n-accent)}
@@ -483,7 +487,7 @@ textarea:focus{border-color:var(--n-accent);outline:none}
   <main class="main" id="app"></main>
 
   <footer class="n-footer">
-    <p>Sparas bara i den här webbläsaren: hur långt du har kommit i skolämnena och i Livet i skolan, och det du skriver i skrivuppgifterna. Inget av det skickas någonstans. Det du väljer i situationerna och meddelanden du skriver i Livet i skolan sparas inte.</p>
+    <p>Sparas bara i den här webbläsaren: hur långt du har kommit i skolämnena och i Livet i skolan, och det du skriver i skrivuppgifterna. Inget av det du gör eller skriver skickas någonstans. Det du väljer i situationerna och meddelanden du skriver i Livet i skolan sparas inte.</p>
     <p>Ett verktyg från <a href="https://norvayapp.se">Norvay</a> · <a href="https://norvayapp.se/integritet">Integritet</a> · <a href="mailto:kontakt@norvayapp.se">kontakt@norvayapp.se</a></p>
   </footer>
 </div>
@@ -497,7 +501,7 @@ textarea:focus{border-color:var(--n-accent);outline:none}
    ELEVGUIDEN – APPEN
    Ramen (årskurs, ämne, område, del) kommer från innehall/struktur.js,
    som skapas från Lektionsguiden. Innehållet laddas från en fil per ämne
-   och årskurs när eleven öppnar ämnet. Inget skickas från appen:
+   och årskurs när eleven öppnar ämnet. Inget av det eleven gör eller skriver skickas någonstans:
    allt sparas bara i webbläsaren (localStorage, nyckeln elevguiden-v3).
    ========================================================== */
 
@@ -861,7 +865,7 @@ function viewQuiz(){
     }).join('')}</div>`;
   } else {
     answer = `<label class="lbl-field" for="ans">Ditt svar</label>
-      <input id="ans" class="answer${R.fx === 'shake' ? ' shake' : ''}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(R.input)}" ${R.done ? 'disabled' : ''}>`;
+      <input id="ans" class="answer${R.fx === 'shake' ? ' shake' : ''}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${escRaw(R.input)}" ${R.done ? 'disabled' : ''}>`;
   }
   const actions = [];
   if (vkd) {
@@ -954,7 +958,7 @@ function viewWrite(){
       <div class="box-head"><strong>Checklista</strong>${speakBtn(w.checklista.join(' '), 'sv', 'Lyssna', 'liten')}</div>${s.klar ? '<p class="n-small" style="margin:2px 0 6px">Bocka av det som finns i din text.</p>' : ''}${check}</section>
     <div style="margin-top:24px">
       <label class="lbl-field" for="draft">Din text</label>
-      <textarea id="draft">${esc(s.text)}</textarea>
+      <textarea id="draft">${escRaw(s.text)}</textarea>
       <p class="n-small" id="wc" style="margin:6px 0 0">${countWords(s.text)} ord</p>
       <p class="n-small" style="margin:2px 0 0">Texten sparas bara i den här webbläsaren. Skriv inte ditt namn eller andra personliga uppgifter.</p>
     </div>
@@ -1044,7 +1048,7 @@ function exerciseBlock(t){
       <p style="margin:0 0 12px;max-width:60ch">${esc(ex.task)}</p>
       <strong>Checklista</strong><ul class="check">${ex.check.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <label class="lbl-field" for="draft" style="margin-top:16px">Ditt meddelande</label>
-      <textarea id="draft" data-key="${dk}" style="min-height:10rem">${esc(draft)}</textarea>
+      <textarea id="draft" data-key="${dk}" style="min-height:10rem">${escRaw(draft)}</textarea>
       <p class="n-small" style="margin:6px 0 0">Meddelandet sparas inte och skickas inte härifrån. Läs igenom det med checklistan. Kopiera det sedan och skicka det själv när du är nöjd.</p>
       <div class="actions"><button class="n-btn" data-act="copy">Kopiera texten</button></div></section>`;
   }
@@ -1054,7 +1058,7 @@ function exerciseBlock(t){
       <p style="margin:0 0 14px;max-width:60ch">Välj hur många dagar det är kvar till provet, så får du en plan med ett kort pass per dag, 20–30 minuter.</p>
       <div class="plan-form">
         <label class="lbl-field" for="planSubject">Ämne eller prov <span class="n-small">(valfritt)</span></label>
-        <input id="planSubject" class="answer" value="${esc(S.planSubject)}" placeholder="Till exempel: NO-prov om cellen">
+        <input id="planSubject" class="answer" value="${escRaw(S.planSubject)}" placeholder="Till exempel: NO-prov om cellen">
         <label class="lbl-field" for="planDays" style="margin-top:12px">Dagar kvar till provet</label>
         <select id="planDays" class="answer">${[2,3,4,5,6,7,8,9,10,12,14].map(d => `<option value="${d}" ${d === S.planDays ? 'selected' : ''}>${d} dagar</option>`).join('')}</select>
       </div>
@@ -1293,7 +1297,7 @@ function check(){
     else { R.streak = 0; R.persist++; }
     let text;
     if (R.tries === 0) text = pick(['Rätt på första försöket!','Rätt! Snyggt tänkt.','Precis rätt!','Snyggt!','Där satt den!']);
-    else { const n = R.tries + 1; text = `Rätt på försök ${n}! Bra att du inte gav upp.` + (n <= 4 ? ' Ett lejon som jagar ensamt behöver ofta fler försök än så.' : ' Varje fel på vägen hjälpte dig hit.'); }
+    else { const n = R.tries + 1; text = `Rätt på försök ${n}! Bra att du inte gav upp.`; }
     R.feedback = {type:'ok', text};
     R.done = true;
     R.fx = R.tries === 0 ? 'small' : 'small';

@@ -3,7 +3,10 @@
    Används av innehållsfilerna (innehall/matematik-ak7.js och de andra)
    och av appen i index.html. Läses också av scripts/kontrollera-elevguiden.mjs.
    ========================================================== */
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escRaw = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Text som visas: mellanrummet i stora tal (1 000) blir hårt, så att talet aldrig delas mellan två rader.
+   Elevens egen text (svarsfält, skrivuppgifter) skrivs ut med escRaw och ändras inte. */
+const esc = s => escRaw(s).replace(/(\d) (?=\d{3}(?!\d))/g, '$1&#160;');
 const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
 const pick = a => a[Math.floor(Math.random()*a.length)];
 const shuffle = a => { const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; };
@@ -59,6 +62,8 @@ function fast(o){ return () => (o.kind === 'choice' || o.options) ? choiceQ({ ..
 
 /* Enkla figurer. Färgen följer temat, även i nattläge. */
 const FIG = {
+  /* En kort lästext (svenska, engelska): rubrik (eller null), stycken som lista. lang: till exempel 'en'. */
+  lastext(rubrik, stycken, lang=null){ return `<div class="lastext"${lang ? ` lang="${lang}"` : ''}>${rubrik ? `<h3>${esc(rubrik)}</h3>` : ''}${[].concat(stycken).map(p => `<p>${esc(p)}</p>`).join('')}</div>`; },
   rect(a, b, u='cm'){ return `<svg viewBox="0 0 270 150" role="img" aria-label="En rektangel som är ${a} ${u} lång och ${b} ${u} bred"><rect x="30" y="20" width="170" height="90" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="115" y="136" text-anchor="middle">${a} ${u}</text><text x="210" y="70">${b} ${u}</text></svg>`; },
   square(s, u='cm'){ return `<svg viewBox="0 0 270 150" role="img" aria-label="En kvadrat där varje sida är ${s} ${u}"><rect x="60" y="15" width="100" height="100" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="110" y="138" text-anchor="middle">${s} ${u}</text><text x="170" y="70">${s} ${u}</text></svg>`; },
   tri(b, h, u='cm'){ return `<svg viewBox="0 0 270 150" role="img" aria-label="En triangel med basen ${b} ${u} och höjden ${h} ${u}"><polygon points="30,110 210,110 90,20" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="90" y1="20" x2="90" y2="110" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><text x="120" y="136" text-anchor="middle">${b} ${u}</text><text x="97" y="74">${h} ${u}</text></svg>`; },
