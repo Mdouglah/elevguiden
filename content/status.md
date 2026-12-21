@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-21 (omgång 2 och 3 klara – matematik åk 4 och 5 – inte sparade i git än)
+**Senast uppdaterad:** 2026-12-21 (omgång 2 och 3 klara – matematik åk 4 och 5, sparade på grenen ny-elevguiden)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
