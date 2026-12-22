@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-22 (omgång 4 klar – matematik åk 6)
+**Senast uppdaterad:** 2026-12-22 (omgång 5 klar – resten av matematik åk 7)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -25,7 +25,13 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Instruktionen till underagenterna har fått avsnittet "Vanliga fel från granskningen" (plural, rimliga tal, ordning på alternativ, genus, flyttal).
   - Andra blicken (2 000 körningar per funktion): inga räknefel, alla logikpussel har exakt en lösning. Rättat: "1 grader/minuter/böcker", glas med 20 dl saft (nu "kanna"), en planka på 19,5 m, ett felalternativ (1C) som betydde samma sak som rätt svar (C1), lösningar som sa "den tredje …" trots blandade alternativ, konstiga meningar ("väntar sig sannolikheten", "i varje bord").
   - Förhandsvisning: alla 48 frågor i "Vad kan du redan?" utan fel, gradskiva och våg i ljust och mörkt läge i mobilstorlek, inga fel i konsolen.
-- **Omgång 5–7:** matematik åk 7 (resten), 8, 9. Inte påbörjad.
+- ~~**Omgång 5 – matematik åk 7 (resten)**~~ (klar 2026-12-22): algebra, geometri, sannolikhet och statistik, samband och förändring och problemlösning (10 delar) i `innehall/matematik-ak7.js`. Hela åk 7 har nu innehåll.
+  - Flyttat från `gammalt/matte7.js`: ALG7 f1, f3, g2, g3, u2, u3 (förenkla uttryck), STAT7 g1–g3, f1, f3, u1, u2, u3 (lägesmått; u2 med huspriser i stället för veckopeng), ALG7 f2 och u1 (generalisera), samt cirkeluppgiften GEO.u2 från `gammalt/ak7.js`. Kvar i `gammalt/` utan plats: ALG7 g1 (talföljd, liknar generalisera) och STAT7 f2 (variationsbredd – finns inte i lektionen om lägesmått). Inget är slängt.
+  - Cirkeln: svaren räknas med π ≈ 3,14 och uppgiften säger "avrunda inte" (lektionen avrundar till en decimal, men appen skulle annars räkna 28,3 som fel när svaret är 28,26).
+  - Andra blicken: inga räknefel. Rättat bland annat: uppgifter där rätt svar alltid var detsamma (lägesmått, uthyrning, cirkel i kvadrat), en mening som avslöjade svaret, "1 bussar/biljetter/plåtar", "två krona", otydliga träddiagram för skärmläsare. Instruktionen har fått punkten "Samma rätta svar varje gång".
+  - Förhandsvisning: alla 30 frågor i "Vad kan du redan?" utan fel, vinkelfigur i mörkt läge i mobilstorlek, inga fel i konsolen.
+  - Smått: `sla-ihop.mjs` skriver ibland en dubbel slutmarkering, som tas bort nästa gång skriptet körs. Ofarligt.
+- **Omgång 6–7:** matematik åk 8, 9. Inte påbörjad.
 - **Omgång 8–10:** svenska åk 7, 8, 9. Inte påbörjad.
 - **Omgång 11–13:** engelska åk 7, 8, 9. Inte påbörjad.
 - **Omgång 14:** livstemana. Inte påbörjad.

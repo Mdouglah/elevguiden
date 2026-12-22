@@ -1460,7 +1460,6 @@ omrade({
 
 })();
 /* === SLUT: algebra === */
-/* === SLUT: algebra === */
 
 /* === OMRÅDE: geometri === */
 /* === OMRÅDE: geometri === */
@@ -2317,7 +2316,6 @@ omrade({
 });
 
 })();
-/* === SLUT: geometri === */
 /* === SLUT: geometri === */
 
 /* === OMRÅDE: sannolikhet-och-statistik === */
@@ -4071,7 +4069,6 @@ omrade({
 
 })();
 /* === SLUT: samband-och-forandring === */
-/* === SLUT: samband-och-forandring === */
 
 /* === OMRÅDE: problemlosning === */
 /* === OMRÅDE: problemlosning === */
@@ -4952,5 +4949,4 @@ omrade({
 });
 
 })();
-/* === SLUT: problemlosning === */
 /* === SLUT: problemlosning === */
