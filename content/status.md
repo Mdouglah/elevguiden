@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-21 (omgång 2 och 3 klara – matematik åk 4 och 5, sparade på grenen ny-elevguiden)
+**Senast uppdaterad:** 2026-12-22 (omgång 4 klar – matematik åk 6)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -21,7 +21,11 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Andra blicken (864 uppgiftsfunktioner, 2 000 körningar var): inga räknefel. Rättat: "1 + plural" (till exempel "1 kulor"), lösningar som sa "det första problemet" trots blandade alternativ, orimliga tal (bord 9 m på skala 1:100, gem som väger 10 g, myra 4,5 cm, 5 dl ris per person, joggning 24 km/h), "en tåg", "en suddgummi", "skola b", "hon" för namngivna elever i uppgifterna, ett programmeringsalternativ som också var rätt.
   - Appen: stora tal (1 000) bryts inte längre mellan två rader (hårt mellanrum när text visas; elevens egen text ändras inte – `esc` och `escRaw` i verktyg.js).
   - Förhandsvisning: åk 4 och 5 i mobilstorlek, ljust och mörkt läge, "Vad kan du redan?", en del med ledtråd och felsvar. Inga fel i konsolen, inga anrop utanför appen.
-- **Omgång 4–7:** matematik åk 6, 7 (resten), 8, 9. Inte påbörjad.
+- ~~**Omgång 4 – matematik åk 6**~~ (klar 2026-12-22): alla 6 områden och 36 delar i `innehall/matematik-ak6.js` (432 uppgiftsfunktioner).
+  - Instruktionen till underagenterna har fått avsnittet "Vanliga fel från granskningen" (plural, rimliga tal, ordning på alternativ, genus, flyttal).
+  - Andra blicken (2 000 körningar per funktion): inga räknefel, alla logikpussel har exakt en lösning. Rättat: "1 grader/minuter/böcker", glas med 20 dl saft (nu "kanna"), en planka på 19,5 m, ett felalternativ (1C) som betydde samma sak som rätt svar (C1), lösningar som sa "den tredje …" trots blandade alternativ, konstiga meningar ("väntar sig sannolikheten", "i varje bord").
+  - Förhandsvisning: alla 48 frågor i "Vad kan du redan?" utan fel, gradskiva och våg i ljust och mörkt läge i mobilstorlek, inga fel i konsolen.
+- **Omgång 5–7:** matematik åk 7 (resten), 8, 9. Inte påbörjad.
 - **Omgång 8–10:** svenska åk 7, 8, 9. Inte påbörjad.
 - **Omgång 11–13:** engelska åk 7, 8, 9. Inte påbörjad.
 - **Omgång 14:** livstemana. Inte påbörjad.
@@ -52,6 +56,8 @@ Svar 2026-12-20 på fråga 1–10 (genomförda):
 10. Lejonet är borttaget ur återkopplingen. Texten är nu "Rätt på försök N! Bra att du inte gav upp." Lejonet finns kvar i temat Våga göra fel.
 
 Öppna frågor:
+14. **Växelkurs åk 6:** Lektionsguidens lektion använder påhittade valutor (tali, lumo). Elevguiden använder euro, dollar, pund och danska kronor med avrundade exempelkurser ("Säg att 1 euro kostar 11 kr"). Går det bra att det skiljer sig från lektionen?
+15. **(Teknik, inget beslut behövs nu)** Svar med tre decimaler: appen godkänner ett svar som ligger mycket nära rätt svar, så den som avrundar bort tredje decimalen kan få rätt. Därför har uppgifter med tre decimaler valts bort i åk 6. Kan rättas i appen om det behövs senare.
 13. **Ordet "påhittad"** (ett påhittat recept, en påhittad buss) står i många uppgifter i åk 4–5 för att visa att fakta inte är verkliga. Granskaren tycker att det låter stelt. Ska det bort, eller stå kvar?
 11. **Delad skoldator:** spåren sparas i webbläsaren. På en dator som flera elever delar ärver nästa elev den förras spår i tysthet. Ingen ändring görs nu.
 12. **Används skrivuppgifterna?** Appen skickar ingenting, så det går inte att se om elever gör skrivuppgifterna. Umami räknar bara sidbesök. Förslag: fråga några lärare, eller låt Umami räkna en händelse "skrivuppgift klar" utan innehåll. Det kräver ditt ja, eftersom det är en ny sak som skickas.

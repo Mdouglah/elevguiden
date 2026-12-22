@@ -94,6 +94,17 @@ Du skriver innehåll för ett eller flera **områden** i nya Elevguiden. Det är
 - Korrekt och kort svenska. Kontrollera stavning.
 - Inga nätverksanrop, inga adresser, inga externa bilder och inga personuppgifter.
 
+## Vanliga fel från granskningen av åk 4–5 (undvik dem)
+- **1 + plural:** när ett slumpat tal kan bli 1 blir det "1 kulor", "1 gånger", "1 rutor". Gör en liten hjälpfunktion i din fil, till exempel `const st = (n, en, fler) => \`${n} ${n===1?en:fler}\``. Gäller även `aria-label` i figurer. Och tal som kan bli 0 ("högst 0 gånger").
+- **Orimliga tal:** kontrollera storlekar i verkligheten (ett bord på 9 m, gem som väger 10 g, en myra på 4,5 cm, 5 dl ris per person, joggning 24 km/h). Välj intervall så att svaret alltid är rimligt.
+- **Ordningen på alternativen blandas:** skriv aldrig "det första alternativet/problemet" i lösningen. Beskriv det i stället.
+- **Genus:** "ett tåg", "ett suddgummi". Om du slumpar substantiv, slumpa artikel och pronomen med (`['tåg','Ett','det']`).
+- **Pronomen:** skriv elevens namn i stället för "hon"/"han".
+- **Flyttal:** avrunda decimalsvar med `Math.round(x*100)/100` så att det inte blir 6.359999999.
+- **Två rätta svar:** i choiceQ får inget felalternativ också gå att försvara som rätt (till exempel en figur som bara är vriden).
+- **Onödiga steg:** skriv inte "3 / 1 = 3" i lösningar.
+- Undvik ordet "påhittad" tills Mustafa har bestämt sig (det är en öppen fråga).
+
 ## Kontrollera innan du lämnar
 1. Kör `node scripts/kontrollera-elevguiden.mjs --fil <din fil>` från repots rot tills det står **"Allt godkänt."** Varningar om livstemana gör inget.
 2. Skriv ett eget litet node-skript i en **egen undermapp** (till exempel med ditt områdes namn), så att du inte skriver över andra agenters filer. Det ska ladda `innehall/verktyg.js` och din fil och skriva ut 5 exempel från varje uppgiftsfunktion.
