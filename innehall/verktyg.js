@@ -45,7 +45,8 @@ function parseFrac(raw){
   const m = String(raw).replace(/\s/g,'').match(/^(\d+)\/(\d+)$/);
   return m ? {n:+m[1], d:+m[2]} : null;
 }
-const norm = s => String(s).toLowerCase().trim().replace(/\s+/g,' ').replace(/[.!?]+$/,'');
+/* Olika apostrofer (don't och don’t) räknas som samma tecken */
+const norm = s => String(s).toLowerCase().trim().replace(/[’‘´`]/g, "'").replace(/\s+/g,' ').replace(/[.!?]+$/,'');
 
 /* Frågebyggare. Varje fråga har hints (ledtrådar, minst en) och solution (lösningen).
    diagnose(raw) ger en förklaring av ett vanligt fel, eller null. */

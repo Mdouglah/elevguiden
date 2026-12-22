@@ -144,3 +144,14 @@ Du skriver innehåll för ett eller flera **områden** i nya Elevguiden. Det är
 - **Från åk 8:** lösningen ska stämma med händelsernas ordning i lästexten, och exemplet i förklaringen får inte dra slutsatser som inte går att hitta i det. Varje belägg i en modelltext ska förklaras. Modelltexter med källor har källhänvisning efter **varje** uppgift som kommer från en källa.
 - **Årtal för lagar och beslut:** skilj på när något beslutades och när det började gälla.
 - **Skrivuppgift med en berättelse i:** skriv instruktionen först, sedan `\n\n`, sedan berättelsen med repliker på egna rader (`\n`). Appen visar radbrytningarna.
+
+## Särskilt för engelska (från omgång 11)
+- **Språkfält:** `lang:'en'` på en uppgift betyder att `prompt` och `options` är på engelska. Är frågan på svenska men alternativen på engelska: utelämna `lang` och skriv `optLang:'en'`. Är frågan på engelska men alternativen på svenska: `lang:'en', optLang:'sv'`. Blanda inte språk inom samma fält; ett engelskt ord i en svensk mening går bra. Appen läser upp varje del med rätt röst.
+- **Lästexter:** `FIG.lastext('Title', ['…'], 'en')`.
+- **Hörövning:** `audio:'…'` tillsammans med `lang:'en'` (rösten följer `lang`). Texten i `audio` får inte också stå i `prompt`. Dialoger läses av en enda röst: låt repliken visa vem som talar (”Hi, it's Sam.”). En ledtråd får återge en del av det som sägs, men inte peka ut svaret.
+- **Skrivuppgift:** `skriv: { lang:'en', … }`. `uppgift` och `checklista` skrivs på svenska, `exempel` och `modell` på engelska (bara engelska, inga svenska inledningar).
+- **Brittisk stavning:** colour, favourite, centre, organise, travelled, programme. Datum: 5 May. Citattecken i engelsk text: ‘ ’ eller “ ”, apostrof ’ i löptext.
+- **Textsvar:** ta med rimliga varianter i `accept`: med och utan artikel, sammandragen och utskriven form (don't / do not). Stor eller liten bokstav och apostrofens form spelar ingen roll.
+- **Nivå enligt kursplanen:** åk 7 enkel och tydlig engelska (ungefär A2.1), åk 8 A2.2, åk 9 ungefär A2.2–B1.1. Ord över det förklaras i `ord` eller syns av sammanhanget.
+- **Ledtrådarna** förklarar på svenska varför formen eller ordet passar. Skriv ut grammatikregeln kort.
+- **Fler rätta svar:** engelska luckor tillåter ofta flera tempus eller ord. Se till att ett tidsord eller sammanhanget bestämmer svaret.

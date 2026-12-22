@@ -593,22 +593,27 @@ function bestVoice(lang){
   }
   return best;
 }
-function speak(text, lang){
+/* delar: lista med [text, språk], så att en svensk instruktion och en engelsk fråga får var sin röst */
+function speak(delar){
   if (!canSpeak) return;
   const ss = window.speechSynthesis;
   if (ss.speaking) { ss.cancel(); return; }
-  const v = bestVoice(lang); if (!v) return;
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = LANGS[lang] || 'sv-SE'; u.voice = v; u.rate = 0.9;
-  ss.speak(u);
+  for (const [text, lang] of delar) {
+    const v = bestVoice(lang); if (!v || !text.trim()) continue;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = LANGS[lang] || 'sv-SE'; u.voice = v; u.rate = 0.9;
+    ss.speak(u);
+  }
 }
 function stopSpeech(){ if (canSpeak) window.speechSynthesis.cancel(); }
 /* Texterna som knapparna läser upp samlas här vid varje ritning av sidan */
 let SAY = [];
 const plain = t => String(t).replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g, '$1');
+/* text: en text på språket lang, eller en lista med [text, språk]. Saknas en röst för något av språken döljs knappen. */
 function speakBtn(text, lang='sv', label='Lyssna', cls=''){
-  if (!canSpeak || !bestVoice(lang)) return '';
-  SAY.push([plain(text), lang]);
+  const delar = Array.isArray(text) ? text : [[text, lang]];
+  if (!canSpeak || delar.some(d => !bestVoice(d[1]))) return '';
+  SAY.push(delar.map(d => [plain(d[0]), d[1]]));
   return `<button class="speak ${cls}" data-act="speak" data-v="${SAY.length - 1}">${SPEAKER}<span>${label}</span></button>`;
 }
 
@@ -866,7 +871,7 @@ function viewDel(){
 function viewQuiz(){
   const R = S.R, q = R.q, n = R.n, vkd = R.mode === 'vkd';
   const head = R.mode === 'daily' ? 'Dagens fem' : vkd ? 'Vad kan du redan?' : esc(delInfo().titel);
-  const lang = q.lang || 'sv';
+  const lang = q.lang || 'sv', optLang = q.optLang || lang; /* optLang: när frågan är på svenska men svaren på engelska */
   let answer;
   if (q.kind === 'choice') {
     answer = `<div class="opts" role="group" aria-label="Svarsalternativ">${q.options.map((o, idx) => {
@@ -874,7 +879,7 @@ function viewQuiz(){
       if (R.done && o === q.answer && !vkd) cls = 'right';
       else if (R.wrong.includes(idx)) { cls = 'wrong' + (R.fx === 'shake' && R.shakeIdx === idx ? ' shake' : ''); dis = 'disabled'; }
       if (R.done) dis = 'disabled';
-      return `<button class="opt ${cls}" data-act="pick" data-v="${idx}" aria-pressed="${R.picked === idx}" ${dis} ${q.lang && q.lang !== 'sv' ? `lang="${q.lang}"` : ''}>${esc(o)}</button>`;
+      return `<button class="opt ${cls}" data-act="pick" data-v="${idx}" aria-pressed="${R.picked === idx}" ${dis} ${optLang !== 'sv' ? `lang="${optLang}"` : ''}>${esc(o)}</button>`;
     }).join('')}</div>`;
   } else {
     answer = `<label class="lbl-field" for="ans">Ditt svar</label>
@@ -892,7 +897,7 @@ function viewQuiz(){
     actions.push(`<button class="n-btn" data-act="next" id="nextBtn">${R.i < n - 1 ? 'Nästa uppgift' : 'Klart!'}</button>`);
   }
   const tryInfo = !vkd && R.tries && !R.done ? ` · Försök ${R.tries + 1}` : '';
-  const sayQ = `${q.instr || ''} ${q.prompt}${q.kind === 'choice' ? ' ' + q.options.map((o, i) => `${i + 1}: ${o}.`).join(' ') : ''}`;
+  const sayQ = [[q.instr || '', 'sv'], [q.prompt, lang], [q.kind === 'choice' ? q.options.map((o, i) => `${i + 1}: ${o}.`).join(' ') : '', optLang]].filter(d => d[0]);
   const listen = q.audio ? `<div class="listen">${canSpeak && bestVoice(lang)
       ? `${speakBtn(q.audio, lang, 'Lyssna')}<span class="n-small">Lyssna så många gånger du vill.</span>`
       : `<p style="margin:0" lang="${lang}">${esc(q.audio)}</p>`}</div>` : '';
@@ -902,8 +907,8 @@ function viewQuiz(){
     <div class="q-anim q-panel" data-q="${R.i}">
     <p class="instr">${esc(q.instr || '')}</p>
     ${listen}
-    <div class="prompt-row"><p class="prompt" ${lang !== 'sv' ? `lang="${lang}"` : ''}>${esc(q.prompt)}</p>${speakBtn(sayQ, lang === 'sv' ? 'sv' : lang)}</div>
-    ${q.figure ? `<div class="figure">${q.figure}${lastextTal(q.figure) ? speakBtn(lastextTal(q.figure), lang, 'Lyssna på texten', 'liten') : ''}</div>` : ''}
+    <div class="prompt-row"><p class="prompt" ${lang !== 'sv' ? `lang="${lang}"` : ''}>${esc(q.prompt)}</p>${speakBtn(sayQ)}</div>
+    ${q.figure ? `<div class="figure">${q.figure}${lastextTal(q.figure) ? speakBtn(lastextTal(q.figure), (q.figure.match(/class="lastext" lang="(\w+)"/) || [])[1] || 'sv', 'Lyssna på texten', 'liten') : ''}</div>` : ''}
     ${answer}
     <div class="actions">${actions.join('')}</div>
     ${q.hints.slice(0, R.hints).map((h, i) => `<div class="hint"><div class="box-head"><span><strong>Ledtråd ${i + 1}:</strong> ${esc(h)}</span>${speakBtn(h, 'sv', 'Lyssna', 'liten')}</div></div>`).join('')}
@@ -962,7 +967,7 @@ const countWords = t => (t.trim().match(/\S+/g) || []).length;
 function viewWrite(){
   const D = omradet().delar[S.del], w = D.skriv, p = dprog(), sp = p.spar || 1;
   const s = p.skriv || (p.skriv = { text:'', klar:false, bock:[], ex:false });
-  const modell = w.modell[sp] || w.modell[1];
+  const modell = w.modell[sp] || w.modell[1], wl = w.lang || 'sv'; /* språket i exemplet, modelltexten och elevens text */
   const check = s.klar
     ? `<ul class="chk">${w.checklista.map((x, i) => `<li><label><input type="checkbox" data-act="bock" data-v="${i}" ${s.bock[i] ? 'checked' : ''}><span>${esc(x)}</span></label></li>`).join('')}</ul>`
     : `<ul class="check">${w.checklista.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -971,7 +976,7 @@ function viewWrite(){
       <div class="box-head"><strong>Checklista</strong>${speakBtn(w.checklista.join(' '), 'sv', 'Lyssna', 'liten')}</div>${s.klar ? '<p class="n-small" style="margin:2px 0 6px">Bocka av det som finns i din text.</p>' : ''}${check}</section>
     <div style="margin-top:24px">
       <label class="lbl-field" for="draft">Din text</label>
-      <textarea id="draft">${escRaw(s.text)}</textarea>
+      <textarea id="draft" lang="${wl}">${escRaw(s.text)}</textarea>
       <p class="n-small" id="wc" style="margin:6px 0 0">${countWords(s.text)} ord</p>
       <p class="n-small" style="margin:2px 0 0">Texten sparas bara i den här webbläsaren. Skriv inte ditt namn eller andra personliga uppgifter.</p>
     </div>
@@ -979,9 +984,9 @@ function viewWrite(){
       <button class="n-btn n-btn--ghost" data-act="visaex" aria-expanded="${!!s.ex}">${s.ex ? 'Dölj exemplet' : 'Visa ett exempel'}</button>
       <button class="textlink" data-act="toDel">Tillbaka till delen</button></div>
     <p class="msg bad" id="skrivMsg" role="status" hidden></p>
-    ${s.ex ? `<div class="ex-box"><div class="box-head"><span>${esc(w.exempel)}</span>${speakBtn(w.exempel, 'sv', 'Lyssna', 'liten')}</div></div>` : ''}
-    ${s.klar ? `<section class="n-card n-card--tint model"><div class="box-head"><h2 class="n-h n-h3" style="margin:0 0 8px">Så här kan en text se ut</h2>${speakBtn(modell)}</div>
-      <p>${esc(modell)}</p>
+    ${s.ex ? `<div class="ex-box"><div class="box-head"><span lang="${wl}">${esc(w.exempel)}</span>${speakBtn(w.exempel, wl, 'Lyssna', 'liten')}</div></div>` : ''}
+    ${s.klar ? `<section class="n-card n-card--tint model"><div class="box-head"><h2 class="n-h n-h3" style="margin:0 0 8px">Så här kan en text se ut</h2>${speakBtn(modell, wl)}</div>
+      <p lang="${wl}">${esc(modell)}</p>
       <p class="n-small" style="margin:12px 0 0">Jämför med din egen text. Bocka av checklistan ovanför. Du kan fortsätta skriva och ändra i din text.</p></section>` : ''}`;
 }
 
@@ -1415,7 +1420,7 @@ $app.addEventListener('click', e => {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, () => { ta.select(); try { document.execCommand('copy'); done(); } catch(_) {} });
       else { ta.select(); try { document.execCommand('copy'); done(); } catch(_) {} } break; }
     case 'print': window.print(); break;
-    case 'speak': { const s = SAY[+v]; if (s) speak(s[0], s[1]); break; }
+    case 'speak': { const s = SAY[+v]; if (s) speak(s); break; }
   }
 });
 $app.addEventListener('change', e => {

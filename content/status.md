@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-22 (omgång 10 klar och sparad – svenska åk 9; all svenska åk 7–9 klar)
+**Senast uppdaterad:** 2026-12-22 (omgång 11 klar – engelska åk 7)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -61,7 +61,14 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Kvar i `gammalt/` utan plats: resten av språkriktigheten (var/vart, sin/hans, än/en), skolorden, grannspråken. Se fråga 18.
   - Andra blicken (två granskare): inget felmarkerat svar. 29 ändringar, bland annat fyra uppgifter där ett annat svar gick att försvara, ett svarsalternativ som stod två gånger, ett citat som var kapat så att betydelsen ändrades (just det som delen varnar för) och en uppgift som kopplade namn till hemspråk. Fakta om språkhistoria är kontrollerade med sökning.
   - Förhandsvisning: alla 270 uppgifter, 36 frågor och 10 skrivuppgifter i mobilstorlek och mörkt läge utan fel.
-- **Omgång 11–13:** engelska åk 7, 8, 9. Inte påbörjad.
+- ~~**Omgång 11 – engelska åk 7**~~ (klar 2026-12-22): alla 3 områden och 6 delar i `innehall/engelska-ak7.js`, 27 fasta uppgifter per del, 5 skrivuppgifter på engelska (inte i Listen for gist and detail).
+  - Appen: uppläsningen byter röst mellan svenska och engelska inom samma uppgift (fältet `optLang`, språket i lästexten och `skriv.lang`), och don't och don’t räknas som samma svar.
+  - Hörövningar: bara röster som finns på enheten används. Saknas engelsk röst (som på Mustafas dator) visas texten i stället. Skolans IT kan lägga till engelsk röst i Windows språkinställningar.
+  - Flyttat från `gammalt/ak7.js`: "The New Girl" (kortad), delar av verbtiderna, de falska vännerna actually och eventually. Från `sprak7.js`: hörtexterna BIKE, TRIP och AHMED, do/does, frågeord och did. Från `skrivuppgifter.js`: verbtider-2 och korta-texter-2 (eleven får hitta på). Från `sprak9.js` varlden: Kanada, Storbritannien, Indien, pyjamas, lingua franca (använd inte dem igen i åk 9).
+  - Kvar i `gammalt/` utan plats: orden om skola, mat, känslor och hem, övriga falska vänner, fragor-2, resten av verb- och frågeuppgifterna. Se fråga 18.
+  - Andra blicken: inget felaktigt svar. 11 ändringar, bland annat två verbluckor där även dåtid var rätt, en artikel som avslöjade svaret och "could" där det ska vara "opened". Fakta om engelska i världen är kontrollerade med sökning.
+  - Förhandsvisning: alla 162 uppgifter i mobilstorlek och mörkt läge, både med och utan engelsk röst, utan fel.
+- **Omgång 12–13:** engelska åk 8 och 9. Inte påbörjad.
 - **Omgång 14:** livstemana. Inte påbörjad.
 
 ## Så är appen byggd (för nästa arbetspass)
@@ -90,7 +97,9 @@ Svar 2026-12-20 på fråga 1–10 (genomförda):
 10. Lejonet är borttaget ur återkopplingen. Texten är nu "Rätt på försök N! Bra att du inte gav upp." Lejonet finns kvar i temat Våga göra fel.
 
 Öppna frågor:
-18. **Gammalt svenskinnehåll utan plats:** Ordklasser, satsdelar (åk 8), språkriktighet som var/vart och sin/hans (åk 9), uttryck, synonymer, tj- och j-ljud med mera finns i dagens Elevguide i åk 7, men Lektionsguiden har ingen lektion om det i åk 7–9. Då försvinner det för eleverna vid bytet. Ska det ligga kvar i `gammalt/` tills Lektionsguiden får lektioner om det, eller ska det få en egen plats i appen?
+20. **Enhet utan engelsk röst:** då står det "Lyssna på intervjun" fast eleven bara ser texten. Förslag på en kort rad: "Den här enheten har ingen engelsk röst. Läs texten i stället." Går det bra?
+21. **Novellen The Note i Lektionsguiden (engelska-ak7-short-story):** en elev går ensam till ett möte efter en anonym lapp, och det slutar bra. Elevguiden använder den inte. Ska novellen ändras i Lektionsguiden, till exempel så att eleven berättar för en vuxen först?
+18. **Gammalt innehåll utan plats (svenska, och vardagsorden i engelska åk 7):** Ordklasser, satsdelar (åk 8), språkriktighet som var/vart och sin/hans (åk 9), uttryck, synonymer, tj- och j-ljud med mera finns i dagens Elevguide i åk 7, men Lektionsguiden har ingen lektion om det i åk 7–9. Då försvinner det för eleverna vid bytet. Ska det ligga kvar i `gammalt/` tills Lektionsguiden får lektioner om det, eller ska det få en egen plats i appen?
 19. **Lånordslektionen i Lektionsguiden (svenska-ak7-lanord-nya-ord):** granskaren hittade tre tveksamma exempel. SAOB:s äldsta belägg för "omelett" är från 1822, inte 1700-talet. "Köpman" härleds från svenskans köpa och man, inte från lågtyskan. "Lunch" finns belagt redan 1852, inte först på 1900-talet. Elevguiden använder fåtölj, betala och bowling i stället. Ska lektionen också rättas?
 16. **Ränta och lån åk 9:** Lektionen tar upp en skuld med 18 % ränta och snabblån. Elevguiden har bara neutrala exempel (sparkonto, moped, mobil, räntor 1–12 %) och en jämförelse mellan butikens delbetalning och ett banklån. Vill du att snabblån och hög ränta också ska vara med (som varning, utan att peka på familjens ekonomi)?
 17. **Avrundning i cirkeluppgifter (åk 7–9):** uppgifterna säger "avrunda inte", men lektionerna avrundar till en decimal. En elev som svarar 81,1 när svaret är 81,12 får "inte riktigt". Vill du att appen ska godkänna svar avrundade till en decimal i sådana uppgifter? (Kräver en liten ändring i appen.)

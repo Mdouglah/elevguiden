@@ -1,0 +1,1106 @@
+/* ==========================================================
+   ELEVGUIDEN – ENGELSKA ÅRSKURS 7
+   Områden och delar som i Lektionsguiden (se innehall/struktur.js).
+   Varje del har uppgifter i tre spår (1, 2, 3). Eleven ser aldrig spåret.
+   Varje område ligger i en egen funktion, så att namnen inte krockar.
+   Skapas och uppdateras med: node scripts/sla-ihop.mjs
+   ========================================================== */
+
+/* === OMRÅDE: kommunikationens-innehall === */
+/* === OMRÅDE: kommunikationens-innehall (engelska åk 7) === */
+/* Alla lästexter och hörtexter är egna. Personerna i dem finns inte på riktigt. */
+(function(){
+
+/* V(fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg). Fråga och alternativ på engelska om inget annat sägs. */
+const V = (prompt, ratt, fel, hints, solution, mer = {}) => fast({ kind:'choice', lang:'en', instr:'Välj det svar som passar bäst.', prompt,
+  options:[ratt, ...fel.map(f => f[0])], answer:ratt, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0] === raw); return f ? f[1] : null; }, ...mer });
+/* S(…): eleven skriver ett kort svar. fel: [[felsvar i små bokstäver, förklaring], …] */
+const S = (prompt, answer, accept, fel, hints, solution, mer = {}) => fast({ kind:'text', lang:'en', instr:'Skriv ordet som saknas.', prompt, answer, accept, hints, solution,
+  diagnose: raw => { const f = fel.find(x => norm(x[0]) === norm(raw)); return f ? f[1] : null; }, ...mer });
+const LUCKA = { instr:'Välj det som passar i luckan.' };
+const VERB = { instr:'Välj rätt form av verbet.' };
+const LYSSNA = { instr:'Lyssna och svara på frågan.' };
+const LAS = { instr:'Läs texten och svara på frågan.' };
+/* Frågan på svenska, alternativen på svenska */
+const SV = { lang:undefined };
+
+/* ---------- Del 1: Life online ---------- */
+const AMIRA = FIG.lastext('Amira, 13', [
+  'Amira usually goes online after dinner. She chats with her cousin in Norway and watches videos about animals.',
+  'She often shares photos of her rabbit. But she never posts a photo of a friend without asking first.',
+  'On Sundays she sometimes plays an online game with her brother. He usually wins.'], 'en');
+const ELIAS = FIG.lastext('Elias, 14', [
+  'Elias is in a group chat with his class. He reads the messages every evening, but he doesn’t write much.',
+  'He likes the chat because he never misses any plans. But sometimes there are fifty new messages, and his phone buzzes all the time. Then he can’t concentrate on his homework.',
+  'Now he puts his phone in the kitchen when he studies. He reads the messages afterwards.'], 'en');
+const FORUM = FIG.lastext('One evening a week without screens: a good idea?', [
+  'Hiba: I disagree. My grandmother lives in another country, and we usually talk online in the evenings. Screens aren’t just for fun. They help me keep in touch with my family.',
+  'Noah: I agree, but only if you can choose the evening yourself. My family does this on Thursdays. We often cook together or play cards. It isn’t a punishment. It’s just a quiet evening.'], 'en');
+
+const L1 = [
+  V('You post a photo. What do you do?', 'You put it online.',
+    [['You take it with a camera.','Då finns bilden bara hos dig. Vad händer när andra ska kunna se den?'],['You delete it from your phone.','”Delete” betyder ta bort. Vad gör man när andra ska kunna se bilden?']],
+    ['Vad gör man med en bild som man vill att andra ska se på nätet?','På svenska säger man ofta ”lägga upp”. Vilket svar betyder det?'],
+    '”Post” betyder att lägga upp något på nätet, till exempel en bild eller en text.'),
+  V('Omar ___ videos about space every evening.', 'watches',
+    [['watch','Tiden stämmer. Men vem är det som tittar, och vad händer då med verbet?'],['watching','Formen med -ing behöver ett hjälpverb framför sig. Finns det något här?']],
+    ['Händer det här ofta, eller bara just nu?','Det är en vana. Vilken ändelse får verbet när en enda person gör något (he, she, it eller ett namn)?'],
+    'Det är en vana, så det blir present simple. Omar är en person (he), och då får verbet -s eller -es: ”watches”.', VERB),
+  V('What does Amira never do?', 'Post friends’ photos without asking',
+    [['Chat with a cousin in another country','Läs det första stycket. Vad gör Amira efter middagen?'],['Play online games with her brother','Läs om söndagarna. Vad gör Amira ibland?']],
+    ['Vad betyder ”never”?','Amira gör vissa saker ”usually”, ”often” eller ”sometimes”. Vilket av svaren är inte en sådan sak?'],
+    '”Never” betyder aldrig. Amira lägger aldrig upp en bild på en kompis utan att fråga först.', { ...LAS, figure:AMIRA }),
+  V('What does Omar often do in the evening?', 'He listens to music.',
+    [['He checks his messages.','Det gör Omar vid en annan tid. När på dagen är det?'],['He uses his phone in bed.','Lyssna på den sista meningen. Vilket ord står före ”take”?']],
+    ['Vilken tid på dagen gäller frågan?','Omar berättar om tre tider: efter skolan, på kvällen och vid läggdags. Lyssna efter ”evening”.'],
+    'Omar säger: ”In the evening I often listen to music.” Meddelandena läser Omar efter skolan.',
+    { ...LYSSNA, audio:'Hi, it’s Omar. I usually check my messages after school. In the evening I often listen to music. I never take my phone to bed.' }),
+  V('Which sentence has the right word order?', 'She often shares photos.',
+    [['She shares often photos.','Så kan ordföljden vara på svenska. Var står ”often” på engelska, före eller efter verbet?'],['Often shares she photos.','Så är ordföljden på svenska: ”Ofta delar hon”. På engelska kommer personen före verbet. Hur blir det då?']],
+    ['Vilket ord är verbet i meningen?','Ord som usually, often, sometimes och never står oftast före huvudverbet.'],
+    '”Often” står före huvudverbet ”shares”: ”She often shares photos.” På svenska står ordet efter: ”Hon delar ofta bilder.”', { instr:'Välj meningen med rätt ordföljd.' }),
+  V('One word is wrong: “My brother play games online with his friends.” Which word?', 'play',
+    [['games','”Games” är flera spel, och det stämmer. Vilket ord berättar vad brodern gör?'],['his','”His” betyder hans, och det passar till ”my brother”. Vilket ord berättar vad brodern gör?'],['friends','”Friends” är flera vänner, och det stämmer. Vilket ord berättar vad brodern gör?']],
+    ['Vem gör något i meningen, en person eller flera?','”My brother” är samma sak som ”he”. Vilket ord påverkas av det?'],
+    '”My brother” är en person (he). Då får verbet -s: ”My brother plays games online with his friends.”', { instr:'Hitta felet.' }),
+  V('___ your friends like the same games as you?', 'Do',
+    [['Does','”Does” hör ihop med he, she och it. Är ”your friends” en eller flera?'],['Are','”Are” är en form av ”be”. Vilket hjälpord behövs när det finns ett annat verb, som ”like”?']],
+    ['Vilket verb finns redan i meningen?','I frågor i present simple används do eller does. Does används till he, she och it.'],
+    '”Your friends” är flera personer (they), och då blir det ”do”: ”Do your friends like the same games as you?”', LUCKA),
+  V('Vad betyder ”actually” i meningen ”I actually like my old phone”?', 'faktiskt',
+    [['aktuellt','Orden liknar varandra, men ”aktuell” heter ”current” på engelska. Vad kan ordet betyda i meningen?'],['ofta','”Ofta” heter ”often” på engelska. Vad kan ordet betyda i meningen?']],
+    ['Tror du att andra väntar sig att man tycker om en gammal mobil?','Ordet är en falsk vän: det liknar ett svenskt ord men betyder något annat. Pröva svaren i meningen.'],
+    '”Actually” betyder faktiskt: ”Jag gillar faktiskt min gamla mobil.” Det är en falsk vän, för det liknar ”aktuellt”.', SV),
+  S('Sara ___ (share) funny pictures with her cousin every week.', 'shares', [],
+    [['share','Tiden stämmer. Men Sara är en enda person. Vad händer då med verbet?'],['shared','Så skriver man om något som redan har hänt. Vad säger ”every week”?'],['is sharing','Så skriver man om något som händer just nu. Vad säger ”every week”?']],
+    ['Vilka ord visar att det är en vana?','Vem gör något, en person eller flera? Behöver verbet en ändelse då?'],
+    '”Every week” visar att det är en vana. Sara är en person (she), så verbet får -s: ”shares”.', { instr:'Skriv verbet i present simple.' })
+];
+
+const L2 = [
+  V('Which word means the right to decide who knows things about you?', 'privacy',
+    [['screen time','”Screen” betyder skärm. Handlar förklaringen om tid eller om information?'],['password','Ett lösenord kan skydda information. Men är det en sak du skriver eller en rätt du har?']],
+    ['Vad kan man vilja ha för sig själv på nätet?','Frågan gäller en rätt som alla har. Vad betyder orden på svenska, och vilket av dem är en rätt?'],
+    '”Privacy” betyder att man får ha saker för sig själv och bestämma vem som vet dem.'),
+  V('Which sentence has a mistake?', 'Elias doesn’t writes much.',
+    [['Elias reads every message.','Elias är en person, alltså ”he”. Passar ”reads” till det?'],['Elias and Ali don’t post much.','Två personer är ”they”. Passar ”don’t” till det?']],
+    ['Vilka meningar har ett hjälpord, och hur ser verbet ut efter det?','Efter don’t och doesn’t står verbet i sin enklaste form.'],
+    'Efter ”doesn’t” har verbet inget -s, för -s finns redan i ”does”. Rätt blir: ”Elias doesn’t write much.”', { instr:'Hitta meningen med ett fel.' }),
+  V('Why does Elias put his phone in the kitchen?', 'He wants to focus on his homework.',
+    [['He wants to leave the group chat.','Tycker Elias om chatten? Vad gör Elias med meddelandena efteråt?'],['He wants to charge it for the evening.','Står det något om att ladda mobilen? Vad är det som stör Elias?']],
+    ['Vad händer med mobilen när det kommer många meddelanden?','”Concentrate” betyder koncentrera sig. När är det ett problem för Elias?'],
+    'Mobilen surrar så att Elias inte kan koncentrera sig på läxorna. I köket stör den inte. Elias är kvar i chatten och läser den efteråt.', { ...LAS, figure:ELIAS }),
+  V('What rule do Sara and her friends have?', 'They ask before they post photos.',
+    [['They only post photos of friends.','Sara säger inte vilka bilder de lägger upp. Vad gör de innan?'],['They never take photos of people.','De lägger bara upp bilder ibland. Vad måste hända först?']],
+    ['Vad gör de innan bilden hamnar på nätet?','Lyssna efter ”always”. Vad kommer direkt efter?'],
+    'Sara säger att de alltid frågar innan de lägger upp en bild på någon. Om någon säger nej låter de bli.',
+    { ...LYSSNA, audio:'Hello, I’m Sara. My friends and I have a rule. When we want to post a picture of someone, we always ask that person first. If the answer is no, we don’t post it. It’s simple, and nobody gets upset.' }),
+  V('Which sentence has the right word order?', 'He is usually online after seven.',
+    [['Usually is he online after seven.','Så är ordföljden på svenska. På engelska kommer personen före verbet. Hur blir det då?'],['He is online after usually seven.','Hör ”usually” ihop med klockslaget eller med det han brukar göra?']],
+    ['Vilket ord är verbet i meningen?','Med am, is och are står usually, often och never efter verbet. Med andra verb står de före.'],
+    'Med ”is” kommer ”usually” efter verbet: ”He is usually online after seven.” Jämför med ”He usually plays after seven.”', { instr:'Välj meningen med rätt ordföljd.' }),
+  V('Put the words in order. Start with the one that means zero times.', 'never – sometimes – often – always',
+    [['never – often – sometimes – always','Början och slutet stämmer. Vilket händer flest gånger, ”sometimes” eller ”often”?'],['sometimes – never – often – always','Vilket av orden betyder aldrig? Var ska det stå?'],['always – often – sometimes – never','Du har en tydlig ordning. Men i vilken ände ska den börja?']],
+    ['Vilket ord betyder aldrig, och vilket betyder alltid?','Tänk på en vecka med sju dagar. Hur många dagar passar till ”sometimes”, och hur många till ”often”?'],
+    '”Never” är aldrig, ”sometimes” ibland, ”often” ofta och ”always” alltid.', { instr:'Välj rätt ordning.' }),
+  V('Which question is correct?', 'How often do they play online?',
+    [['How often they play online?','Något saknas efter ”How often”. Vilket hjälpord behövs i en fråga?'],['How often does they play online?','Hjälpordet är på rätt plats. Men passar ”does” till ”they”?']],
+    ['Vad behövs före personen när man ställer en fråga med ”play”?','Ordningen är: frågeord, do eller does, person, verb.'],
+    'Efter frågeordet kommer ”do” eller ”does”. ”They” är flera, så det blir ”do”: ”How often do they play online?”'),
+  V('Vad betyder ”eventually” i meningen ”The page is slow, but eventually it opens”?', 'till slut',
+    [['eventuellt','Orden liknar varandra, men ”eventuellt” heter ”possibly” på engelska. Vad händer efter att man har väntat?'],['direkt','Passar det ihop med att sidan är ”slow”?']],
+    ['Vad betyder ”slow”, och vad händer sedan med sidan?','Ordet är en falsk vän. Pröva svaren i meningen och tänk på ordet ”but”.'],
+    '”Eventually” betyder till slut: sidan är långsam, men till slut öppnas den. Det är en falsk vän, för det liknar ”eventuellt”.', SV),
+  S('My mum ___ (not / use) her phone at dinner. She always leaves it in the hall.', 'doesn’t use', ['does not use'],
+    [['don’t use','Nästan. ”Don’t” hör ihop med I, you, we och they. Vad är ”my mum”?'],['do not use','Nästan. ”Do not” hör ihop med I, you, we och they. Vad är ”my mum”?'],['doesn’t uses','Hjälpordet är rätt. Hur ser verbet ut efter ”doesn’t”?'],['does not uses','Hjälpordet är rätt. Hur ser verbet ut efter ”does not”?'],['not use','Det behövs ett hjälpord före ”not”. Vilket passar till ”my mum”?'],['not uses','Det behövs ett hjälpord före ”not”. Vilket passar till ”my mum”?']],
+    ['Vilket hjälpord behövs för att säga att någon inte gör något?','Använd don’t eller doesn’t och sedan verbet utan ändelse. ”My mum” är samma sak som ”she”.'],
+    '”My mum” är en person (she). Då blir det ”doesn’t” och verbet utan -s: ”My mum doesn’t use her phone at dinner.”', { instr:'Skriv det som saknas, med orden i parentesen i rätt form.' })
+];
+
+const L3 = [
+  V('A player in a game keeps writing mean things to Ali. Which advice is best?', 'You could block them and tell an adult.',
+    [['You could write something just as mean back.','Vad kan hända sedan om Ali svarar på samma sätt?'],['You could give them your password and explain.','Vem ska känna till ett lösenord? Vad händer med problemet?']],
+    ['Vilket råd kan få meddelandena att sluta?','”You could” betyder ”du skulle kunna”. Tänk efter vad varje råd leder till för Ali.'],
+    'Att blockera stoppar meddelandena, och en vuxen kan hjälpa till. Det är aldrig Alis fel att någon skriver elaka saker.', { instr:'Välj det bästa rådet.' }),
+  V('My parents ___ the news online, but my grandad never ___ it on a screen.', 'read – reads',
+    [['reads – read','Titta på varje person för sig. Är ”my parents” en eller flera?'],['read – read','Den första luckan stämmer. Vem är det som gör något i den andra delen?'],['reads – reads','Den andra luckan stämmer. Är ”my parents” en eller flera?']],
+    ['Vem gör något i den första delen, och vem i den andra?','Byt ut personerna mot ”they” och ”he”. Vilket av dem ger verbet -s?'],
+    '”My parents” är flera (they): ”read”. ”My grandad” är en person (he): ”reads”. Ordet ”never” ändrar inte formen.', { instr:'Välj rätt form av verbet till båda luckorna.' }),
+  V('What do both Hiba and Noah write about?', 'Spending time with family',
+    [['Learning how to sleep better','Nämner någon av dem sömn? Vilka personer finns i båda inläggen?'],['Living far from a relative','Det gäller Hiba. Står det något sådant hos Noah?']],
+    ['De tycker olika. Men vilka personer nämner de?','Jämför vad Hiba gör på kvällarna med vad Noah gör på torsdagarna. Vad är lika?'],
+    'Hiba pratar med sin mormor eller farmor på nätet, och Noah lagar mat och spelar kort med familjen. Båda skriver om tid med familjen, fast de tycker olika om skärmar.', { ...LAS, figure:FORUM }),
+  V('When is Elias probably online the most?', 'At weekends',
+    [['Before football training','Säger Elias något om tiden före träningen? När spelar Elias med andra?'],['After training on school days','Vilket ord använder Elias om serien, och vilket om spelen med kusinerna?']],
+    ['Vilka ord berättar hur ofta Elias gör något?','Jämför ”sometimes” och ”often”. Vilken tid hör till vilket ord?'],
+    'På skoldagar är Elias på träning och ser ibland ett avsnitt. På helgerna spelar Elias ofta på nätet. ”Often” är mer än ”sometimes”.',
+    { ...LYSSNA, audio:'Hi, it’s Elias. People say I’m always online, but that isn’t true. On school days I’m usually at football training until seven. After that I sometimes watch one episode of a series. Saturdays and Sundays are different. Then I often play online with my cousins for hours.' }),
+  V('“Hiba rarely comments on posts.” Which sentence means almost the same?', 'She doesn’t often write comments.',
+    [['She never writes any comments.','”Never” är noll gånger. Är ”rarely” riktigt så lite?'],['She usually writes short comments.','”Usually” betyder brukar. Är ”rarely” ofta eller inte?']],
+    ['Var skulle du placera ”rarely” på en linje från ”never” till ”always”?','”Rarely” betyder sällan. Vilken mening säger att det händer ibland, men inte så mycket?'],
+    '”Rarely” betyder sällan, alltså inte ofta. ”She doesn’t often write comments” säger samma sak. ”Never” är aldrig, och det är mindre.', { instr:'Jämför meningarna.' }),
+  V('“Noah usually goes online after dinner. He sometimes watch videos, but he doesn’t post anything.” Which change makes the text correct?', 'watch → watches',
+    [['goes → go','Vem gör något i den första meningen? Vilken form behövs då?'],['post → posts','Vilket ord står före ”post”? Vad händer med verbet efter det?'],['doesn’t → don’t','Vem gör något i den delen? Vilket hjälpord passar till ”he”?']],
+    ['Vilka tre verb finns i texten, och vem gör det de beskriver?','Pröva varje verb: står det direkt efter ”he” eller ett namn (med eller utan sometimes), eller efter ”doesn’t”?'],
+    '”He” behöver verb med -s, även när ”sometimes” står emellan: ”He sometimes watches videos.” Efter ”doesn’t” ska verbet inte ha något -s.', { instr:'Hitta felet och välj rättningen.' }),
+  V('Answer: “Because she wants to see her cousins’ photos.” What is the question?', 'Why does she use the app?',
+    [['When does she use the app?','Vilket svar väntar man sig på en fråga med ”when”? Hur börjar svaret här?'],['Why she uses the app?','Frågeordet passar. Men vilket hjälpord saknas före personen?'],['Why does she uses the app?','Frågeordet och hjälpordet passar. Hur ser verbet ut efter ”does”?']],
+    ['Vilket frågeord hör ihop med ”because”?','Tänk också på ordföljden: frågeord, do eller does, person, verb utan ändelse.'],
+    '”Because” svarar på ”why”. Sedan kommer ”does”, personen och verbet utan -s: ”Why does she use the app?”', { instr:'Välj frågan som passar till svaret.' }),
+  V('When does Noah think a screen-free evening is a good idea?', 'When people can pick the day themselves',
+    [['When it is on a Thursday for everyone','Torsdag är Noahs egen kväll. Vad är viktigt för att det ska fungera för andra?'],['When someone has used screens too much','Vad skriver Noah om ”punishment”, alltså straff?']],
+    ['Vad skriver Noah direkt efter ”I agree”?','”Only if” betyder bara om. Vilket villkor har Noah?'],
+    'Noah skriver ”only if you can choose the evening yourself”. ”Pick” betyder samma sak som ”choose”: välja.', { ...LAS, figure:FORUM }),
+  S('Hiba and her grandmother often ___ (talk) online in the evenings.', 'talk', [],
+    [['talks','Tiden stämmer. Men räkna personerna före verbet. Hur många är de?'],['talked','Så skriver man om något som redan har hänt. Vad säger ”often” och ”in the evenings”?'],['are talking','Så skriver man om något som händer just nu. Vad säger ”often”?']],
+    ['Vilka gör det som verbet beskriver?','Byt ut personerna mot ett enda ord: he, she eller they. Vilken form av verbet passar till det?'],
+    '”Hiba and her grandmother” är två personer (they). Då får verbet inget -s: ”talk”.', { instr:'Skriv verbet i present simple.' })
+];
+
+/* ---------- Del 2: English around the world ---------- */
+const AMINA = FIG.lastext('Amina in Nairobi', [
+  'Amina lives in Nairobi, the capital of Kenya. At home she speaks Swahili with her parents.',
+  'At school most of her lessons are in English, and she writes her tests in English too. Both languages are official in Kenya.',
+  '“I use different languages with different people,” says Amina. “It feels normal to me.”'], 'en');
+const SPREAD = FIG.lastext('How English spread', [
+  'From the 1600s, Britain built a large empire with colonies on several continents. The British used English in government, in courts and in many schools. The people who lived there often had no choice.',
+  'In the 1900s, most colonies became independent. Many of the new countries kept English as an official language, often together with other languages.',
+  'At the same time, the USA became rich and powerful. American films, music and companies took English to even more people.'], 'en');
+const SIDES = FIG.lastext('One language, two sides', [
+  'English helps people work together. Scientists in many countries write in English, so that others can read about their work.',
+  'But a big language can also take space from smaller ones. Most people in Ireland once spoke Irish. Under British rule, more and more people changed to English.',
+  'Today Irish is an official language, together with English. Children learn it at school, and there are TV programmes in Irish.'], 'en');
+
+const W1 = [
+  V('What is your first language?', 'The language you learn first as a child',
+    [['The language you start with at school','När börjar man prata, före eller efter att man börjar skolan?'],['The language you use most when you travel','Lär man sig prata på resor? När i livet lär man sig sitt första språk?']],
+    ['Vad betyder ”first” här?','Tänk på ett litet barn som lär sig prata. Vilket svar passar?'],
+    'Förstaspråket är det språk man lär sig först, som liten. Man kan också ha två förstaspråk.'),
+  V('My cousin lives in Canada. She ___ both English and French.', 'speaks',
+    [['speak','Tiden stämmer. Men det är en person, ”she”. Vad händer då med verbet?'],['speaking','Formen med -ing behöver ett hjälpverb framför sig. Finns det något här?']],
+    ['Är det här något som alltid gäller?','Ett faktum skrivs i present simple. Vad får verbet efter he, she och it?'],
+    'Det är ett faktum, så det blir present simple. Efter ”she” får verbet -s: ”speaks”.', VERB),
+  V('Which languages are official in Kenya?', 'Swahili and English',
+    [['Only English','Läs meningen med ordet ”both”. Hur många språk handlar den om?'],['Only Swahili','Läs meningen med ordet ”both”. Hur många språk handlar den om?'],['Swahili and French','Det ena språket stämmer. Vilket språk har Amina på lektionerna?']],
+    ['Vilket ord i frågan kan du leta efter i texten?','”Both” betyder båda. Vilka språk har texten berättat om just före?'],
+    'I texten står det ”Both languages are official in Kenya”. Språken är swahili och engelska.', { ...LAS, figure:AMINA }),
+  V('Which language does Liam learn at school?', 'Irish',
+    [['English','Engelska är det språk Liam lärde sig först. Vad säger Liam om skolan?'],['Portuguese','Vem är det som talar portugisiska hemma?']],
+    ['Vilken del handlar om skolan?','Liam nämner tre språk. Vilket hör ihop med ordet ”school”?'],
+    'Liam säger ”I learn Irish at school”. Engelska är Liams förstaspråk, och portugisiska talar Liams bästa vän hemma.',
+    { ...LYSSNA, audio:'Hello, I’m Liam. I live in Dublin, in Ireland. English is my first language, and I learn Irish at school. My best friend comes from Brazil and speaks Portuguese at home.' }),
+  V('In Sweden, English is ___.', 'a foreign language that pupils study',
+    [['the first language of most people','Vilket språk lär sig de flesta barn i Sverige först?'],['the official language of the country','Vilket språk används av riksdagen och domstolarna i Sverige?']],
+    ['Var lär sig de flesta i Sverige engelska?','”Foreign” betyder främmande, ”official” betyder officiell. Vilket passar på Sverige?'],
+    'De flesta i Sverige har svenska eller ett annat språk som förstaspråk och lär sig engelska i skolan. Det kallas ett främmande språk.', LUCKA),
+  V('Which sentence is written correctly?', 'I speak English and Swedish.',
+    [['I speak english and swedish.','Titta på språkens namn. Hur börjar de på engelska?'],['I speak English and swedish.','Ett av språken är rätt skrivet. Vad skiljer det från det andra?'],['i speak English and Swedish.','Språken är rätt skrivna. Hur skriver man ordet för ”jag” på engelska?']],
+    ['Vad skiljer meningarna åt? Titta på första bokstaven i orden.','På engelska skrivs språk och länder med stor bokstav. Det gör också ordet för ”jag”.'],
+    'På engelska har språk alltid stor bokstav: ”English”, ”Swedish”. Även ”I” skrivs alltid med stor bokstav.', { instr:'Titta på stor och liten bokstav.' }),
+  V('___ do people speak Welsh? – In Wales.', 'Where',
+    [['When','”When” frågar efter en tid. Är svaret en tid?'],['Who','”Who” frågar efter en person. Är svaret en person?'],['Why','”Why” frågar efter ett skäl. Är svaret ett skäl?']],
+    ['Vad är svaret: en person, en tid, ett skäl eller en plats?','Wales är en del av Storbritannien. Vilket frågeord betyder ”var”?'],
+    'Svaret är en plats, så frågeordet är ”where”. I Wales talar man både engelska och walesiska.', { instr:'Välj frågeordet som passar till svaret.' }),
+  V('Courts and government in India use English. English is ___ there.', 'an official language',
+    [['a foreign language','Ett främmande språk är ett som man bara lär sig, till exempel i skolan. Vilka använder språket här?'],['the only language','Talar man bara ett språk i Indien? Vad säger meningen om hur engelskan används?']],
+    ['Vilka använder språket enligt den första meningen?','”Courts” är domstolar och ”government” är regeringen. Vad kallas språket som ett land använder där?'],
+    'Ett språk som används i till exempel domstolar och regering är ett officiellt språk. I Indien är även hindi officiellt språk.', LUCKA),
+  S('London is the capital of the United ___.', 'Kingdom', [],
+    [['states','Det finns ett land som heter så, men huvudstaden där är Washington, D.C. Var ligger London?'],['england','England är en del av landet. Vad heter hela landet, som börjar på ”United”?'],['kindom','Du är nära! En bokstav saknas. Hur stavas ordet för kung?'],['uk','Det är förkortningen för hela namnet. Vad står bokstaven K för?']],
+    ['I vilket land ligger London?','Landet förkortas ”the UK”. Det sökta ordet betyder kungarike.'],
+    'London är huvudstad i the United Kingdom, som består av England, Skottland, Wales och Nordirland.')
+];
+
+const W2 = [
+  V('English is an official language in Nigeria, Ghana and Kenya, but most people there have another first language. Which country belongs to the same group?', 'India',
+    [['Brazil','Vilket språk talar man i Brasilien? Är engelska officiellt språk där?'],['Japan','Lär man sig engelska som främmande språk i Japan, eller är det officiellt?'],['Australia','Vad är det vanligaste förstaspråket i Australien? Stämmer det med gruppen?']],
+    ['Vilka två saker ska stämma för landet?','Pröva varje land: är engelska officiellt där, och har de flesta ett annat förstaspråk?'],
+    'I Indien är engelska officiellt språk tillsammans med hindi, men de flesta har ett annat förstaspråk. I Brasilien och Japan är engelska ett främmande språk, och i Australien är det förstaspråk för de flesta.', { instr:'Välj landet som passar in.' }),
+  V('Everyone in my class ___ English, but we have eleven different first languages.', 'speaks',
+    [['speak','Det är många elever, men ordet ”everyone” räknas på ett särskilt sätt. Heter det ”everyone is” eller ”everyone are”?'],['are speaking','Är det något som händer just nu, eller ett faktum om klassen?']],
+    ['Är det här ett faktum eller något som händer just nu?','På engelska räknas ”everyone” som en person, alltså som he eller she.'],
+    '”Everyone” betyder alla, men på engelska följs det av samma form som he och she: ”Everyone speaks English.”', VERB),
+  V('How did English come to many colonies?', 'The British used it in courts and schools.',
+    [['The people there voted for a new language.','Läs om hur det var för dem som bodde där. Fick de välja?'],['American films made it popular there first.','Vad kom först enligt texten, kolonierna eller filmerna?']],
+    ['Vilket stycke handlar om kolonierna?','Vilka bestämde i kolonierna, och var använde de engelska?'],
+    'Britterna styrde kolonierna och använde engelska i styret, domstolarna och många skolor. De som bodde där hade ofta inget val.', { ...LAS, figure:SPREAD }),
+  V('What do we learn about most people who speak English?', 'They have another first language.',
+    [['They live in the United Kingdom.','Nämns något land? Vad säger talet ”one in four” om alla som talar engelska?'],['They only know one language.','Om någon har lärt sig engelska som ett nytt språk, hur många språk kan den då?']],
+    ['Vad betyder ”one in four”?','Om en av fyra har engelska som förstaspråk, vad gäller då för de tre andra?'],
+    'Bara ungefär en av fyra har engelska som förstaspråk. Tre av fyra har alltså lärt sig engelska som ett nytt språk.',
+    { ...LYSSNA, audio:'About one and a half billion people in the world can speak English. But only about one in four learnt it at home as a small child. All the others learnt it later.' }),
+  V('A scientist from Japan and a scientist from Egypt talk to each other in English. For them, English is a ___.', 'lingua franca',
+    [['first language','Vilka språk lärde de sig troligen som små? Varför väljer de engelska?'],['small language','Är engelska ett språk som få människor talar? Vad använder de språket till?']],
+    ['Varför använder de inte japanska eller arabiska?','Det finns ett särskilt ord för ett gemensamt språk mellan människor med olika förstaspråk. Slå gärna upp orden i förklaringen.'],
+    'Ett ”lingua franca” är ett gemensamt språk för människor som har olika förstaspråk.', LUCKA),
+  V('Which sentence has a mistake?', 'English have many accents.',
+    [['Many people speak two languages.','”Many people” är flera. Vilken form av verbet passar då?'],['Canada has two official languages.','Canada är ett land, alltså ”it”. Passar ”has” till det?']],
+    ['Vem eller vad handlar varje mening om, en sak eller flera?','Byt ut början av meningen mot ”it” eller ”they”. När heter det ”have”, och när heter det ”has”?'],
+    'Ett språk är en sak (it), och då heter det ”has”: ”English has many accents.” Alla accenter är riktig engelska.', { instr:'Hitta meningen med ett fel.' }),
+  V('What are the two official languages of Canada?', 'English and French',
+    [['English and Spanish','Spanska är stort i ett annat land i Nordamerika och i Latinamerika. Vilket språk talar många i staden Montreal?'],['English and German','Har Tyskland haft kolonier i Kanada? Vilket språk talar många i staden Montreal?']],
+    ['Vilka två länder i Europa hade stora kolonier i Kanada?','Det andra språket är det vanligaste i provinsen Québec. Vad vet du om den?'],
+    'Kanadas officiella språk är engelska och franska. I provinsen Québec har de flesta franska som förstaspråk.'),
+  V('What happened first, second and third?', 'B – A – C',
+    [['A – B – C','Kan ett land vara en före detta koloni innan det har varit en koloni?'],['B – C – A','Början stämmer. När fanns internet, före eller efter att de flesta kolonier blev självständiga?'],['C – B – A','Hur gammalt är internet? Jämför med imperiet, som började på 1600-talet.']],
+    ['Vad måste ha hänt innan ett land kan vara en ”former colony”?','”Former” betyder före detta. Placera sedan internet på tidslinjen.'],
+    'Först byggde Storbritannien ett imperium. När kolonierna blev självständiga på 1900-talet behöll många engelskan. Därefter kom internet.', { instr:'Ordna händelserna i tid.', figure:FIG.lastext('Three events', ['A. Many former colonies kept English as an official language.', 'B. Britain built an empire with colonies.', 'C. People started to use English on the internet.'], 'en') }),
+  S('Britain once ruled many countries around the world. Together they were called the British ___.', 'Empire', [],
+    [['colony','En koloni är ett enda land eller område som styrs av ett annat. Vad kallas alla tillsammans?'],['colonies','Det är de länder som styrdes. Vad kallas hela riket?'],['kingdom','Det är ett rike med en kung eller drottning. Vilket ord används när ett land styr över många andra?'],['imperium','Det är nära det svenska ordet. Hur heter det på engelska?'],['commonwealth','Det är en organisation som bildades senare. Vad kallades det när Storbritannien styrde länderna?']],
+    ['Vad kallas det på svenska när ett land styr över många andra?','Det svenska ordet är ”imperium”. Det engelska ordet börjar på ”e”.'],
+    '”The British Empire” betyder det brittiska imperiet. Det är en viktig orsak till att engelska talas i så många länder.')
+];
+
+const W3 = [
+  V('More people have Mandarin Chinese than English as their first language. Why do we still call English a world language?', 'People from different countries share it.',
+    [['It is older than all the other big languages.','Vet du något som stöder det? Vad har ett språks ålder att göra med hur det används?'],['It has the most first-language speakers.','Läs den första meningen i frågan igen. Vad säger den om det?']],
+    ['Vad är skillnaden mellan att vara störst som förstaspråk och att vara ett världsspråk?','Tänk på två personer med olika förstaspråk som möts. Vad använder de ofta engelskan till?'],
+    'Ett världsspråk används mellan människor från olika länder. De flesta som talar engelska har ett annat förstaspråk.'),
+  V('English ___ words from many languages, and new words ___ all the time.', 'borrows – appear',
+    [['borrow – appears','Byt ut ”English” mot ”it” och ”new words” mot ”they”. Vilken form får verben då?'],['borrows – appears','Den första luckan stämmer. Är ”new words” en sak eller flera?'],['borrow – appear','Den andra luckan stämmer. Är ”English” en sak eller flera?']],
+    ['Vad gör något i den första delen, och vad i den andra?','”English” är en sak (it). ”New words” är flera (they). Vilket av dem ger verbet -s?'],
+    '”English” är en sak (it): ”borrows”. ”New words” är flera (they): ”appear”.', { instr:'Välj rätt form av verben till båda luckorna.' }),
+  V('What is the main message of the text?', 'English is useful, but it can push other languages aside.',
+    [['English is useful, so other languages are no longer needed.','Vad skriver texten om iriska i dag? Tycks det språket vara oviktigt?'],['English is a problem, and scientists should stop using it.','Vad säger det första stycket om forskare? Är det något bra eller dåligt?']],
+    ['Titeln är ”One language, two sides”. Vilka är de två sidorna?','Titta på ordet ”But” i andra stycket. Vad händer med textens tanke där?'],
+    'Första stycket visar en bra sida: forskare kan läsa varandras arbete. Andra stycket visar en mindre bra sida: iriskan fick mindre plats.', { ...LAS, figure:SIDES }),
+  V('Which sentence about Arjun is probably true?', 'His first language is Hindi.',
+    [['His first language is English.','Var använder Arjun engelska? Vad talar familjen hemma?'],['He learns English as a hobby.','Var använder Arjun engelska, och hur ofta?'],['He tells jokes best in English.','Vilket språk säger Arjun är bäst för skämt?']],
+    ['Vilket språk hör ihop med hemmet, och vilket med skolan?','Arjun säger det inte rakt ut. Vad brukar vara förstaspråk, det man talar hemma eller det man har på lektionerna?'],
+    'Familjen talar alltid hindi hemma, så det är troligen Arjuns förstaspråk. Engelska använder Arjun i skolan.',
+    { ...LYSSNA, audio:'Hi, I’m Arjun from India. People sometimes ask me why my English is so good. Well, I use it at school every day. At home we always speak Hindi, and I think that’s the best language for jokes.' }),
+  V('Which sentence is true?', 'Many people know English, but most people don’t.',
+    [['Everyone in the world can speak some English.','Orden ”everyone in the world” är starka. Räcker det med ett enda undantag för att meningen inte ska stämma?'],['People only speak English in Europe and America.','Vad betyder ”only”? Tänk på Kenya, Indien och Australien.']],
+    ['Ungefär en och en halv miljard av världens drygt åtta miljarder människor talar engelska. Är det mer eller mindre än hälften?','Titta på starka ord som ”everyone” och ”only”. Kan du komma på ett undantag?'],
+    'Ungefär en och en halv miljard av drygt åtta miljarder talar engelska. Det är många, men mindre än hälften.', { instr:'Välj meningen som stämmer med fakta.' }),
+  V('A pupil writes: “English is an official language in Nigeria, so it is the first language of most people there.” What is the mistake?', 'Official and first language are different things.',
+    [['English is not used in Nigerian schools or courts.','Vad betyder det att ett språk är officiellt? Var används det då?'],['A country can only have one official language.','Hur många officiella språk har Kenya och Kanada?']],
+    ['Det finns två påståenden i meningen. Följer det andra av det första?','Vem bestämmer vilket språk som är officiellt, och var lär man sig sitt förstaspråk?'],
+    'Ett officiellt språk används i till exempel skola och domstolar. Förstaspråket lär man sig hemma. I Nigeria talas hundratals språk, och engelska är officiellt språk.', { instr:'Hitta felet i resonemanget.' }),
+  V('Answer: “Because Britain had a colony there.” What is the question?', 'Why is English an official language in Ghana?',
+    [['Why English is an official language in Ghana?','Frågeordet passar. Men hur ändras ordföljden när en mening med ”is” blir en fråga?'],['When did English become official in Ghana?','Vilket svar väntar man sig på en fråga med ”when”? Hur börjar svaret här?'],['Why does English is official in Ghana?','Frågeordet passar. Behövs ”does” när verbet är ”is”?']],
+    ['Vilket frågeord hör ihop med ”because”?','Med am, is och are behövs inget do eller does. I stället byter verbet och personen eller saken plats.'],
+    '”Because” svarar på ”why”. Med ”is” byter orden plats: ”English is …” blir ”Why is English …?”', { instr:'Välj frågan som passar till svaret.' }),
+  V('What does the example of Irish show?', 'Power can change which language people use.',
+    [['A language disappears when children study it.','Vad gör barnen med iriskan i dag? Är språket borta?'],['A small language can never become official.','Vad står det om iriska i det sista stycket?']],
+    ['Vad hände med iriskan under det brittiska styret, och vad händer i dag?','”Rule” betyder styre. Vilka bestämde när fler började tala engelska?'],
+    'Under brittiskt styre gick allt fler över till engelska. I dag är Irland självständigt, och iriskan har fått stöd som officiellt språk och skolämne.', { ...LAS, figure:SIDES }),
+  S('English has many words from other languages. One of them came from India: soft clothes that you wear in bed. The word is ___.', 'pyjamas', ['pajamas','pyjama','pajama'],
+    [['nightdress','Det är också något man sover i. Men ordet som söks låter nästan likadant på svenska. Vilket är det?'],['pyjamases','Nästan. Ordet har redan ett -s på slutet. Hur blir det då?'],['pijamas','Du är nära! Den andra bokstaven är en annan. Hur stavas ordet på svenska?']],
+    ['Vad har man på sig när man sover?','Ordet är nästan likadant på svenska och börjar på ”p”.'],
+    '”Pyjamas” kom till engelskan från hindi och urdu, och är från början persiska. I amerikansk engelska stavas det ”pajamas”.')
+];
+
+omrade({ arskurs:'7', amne:'engelska', omrade:'kommunikationens-innehall', namn:'Kommunikationens innehåll',
+  vadKanDu:[
+    { del:'engelska-ak7-life-online', spar:1, uppgift:L1[1] },
+    { del:'engelska-ak7-english-in-the-world', spar:1, uppgift:W1[4] },
+    { del:'engelska-ak7-life-online', spar:1, uppgift:L1[2] },
+    { del:'engelska-ak7-english-in-the-world', spar:2, uppgift:W2[0] },
+    { del:'engelska-ak7-life-online', spar:2, uppgift:L2[4] },
+    { del:'engelska-ak7-english-in-the-world', spar:2, uppgift:W2[2] },
+    { del:'engelska-ak7-life-online', spar:3, uppgift:L3[5] },
+    { del:'engelska-ak7-english-in-the-world', spar:3, uppgift:W3[5] }
+  ],
+  delar:{
+'engelska-ak7-life-online': {
+  titel:'Life online',
+  forklaring:[
+    'När du berättar om vanor på engelska använder du [[present simple]]. Med he, she, it eller ett namn får verbet -s: ”I watch”, men ”she watches”.',
+    'Små ord visar hur ofta något händer: always (alltid), [[usually]], often (ofta), sometimes (ibland), [[rarely]] och never (aldrig). De står före verbet: ”He never shares his password.” Med am, is och are står de efter: ”She is often online.”',
+    'I frågor och nekande meningar behövs do eller does: ”Does she post photos?” ”No, she doesn’t post photos.” Efter does och doesn’t har verbet inget -s.',
+    'Ord som är bra att kunna: [[post]], [[share]], [[follow]], [[block]], [[screen time]], [[privacy]] och [[password]]. Se upp för [[falska vänner|falsk vän]], som ”actually”.'
+  ],
+  exempel:{ titel:'Exempel: Berätta vad någon brukar göra', steg:[
+    'Du vill säga: Sara spelar ofta spel på nätet.',
+    'Det är en vana, så du använder present simple.',
+    'Sara är en person (she). Då får verbet -s: ”plays”.',
+    '”Often” står före verbet: ”Sara often plays games online.”',
+    'Lägg till ett skäl med because: ”She likes it because she can talk to her friends.”'] },
+  ord:{
+    'present simple':'Verbformen för vanor och fakta: I play, she plays.',
+    'usually':'Oftast, brukar.',
+    'rarely':'Sällan, inte ofta.',
+    'post':'Lägga upp något på nätet, till exempel en bild eller en text.',
+    'share':'Dela något med andra.',
+    'follow':'Följa någon på nätet.',
+    'block':'Blockera, alltså stoppa någon från att kontakta en.',
+    'screen time':'Skärmtid, alltså hur länge man använder en skärm.',
+    'privacy':'Integritet, alltså att få ha saker för sig själv.',
+    'password':'Lösenord.',
+    'falsk vän':'Ett ord som liknar ett svenskt ord men betyder något annat.'
+  },
+  antal:8,
+  spar:{ 1:L1, 2:L2, 3:L3 },
+  skriv:{ lang:'en',
+    uppgift:'Skriv 5–8 meningar på engelska om hur en person använder nätet. Välj någon ur en bok eller film, eller hitta på en person. Du behöver inte skriva om dig själv. Berätta vad personen gör och hur ofta, en bra sak, en mindre bra sak och ett råd.',
+    checklista:['Har du skrivit 5–8 meningar?','Har du med minst två av orden always, usually, often, sometimes, rarely och never?','Har verben -s efter he, she eller ett namn?','Har du med en bra sak och en mindre bra sak, och minst ett because?','Ger du ett råd med You could eller You should?'],
+    exempel:'Sam usually goes online after school. He often …',
+    modell:{
+      1:'Ella usually goes online after school. She often watches videos about horses. She likes the internet because she learns new things. But she sometimes forgets the time. Ella, you could set an alarm on your phone.',
+      2:'Yusuf usually plays an online game after dinner. He often talks to his friends in the game, and he never shares his password. One good thing is that he practises his English, because some of the players live in other countries. One bad thing is that he sometimes goes to bed late. Then he feels tired at school. Yusuf, you could stop playing at nine, because you need your sleep.',
+      3:'Nora loves drawing, and she usually posts a new picture every Friday. She often gets kind comments, and she always answers them. The best thing is that she learns from other artists, because they share tips with her. However, she sometimes checks her phone every five minutes to count the likes. She doesn’t enjoy that, because it makes her nervous about her pictures. Nora, you could turn off the likes and only read the comments. You should also show your drawings to a friend, because it is nice to talk about them face to face.'
+    }
+  }
+},
+'engelska-ak7-english-in-the-world': {
+  titel:'English around the world',
+  forklaring:[
+    'Man kan dela in länder i tre grupper. I till exempel Storbritannien, Irland, USA och Australien är engelska [[förstaspråk|first language]] för de flesta. I till exempel Indien, Nigeria och Kenya är engelska ett [[officiellt språk|official language]], men de flesta har ett annat förstaspråk. I Sverige och många andra länder är engelska ett [[främmande språk|foreign language]].',
+    'Ungefär en och en halv miljard människor talar engelska. Bara ungefär en av fyra har det som förstaspråk.',
+    'Engelskan spreds först genom det brittiska [[imperiet|empire]]. Människorna i [[kolonierna|colony]] fick ofta inte välja. Under 1900-talet spred USA:s filmer, musik och företag engelskan ännu mer, och i dag gör nätet, forskningen och resandet det.',
+    'Människor med olika förstaspråk använder ofta engelska med varandra. Då är engelskan ett [[lingua franca]]. Kom ihåg att språk och länder har stor bokstav på engelska: ”English”, ”Swedish”, ”Kenya”.'
+  ],
+  exempel:{ titel:'Exempel: I vilken grupp hör Ghana hemma?', steg:[
+    'Fråga 1: Är engelska officiellt språk i Ghana? Ja, det används i till exempel domstolar och skolor.',
+    'Fråga 2: Har de flesta engelska som förstaspråk? Nej, de flesta talar ett annat språk hemma.',
+    'Ghana hör till gruppen ”official language”.',
+    'Säg det på engelska: ”English is an official language in Ghana, but most people have another first language.”'] },
+  ord:{
+    'first language':'Förstaspråk, alltså det språk man lär sig först, som barn.',
+    'official language':'Officiellt språk, alltså ett språk som används i till exempel skola, domstolar och regering.',
+    'foreign language':'Främmande språk, alltså ett språk man lär sig i till exempel skolan.',
+    'empire':'Imperium, alltså när ett land styr över många andra.',
+    'colony':'Koloni, alltså ett land eller område som styrs av ett annat land.',
+    'lingua franca':'Ett gemensamt språk för människor som har olika förstaspråk.',
+    'independent':'Självständig, alltså när ett land styr sig självt.',
+    'court':'Domstol.',
+    'government':'Regering, alltså de som styr ett land.'
+  },
+  antal:8,
+  spar:{ 1:W1, 2:W2, 3:W3 },
+  skriv:{ lang:'en',
+    uppgift:'Skriv 5–8 meningar på engelska: Where do people speak English, and why is it a world language? Berätta om minst två länder och ge två skäl till att engelska är ett världsspråk.',
+    checklista:['Har du skrivit 5–8 meningar?','Berättar du om minst två länder och hur engelska används där?','Ger du två skäl till att engelska är ett världsspråk?','Har du med ordet because?','Har länder och språk stor bokstav?'],
+    exempel:'English is the first language of most people in Australia. In Kenya, …',
+    modell:{
+      1:'Most people in Australia speak English as their first language. In Sweden, we learn English at school. English is a world language because Britain had many colonies. Another reason is American films and music. I use English when I play games.',
+      2:'English is the first language of most people in Ireland. In India, it is an official language, but most people speak other languages at home. English is a world language because Britain had an empire with colonies on many continents. The people there often had no choice. Another reason is the USA. American films, music and companies spread English in the 1900s. Today people from different countries often use English when they meet.',
+      3:'English has different roles in different countries. In New Zealand, it is the first language of most people. In Nigeria, it is an official language, but people speak hundreds of other languages too. English spread mainly because Britain built an empire and used its own language in the colonies. Later, the USA became powerful, and its films and companies took English even further. Today a pupil in Sweden and a pupil in Japan can understand each other because they both study English. That is useful, but I think we should also protect smaller languages, because a language carries people’s stories.'
+    }
+  }
+}
+  }
+});
+
+})();
+/* === SLUT: kommunikationens-innehall === */
+
+/* === OMRÅDE: lyssna-och-lasa-reception === */
+/* === OMRÅDE: lyssna-och-lasa-reception === */
+/* Alla noveller, intervjuer och meddelanden är egna. Personerna i dem finns inte på riktigt. */
+(function(){
+
+/* V(fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg). Frågan är på engelska om inget annat anges. */
+const V = (prompt, ratt, fel, hints, solution, mer = {}) => fast({ kind:'choice', lang:'en', instr:'Välj det svar som passar bäst.', prompt,
+  options:[ratt, ...fel.map(f => f[0])], answer:ratt, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0] === raw); return f ? f[1] : null; }, ...mer });
+const SV = { lang:undefined };                       /* svensk fråga, svenska alternativ */
+const SVEN = { lang:undefined, optLang:'en' };       /* svensk fråga, engelska alternativ */
+
+/* ---------- Del 1: Listen for gist and detail (engelska-ak7-gist-and-detail) ---------- */
+const CYKEL = { instr:'Lyssna på meddelandet och svara på frågan.', audio:'Hello, this is a message for Sam. Your bike is ready at the repair shop. The repair cost two hundred and fifty kronor. We are open until five today, but tomorrow we close at three.' };
+const UTFLYKT = { instr:'Lyssna på utropet och svara på frågan.', audio:'Good morning, everyone. Today’s school trip is cancelled because of the storm. Instead, we will have normal lessons. Lunch will be served thirty minutes earlier than usual.' };
+const AHMED = { instr:'Lyssna på Ahmed och svara på frågan.', audio:'My name is Ahmed. I moved to Sweden two years ago. At first I didn’t understand anything at school, but my classmates helped me a lot. Now my best friend is Erik, who sat next to me on my first day.' };
+const TAG = { instr:'Lyssna på utropet och svara på frågan.', audio:'Attention, please. The ten fifteen train to York will leave from platform six today, not from platform two. The train is about twenty minutes late because of a problem with the doors. There is free water in the waiting room. We are sorry for the delay.' };
+const ODLING = { instr:'Lyssna på intervjun och svara på frågan.', audio:'This is School Radio. I’m Ella, and my guest today is Yusuf. Yusuf, what do you do after school? Well, Ella, I look after the school garden with four friends. We meet every Monday and Thursday. And why did you start, Yusuf? Because the garden was empty, and nobody used it. Now we grow tomatoes and beans, and the school kitchen cooks them for lunch.' };
+const LASARE = { instr:'Lyssna på intervjun och svara på frågan.', audio:'Welcome back to School Radio. With me is Hiba, who reads stories to younger pupils. Hiba, were you nervous the first time? Oh yes! My hands were shaking, and I read much too fast. But when I closed the book, a little boy shouted, “Again, please!” Then I understood something. They didn’t need a perfect reader. They just wanted a good story. I still get nervous, but now I read slowly.' };
+const LORDAG = { instr:'Lyssna på meddelandet och svara på frågan.', audio:'Hi Maja, it’s Noah. It’s about Saturday. We said two o’clock at the swimming pool, but the pool is closed for repairs. Let’s go to the climbing centre instead. My cousin says you can borrow shoes there. It opens at one, so let’s meet outside at ten to one. Oh, and bring a sandwich, because the café is small and always full. Bye!' };
+
+const G1 = [
+  V('What is the message mainly about?', 'A bike that is ready to collect',
+    [['A bike that is for sale','Vad har verkstaden gjort med cykeln? Vems är den?'],['A bike that is missing','Var är cykeln nu? Vet Sam det efter meddelandet?']],
+    ['Vem ringer, och vad vill den personen berätta för Sam?','Det räcker att förstå helheten. ”Repair” betyder reparation. Vad kan Sam göra nu?'],
+    'Verkstaden berättar att Sams cykel är lagad och klar: ”Your bike is ready at the repair shop.” Priset och tiderna är detaljer.', CYKEL),
+  V('When does the shop close tomorrow?', 'At three',
+    [['At five','Vilken dag gäller den tiden: i dag eller i morgon?'],['At two','Hör du den tiden som ett klockslag? Var i meddelandet handlar det om i morgon?']],
+    ['Vilket ord i frågan visar vilken dag det gäller?','Du hör två tider. Den ena hör till ”today” och den andra till ”tomorrow”.'],
+    '”Tomorrow we close at three.” Klockan fem gäller i dag.', CYKEL),
+  () => numQ({ lang:'en', ...CYKEL, instr:'Lyssna på meddelandet. Skriv svaret som ett tal.', prompt:'How many kronor did the repair cost?', answer:250,
+    wrongs:[[215,'”Fifteen” och ”fifty” låter nästan likadant. Vilket av dem hör du?'],[200,'Du har hört början av talet. Vad kommer efter ”two hundred and”?'],[50,'Du har hört slutet av talet. Vad kommer före ”fifty”?']],
+    hints:['Vilken sorts svar söker du: en tid, ett namn eller ett antal?','Lyssna efter ett tal direkt före ordet ”kronor”. ”Hundred” betyder hundra.'],
+    solution:'”Two hundred and fifty kronor” är 250 kronor.' }),
+  V('Why is the school trip cancelled?', 'Because of the weather',
+    [['Because of a problem with the bus','Säger rösten något om en buss? Vilket ord kommer efter ”because of”?'],['Because of a change in the kitchen','Lunchen ändras också, men är det orsaken till att resan ställs in?']],
+    ['Vilket litet ord brukar komma före ett skäl på engelska?','Lyssna efter ”because of”. Orden efter det visar skälet. Passar de ihop med något av svaren?'],
+    '”Because of the storm”: det är storm, alltså dåligt väder. I svaret står det med ett annat ord än i utropet.', UTFLYKT),
+  V('Which title fits the announcement best?', 'New plans for today',
+    [['A great day out','Blir det någon utflykt i dag?'],['What to eat at school','Lunchen nämns, men är det vad hela utropet handlar om?']],
+    ['Vad behöver alla på skolan veta efter utropet?','”Cancelled” betyder inställd. ”Instead” betyder i stället. Vilken titel täcker hela utropet?'],
+    'Utflykten är inställd, det blir vanliga lektioner och lunchen är tidigare. Allt handlar om att dagen får en ny plan.', UTFLYKT),
+  V('Who is Erik?', 'Ahmed’s best friend',
+    [['Ahmed’s teacher','Var satt Erik den första dagen? Vad kallar Ahmed Erik?'],['Ahmed’s brother','Talar Ahmed om sin familj? Vad kallar Ahmed Erik?']],
+    ['Vad behöver du lyssna efter när frågan börjar med ”who”?','Lyssna efter namnet Erik. Vad säger Ahmed precis före och efter namnet?'],
+    '”Now my best friend is Erik.” Erik satt bredvid Ahmed den första dagen.', AHMED),
+  V('Where does the train to York leave from today?', 'Platform six',
+    [['Platform two','Lyssna på det lilla ordet ”not”. Vilken plattform gäller inte i dag?'],['Platform ten','Talet tio hör till något annat i utropet. Vad är det som är 10.15?']],
+    ['Vilket ord kommer före det nummer du söker?','Du hör ”platform” två gånger. Vad ändrar ordet ”not”?'],
+    '”From platform six today, not from platform two.” Tåget går alltså från plattform sex.', TAG),
+  V('Vad gör du när du lyssnar efter ”gist”?', 'Tar reda på vad det mest handlar om',
+    [['Skriver ner varje tal och namn','Är tal och namn helheten eller detaljer?'],['Översätter ett ord i taget','Hinner man det medan någon pratar? Vad behöver man förstå först?']],
+    ['Vad vill du veta först när någon börjar prata: helheten eller småsakerna?','”Gist” och ”detail” är varandras motsatser här. Vilket svar handlar inte om små uppgifter?'],
+    '”Gist” är helheten: vem som pratar och vad det handlar om. Tal, namn och tider är detaljer.', { ...SV, instr:'Tänk på hur du lyssnar.' }),
+  V('Frågan är: ”How many pupils help?” Vad ska du lyssna efter?', 'Ett antal',
+    [['En plats','Vilket frågeord hör ihop med en plats?'],['Ett skäl','Vilket frågeord hör ihop med ett skäl?'],['Ett klockslag','Vilket frågeord hör ihop med en tid?']],
+    ['Vad betyder ”how many” på svenska?','Tänk ut ett möjligt svar på frågan. Vilken sorts ord blir det?'],
+    '”How many” betyder hur många. Svaret blir ett tal, till exempel ”six”.', { ...SV, instr:'Tänk på hur du lyssnar.' })
+];
+
+const G2 = [
+  V('What is the interview mainly about?', 'Pupils who grow food at school',
+    [['A kitchen that needs more staff','Köket nämns, men vad gör köket? Vem är det som intervjuas?'],['A boy who sells vegetables at a market','Vart tar grönsakerna vägen enligt Yusuf?']],
+    ['Vem intervjuas, och vad gör den personen efter skolan?','Lyssna efter ord som kommer tillbaka eller hör ihop: ”garden”, ”grow”, ”tomatoes”.'],
+    'Yusuf och fyra kompisar sköter skolans trädgård och odlar tomater och bönor. Det är helheten.', ODLING),
+  V('When does the group meet?', 'On Mondays and Thursdays',
+    [['On Mondays and Tuesdays','”Tuesday” och ”Thursday” kan låta lika. Hur börjar ordet du hör?'],['On all school days','Säger Yusuf ”every day”, eller nämns vissa dagar?']],
+    ['Vilken sorts svar söker du när frågan börjar med ”when”?','Lyssna efter namn på veckodagar. Lyssna noga på hur varje namn börjar.'],
+    '”We meet every Monday and Thursday.” Thursday är torsdag, Tuesday är tisdag.', ODLING),
+  V('Why did Yusuf start?', 'The garden was not used.',
+    [['The kitchen asked for help.','Köket använder grönsakerna nu. Var det därför Yusuf började?'],['His friends had nowhere to meet.','Kompisarna är med, men vad säger Yusuf om trädgården?']],
+    ['Vad säger Ella precis innan skälet kommer?','Lyssna efter ”because”. Vad berättar Yusuf direkt efter det?'],
+    '”Because the garden was empty, and nobody used it.” Svaret säger samma sak med andra ord.', ODLING),
+  V('What is different about lunch today?', 'It is earlier.',
+    [['It is later.','Vad är skillnaden mellan ”earlier” och ”later”? Vilket hör du?'],['It is cancelled.','Något är inställt, men är det lunchen?'],['It is shorter.','”Thirty minutes” säger inte hur lång lunchen är. Vad säger det?']],
+    ['Vilken del av utropet handlar om lunchen?','Lyssna på ordet efter ”thirty minutes”. Handlar det om före eller efter den vanliga tiden?'],
+    '”Thirty minutes earlier than usual” betyder trettio minuter tidigare än vanligt. Det är utflykten som är inställd.', UTFLYKT),
+  V('How did Ahmed probably feel in his first lessons?', 'Confused',
+    [['Bored','Säger Ahmed något om att det var tråkigt? Vad säger Ahmed om att förstå?'],['Proud','Vad kunde Ahmed inte göra i början? Hur känns det?'],['Angry','Vad säger Ahmed om sina klasskamrater?']],
+    ['Vad säger Ahmed om den första tiden i skolan?','Ahmed säger inte känslan rakt ut. Hur känns det när man inte förstår vad som sägs?'],
+    '”At first I didn’t understand anything.” Då är det troligt att Ahmed kände sig förvirrad, ”confused”.', AHMED),
+  V('Who is the announcement most important for?', 'People travelling to York',
+    [['People arriving from York','Ska tåget till York eller från York?'],['People looking for a drink of water','Vattnet nämns, men vad har ändrats i dag? Vem behöver veta det?']],
+    ['Vad skulle hända om man missade utropet?','Lyssna på början. Vart ska tåget gå, och vad har ändrats?'],
+    'Tåget till York går från en annan plattform och är försenat. Det behöver de som ska åka dit veta.', TAG),
+  V('Why is the train late?', 'Something is wrong with the doors.',
+    [['The platform is being repaired.','Plattformen har bytts, men vad säger rösten efter ”because of”?'],['The waiting room is full of people.','Vad säger rösten om väntrummet? Är det ett skäl?']],
+    ['Vilket ord brukar komma före ett skäl?','Lyssna efter ”because of”. Vad är det som inte fungerar som det ska?'],
+    '”Because of a problem with the doors.” Plattformen och vattnet i väntrummet är andra detaljer.', TAG),
+  V('Du lyssnar för första gången och hör ett ord du inte kan. Vad är bäst att göra?', 'Lyssna vidare och ta fasta på helheten',
+    [['Fundera på ordet tills du kommer på det','Vad händer med resten av det som sägs medan du funderar?'],['Sluta lyssna och vänta på andra gången','Vad missar du om du inte lyssnar klart?']],
+    ['Vad är målet med den första lyssningen?','Man behöver inte förstå alla ord. Vad kan hjälpa dig att gissa ordet senare?'],
+    'Första gången lyssnar du efter ”gist”. Sammanhanget hjälper dig ofta att gissa ordet, och du får lyssna igen.', { ...SV, instr:'Tänk på hur du lyssnar.' }),
+  V('Vilken fråga handlar om ”gist”?', 'What do they mostly talk about?',
+    [['How many people help them?','Vilken sorts svar får du: ett tal eller en sammanfattning?'],['What time does it open on Friday?','Vilken sorts svar får du: ett klockslag eller en sammanfattning?'],['What is the name of the teacher?','Vilken sorts svar får du: ett namn eller en sammanfattning?']],
+    ['Vilken fråga kan du svara på efter att ha lyssnat en enda gång?','Tre av frågorna kan besvaras med ett enda ord eller tal. Vilken kan inte det?'],
+    'Frågan om vad de mest pratar om gäller helheten. De andra gäller ett antal, en tid och ett namn, alltså detaljer.', { ...SVEN, instr:'Skilj på gist och detail.' })
+];
+
+const G3 = [
+  V('What is Hiba’s main message?', 'A good story matters more than perfect reading.',
+    [['You should wait until you no longer feel nervous.','Är Hiba fortfarande nervös? Läser Hiba ändå?'],['Young children only listen when you read fast.','Hur läser Hiba nu, jämfört med den första gången?']],
+    ['Vad förstod Hiba efter den första gången?','Budskapet är det Hiba vill att andra ska ta med sig. Vad betydde mest för barnen?'],
+    'Hiba säger att barnen inte behövde en perfekt läsare utan ville ha en bra berättelse. Nervositeten är en detalj som stöder budskapet.', LASARE),
+  V('Why was the little boy’s shout important to Hiba?', 'It showed that he had enjoyed the story.',
+    [['It showed that he had not been listening.','Skulle någon som inte lyssnade be om att få höra boken igen?'],['It showed that Hiba had read the wrong book.','Vilken bok ville pojken höra efteråt?']],
+    ['Vad ropade pojken, och när gjorde han det?','Hiba säger inte rakt ut vad ropet betydde. Varför vill man höra något en gång till?'],
+    'Pojken ropade ”Again, please!” när boken var slut. Man vill höra något igen när man tycker om det.', LASARE),
+  V('What is different about Hiba’s reading now?', 'It is slower than before.',
+    [['It is for older pupils.','Vilka läser Hiba för? Säger Hiba att det har ändrats?'],['It is no longer scary at all.','Lyssna på ordet ”still”. Vad säger det om nervositeten?']],
+    ['Vad säger Hiba om den första gången, och vad säger Hiba om nu?','Jämför orden som beskriver läsningen i början och i slutet. ”Still” betyder fortfarande.'],
+    'Första gången läste Hiba ”much too fast”. Nu säger Hiba ”I read slowly”, men Hiba blir fortfarande nervös.', LASARE),
+  V('Why is Noah calling?', 'To change their plan',
+    [['To cancel their meeting','Ska de inte ses alls, eller ska de göra något annat?'],['To ask for Maja’s help','Vad vill Noah att Maja ska göra på lördag?']],
+    ['Vad hade de bestämt från början, och vad gäller nu?','Lyssna efter ”instead”, som betyder i stället.'],
+    'Badet är stängt, så Noah föreslår klätterhallen och en ny tid. De ska fortfarande ses.', LORDAG),
+  V('What time are they going to meet?', 'At 12.50',
+    [['At 1.10','Betyder ”ten to one” före eller efter klockan ett?'],['At 1.00','Vad är det som händer klockan ett?'],['At 2.00','Vilken plan hörde den tiden till: den gamla eller den nya?']],
+    ['Du hör flera tider. Vilken av dem hör ihop med ordet ”meet”?','”To” i en tid betyder före den hela timmen, och ”past” betyder efter.'],
+    '”Ten to one” är tio minuter före ett, alltså 12.50. Klockan ett öppnar klätterhallen, och två var den gamla tiden.', LORDAG),
+  V('Why should Maja bring a sandwich?', 'It may be hard to get a seat at the café.',
+    [['The café does not open until the afternoon.','Vilken tid nämns för caféet? Vilka två ord beskriver det?'],['The café does not sell anything she likes.','Säger Noah något om vad Maja tycker om?']],
+    ['Vilket skäl ger Noah, och vad betyder det i praktiken?','Caféet är ”small and always full”. Vad händer när man kommer dit?'],
+    'Ett litet café som alltid är fullt har troligen inga lediga platser. Slutsatsen står inte rakt ut, men skälet ger stöd för den.', LORDAG),
+  V('Which detail could Maja miss and still find Noah in time?', 'Who told Noah about the shoes',
+    [['Which building they are going to','Vart skulle Maja gå utan den uppgiften?'],['Where they will wait for each other','Vad är det Maja ska hitta på plats?'],['How early they are going to meet','När skulle Maja komma utan den uppgiften?']],
+    ['Vad måste Maja veta för att komma rätt?','Pröva att ta bort en uppgift i taget. När fungerar planen ändå?'],
+    'Maja behöver veta plats och tid. Att det var Noahs kusin som berättade om skorna är en detalj som inte påverkar planen.', LORDAG),
+  V('Elias skriver hela meningar under den andra lyssningen och missar flera svar. Vilket råd hjälper mest?', 'Skriv bara nyckelord, som tider och namn.',
+    [['Skriv snabbare så att allt kommer med på pappret.','Hinner man skriva allt som sägs? Vad händer med lyssnandet?'],['Läs frågorna först när ljudet har tagit slut.','Hur vet Elias då vad som är viktigt att lyssna efter?']],
+    ['Vad gör att Elias missar svaren?','Vad behöver finnas i anteckningarna för att Elias ska kunna svara på frågorna efteråt?'],
+    'Medan man skriver en hel mening fortsätter ljudet. Nyckelord går snabbt att skriva, och resten kan man fylla i efteråt.', { ...SV, instr:'Välj det bästa rådet.' }),
+  V('I en intervju säger Amira: ”We collected books for a school, but the first week was a disaster.” Vilken följdfråga visar bäst att du har lyssnat?', 'What went wrong in the first week?',
+    [['Did you collect books or something else?','Har Amira redan svarat på den frågan?'],['What is your favourite subject at school?','Hör frågan ihop med det Amira just berättade?']],
+    ['Vad skulle du vilja veta mer om efter det Amira säger?','”Disaster” betyder katastrof. En bra följdfråga bygger på en detalj men frågar efter något nytt.'],
+    'Frågan bygger på detaljen om den första veckan och ger ny information. Den om böcker har Amira redan svarat på.', { ...SVEN, instr:'Välj den bästa följdfrågan.' })
+];
+
+/* ---------- Del 2: Reading a short story (engelska-ak7-short-story) ---------- */
+const NYA = FIG.lastext('The New Girl', [
+  'It was the first day after the summer holiday. Maya walked into her new classroom and looked around. Her family had moved from Gothenburg to a small town in the north, and everything felt strange.',
+  '“You can sit next to Leo,” said the teacher. Leo moved his pencil case to make room.',
+  'During the break, Maya stood alone by the wall. Some girls were playing football, and the ball rolled towards her. She kicked it back, hard and straight.',
+  '“Wow! Do you want to play with us?” one of them shouted.',
+  'Maya hesitated for a second. Then she nodded and ran onto the field.',
+  'After school, Leo walked with her to the bus stop. “We have football training on Thursdays,” he said. “You should come.” Maya smiled for the first time that day.'], 'en');
+const VASKAN = FIG.lastext('The Wrong Rucksack', [
+  'The last bus from the sports hall was almost empty. It was dark outside, and there was snow on the windows.',
+  'Omar opened his rucksack to find his phone. Instead, he found two tiny ballet shoes and a drawing of a cat. His heart sank. This was not his bag!',
+  'He turned the drawing over. “For Grandma. See you at my show tomorrow! Love, Alma,” it said.',
+  'At the next stop, Omar told the driver, who called the sports hall.',
+  '“There’s a little girl here with her dad,” said a voice. “She has the wrong rucksack, and she’s crying.”',
+  '“Please tell her that the shoes are safe,” said Omar.',
+  'Early the next morning, they swapped bags at the sports hall. Alma gave Omar a new drawing. It showed a boy, a bus and two very small shoes.'], 'en');
+const SCENEN = FIG.lastext('Behind the Curtain', [
+  'It smelled of dust and old wood behind the curtain. Somewhere a door closed. Then the lights went out.',
+  '“Nobody move,” whispered Sara. On the other side, the audience was waiting. The play was going to start in five minutes.',
+  'I was the one with the torch. I was also the one who had said, “I’ve checked it. It works.” I pressed the button. Nothing happened.',
+  'For a moment I wanted to blame the torch. Then I said, “I never checked it. I’m sorry.”',
+  'It was quiet. Then Sara laughed softly. “I never learned my last line,” she said. “I forgot the hats,” said Ali. Suddenly the dark didn’t feel so dark.',
+  'When the lights came back, we had no torch, no hats and half a line. It was our best show ever.'], 'en');
+const LAS = 'Läs novellen och välj det svar som passar bäst.';
+const N = { instr:LAS, figure:NYA }, R = { instr:LAS, figure:VASKAN }, S = { instr:LAS, figure:SCENEN };
+
+const S1 = [
+  V('Where did Maya’s family live before?', 'In Gothenburg',
+    [['In a small town in the north','Är det dit de har flyttat, eller därifrån?'],['In Stockholm','Nämns den staden i novellen? Vilket ortnamn hittar du?']],
+    ['Vilken del av novellen berättar om familjens flytt?','”Moved from … to …” betyder flyttade från … till …'],
+    '”Her family had moved from Gothenburg to a small town in the north.” Efter ”from” står platsen de lämnade.', N),
+  V('What is the setting at the beginning of the story?', 'A bus on a winter evening',
+    [['A sports hall in the morning','Den platsen kommer med senare. Var är Omar när novellen börjar?'],['A theatre before a show','Föreställningen nämns, men är någon i novellen där?']],
+    ['Vilka två saker berättar ”setting” om?','Läs det första stycket. Var är Omar, och hur ser det ut utanför?'],
+    'Omar sitter på den sista bussen. Det är mörkt ute och snö på rutorna. ”Setting” är var och när det händer.', R),
+  V('What is Omar’s problem?', 'He has somebody else’s bag.',
+    [['He has missed the last bus.','Var sitter Omar när novellen börjar?'],['He has left his drawing at home.','Vems är teckningen?']],
+    ['Vad letar Omar efter, och vad hittar Omar i stället?','Problemet kommer ofta tidigt i en novell. Vad är det som inte stämmer med ryggsäcken?'],
+    '”This was not his bag!” Omar har fått med sig fel ryggsäck, och det är problemet som ska lösas.', R),
+  V('Who do the ballet shoes belong to?', 'Alma',
+    [['Alma’s grandma','Vem ska dansa, och vem ska titta på?'],['The bus driver','Var fanns skorna? Vems teckning låg bredvid dem?']],
+    ['Vilket namn står på samma ställe som skorna låg?','På teckningen står det ”my show”. Vem har skrivit det?'],
+    'Alma har skrivit ”See you at my show tomorrow!” på teckningen. Det är alltså Alma som ska dansa.', R),
+  V('Vad betyder ”setting” i en novell?', 'Var och när det händer',
+    [['Vilka som är med','Vad kallas personerna i en novell på engelska?'],['Hur det slutar','Vad kallas slutet på engelska?'],['Vad som går fel','Vad kallas det som ska lösas i en novell?']],
+    ['Tänk på en film. Vad ser du i den allra första bilden?','”It was a grey Tuesday in the school library” är ett exempel på setting. Vad får du veta?'],
+    '”Setting” är platsen och tiden. Personerna heter ”characters”, slutet ”ending” och det som ska lösas ”problem”.', { ...SV, instr:'Välj rätt förklaring.' }),
+  V('Why did one of the girls shout “Wow!”?', 'Maya’s kick was really good.',
+    [['Maya scored a goal in the match.','Var Maya med i matchen när flickan ropade?'],['The ball hit the girl on the arm.','Vart rullade bollen, och vad gjorde Maya med den?']],
+    ['Vad hände precis innan flickan ropade?','Läs hur Maya sparkade bollen: ”hard and straight”.'],
+    'Maya sparkade tillbaka bollen hårt och rakt. Flickan blev imponerad och bjöd in Maya i spelet.', N),
+  V('How does the story end?', 'Omar and Alma get their own bags back.',
+    [['Omar goes to see Alma dance in her show.','Står det att Omar är med på föreställningen? Vad händer nästa morgon?'],['Omar gives the bag to the driver and goes home.','Vad gör chauffören, och vad händer nästa morgon?']],
+    ['Vilket stycke berättar om slutet?','”Swapped” betyder bytte med varandra. Vad är det de byter?'],
+    '”They swapped bags at the sports hall.” Problemet är löst, och Omar får en ny teckning.', R),
+  V('Which sentence describes a character?', 'Nora was always curious.',
+    [['It was a foggy morning in May.','Handlar meningen om en person, eller om var och när?'],['After that, they met every day.','Beskriver meningen hur någon är, eller hur det slutar?']],
+    ['Vad betyder ”character” när man pratar om noveller?','Leta efter en mening som säger hur någon är som person.'],
+    'Meningen säger hur Nora är: nyfiken. Meningen om dimman i maj visar ”setting”, och den om att de träffades varje dag passar som ”ending”.', { instr:'Para ihop mening och begrepp.' }),
+  () => textQ({ lang:'en', instr:'Läs novellen. Skriv svaret på engelska, ett eller två ord.', figure:NYA, prompt:'On which day of the week does Leo’s team train?', answer:'Thursday',
+    accept:['Thursdays','on Thursday','on Thursdays','every Thursday'],
+    diagnose: raw => /tuesday/i.test(raw) ? '”Tuesday” och ”Thursday” liknar varandra. Hur börjar ordet i novellen?' : 'Titta på det som Leo säger till Maya. Vilken veckodag nämns?',
+    hints:['Vem berättar om träningen, och när på dagen gör den personen det?','Veckodagar skrivs med stor bokstav på engelska och slutar på ”day”.'],
+    solution:'Leo säger: ”We have football training on Thursdays.” Thursday är torsdag.' })
+];
+
+const S2 = [
+  V('Leo moves his pencil case. What does this show about him?', 'He is friendly.',
+    [['He is tidy.','Varför flyttar Leo pennfacket just då? Vem får plats?'],['He is annoyed.','Vad gör Leo senare samma dag?']],
+    ['Varför flyttar Leo pennfacket just när Maya kommer?','”To make room” betyder att göra plats. Vad säger det om en person?'],
+    'Leo gör plats för Maya utan att någon ber om det. Det visar att Leo är vänlig. Personer beskrivs ofta genom det de gör.', N),
+  V('What does “hesitated” mean in the story?', 'waited a moment',
+    [['said no politely','Vad gör Maya direkt efteråt? Är det ett nej?'],['ran very quickly','Springer Maya före eller efter att hon nickar?'],['laughed out loud','Hur länge varar det Maya gör? Vad gör man innan man bestämmer sig?']],
+    ['Vad gör Maya efter den där sekunden?','Använd orden runt omkring: ”for a second. Then she nodded”. Vad gör man innan man bestämmer sig?'],
+    '”Hesitated” betyder tvekade. Maya väntar en sekund och nickar sedan. Sammanhanget hjälper dig att gissa ordet.', N),
+  V('Maya feels lonely at first. Which words are the best evidence?', '“stood alone by the wall”',
+    [['“looked around”','Vad visar det: att man är ensam, eller bara att man tittar?'],['“kicked it back, hard and straight”','Vad visar det om Maya: ensamhet eller skicklighet?'],['“nodded and ran onto the field”','Är Maya ensam just då?']],
+    ['Var är Maya när de andra spelar?','”Evidence” är ord ur texten som visar att du har rätt. Vilka ord visar att ingen är tillsammans med Maya?'],
+    'Orden ”alone” och ”by the wall” visar att Maya står för sig själv medan andra spelar.', { ...N, instr:'Välj det bästa belägget.' }),
+  V('Put the events in the right order.', 'D – B – C – A',
+    [['D – C – B – A','Vad vet Omar redan när chauffören ringer?'],['B – D – A – C','Vad hittar Omar först i ryggsäcken? När byter de väskor?'],['C – D – B – A','Varför ringer chauffören? Vad måste ha hänt innan?']],
+    ['Vad upptäcker Omar allra först?','Börja med det som händer sist. Vilken händelse löser problemet?'],
+    'Först hittar Omar skorna (D), sedan läser Omar på baksidan av teckningen (B). Chauffören ringer (C), och nästa morgon byter de väskor (A).',
+    { instr:'Läs novellen och händelserna. Välj rätt ordning.', figure:VASKAN + FIG.lastext('Events', ['A: Omar and Alma swap bags.', 'B: Omar reads the back of the drawing.', 'C: The driver makes a phone call.', 'D: Omar finds a pair of small shoes.'], 'en') }),
+  V('Why does Omar talk about the shoes on the phone?', 'He understands that Alma needs them.',
+    [['He wants to know what they cost.','Säger Omar något om pengar? När är föreställningen?'],['He thinks they belong to the driver.','Vad har Omar läst på teckningen?']],
+    ['Vad ska Alma göra nästa dag?','Lägg ihop texten på teckningen med hur Alma mår just nu.'],
+    'Alma har en föreställning nästa dag och gråter. Omar förstår varför och vill lugna Alma: skorna är i säkerhet.', R),
+  V('Which event starts to solve the problem?', 'Omar speaks to the driver.',
+    [['Omar looks for his phone.','Vet Omar om problemet redan då?'],['Alma gives Omar a drawing.','Är problemet redan löst då?']],
+    ['När får någon annan veta vad som har hänt?','En ”plot” har ofta ett problem, ett försök att lösa det och ett slut. Var kommer försöket?'],
+    'När Omar berättar för chauffören kan chauffören ringa sporthallen. Där börjar lösningen. Teckningen kommer efteråt.', R),
+  V('Which sentence sums up the plot best?', 'Omar gets the wrong bag and helps to return it.',
+    [['Omar takes the last bus home on a dark, snowy evening.','Vad är viktigast i handlingen: vädret eller problemet?'],['Omar finds a lost phone and gives it to the driver.','Vad är det Omar hittar i ryggsäcken?']],
+    ['Vad är problemet, och hur löses det?','En bra sammanfattning har med både problemet och slutet.'],
+    'Meningen har med problemet (fel väska) och lösningen (den lämnas tillbaka). Bussen och snön hör till ”setting”.', R),
+  V('Why does Maya smile at the end?', 'She is starting to feel welcome.',
+    [['She is moving back to Gothenburg.','Står det något om att flytta tillbaka? Vad har Leo just sagt?'],['She has won a football match.','Får vi veta vem som vann? Vad har Leo just sagt?']],
+    ['Vad har Leo precis sagt?','Jämför med början av dagen, när ”everything felt strange”. Vad har ändrats?'],
+    'Leo bjuder in Maya till träningen. Det är första leendet den dagen och visar att Maya börjar känna sig välkommen.', N),
+  V('Omar is thoughtful. Which words are the best evidence?', '“Please tell her that the shoes are safe”',
+    [['“Omar opened his rucksack to find his phone”','Tänker Omar på någon annan just då?'],['“His heart sank. This was not his bag!”','Vems problem tänker Omar på där: sitt eget eller någon annans?']],
+    ['Vad betyder det att vara omtänksam?','”Thoughtful” betyder omtänksam. Var tänker Omar på hur någon annan mår?'],
+    'Omar vill lugna ett barn som gråter, fast Omars egen telefon är borta. Det visar omtanke.', { ...R, instr:'Välj det bästa belägget.' })
+];
+
+const S3 = [
+  V('What mood does the first paragraph create?', 'It is a little scary.',
+    [['It is warm and cheerful.','Vilka ord skulle ge en glad stämning? Finns de där?'],['It is angry and noisy.','Är någon arg i det första stycket? Hur mycket hörs?']],
+    ['Vad kan man höra, lukta och se i det första stycket?','”Mood” är stämningen. Hur känns det när en dörr stängs någonstans och ljuset försvinner?'],
+    'Lukten av damm, en dörr som stängs ”somewhere” och ljuset som släcks gör att läsaren undrar vad som ska hända. Det är lite kusligt, ”scary”.', S),
+  V('Where is the turning point?', 'When the narrator says sorry',
+    [['When the lights go out','Där börjar problemet. När förändras stämningen mellan vännerna?'],['When the lights come back','Hur känns det mellan vännerna redan innan ljuset kommer tillbaka?'],['When the narrator presses the button','Blir det bättre eller sämre för vännerna just då?']],
+    ['När börjar vännerna bete sig på ett nytt sätt mot varandra?','”Turning point” är vändpunkten. Vad är det som gör att de andra också vågar berätta något?'],
+    'När berättaren säger ”I never checked it. I’m sorry” vågar också Sara och Ali erkänna. Efter det är stämningen en annan.', S),
+  V('What does “Suddenly the dark didn’t feel so dark” mean?', 'The friends feel closer to each other.',
+    [['Someone has switched on a small lamp.','När kommer ljuset tillbaka? Fungerar ficklampan?'],['The audience has started to leave.','Vad gör publiken i novellen?']],
+    ['Har ljuset kommit tillbaka när meningen står?','Meningen handlar om en känsla. Vad har Sara och Ali just berättat?'],
+    'Det är fortfarande mörkt, men alla har erkänt ett misstag. Då känns det tryggare. Mörkret är också en bild för känslan.', S),
+  V('The story is told by “I”. What can we not know for sure?', 'What Sara was thinking in the dark',
+    [['What the narrator had said about the torch','Vem har sagt det? Kan den personen berätta om det?'],['What the narrator wanted to do at first','Vem vet vad berättaren ville?']],
+    ['Vems tankar får vi höra i novellen?','En berättare i jag-form vet vad ”I” tänker och hör. Vad vet berättaren om de andra?'],
+    'Vi får veta vad Sara säger och gör, men inte vad Sara tänker. En jag-berättare känner bara sina egna tankar.', S),
+  V('What is the main message of the story?', 'It helps to be honest about mistakes.',
+    [['A show must be perfect to be good.','Hur många saker saknas på slutet? Vad säger berättaren om föreställningen?'],['You should never trust your friends.','Hur svarar vännerna när berättaren säger förlåt?']],
+    ['Vad händer i gruppen när någon berättar sanningen?','Budskapet måste stämma med den sista meningen: ”It was our best show ever.”'],
+    'När en vågar erkänna vågar de andra också, och föreställningen blir den bästa fast mycket saknas.', S),
+  V('Someone says: “The narrator is honest.” Which words are the best evidence?', '“I never checked it. I’m sorry.”',
+    [['“I’ve checked it. It works.”','Stämde det som berättaren sa där?'],['“I was the one with the torch.”','Visar det ärlighet, eller bara vem som hade ansvaret?'],['“It was our best show ever.”','Handlar det om berättarens fel eller om föreställningen?']],
+    ['När kostar det något för berättaren att säga sanningen?','Jämför det berättaren säger före och efter att ficklampan har prövats.'],
+    'Berättaren hade kunnat skylla på ficklampan men berättar sanningen. Det första löftet, att den fungerade, var inte sant.', { ...S, instr:'Välj det bästa belägget.' }),
+  V('What is the main message of the story?', 'Small acts of kindness can help someone feel at home.',
+    [['Moving to a new place is only fun if you are good at sport.','Vem är vänlig mot Maya redan innan bollen rullar dit?'],['It is best to wait until you know everyone before you join in.','Vad händer när Maya nickar och springer ut på planen?']],
+    ['Vad gör Leo och flickan som spelar fotboll för Maya?','Ett budskap gäller fler än personerna i texten. Vad kan en läsare ta med sig?'],
+    'Leo gör plats och följer med till bussen, och flickan bjuder in Maya. Det är små saker, men de ändrar hela dagen.', N),
+  V('Which title would also fit the story?', 'A Better Day Than Expected',
+    [['The Ball That Disappeared','Vad händer med bollen? Försvinner den?'],['Goodbye to an Old Friend','Handlar novellen om ett farväl eller om något som börjar?'],['The Best Player in the Team','Är Maya med i laget? Handlar hela novellen om det?']],
+    ['Hur känns dagen i början, och hur känns den i slutet?','En bra titel passar hela novellen, inte bara en enda händelse.'],
+    'Allt känns konstigt på morgonen, men dagen slutar med ett leende. Titeln fångar förändringen.', N),
+  V('Alma tells the story in the first person. Which beginning fits?', 'My ballet shoes were gone, and I had a show the next day.',
+    [['I looked in the bag on the bus and found two tiny shoes.','Vem är det som är på bussen och hittar skorna?'],['Alma was at the sports hall, and she could not stop crying.','Vilket pronomen använder en berättare i första person?']],
+    ['Var är Alma, och vad saknar Alma?','”First person” betyder att berättaren säger ”I”. Kontrollera sedan att det är Almas upplevelse.'],
+    'Alma säger ”I” och ”my” och berättar det som Alma själv vet: att skorna är borta. På bussen är det Omar som sitter.', { ...R, instr:'Läs novellen och byt perspektiv.' })
+];
+
+omrade({
+  arskurs:7, amne:'engelska', omrade:'lyssna-och-lasa-reception', namn:'Lyssna och läsa – reception',
+  vadKanDu:[
+    { del:'engelska-ak7-gist-and-detail', spar:1, uppgift:G1[0] },
+    { del:'engelska-ak7-short-story', spar:1, uppgift:S1[1] },
+    { del:'engelska-ak7-gist-and-detail', spar:1, uppgift:G1[6] },
+    { del:'engelska-ak7-short-story', spar:2, uppgift:S2[0] },
+    { del:'engelska-ak7-gist-and-detail', spar:2, uppgift:G2[2] },
+    { del:'engelska-ak7-short-story', spar:2, uppgift:S2[6] },
+    { del:'engelska-ak7-gist-and-detail', spar:3, uppgift:G3[4] },
+    { del:'engelska-ak7-short-story', spar:3, uppgift:S3[1] }
+  ],
+  delar:{
+'engelska-ak7-gist-and-detail': {
+  titel:'Listen for gist and detail',
+  forklaring:[
+    'När du lyssnar på engelska behöver du inte förstå alla ord. Första gången lyssnar du efter helheten, [[gist]]: vem pratar, och vad handlar det om?',
+    'Andra gången lyssnar du efter [[detaljer|detail]]: tider, antal, namn och skäl.',
+    'Läs frågan innan du lyssnar. [[Nyckelordet|nyckelord]] i frågan säger vad du ska lyssna efter. ”When” ger en tid, ”how many” ett antal, ”who” en person och ”why” ett skäl.',
+    'Svaret sägs ofta med andra ord än i frågan. Du kan lyssna så många gånger du vill.'
+  ],
+  exempel:{ titel:'Exempel: Lyssna efter en tid', steg:[
+    'Frågan är: ”When does the bus leave?” Nyckelordet är ”when”, så du lyssnar efter en tid.',
+    'Du hör: ”The bus to the city centre leaves at a quarter past nine from stop number four.”',
+    'Du hör två tal, nio och fyra. Fyra är hållplatsens nummer, så det är inte svaret.',
+    '”A quarter past nine” betyder kvart över nio. Svar: 9.15.'] },
+  ord:{
+    'gist':'Helheten: det som något mest handlar om.',
+    'detail':'En detalj: en liten uppgift, till exempel en tid, ett antal eller ett namn.',
+    'nyckelord':'Det viktigaste ordet i en fråga. Det visar vad du ska lyssna efter.'
+  },
+  antal:8,
+  spar:{ 1:G1, 2:G2, 3:G3 }
+},
+'engelska-ak7-short-story': {
+  titel:'Reading a short story',
+  forklaring:[
+    'En novell heter ”short story” på engelska. Den har en [[setting]], alltså var och när den utspelar sig, och några [[characters]], personerna i novellen.',
+    'Det som händer kallas [[plot]]. Ofta finns det ett [[problem]] som ska lösas, och i slutet, [[ending]], får vi veta hur det går.',
+    'När du förklarar något om novellen visar du det med ord ur texten. Det kallas [[evidence]].',
+    'Du behöver inte kunna alla ord. Läs vidare och gissa med hjälp av orden runt omkring.'
+  ],
+  exempel:{ titel:'Exempel: En berättelsekarta', steg:[
+    'Text: ”It was early morning at the lake. Liam wanted to go fishing with his aunt, but the boat was full of water. They took a bucket each and worked for an hour. At last they could go.”',
+    'Setting: ”early morning at the lake”. Characters: Liam och Liams moster eller faster.',
+    'Problem: Båten är full av vatten.',
+    'Ending: De öser ut vattnet tillsammans och kan ge sig av.',
+    'Påstående med evidence: De ger inte upp. Det visar orden ”worked for an hour”.'] },
+  ord:{
+    'setting':'Var och när berättelsen utspelar sig.',
+    'characters':'Personerna i berättelsen.',
+    'plot':'Handlingen: det som händer från början till slut.',
+    'problem':'Det som går fel eller måste lösas i berättelsen.',
+    'ending':'Slutet: hur berättelsen slutar.',
+    'evidence':'Belägg: ord ur texten som visar att du har rätt.'
+  },
+  antal:8,
+  spar:{ 1:S1, 2:S2, 3:S3 },
+  skriv:{
+    lang:'en',
+    uppgift:'Skriv en mycket kort novell på engelska, 6–8 meningar. Den ska handla om någon som är ny någonstans, till exempel i en klass, ett lag eller en klubb. Du får hitta på allt.',
+    checklista:['Har du skrivit 6–8 meningar?','Får läsaren veta var det händer (setting)?','Finns det ett problem?','Händer det något i slutet som gör problemet mindre?','Visar du minst en känsla genom det personen gör?'],
+    exempel:'It was Monday afternoon, and the sports hall was full of people. Ali stood by the door and looked at his shoes.',
+    modell:{
+      1:'It was a cold Monday at the swimming club. Nora was new there. She didn’t know anyone, and she had forgotten her towel. She sat down on a bench and looked at the floor. Then a girl called Hiba came and sat next to her.\n“You can borrow my towel,” said Hiba, and Nora smiled.',
+      2:'Rain was falling on the roof when Adam opened the door to the music room. Everybody stopped playing and looked at him. Adam held his guitar case tightly and wanted to go home. He had practised one song all week, but now he couldn’t remember the first note.\n“Are you our new guitarist?” asked a boy with drumsticks in his hand.\n“I think so,” Adam whispered.\nThe boy smiled, pointed to an empty chair and started to count to four. Then Adam’s fingers found the first note.',
+      3:'The chess club met in a small room that smelled of old books. I stood outside for ten minutes and read the same poster four times. When I finally went in, nobody looked up from their games. I was just turning to leave when I saw a girl in the corner with a chessboard but no partner.\n“I always play against myself,” she said, “and I always lose.”\nI laughed and sat down. She won our first game, and the next one too. On my way out I saw the poster again, and this time I noticed the last line: Everyone is welcome.'
+    }
+  }
+}
+  }
+});
+
+})();
+/* === SLUT: lyssna-och-lasa-reception === */
+
+/* === OMRÅDE: tala-skriva-och-samtala-produktion-och-interaktion === */
+/* === OMRÅDE: tala-skriva-och-samtala-produktion-och-interaktion (engelska åk 7) === */
+/* Alla texter, samtal och personer är egna och finns inte på riktigt. */
+(function(){
+
+/* V(instruktion, fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg) */
+const V = (instr, prompt, ratt, fel, hints, solution, mer = {}) => fast({ kind:'choice', instr, prompt,
+  options:[ratt, ...fel.map(f => f[0])], answer:ratt, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0] === raw); return f ? f[1] : null; }, ...mer });
+/* T(instruktion, fråga, svar, [varianter], [[[felsvar, …], förklaring], …], [ledtrådar], lösning) */
+const T = (instr, prompt, answer, accept, fel, hints, solution) => fast({ kind:'text', lang:'en', instr, prompt, answer, accept, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0].includes(norm(raw))); return f ? f[1] : null; } });
+const EN = { lang:'en' };        /* fråga och svar på engelska */
+const SVEN = { optLang:'en' };   /* frågan på svenska, svaren på engelska */
+const TEXT = (rubrik, stycken) => FIG.lastext(rubrik, stycken, 'en');
+
+/* ---------- Del 1: Tell about an event ---------- */
+const NYCKEL = TEXT('The lost key', [
+  'Last Tuesday Noah came home from school at three o’clock. The door was locked, and his key was not in his bag.',
+  'First he looked in every pocket. Then he phoned the school, but nobody answered. Suddenly a neighbour came out with something in her hand.',
+  '‘Is this your key? I found it on the stairs this morning.’',
+  'In the end Noah opened the door and went inside.']);
+
+const E1 = [
+  V('Välj rätt form av verbet.', 'Two years ago we ___ to a new house.', 'moved',
+    [['move','Titta på ”two years ago”. Händer det nu, eller är det redan klart?'],['moves','Titta på ”two years ago”. Händer det ofta, eller är det redan klart?']],
+    ['Vilka ord i meningen visar när det hände?','”Ago” betyder ”för … sedan”. Regelbundna verb får -ed i dåtid.'],
+    'Two years ago we moved to a new house. ”Ago” visar att det redan har hänt. Move är regelbundet och får dåtidsformen moved.', EN),
+  T('Skriv verbet i dåtid.', 'This morning I ___ (find) my keys under the sofa.', 'found', [],
+    [[['finded','founded'],'Find är oregelbundet och får inte -ed. Vilken form har du hört i ”I … it!”?'],[['find','finds'],'Det är nutid. Nycklarna är redan hittade. Hur ser verbet ut i dåtid?']],
+    ['Är verbet regelbundet eller oregelbundet?','Vokalen ändras i dåtid, och ordet rimmar på ”round”.'],
+    'This morning I found my keys under the sofa. Find är oregelbundet: find – found.'),
+  V('Välj det tidsuttryck som passar.', '___ I saw a film with my cousin.', 'Last week',
+    [['Next week','”Next” handlar om något som inte har hänt än. Vilken tid visar ”saw”?'],['Tomorrow','”Tomorrow” är i morgon. Vilken tid visar ”saw”?'],['Right now','”Right now” är just nu. Vilken tid visar ”saw”?']],
+    ['Har det redan hänt, eller ska det hända?','”Saw” är dåtid av ”see”. Tidsuttrycket måste också handla om dåtid.'],
+    'Last week I saw a film with my cousin. ”Saw” är dåtid, och då passar ”last week”, förra veckan.', EN),
+  V('Läs texten och svara på frågan.', 'What did Noah do first?', 'Looked in every pocket',
+    [['Phoned the school','Det gör Noah också. Vilket tidsord står före den meningen?'],['Talked to a neighbour','Det händer senare. Vilka tidsord visar ordningen i texten?']],
+    ['Vilka tidsord visar i vilken ordning saker händer?','Leta efter det engelska ordet för ”först”.'],
+    'I texten står det: ”First he looked in every pocket.” Sedan kommer ”then” och ”suddenly”.', { ...EN, figure:NYCKEL }),
+  V('Lyssna och svara på frågan.', 'What happened when Liam and Sara were reading?', 'An alarm rang',
+    [['Liam found a book','Det händer tidigare. Lyssna efter vad som kommer efter ”suddenly”.'],['The library closed','Säger Liam det? Lyssna efter vad som kommer efter ”suddenly”.']],
+    ['Vilket ord visar att något oväntat händer?','Lyssna efter ”suddenly”. Vad säger Liam direkt efter det?'],
+    'Liam säger: ”Suddenly an alarm rang.” Det hände när de satt och läste.',
+    { ...EN, audio:'Hi, it’s Liam. Yesterday I went to the library with Sara. First I found a book about space. Then we sat down and started to read. Suddenly an alarm rang, and everybody walked out. In the end it was only a test.' }),
+  V('Välj den mening som är rätt.', 'Which sentence is correct?', 'Last weekend they took the train.',
+    [['Last weekend they taked the train.','Får verbet ”take” -ed i dåtid, eller har det en egen form?'],['Last weekend they take the train.','”Last weekend” är dåtid. Står verbet i dåtid?']],
+    ['Är ”take” ett regelbundet eller ett oregelbundet verb?','Oregelbundna verb får inte -ed. De har en egen form som man lär sig utantill.'],
+    'Last weekend they took the train. Take är oregelbundet: take – took.', EN),
+  V('Sätt meningarna i rätt ordning.', 'I vilken ordning ska meningarna stå?', 'C – A – B',
+    [['A – C – B','Kan berättelsen börja med ”then”? Vilket tidsord brukar komma allra först?'],['B – A – C','”In the end” betyder ”till slut”. Var i berättelsen passar det?']],
+    ['Vad måste man göra innan man badar?','Tidsorden visar ordningen: ett hör till början, ett till mitten och ett till slutet.'],
+    'First we packed our swimming things. Then we swam in the lake. In the end we fell asleep in the car.',
+    { figure:TEXT('A day at the lake', ['A: Then we swam in the lake.','B: In the end we fell asleep in the car.','C: First we packed our swimming things.']) }),
+  V('Välj den mening som passar bäst.', 'Vilken mening berättar när och var något hände?', 'Last Sunday we were at the lake.',
+    [['Suddenly we saw a very big fish.','Meningen berättar vad som hände. Får du veta vilken dag eller plats det var?'],['In the end we were tired but happy.','Meningen berättar hur det slutade. Får du veta vilken dag eller plats det var?']],
+    ['Vilka två saker ska meningen svara på?','Leta efter en dag och en plats i samma mening.'],
+    '”Last Sunday” svarar på när, och ”at the lake” svarar på var. En sådan mening passar i början av en berättelse.', SVEN),
+  V('Välj den fråga som är rätt.', 'Which question is correct?', 'Did you see the film?',
+    [['Did you saw the film?','”Did” visar redan att det är dåtid. Vilken form har verbet då?'],['Do you saw the film?','Titta på ”do” och ”saw”. Hör de till samma tid?']],
+    ['Vilket ord i frågan visar att det är dåtid?','Efter ”did” står verbet i grundform, alltså som i ordlistan.'],
+    'Did you see the film? ”Did” visar dåtiden, och därför står ”see” i grundform.', EN)
+];
+
+const E2 = [
+  T('Skriv verbet i dåtid.', 'Every morning my aunt drinks tea, but yesterday she ___ (drink) coffee instead.', 'drank', [],
+    [[['drinks','drink'],'Vilket tidsord står närmast luckan? Händer det varje dag, eller har det redan hänt?'],[['drinked','dranked'],'Drink är oregelbundet och får inte -ed. Vilken bokstav brukar ändras i stället?'],[['drunk'],'”Drunk” används efter ”have”. Vilken form står ensam i dåtid?']],
+    ['Vilket tidsord hör till luckan?','Drink är oregelbundet. Det böjs på samma sätt som ”sing – sang”.'],
+    'Yesterday she drank coffee instead. ”Yesterday” visar dåtid, och drink är oregelbundet: drink – drank.'),
+  () => numQ({ instr:'Skriv meningens nummer.', prompt:'I vilken mening är ett verb i dåtid fel?', answer:3,
+    figure:TEXT('The snow day', ['(1) Last winter there was a lot of snow in our town.','(2) The buses stopped, so we stayed at home.','(3) We builded a big snowman in the garden.','(4) In the end we drank hot chocolate.']),
+    wrongs:[[1,'”Was” är dåtid av ”is”, så den meningen stämmer. Vilket verb har fått -ed fast det är oregelbundet?'],[2,'”Stop” och ”stay” är regelbundna och ska ha -ed. Vilket annat verb har fått -ed?'],[4,'”Drank” är dåtid av ”drink”, så den meningen stämmer. Vilket verb har fått -ed fast det är oregelbundet?']],
+    hints:['Vilka av verben är regelbundna, och vilka är oregelbundna?','Titta på varje verb som slutar på -ed. Får det verkligen den ändelsen?'],
+    solution:'Mening 3 ska vara: We built a big snowman in the garden. Build är oregelbundet: build – built.' }),
+  V('Välj ordet som visar att något händer oväntat.', 'We were singing on the bus. ___ it stopped with a loud bang.', 'Suddenly',
+    [['After that','Det visar bara att något kommer sedan. Vilket ord visar att ingen var beredd?'],['In the end','Det betyder ”till slut”. Vilket ord visar att ingen var beredd?']],
+    ['Vad betyder tidsorden på svenska?','Du söker ordet som betyder ”plötsligt”.'],
+    'Suddenly it stopped with a loud bang. ”Suddenly” betyder plötsligt och gör läsaren nyfiken.', EN),
+  V('Sätt meningarna i rätt ordning.', 'I vilken ordning ska meningarna stå?', 'B – D – C – A',
+    [['B – C – D – A','Början och slutet stämmer. Titta på ”first” och ”then”. Vilket kommer före?'],['D – B – C – A','Vet läsaren vem man letar efter om D står först?']],
+    ['Vilken mening berättar när det hände och vad problemet var?','Efter problemet kommer försöken att lösa det, och sist kommer slutet.'],
+    'B berättar när och vad problemet var. Sedan kommer ”first” (D) och ”then” (C). A med ”in the end” är slutet.',
+    { figure:TEXT('Where is Milo?', ['A: In the end we found Milo under my bed.','B: Last Friday our cat Milo disappeared.','C: Then we asked all the neighbours.','D: First we looked in the garden.']) }),
+  V('Lyssna och svara på frågan.', 'What time did Sara get to school?', 'At 8.45',
+    [['At 8.10','Den tiden hör till bussen. När kom Sara fram till skolan?'],['At 9.15','”Quarter to” och ”quarter past” betyder olika saker. Är det före eller efter nio?']],
+    ['Sara säger två klockslag. Vad hände vid varje tid?','”Quarter to” betyder ”kvart i”.'],
+    'Sara säger: ”I got there at a quarter to nine”, alltså kvart i nio. Tio över åtta gick bussen.',
+    { ...EN, audio:'Hi, it’s Sara. I’m sorry I was late this morning. My bus left at ten past eight, but I was at the wrong bus stop! I ran all the way to school, and I got there at a quarter to nine.' }),
+  V('Välj den fråga som är rätt.', 'Which question is correct?', 'Where did you go last weekend?',
+    [['Where you went last weekend?','Vilket hjälpord behövs i en fråga i dåtid?'],['Where did you went last weekend?','Hjälpordet finns med. Vilken form ska verbet ha efter ”did”?']],
+    ['Vilka ord behövs i en fråga om något som har hänt?','Ordningen är: frågeord, did, person, verb i grundform.'],
+    'Where did you go last weekend? Efter ”did” står verbet i grundform: go, inte went.', EN),
+  V('Välj den mening som passar bäst.', 'Vilken mening passar bäst som början på en berättelse, om läsaren ska få veta när, var och vem?', 'Last Saturday Omar and I were at the market.',
+    [['It was very funny, and everybody laughed a lot.','Vet läsaren vad som var roligt, och vilka som var där?'],['Then we went home because it was late at night.','”Then” betyder ”sedan”. Vad har hänt innan?']],
+    ['Vad behöver läsaren veta först för att kunna hänga med?','Leta efter en dag, en plats och personer i samma mening.'],
+    'Meningen säger när (last Saturday), vem (Omar and I) och var (at the market).', SVEN),
+  T('Skriv verbet i dåtid.', 'Yesterday the bus ___ (stop) outside the museum.', 'stopped', [],
+    [[['stoped'],'Nästan! Ändelsen är rätt. Vad händer med sista bokstaven i korta verb som ”stop”?'],[['stop','stops'],'Det är nutid. Vilken ändelse får regelbundna verb i dåtid?']],
+    ['Är ”stop” regelbundet eller oregelbundet?','Verbet får -ed. Efter en kort, betonad vokal skrivs konsonanten dubbelt, som i ”plan – planned”.'],
+    'Yesterday the bus stopped outside the museum. Stop är regelbundet, men p blir dubbelt: stopped.'),
+  V('Välj rätt form av verbet.', 'Elias didn’t ___ my message yesterday.', 'see',
+    [['saw','”Didn’t” visar redan dåtid. Behöver verbet också göra det?'],['sees','Formen med -s är nutid. Vilken form står efter ”didn’t”?']],
+    ['Vilket ord i meningen visar redan att det är dåtid?','Efter ”did” och ”didn’t” står verbet i grundform.'],
+    'Elias didn’t see my message yesterday. ”Didn’t” visar dåtiden, och därför står ”see” i grundform.', EN)
+];
+
+const E3 = [
+  () => numQ({ instr:'Skriv meningens nummer.', prompt:'En av meningarna byter till nutid mitt i berättelsen. Vilken?', answer:2,
+    figure:TEXT('The wrong room', ['(1) Last Monday I walked into the wrong classroom.','(2) Everybody looks at me, and nobody says a word.','(3) Then the teacher smiled and gave me a chair.','(4) In the end I stayed for the whole lesson.']),
+    wrongs:[[1,'”Walked” är dåtid. Vilken mening har verb i nutid?'],[3,'”Smiled” och ”gave” är dåtid. Vilken mening har verb i nutid?'],[4,'”Stayed” är dåtid. Vilken mening har verb i nutid?']],
+    hints:['I vilken tid berättas resten av historien?','Leta upp verben i varje mening och fråga: nutid eller dåtid?'],
+    solution:'Mening 2 har ”looks” och ”says” i nutid. I dåtid blir det: Everybody looked at me, and nobody said a word.' }),
+  V('Välj rätt grupp.', 'I vilken grupp är alla verb oregelbundna?', 'rode – thought – ran',
+    [['got – waited – felt','Två av dem är oregelbundna. Vilket verb har ändelsen -ed?'],['stopped – started – missed','Titta på ändelserna. Hur bildas dåtid av de här verben?']],
+    ['Hur känner man igen ett regelbundet verb i dåtid?','Regelbundna verb slutar på -ed i dåtid. Pröva varje ord i gruppen.'],
+    'Ride – rode, think – thought och run – ran har egna former. Waited, stopped, started och missed är regelbundna.', SVEN),
+  V('Läs texten och svara på frågan.', 'What did Hiba do first?', 'Phoned a friend',
+    [['Ate breakfast','Det ordet står tidigt i texten. Men vad betyder ”before”?'],['Packed a bag','Titta på ”after breakfast”. Kommer det tidigt eller sent?']],
+    ['Är det som står först i texten alltid det som hände först?','”Before” betyder ”innan”. Vad hände innan frukosten?'],
+    'Before Hiba ate breakfast betyder ”innan Hiba åt frukost”. Samtalet kom alltså först, sedan frukosten och sist väskan.',
+    { ...EN, figure:TEXT('An early morning', ['Before Hiba ate breakfast last Sunday, she phoned a friend. After breakfast she packed a bag. The two friends had a plan for the day.']) }),
+  V('Välj den inledning som passar bäst.', 'Du skriver en berättelse för skoltidningen. Vilken inledning gör läsaren mest nyfiken?', 'Nobody saw the letter under the door.',
+    [['I am going to write about a letter I got.','Vad får läsaren veta? Finns det något att undra över?'],['Hi! I got a letter, call me later, OK?','Vem brukar man skriva så till? Passar det i en skoltidning?']],
+    ['Vad får dig att vilja läsa vidare?','En bra inledning går rakt in i händelsen och låter läsaren undra något.'],
+    'Läsaren börjar undra: Vem skrev brevet? Vad stod det? De andra låter som en skoluppgift och som ett meddelande till en kompis.', SVEN),
+  V('Lyssna och svara på frågan.', 'Why did the class sell so many cakes in the end?', 'The rain brought people into the tent.',
+    [['The cakes were cheaper after ten o’clock.','Säger Omar något om priset? Vad hände med vädret?'],['The class moved the cakes into the school.','Var stod klassen hela tiden? Vad hände med vädret?']],
+    ['Vad förändrades mitt i berättelsen?','Lyssna efter vad som kommer efter ”then”. Vad gjorde alla då?'],
+    'Omar säger att det började regna och att alla sprang in i tältet. Där fanns kakorna, så regnet hjälpte klassen.',
+    { ...EN, audio:'Hi, I’m Omar. Last spring our class sold cakes in a tent at the school market. Before ten o’clock we sold only two cakes, and I wanted to go home. Then it started to rain, and everybody ran into our tent. In the end we didn’t have a single cake left!' }),
+  T('Skriv verbet i dåtid.', 'At first we ___ (think) the shop was closed, but then we saw a light.', 'thought', [],
+    [[['thinked','thinkt'],'Think är oregelbundet och får inte -ed. Det böjs ungefär som ”bring” och ”buy”. Hur slutar de i dåtid?'],[['think','thinks'],'Resten av meningen har ”was” och ”saw”. I vilken tid berättas den?'],[['thougt','thougth','tought','though'],'Du är nära. Titta på stavningen. I vilken ordning kommer g, h och t?']],
+    ['I vilken tid står de andra verben i meningen?','Think böjs som ”buy – bought”. Tänk på bokstäverna i slutet.'],
+    'At first we thought the shop was closed. Think är oregelbundet: think – thought.'),
+  V('Välj frågan som passar till svaret.', 'Answer: ‘Because the bus didn’t come.’ What was the question?', 'Why did you walk home?',
+    [['How did you get home?','Då skulle svaret vara till exempel ”by bus”. Vad frågar man efter när svaret börjar med ”because”?'],['When did you walk home?','Då skulle svaret vara en tid. Vad frågar man efter när svaret börjar med ”because”?']],
+    ['Vad berättar svaret: en tid, ett sätt eller en orsak?','”Because” betyder ”eftersom”. Vilket frågeord frågar efter en orsak?'],
+    '”Because” ger en orsak, och efter orsaker frågar man med ”why”. Alla tre frågorna är rätt byggda med ”did” och verbet i grundform.', EN),
+  V('Välj den mening som passar bäst.', 'Vilken mening visar att Hiba var nervös, utan att säga det?', 'Hiba tried to answer, but no words came out.',
+    [['Hiba opened the door and said hello to everyone.','Hur låter en person som gör så? Märks det någon nervositet?'],['Hiba was very nervous on the first day at the club.','Känslan står rakt ut. Hur kan man visa den i stället?']],
+    ['Vad händer med kroppen eller rösten när man är nervös?','Två meningar säger något annat eller säger känslan rakt ut. Vilken låter läsaren förstå själv?'],
+    'Att orden inte kommer ut visar nervositeten. Läsaren förstår känslan själv, och det gör berättelsen mer levande.', SVEN),
+  V('Välj de former som passar i båda luckorna.', 'Usually my brother ___ up at six, but this morning he ___ up at eight.', 'gets – got',
+    [['got – gets','Titta på ”usually”. Är det en vana eller något som hände en gång?'],['get – got','Tiderna stämmer. Vem handlar meningen om, och vad händer då med verbet i nutid?'],['gets – gets','Den första luckan stämmer. Har det som hände ”this morning” redan hänt?']],
+    ['Vilket tidsord hör till varje lucka?','”Usually” visar en vana, alltså nutid. ”This morning” är här redan klart, alltså dåtid.'],
+    'Usually my brother gets up at six (vana, nutid med -s), but this morning he got up at eight (dåtid).', EN)
+];
+
+/* ---------- Del 2: Agree, disagree, explain ---------- */
+const LAXKLUBB = TEXT('A homework club?', [
+  'Elias: I think we should have a homework club after school.',
+  'Sara: I completely agree with you. It’s nice to study together.',
+  'Liam: I agree up to a point, but I can’t come when I have football training.',
+  'Maja: I’m not sure about that. I like to study at home.']);
+
+const A1 = [
+  V('Välj det svar som passar bäst.', 'Vad gör du när du säger ”I completely agree with you”?', 'Du håller med helt.',
+    [['Du håller med lite grann.','Titta på ordet ”completely”. Betyder det ”helt” eller ”delvis”?'],['Du säger emot artigt.','Vad betyder ”agree”? Är du på samma sida eller inte?'],['Du ber om en förklaring.','Är det en fråga? Vad betyder ”agree”?']],
+    ['Vad betyder ”agree” på svenska?','”Agree” betyder ”hålla med”. ”Completely” visar hur mycket.'],
+    '”I completely agree with you” betyder ”Jag håller helt med dig”.'),
+  V('Välj det som passar att säga.', 'You don’t understand what Sam means. What can you say?', 'What do you mean by that?',
+    [['That’s a good point, Sam.','Det är beröm för en tanke. Hur ber du Sam att förklara?'],['I completely agree with you.','Kan du hålla med om något du inte förstår? Hur ber du Sam att förklara?']],
+    ['Vad vill du att Sam ska göra?','Du behöver en fråga som ber Sam att förklara.'],
+    '”What do you mean by that?” betyder ”Vad menar du med det?”. Då får Sam förklara sin tanke.', EN),
+  V('Välj ordet som ger ett skäl.', 'I think we need a longer lunch break ___ many pupils have to eat very fast.', 'because',
+    [['but','”But” betyder ”men”. Vilket ord inleder ett skäl?'],['or','”Or” betyder ”eller”. Vilket ord inleder ett skäl?']],
+    ['Hur hänger delarna ihop: är den andra delen ett skäl eller en motsats?','Vilket engelskt ord betyder ”eftersom”?'],
+    '”Because” betyder ”eftersom” och kommer före skälet: många måste äta väldigt fort.', EN),
+  V('Välj det som passar att säga.', 'Amira hasn’t said anything yet. What can the leader say?', 'Let’s hear from Amira.',
+    [['I don’t agree with Amira.','Har Amira sagt något att säga emot? Hur bjuder du in Amira i samtalet?'],['Amira is always very quiet.','Hur känns det att höra det? Hur bjuder du in Amira i samtalet?']],
+    ['Vad är samtalsledarens uppgift?','Alla ska få säga vad de tycker. Vilken replik ger Amira ordet?'],
+    '”Let’s hear from Amira” ger Amira ordet på ett vänligt sätt.', EN),
+  V('Lyssna och svara på frågan.', 'What is Noah’s example?', 'Noah fell asleep on the bus.',
+    [['Many pupils are tired in the morning.','Det är skälet. Vad säger Noah efter ”for example”?'],['School should start later in the day.','Det är åsikten. Vad säger Noah efter ”for example”?']],
+    ['Noah säger en åsikt, ett skäl och ett exempel. Hur skiljer de sig åt?','Lyssna efter ”for example”. Vad kommer direkt efter?'],
+    'Åsikten är att skolan ska börja senare. Skälet är att många är trötta. Exemplet är att Noah somnade på bussen.',
+    { ...EN, audio:'Hi, I’m Noah. I think school should start later because many of us are tired in the morning. For example, I fell asleep on the bus last week!' }),
+  V('Välj det artigaste sättet.', 'You don’t agree with Omar. What is the most polite answer?', 'I see what you mean, but I don’t agree.',
+    [['No, that is completely wrong, Omar.','Hur känns det för Omar att höra det? Hur visar du att du har lyssnat?'],['That is a silly idea, and you know it, Omar.','Handlar det om idén eller om att såra Omar? Hur visar du att du har lyssnat?']],
+    ['Hur kan du visa att du har lyssnat, fast du tycker något annat?','Artiga svar börjar ofta med att visa förståelse. Sedan kommer ”but”.'],
+    '”I see what you mean, but …” visar att du har lyssnat innan du säger emot.', EN),
+  T('Skriv ordet som saknas. Det börjar på e.', 'I think dogs are great pets because they are good friends. For e______, my neighbour’s dog waits for her at the door every day.', 'example', ['for example','xample'],
+    [[['exempel','exampel','exemple','exampl'],'Rätt ord, men titta på stavningen. Vilken vokal kommer efter x på engelska, och hur slutar ordet?']],
+    ['Vad säger man på svenska när man ska visa vad man menar?','Uttrycket betyder ”till exempel”. Det engelska ordet stavas nästan som det svenska.'],
+    '”For example” betyder ”till exempel”. Efter det kommer något som visar vad du menar.'),
+  V('Läs samtalet och svara på frågan.', 'Who agrees, but only partly?', 'Liam',
+    [['Sara','Titta på ordet ”completely” i Saras svar. Håller Sara med helt eller delvis?'],['Maja','Maja säger ”I’m not sure about that”. Håller Maja med?']],
+    ['Vilka ord visar att någon håller med till en viss del?','”Up to a point” betyder ”till en viss del”.'],
+    'Liam säger: ”I agree up to a point, but …”. Liam gillar idén men ser ett problem.', { ...EN, figure:LAXKLUBB }),
+  V('Välj den replik som sammanfattar.', 'Which sentence sums up the discussion?', 'So, most of us want to go in May.',
+    [['What do you think about May, Omar?','Det är en fråga till en person. Vilken replik säger vad gruppen tycker?'],['I think May is best because it’s warm.','Det är en persons åsikt. Vilken replik säger vad gruppen tycker?']],
+    ['Vad gör man när man sammanfattar?','En sammanfattning gäller hela gruppen, inte bara en person.'],
+    '”So, most of us …” betyder ”Så de flesta av oss …”. Det säger vad gruppen har kommit fram till.', EN)
+];
+
+const A2 = [
+  V('Välj det svar som håller med delvis.', 'Sam says: ‘We should read all our books on a screen.’ Who partly agrees?', 'Noah: That works for some books, but not for all.',
+    [['Hiba: You’re right. Paper books are heavy to carry.','Säger Hiba något emot idén?'],['Elias: I don’t think so. I like reading on paper best.','Håller Elias med om någon del av idén?']],
+    ['Vad betyder det att hålla med delvis?','Den som håller med delvis säger ja till en del och nej till en annan.'],
+    'Noah säger att det fungerar för vissa böcker men inte för alla. Samma sak kan man säga med ”I agree up to a point, but …”.', EN),
+  V('Välj det exempel som passar till skälet.', 'Reason: ‘It’s easy to get around in a city.’ Which example fits?', 'The buses in my town go every ten minutes.',
+    [['You can see a lot of animals in the countryside.','Handlar det om att ta sig fram i en stad?'],['My cousin has lived in a big city for two years.','Visar det hur man tar sig fram i staden?']],
+    ['Vad betyder ”get around”?','”Get around” betyder ”ta sig fram”. Vilket exempel visar det?'],
+    'Bussar var tionde minut visar att man kan ta sig fram enkelt. Ett exempel ska visa just det skälet säger.', EN),
+  V('Lyssna och svara på frågan.', 'What does Maja think about group work?', 'It can be noisy, but it is useful.',
+    [['It is too noisy to be useful.','Maja säger något om ljudet, men vad kommer efter ”but”?'],['It is fun, but you learn very little.','Vad säger Maja att man gör i en grupp? Lyssna på exemplet.']],
+    ['Maja säger två saker om grupparbete. Vilka?','Lyssna på vad som kommer efter ”but”. Där kommer ofta det viktigaste.'],
+    'Maja säger att det kan bli högljutt men att man lär sig mycket av de andra. Exemplet är att Hiba hjälpte till med matematiken.',
+    { ...EN, audio:'Hi, it’s Maja. I see what you mean, Noah, but I don’t agree. Yes, a group can be loud. But you learn a lot from the others. For example, Hiba helped me with maths last week, and now I understand it.' }),
+  V('Välj det artigaste sättet.', 'Liam is talking, but you need to say something now. What is the most polite thing to say?', 'Sorry to interrupt, but I have an idea.',
+    [['Stop there, because I have a better idea.','Låter det som en order? Hur kan du visa att du vet att du avbryter?'],['You talk a lot, Liam, and I have an idea.','Hur känns det för Liam? Hur kan du visa att du vet att du avbryter?']],
+    ['Hur avbryter man någon utan att såra?','”Interrupt” betyder ”avbryta”. Börja med att be om ursäkt.'],
+    '”Sorry to interrupt, but …” betyder ”Förlåt att jag avbryter, men …”.', EN),
+  T('Skriv ordet som saknas. Det börjar på m.', 'You want Sam to explain a word: ‘What do you ___ by “boring”?’', 'mean', [],
+    [[['means'],'Rätt verb, men titta på ”do”. Vilken form har verbet efter det?'],[['meen','men','meant'],'Du är nära. Vilken form och stavning har verbet i ordlistan?'],[['think','say','understand'],'Titta på första bokstaven. Vilket verb på m passar före ”by”?']],
+    ['Vad frågar du på svenska när du vill att någon ska förklara ett ord?','På svenska säger man ”Vad menar du med …?”. Vilket engelskt verb liknar ”menar”?'],
+    '”What do you mean by …?” betyder ”Vad menar du med …?”.'),
+  V('Välj den mening som är rätt.', 'Which sentence is correct?', 'I agree with you, Sara.',
+    [['I am agree with you, Sara.','”Agree” är ett verb, precis som ”think”. Behövs ”am” före det?'],['I agree you, Sara.','Verbet stämmer. Vilket litet ord behövs före personen?']],
+    ['Vad säger man på svenska: ”Jag … med dig”?','”Agree” är ett verb och fungerar som ”think”: I think, I agree. Sedan behövs ett ord för ”med”.'],
+    'I agree with you, Sara. ”Agree” är ett verb, så det behövs inget ”am”. Man håller med någon: agree with.', EN),
+  V('Välj det svar som bygger vidare.', 'Omar says: ‘We should grow vegetables at school.’ Which answer adds to Omar’s idea?', 'Yes, and we could use them in cookery lessons.',
+    [['What do you mean by vegetables? Which ones?','Det är en fråga om vad Omar menar. Vilket svar gör idén större?'],['I’m not sure. Who has the time to water them?','Det är en invändning. Vilket svar gör idén större?']],
+    ['Vad är skillnaden mellan att fråga, invända och bygga vidare?','Den som bygger vidare håller med och kommer med något nytt.'],
+    'Svaret håller med och lägger till en ny tanke. Man kan också börja med ”Adding to what Omar said, …”.', EN),
+  V('Sätt replikerna i rätt ordning.', 'I vilken ordning passar replikerna bäst?', 'C – A – D – B',
+    [['C – D – A – B','D börjar med ”I see what you mean”. Vad måste någon ha sagt innan?'],['A – B – C – D','B sammanfattar. Var i ett samtal brukar det komma?']],
+    ['Vilken replik startar samtalet?','En replik är ett svar på ett förslag, och en sammanfattar. Vad måste komma före dem?'],
+    'C ställer frågan. A ger en åsikt med ett skäl. D invänder artigt mot det. B sammanfattar.',
+    { figure:TEXT('The class trip', ['A: I think the park is best because we can play games there.','B: So, most of us want to go to the museum.','C: Where should we go on our class trip, the park or the museum?','D: I see what you mean, but we can’t play games if it rains.']) }),
+  V('Läs samtalet och välj den bästa sammanfattningen.', 'Which summary is best?', 'Most of us like the idea, but it doesn’t suit everyone.',
+    [['All of us want to have a homework club after school.','Läs vad Maja säger. Stämmer ”all of us”?'],['Most of us would like to study at home instead.','Hur många säger att de vill plugga hemma?']],
+    ['Vad tycker var och en av de fyra?','Räkna: hur många gillar idén helt, delvis eller inte alls?'],
+    'Elias och Sara gillar idén, och Liam gillar den delvis. Maja vill hellre plugga hemma. Alltså de flesta, men inte alla.', { ...EN, figure:LAXKLUBB })
+];
+
+const A3 = [
+  V('Välj det starkaste argumentet.', 'Should all pupils learn to play an instrument? Which argument is the strongest?', 'Yes, because you learn to practise and not give up.',
+    [['Yes, because my brother has a nice black guitar.','Varför skulle det vara ett skäl för alla elever?'],['Yes, because everybody knows that music is best.','Är det ett skäl, eller bara åsikten en gång till?']],
+    ['Vilket skäl gäller för många elever, inte bara för en?','Ett starkt argument förklarar vad eleverna får ut av det.'],
+    'Att lära sig öva och inte ge upp är något som alla elever kan ha nytta av. De andra förklarar inte varför alla ska spela.', EN),
+  V('Välj det svar som bemöter just det Sara säger.', 'Sara says: ‘A shorter summer holiday gives us more time to learn.’ What is the best answer?', 'That may be true, but we learn better after a long rest.',
+    [['That may be true, but I was at the seaside last summer.','Handlar det om hur mycket man lär sig?'],['That may be true, but winter is much colder than summer.','Handlar det om hur mycket man lär sig?']],
+    ['Vad är Saras skäl?','Sara pratar om att lära sig. Vilket svar handlar också om det?'],
+    'Svaret handlar om samma sak som Saras skäl: att lära sig. Det visar att en lång vila också kan hjälpa.', EN),
+  V('Lyssna och svara på frågan.', 'What does Elias do?', 'Agrees with one part, but prefers the town',
+    [['Agrees with everything and wants to stay there','Vad säger Elias om bussen? Var vill Elias helst bo?'],['Disagrees that the countryside is quiet','Vad säger Elias efter ”You’re right that …”?']],
+    ['Vad säger Elias före och efter ”but”?','”I’d rather” betyder ”jag vill hellre”. Vad vill Elias hellre?'],
+    'Elias håller med om att det är lugnt och vackert på landet, men vill hellre bo i stan eftersom sista bussen går så tidigt.',
+    { ...EN, audio:'Hi, I’m Elias. You’re right that the countryside is quiet and beautiful. But the last bus to our village leaves at six, so I can never stay late with my friends. I’d rather live in town.' }),
+  V('Läs åsikten och välj det som stämmer bäst.', 'En elev säger: ”I think we should have more group work because it is better.” Vad behöver bli tydligare?', 'Varför grupparbete skulle vara bättre',
+    [['Vad eleven tycker om grupparbete','Åsikten står efter ”I think”. Är den tydlig?'],['Vilket ord som ska inleda skälet','Titta på ”because”. Fungerar det före ett skäl?']],
+    ['Vad skulle du vilja fråga eleven om?','Pröva att fråga ”why?”. Får du ett svar i meningen?'],
+    '”Because it is better” säger bara samma sak en gång till. Ett tydligare skäl är: because we get more ideas together.'),
+  V('Välj den fråga som för samtalet framåt.', 'Everyone in the group says that group work is best. Which question moves the discussion forward?', 'When could it be better to work alone?',
+    [['So, do we all like working in a group?','Vad vet gruppen redan? Ger frågan något nytt att prata om?'],['What was the question again, please?','Den kan behövas ibland. Men ger den något nytt att prata om?']],
+    ['Vad händer med samtalet när alla redan är överens?','En fråga som för samtalet framåt får gruppen att se saken från ett nytt håll.'],
+    'Frågan öppnar för den andra sidan. Då kan gruppen hitta nya skäl och exempel.', EN),
+  V('Välj det svar som behåller åsikten men är artigt.', 'Make this more polite: ‘That’s wrong. Phones don’t help us learn.’', 'I’m not sure about that. Do phones really help us learn?',
+    [['I completely agree. Phones really help us to learn things.','Det är artigt, men är det samma åsikt som förut?'],['What a silly idea! Phones don’t help us to learn at all.','Åsikten är kvar. Men hur låter början?']],
+    ['Vilka två saker ska svaret klara?','Åsikten ska vara kvar: talaren tvivlar på att mobiler hjälper. Bara tonen ska ändras.'],
+    '”I’m not sure about that” är en artig invändning. Frågan visar att talaren fortfarande tvivlar.', EN),
+  T('Skriv ordet som saknas, så att svaret håller med delvis.', 'I agree up to a ___, but I think we need more time.', 'point', ['certain point'],
+    [[['bit','part','little'],'Tanken stämmer, men uttrycket är fast. Vilket ord finns också i ”That’s a good …”?'],[['degree','certain degree','certain extent'],'Så kan man också säga ibland. Men vilket ord finns både här och i ”That’s a good …”?']],
+    ['Vilken fras betyder ”till en viss del”?','Samma ord finns i ”That’s a good …”, när man berömmer en tanke.'],
+    '”I agree up to a point, but …” betyder ”Jag håller med till en viss del, men …”.'),
+  V('Läs samtalet och svara på frågan.', 'Why does Noah change his mind?', 'Amira changes the idea a little.',
+    [['Omar wants the teachers to join.','När säger Omar det: före eller efter att Noah har ändrat sig?'],['Noah remembers that tests are fun.','Vad säger Noah om prov i början?']],
+    ['Vad var Noahs invändning från början?','Titta på vad som sägs precis före ”that sounds better”.'],
+    'Noah tycker att frågesporter känns som prov. Amira föreslår lag och roliga frågor, och då passar idén Noah bättre.',
+    { ...EN, figure:TEXT('The class party', ['Amira: I think we should have a quiz at the class party.','Noah: I’m not sure. A quiz feels like a test.','Amira: What if we make teams and have funny questions?','Noah: OK, that sounds better. Let’s do it!','Omar: Adding to what Amira said, the teachers could have a team too.']) }),
+  V('Läs samtalet och svara på frågan.', 'Who gives both a reason and an example?', 'Hiba',
+    [['Sara','Sara säger ”because”. Vad får du veta efter det: ett skäl eller något som har hänt?'],['Omar','Omar håller med. Får du veta varför?'],['Liam','Liam berättar om något som har hänt. Vilket skäl ger Liam?']],
+    ['Vad är skillnaden mellan ett skäl och ett exempel?','Skälet svarar på ”why?”. Exemplet visar det med något som har hänt eller finns.'],
+    'Hibas skäl är att böckerna kan vara för långa, och exemplet är boken som tog två månader. Sara ger bara ett skäl, Liam bara ett exempel och Omar inget av dem.',
+    { ...EN, figure:TEXT('More books in English?', ['Sara: I think we should read more books in English because we learn a lot of new words.','Omar: I completely agree with you, Sara. That’s a really good idea.','Hiba: I see what you mean, but some books are too long. My last one took two months.','Liam: Well, last week I read a comic in English on the bus.']) })
+];
+
+omrade({
+  arskurs:7, amne:'engelska', omrade:'tala-skriva-och-samtala-produktion-och-interaktion', namn:'Tala, skriva och samtala – produktion och interaktion',
+  vadKanDu:[
+    { del:'engelska-ak7-tell-about-an-event', spar:1, uppgift:E1[0] },
+    { del:'engelska-ak7-agree-disagree', spar:1, uppgift:A1[1] },
+    { del:'engelska-ak7-tell-about-an-event', spar:2, uppgift:E2[5] },
+    { del:'engelska-ak7-agree-disagree', spar:2, uppgift:A2[6] },
+    { del:'engelska-ak7-tell-about-an-event', spar:3, uppgift:E3[1] },
+    { del:'engelska-ak7-agree-disagree', spar:3, uppgift:A3[1] }
+  ],
+  delar:{
+    'engelska-ak7-tell-about-an-event': {
+      titel:'Tell about an event',
+      forklaring:[
+        'När du berättar om en [[händelse|event]] använder du dåtid, [[past simple]]. [[Regelbundna verb|regelbundna verb]] får -ed: walk – walked, wait – waited. [[Oregelbundna verb|oregelbundna verb]] har egna former: go – went, see – saw, take – took.',
+        '[[Tidsord|tidsord]] visar ordningen: first, then, after that, suddenly och in the end. Yesterday, last week och two years ago visar att något redan har hänt.',
+        'En berättelse har en början (när, var och vem), en mitt (vad hände?) och ett slut (hur gick det?).',
+        'I frågor och nekande meningar visar did dåtiden. Då står verbet i [[grundform]]: Where did you go? I didn’t see it.'
+      ],
+      exempel:{ titel:'Exempel: Från plan till berättelse', steg:[
+        'När, var och vem? Last Saturday my cousin and I were at the beach.',
+        'Vad hände först? First we played football.',
+        'Vad hände plötsligt? Suddenly the wind took our ball.',
+        'Hur slutade det? In the end a man in a boat helped us.',
+        'Kontrollera verben: were, played, took och helped står alla i dåtid.' ] },
+      ord:{
+        'event':'Event betyder händelse, något som har hänt.',
+        'past simple':'Den engelska dåtidsformen, till exempel walked, went och saw.',
+        'regelbundna verb':'Verb som får -ed i dåtid: play – played.',
+        'oregelbundna verb':'Verb som har en egen form i dåtid: go – went. Man lär sig dem utantill.',
+        'tidsord':'Ord som visar när något händer eller i vilken ordning, till exempel yesterday och then.',
+        'grundform':'Verbet som det står i ordlistan: go, see, play.'
+      },
+      antal:8,
+      spar:{ 1:E1, 2:E2, 3:E3 },
+      skriv:{ lang:'en',
+        uppgift:'Skriv 5–8 meningar på engelska om något som har hänt. Välj själv: berätta om något du gjorde förra helgen, eller hitta på en händelse. Du kan till exempel skriva om en borttappad nyckel, en snödag eller en dag när någon gick in i fel rum.',
+        checklista:['Jag har skrivit 5–8 meningar.','Verben står i dåtid, till exempel went, played och saw.','Jag har använt minst tre tidsord, till exempel first, then och in the end.','Början berättar när, var och vem. Slutet berättar hur det gick.','Varje mening börjar med stor bokstav och slutar med punkt, frågetecken eller utropstecken.'],
+        exempel:'Last Monday I was at school with my friend Omar. First we …',
+        modell:{
+          1:'Last Friday I was at the park with my friend Sara. First we played football. Then we sat down on the grass. Suddenly we saw a small brown dog. It was alone, so we helped it. In the end we found the owner, and everybody was happy.',
+          2:'Last Saturday my friend Omar and I baked a cake in our kitchen. First we mixed the eggs, the flour and the sugar. After that we put the cake in the oven and played cards. When it was ready, we tasted it. Suddenly Omar looked at the bag on the table: it was salt, not sugar! Then we made a big fruit salad instead. In the end everybody liked it, and I felt proud.',
+          3:'The room was dark, and nobody answered when I said hello. It was last Tuesday, my first day at the chess club at school. I looked at my phone and saw that I was on the wrong floor. First I wanted to go home. Then I took a deep breath and ran up the stairs. Suddenly a door opened.\n‘Are you looking for us?’ a girl asked.\nIn the end I stayed for two hours, and I even won a game.' } }
+    },
+    'engelska-ak7-agree-disagree': {
+      titel:'Agree, disagree, explain',
+      forklaring:[
+        'I en diskussion säger du din [[åsikt|opinion]], ger ett [[skäl|reason]] och visar med ett [[exempel|example]]: I think … because … For example, …',
+        'Du svarar också på det andra säger. Du kan [[hålla med|agree]] (I completely agree with you), hålla med delvis (I agree up to a point, but …) eller invända artigt (I see what you mean, but …).',
+        'Förstår du inte? Fråga: What do you mean by …? Vill du höra någon annan? Fråga: What do you think, Sam?',
+        'I slutet kan någon [[sammanfatta|sum up]]: So, most of us think that …'
+      ],
+      exempel:{ titel:'Exempel: Säg emot artigt', steg:[
+        'Sam säger: I think winter is the best season.',
+        'Visa att du har lyssnat: I see what you mean, but …',
+        'Säg din åsikt: … I like summer better …',
+        'Ge ett skäl: … because we can be outside more.',
+        'Ge ett exempel: For example, I swim in the lake every week in July.' ] },
+      ord:{
+        'opinion':'Opinion betyder åsikt, vad du tycker.',
+        'reason':'Reason betyder skäl, varför du tycker så.',
+        'example':'Example betyder exempel, något som visar vad du menar.',
+        'agree':'Agree betyder hålla med. Disagree betyder att inte hålla med.',
+        'sum up':'Sum up betyder sammanfatta, alltså att säga det viktigaste kort.'
+      },
+      antal:8,
+      spar:{ 1:A1, 2:A2, 3:A3 },
+      skriv:{ lang:'en',
+        uppgift:'Läs vad Sam tycker och svara på engelska med 4–6 meningar. Du får hålla med, hålla med delvis eller invända artigt.\n\nSam: I think it’s better to work alone than in a group because it’s quiet.',
+        checklista:['Jag har skrivit 4–6 meningar.','Jag visar om jag håller med, håller med delvis eller inte håller med.','Jag ger ett skäl med because.','Jag ger ett exempel med for example.','Jag ställer en fråga till Sam.'],
+        exempel:'I see what you mean, Sam, but I think … because …',
+        modell:{
+          1:'I agree with you, Sam. I like to work alone because I can think better. For example, I read faster when the room is quiet. Group work is fun, but it can be noisy. What do you do when it is noisy?',
+          2:'I agree up to a point, Sam, but I think group work is often better. It is quiet when you work alone, but nobody can help you. I like working in a group because we get more ideas. For example, my group made a poster about rivers last month, and everyone knew something different. What do you think about working in pairs?',
+          3:'I see what you mean, Sam, but I don’t completely agree. It’s true that a quiet room helps when you read or write. But I think we need group work too because you have to explain your ideas to others. For example, I didn’t really understand fractions until I helped a friend with them. What do you mean by ‘better’: that we work faster, or that we learn more? Maybe we could start alone and then compare our answers in a group.' } }
+    }
+  }
+});
+})();
+/* === SLUT: tala-skriva-och-samtala-produktion-och-interaktion === */
