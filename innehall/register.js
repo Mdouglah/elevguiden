@@ -12,5 +12,6 @@ const INNEHALLSFILER = {
   '7-matematik': ['taluppfattning-och-tals-anvandning', 'algebra', 'geometri', 'sannolikhet-och-statistik', 'samband-och-forandring', 'problemlosning'],
   '7-svenska': ['lasa-och-skriva', 'tala-lyssna-och-samtala', 'texter', 'sprakbruk', 'informationssokning-och-kallkritik'],
   '8-matematik': ['taluppfattning-och-tals-anvandning', 'algebra', 'geometri', 'sannolikhet-och-statistik', 'samband-och-forandring', 'problemlosning'],
+  '8-svenska': ['lasa-och-skriva', 'tala-lyssna-och-samtala', 'texter', 'sprakbruk', 'informationssokning-och-kallkritik'],
   '9-matematik': ['taluppfattning-och-tals-anvandning', 'algebra', 'geometri', 'sannolikhet-och-statistik', 'samband-och-forandring', 'problemlosning']
 };

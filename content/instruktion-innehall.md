@@ -132,3 +132,12 @@ Du skriver innehåll för ett eller flera **områden** i nya Elevguiden. Det är
 - **Alternativen blandas:** hänvisa aldrig till "alternativ A" eller "det första".
 - **Citattecken** i svensk text skrivs ” ” (samma tecken på båda sidor), tankstreck –. Repliker börjar med talstreck.
 - **Fakta** om ord, språk, författare och källor ska vara säkra. Är du osäker, välj ett annat exempel. Webbadresser i exempel är påhittade och slutar på `.example`, utan `http`.
+
+## Vanliga fel från granskningen av svenska åk 7 (undvik dem)
+- **Modelltexten bryter mot sin egen checklista:** räkna meningarna och pröva varje punkt i checklistan mot alla tre modelltexterna. De ska också följa det som delens uppgifter lär ut.
+- **Repliker i modelltexter och exempel** står på egen rad: skriv `\n` före talstrecket och efter repliken.
+- **Fakta som låter säkra men är omtvistade** (djurs förmågor, ords ursprung, årtal): slå upp dem med WebSearch eller välj ett annat exempel. Skriv i rapporten vad du har slagit upp. Skicka aldrig personuppgifter i en sökning.
+- **Lektionen kan ha fel.** Hittar du ett tveksamt faktum i Lektionsguidens lektion, använd ett säkert exempel här och skriv det i rapporten. Ändra inte lektionen.
+- **Trygghet i berättelser:** unga följer inte med okända vuxna hem, och riskfyllt beteende belönas inte.
+- **Ordningsuppgifter** (A – B – C) ska ha olika rätta svar.
+- **Ledtrådar** ska inte peka ut exakt ord eller rad där svaret står.

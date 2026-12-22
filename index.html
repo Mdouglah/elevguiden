@@ -262,7 +262,9 @@ details.text summary{cursor:pointer;font-weight:600}
 
 .score{margin:8px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .score .big{font-family:var(--n-font-display);font-size:clamp(3.6rem,13vw,5.4rem);line-height:1}
-.task{font-family:var(--n-font-display);font-size:1.35rem;line-height:1.3;margin:0 0 14px}
+.task{font-family:var(--n-font-display);font-size:1.35rem;line-height:1.3;margin:0 0 14px;white-space:pre-wrap}
+/* Skrivuppgiften kan innehålla en hel berättelse: knappen ligger ovanför, så att texten får hela bredden */
+.story-head:has(.task){flex-wrap:wrap}.story-head .task{flex:1 1 100%}.story-head:has(.task) .speak{order:-1;margin-bottom:12px}
 .check{margin:6px 0 0;padding-left:22px}
 .check li{margin:3px 0}
 textarea{width:100%;min-height:13rem;font:inherit;line-height:1.65;padding:14px 16px;border:1.5px solid var(--n-line);border-radius:var(--n-radius-sm);background:var(--n-surface);color:var(--n-ink);resize:vertical}
@@ -277,7 +279,9 @@ textarea:focus{border-color:var(--n-accent);outline:none}
 .home-card .k{font-size:.86rem;font-weight:600;color:var(--n-accent)}
 .home-card .h{font-family:var(--n-font-display);font-size:1.45rem;line-height:1.2}
 .home-card .s{font-size:.92rem;color:var(--n-ink-soft)}
-.prompt-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.prompt-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:0 12px}
+.prompt-row .prompt{flex:1 1 0;overflow-wrap:break-word}
+.prompt-row .speak{margin-bottom:14px}
 .story-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .speak{flex:none;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.86rem;font-weight:600;color:var(--n-accent);background:var(--n-surface);border:1px solid var(--n-line);border-radius:999px;padding:6px 12px;cursor:pointer;margin-top:6px}
 .speak:hover{background:var(--n-tint)}
@@ -856,7 +860,7 @@ function viewDel(){
     ${Object.keys(D.ord || {}).length ? `<p class="n-small" style="margin:12px 0 0">Tryck på ett understruket ord för att se vad det betyder.</p>` : ''}
   </section>
   <div class="actions">${start}</div>
-  ${D.skriv ? `<section class="n-card" style="margin-top:22px"><h2 class="n-h n-h3" style="margin:0 0 6px">Skrivuppgift</h2><p style="margin:0 0 12px;max-width:60ch">${esc(D.skriv.uppgift)}</p><button class="n-btn n-btn--ghost" data-act="write">${p.skriv && p.skriv.text ? 'Fortsätt skriva' : 'Gör skrivuppgiften'}</button></section>` : ''}`;
+  ${D.skriv ? `<section class="n-card" style="margin-top:22px"><h2 class="n-h n-h3" style="margin:0 0 6px">Skrivuppgift</h2><p style="margin:0 0 12px;max-width:60ch;white-space:pre-wrap">${esc(D.skriv.uppgift)}</p><button class="n-btn n-btn--ghost" data-act="write">${p.skriv && p.skriv.text ? 'Fortsätt skriva' : 'Gör skrivuppgiften'}</button></section>` : ''}`;
 }
 
 function viewQuiz(){

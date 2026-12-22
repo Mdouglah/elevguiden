@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-22 (omgång 7 och 8 klara och sparade – matematik åk 9 och svenska åk 7)
+**Senast uppdaterad:** 2026-12-22 (omgång 9 klar och sparad – svenska åk 8)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -48,7 +48,14 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Kvar i `gammalt/` utan plats: ordklasserna, uttryck (idiom), synonymer och motsatsord, tj- och j-ljud, kolon och repliker, flera läsfrågor och lasforstaelse-2, källardörren, grodan med mera. Se fråga 18.
   - Andra blicken: inget fel facit, men 17 ändringar: två faktafel om lånord (omelett är från 1800-talet, köpman är inte säkert lånat), "kloster" hade två försvarbara svar, modelltexter som inte följde sin checklista, repliker som nu står på egen rad, en omtvistad uppgift om skator.
   - Förhandsvisning: alla 270 uppgifter visade i mobilstorlek och mörkt läge utan fel, uppläsningen av lästext använder en lokal svensk röst, inga fel i konsolen.
-- **Omgång 9–10:** svenska åk 8 och 9. Inte påbörjad.
+- ~~**Omgång 9 – svenska åk 8**~~ (klar 2026-12-22): alla 5 områden och 10 delar i `innehall/svenska-ak8.js`, 27 fasta uppgifter och en skrivuppgift per del.
+  - Appen: knappen Lyssna hamnade utanför kortet i mobilen när frågan hade ett långt ord. Den lägger sig nu under frågan. Radbrytningar syns i skrivuppgiftens text.
+  - Flyttat från `gammalt/ak8.js`: utredande text (UT_*), källkritik (KK_*; energidryckerna blev en mobilladdare). Från `sprak8.js`: delar av TA_* (debatt, leda samtal) och bin-texten (tre korta källor). Från `gammalt/ak9.js` argumenterande: AR_GRUND tes, mening som tes, motargument, "för det första", avslutning; AR_FORD Därför-luckan, bemötande, personangrepp, rubrik; AR_UTM uppbyggnad, starkaste argument, starkaste avslutning (använd inte dem igen i åk 9). Från `sprak7.js`: två synonym- och motsatsuppgifter och tre uttryck.
+  - Kvar i `gammalt/` utan plats: satsdelar (SD_*), resten av presentationerna (TA_*: blick, tempo, nervositet, bildspel; kan passa i åk 9 Hålla ett tal), övriga synonymer och uttryck. Se fråga 18.
+  - Till omgång 10: "Ljuset i fönstret" i `gammalt/ak9.js` låter en ung person gå ensam hem till en okänd granne och måste skrivas om.
+  - Andra blicken (två granskare): inget fel facit. 19 ändringar, bland annat två sakfel: riksdagen fattade beslutet om minoritetsspråken i december 1999 (det gäller från år 2000), och "i samarbete med" räcker inte som reklammärkning. Fakta om minoritetsspråken är kontrollerade mot språklagen, minoritetslagen och riksdagen.
+  - Förhandsvisning: alla 270 uppgifter och 36 frågor i mobilstorlek och mörkt läge utan fel. Alla 2 268 uppgifter i appen kontrollerade så att inget sticker ut.
+- **Omgång 10:** svenska åk 9. Inte påbörjad.
 - **Omgång 11–13:** engelska åk 7, 8, 9. Inte påbörjad.
 - **Omgång 14:** livstemana. Inte påbörjad.
 
@@ -78,7 +85,7 @@ Svar 2026-12-20 på fråga 1–10 (genomförda):
 10. Lejonet är borttaget ur återkopplingen. Texten är nu "Rätt på försök N! Bra att du inte gav upp." Lejonet finns kvar i temat Våga göra fel.
 
 Öppna frågor:
-18. **Gammalt svenskinnehåll utan plats:** Ordklasser, uttryck, synonymer, tj- och j-ljud med mera finns i dagens Elevguide i åk 7, men Lektionsguiden har ingen lektion om det i åk 7. Då försvinner det för eleverna vid bytet. Ska det ligga kvar i `gammalt/` tills Lektionsguiden får lektioner om det, eller ska det få en egen plats i appen?
+18. **Gammalt svenskinnehåll utan plats:** Ordklasser, satsdelar (åk 8), uttryck, synonymer, tj- och j-ljud med mera finns i dagens Elevguide i åk 7, men Lektionsguiden har ingen lektion om det i åk 7 eller 8. Då försvinner det för eleverna vid bytet. Ska det ligga kvar i `gammalt/` tills Lektionsguiden får lektioner om det, eller ska det få en egen plats i appen?
 19. **Lånordslektionen i Lektionsguiden (svenska-ak7-lanord-nya-ord):** granskaren hittade tre tveksamma exempel. SAOB:s äldsta belägg för "omelett" är från 1822, inte 1700-talet. "Köpman" härleds från svenskans köpa och man, inte från lågtyskan. "Lunch" finns belagt redan 1852, inte först på 1900-talet. Elevguiden använder fåtölj, betala och bowling i stället. Ska lektionen också rättas?
 16. **Ränta och lån åk 9:** Lektionen tar upp en skuld med 18 % ränta och snabblån. Elevguiden har bara neutrala exempel (sparkonto, moped, mobil, räntor 1–12 %) och en jämförelse mellan butikens delbetalning och ett banklån. Vill du att snabblån och hög ränta också ska vara med (som varning, utan att peka på familjens ekonomi)?
 17. **Avrundning i cirkeluppgifter (åk 7–9):** uppgifterna säger "avrunda inte", men lektionerna avrundar till en decimal. En elev som svarar 81,1 när svaret är 81,12 får "inte riktigt". Vill du att appen ska godkänna svar avrundade till en decimal i sådana uppgifter? (Kräver en liten ändring i appen.)
