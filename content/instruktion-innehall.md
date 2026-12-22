@@ -141,3 +141,6 @@ Du skriver innehåll för ett eller flera **områden** i nya Elevguiden. Det är
 - **Trygghet i berättelser:** unga följer inte med okända vuxna hem, och riskfyllt beteende belönas inte.
 - **Ordningsuppgifter** (A – B – C) ska ha olika rätta svar.
 - **Ledtrådar** ska inte peka ut exakt ord eller rad där svaret står.
+- **Från åk 8:** lösningen ska stämma med händelsernas ordning i lästexten, och exemplet i förklaringen får inte dra slutsatser som inte går att hitta i det. Varje belägg i en modelltext ska förklaras. Modelltexter med källor har källhänvisning efter **varje** uppgift som kommer från en källa.
+- **Årtal för lagar och beslut:** skilj på när något beslutades och när det började gälla.
+- **Skrivuppgift med en berättelse i:** skriv instruktionen först, sedan `\n\n`, sedan berättelsen med repliker på egna rader (`\n`). Appen visar radbrytningarna.

@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-22 (omgång 9 klar och sparad – svenska åk 8)
+**Senast uppdaterad:** 2026-12-22 (omgång 10 klar och sparad – svenska åk 9; all svenska åk 7–9 klar)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -55,7 +55,12 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Till omgång 10: "Ljuset i fönstret" i `gammalt/ak9.js` låter en ung person gå ensam hem till en okänd granne och måste skrivas om.
   - Andra blicken (två granskare): inget fel facit. 19 ändringar, bland annat två sakfel: riksdagen fattade beslutet om minoritetsspråken i december 1999 (det gäller från år 2000), och "i samarbete med" räcker inte som reklammärkning. Fakta om minoritetsspråken är kontrollerade mot språklagen, minoritetslagen och riksdagen.
   - Förhandsvisning: alla 270 uppgifter och 36 frågor i mobilstorlek och mörkt läge utan fel. Alla 2 268 uppgifter i appen kontrollerade så att inget sticker ut.
-- **Omgång 10:** svenska åk 9. Inte påbörjad.
+- ~~**Omgång 10 – svenska åk 9**~~ (klar 2026-12-22): alla 5 områden och 10 delar i `innehall/svenska-ak9.js`, 27 fasta uppgifter och en skrivuppgift per del. **All svenska åk 7–9 har nu innehåll.**
+  - Appen: långa ord och webbadresser i lästexter bryts, så att de inte sticker ut i mobilen.
+  - Flyttat från `gammalt/ak9.js`: "Ljuset i fönstret" (AN_*, omskriven: Elin går till läsecirkeln på biblioteket, inget hembesök och inget dödsfall), logos, pathos och ethos (AR_FORD), tre språkriktighetsfrågor (SV_*). Från `sprak8.js`: TA_* (blick, tempo, bildspel, öva högt, kroppsspråk). Från `sprak9.js`: motivera, jämföra och resonera (SO_*), dialekt, sociolekt, lånord och falska vänner (NO_*). Från `skrivuppgifter.js`: 9-svenska-analys-2 och 8-svenska-presentera-2.
+  - Kvar i `gammalt/` utan plats: resten av språkriktigheten (var/vart, sin/hans, än/en), skolorden, grannspråken. Se fråga 18.
+  - Andra blicken (två granskare): inget felmarkerat svar. 29 ändringar, bland annat fyra uppgifter där ett annat svar gick att försvara, ett svarsalternativ som stod två gånger, ett citat som var kapat så att betydelsen ändrades (just det som delen varnar för) och en uppgift som kopplade namn till hemspråk. Fakta om språkhistoria är kontrollerade med sökning.
+  - Förhandsvisning: alla 270 uppgifter, 36 frågor och 10 skrivuppgifter i mobilstorlek och mörkt läge utan fel.
 - **Omgång 11–13:** engelska åk 7, 8, 9. Inte påbörjad.
 - **Omgång 14:** livstemana. Inte påbörjad.
 
@@ -85,7 +90,7 @@ Svar 2026-12-20 på fråga 1–10 (genomförda):
 10. Lejonet är borttaget ur återkopplingen. Texten är nu "Rätt på försök N! Bra att du inte gav upp." Lejonet finns kvar i temat Våga göra fel.
 
 Öppna frågor:
-18. **Gammalt svenskinnehåll utan plats:** Ordklasser, satsdelar (åk 8), uttryck, synonymer, tj- och j-ljud med mera finns i dagens Elevguide i åk 7, men Lektionsguiden har ingen lektion om det i åk 7 eller 8. Då försvinner det för eleverna vid bytet. Ska det ligga kvar i `gammalt/` tills Lektionsguiden får lektioner om det, eller ska det få en egen plats i appen?
+18. **Gammalt svenskinnehåll utan plats:** Ordklasser, satsdelar (åk 8), språkriktighet som var/vart och sin/hans (åk 9), uttryck, synonymer, tj- och j-ljud med mera finns i dagens Elevguide i åk 7, men Lektionsguiden har ingen lektion om det i åk 7–9. Då försvinner det för eleverna vid bytet. Ska det ligga kvar i `gammalt/` tills Lektionsguiden får lektioner om det, eller ska det få en egen plats i appen?
 19. **Lånordslektionen i Lektionsguiden (svenska-ak7-lanord-nya-ord):** granskaren hittade tre tveksamma exempel. SAOB:s äldsta belägg för "omelett" är från 1822, inte 1700-talet. "Köpman" härleds från svenskans köpa och man, inte från lågtyskan. "Lunch" finns belagt redan 1852, inte först på 1900-talet. Elevguiden använder fåtölj, betala och bowling i stället. Ska lektionen också rättas?
 16. **Ränta och lån åk 9:** Lektionen tar upp en skuld med 18 % ränta och snabblån. Elevguiden har bara neutrala exempel (sparkonto, moped, mobil, räntor 1–12 %) och en jämförelse mellan butikens delbetalning och ett banklån. Vill du att snabblån och hög ränta också ska vara med (som varning, utan att peka på familjens ekonomi)?
 17. **Avrundning i cirkeluppgifter (åk 7–9):** uppgifterna säger "avrunda inte", men lektionerna avrundar till en decimal. En elev som svarar 81,1 när svaret är 81,12 får "inte riktigt". Vill du att appen ska godkänna svar avrundade till en decimal i sådana uppgifter? (Kräver en liten ändring i appen.)
