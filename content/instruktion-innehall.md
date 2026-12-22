@@ -122,3 +122,13 @@ Du skriver innehåll för ett eller flera **områden** i nya Elevguiden. Det är
 - Vad du har flyttat från `gammalt/` (åk 7–9).
 - Frågor till Mustafa, om något måste avgöras av honom, till exempel något som eleverna ser. Skriv annars "Inga frågor".
 - Max 15 rader.
+
+## Särskilt för svenska och engelska (fasta uppgifter, från omgång 8)
+- **Rätt svar får inte synas på formen.** Det rätta alternativet ska inte vara längst, mest utförligt eller det enda i fullständig mening. Skriv alternativen ungefär lika långa och med samma ton. Kontrollera med ett skript: rätt svar får vara längst i högst ungefär 40 % av uppgifterna i varje del.
+- **Bara ett försvarbart svar.** Språkfrågor har ofta flera möjliga svar. Läs varje felalternativ och fråga: "Kan en svensklärare godkänna det här?" Skriv i så fall om det eller frågan.
+- **Variera frågeformen** inom delen: välj i en lucktext, hitta felet, ordna delar, läs en kort text och dra en slutsats, jämför två versioner, förklara varför. Högst tre uppgifter med samma mall i ett spår.
+- **Lästexter:** samma text får användas i två eller tre uppgifter, men varje uppgift ska gå att lösa för sig, eftersom ordningen kan skifta. Upprepa därför `figure` i varje uppgift som behöver texten.
+- **Felförklaringar:** `diagnose: raw => …` ska svara på just det alternativ eleven valde när det går, och sluta med en ledande fråga. Den får inte avslöja rätt svar. Ledtrådarna får inte heller göra det.
+- **Alternativen blandas:** hänvisa aldrig till "alternativ A" eller "det första".
+- **Citattecken** i svensk text skrivs ” ” (samma tecken på båda sidor), tankstreck –. Repliker börjar med talstreck.
+- **Fakta** om ord, språk, författare och källor ska vara säkra. Är du osäker, välj ett annat exempel. Webbadresser i exempel är påhittade och slutar på `.example`, utan `http`.

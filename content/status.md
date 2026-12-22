@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-22 (omgång 6 klar – matematik åk 8)
+**Senast uppdaterad:** 2026-12-22 (omgång 7 och 8 klara och sparade – matematik åk 9 och svenska åk 7)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -36,8 +36,19 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Kvar i `gammalt/` utan plats: POT8 f2, u2, u3 (grundpotensform, negativ exponent – hör till åk 9, flyttas i omgång 7), VOL8:s vinkeluppgifter och PROP8 g1–f3 (täcks i åk 7), statistikens lägesmått (åk 7), SKT g3, f1, f2, u2 (skatt och nettolön), AL och EQ på åk 7-nivå. Inget är slängt.
   - Andra blicken: inga räknefel. Rättat bland annat: = där det ska vara ≈, en ledtråd som påstod "tio gånger" fel, en graf som inte gick att lösa med skärmläsare (aria-label har nu värden), dubbla felsvar, uppgifter med för få varianter, "ett djurpark", "gånga", ungefär 60 felförklaringar som nu slutar med en ledande fråga, en ledtråd i PlingPlong som nämnde tal utanför programmet.
   - Förhandsvisning: alla 36 frågor i "Vad kan du redan?" utan fel, programkort i mörkt läge och Pythagorasfigur i ljust läge i mobilstorlek, inga fel i konsolen.
-- **Omgång 7:** matematik åk 9. Inte påbörjad.
-- **Omgång 8–10:** svenska åk 7, 8, 9. Inte påbörjad.
+- ~~**Omgång 7 – matematik åk 9**~~ (klar 2026-12-22): alla 6 områden och 12 delar i `innehall/matematik-ak9.js`. **All matematik åk 4–9 har nu innehåll** (36 områden, 144 delar).
+  - Flyttat från `gammalt/matte9.js`: ROT9 g1–g3, f1, u3 (kvadratrötter), ROT9 f2, f3, u1, u2 och POT8 f2, u2, u3 (grundpotensform), PYT9 f3 och u3 (likformighet), FF9 g1, f1–f3, u1 (ränta och lån). Från `gammalt/ak9.js`: FN f1–f3, g2, g3, u1–u3 (räta linjen), SA g1, f3, u1–u3 (simulera slumpen), PL u1–u3 (välja strategi).
+  - Kvar i `gammalt/` utan plats (finns redan i åk 7–8): PYT9 g1–g3, f1, f2, u1, u2 (ren Pythagoras), FF9 g2, g3, u2, u3, SA g2, g3, f1, f2, PL g1–g3, f1–f3. Inget är slängt.
+  - Andra blicken hittade fem innehållsfel som är rättade: en låneavgift som kunde bli −50 kr, = där det skulle vara ≈ i en procentuppgift, en lösning som kallade √0,49 irrationell, ett motexempel som inte passade talen, "summan" om en produkt. Dessutom bland annat bindestreck som minus, × som gånger, "en träd", "grönta", "1 kaniner", ett exempel om en elev som kommer i tid (nu en busslinje) och felförklaringar utan ledande fråga.
+  - Kvar (ofarligt): några uppgifter har två felsvar som råkar bli samma tal, så bara den första förklaringen visas.
+  - Förhandsvisning: alla 36 frågor i "Vad kan du redan?" utan fel, figur i mörkt läge i mobilstorlek, inga fel i konsolen.
+- ~~**Omgång 8 – svenska åk 7**~~ (klar 2026-12-22): alla 5 områden och 10 delar i `innehall/svenska-ak7.js`, 27 fasta uppgifter per del. Skrivuppgift i 9 delar (inte i Sök smartare).
+  - Appen: ny knapp "Lyssna på texten" under lästexter (planen C5: uppläsning på all text), och radbrytningar syns i "Visa ett exempel".
+  - Flyttat från `gammalt/ak7.js`: "Sista bussen" (kortad och ändrad: Margit arbetar på ett kafé, så Noah följer inte med en okänd vuxen hem), Saras tisdag, plånboken, vändpunkt, gestaltning, blandad tidsform. Från `skrivuppgifter.js`: berattande-2 (kortad). Från `sprak7.js`: choklad, stor bokstav och komma i mejl. Från `gammalt/ak8.js` källkritik: säljaren som berömmer sin egen produkt och den gamla undersökningen om mobilvanor (använd inte dem igen i åk 8).
+  - Kvar i `gammalt/` utan plats: ordklasserna, uttryck (idiom), synonymer och motsatsord, tj- och j-ljud, kolon och repliker, flera läsfrågor och lasforstaelse-2, källardörren, grodan med mera. Se fråga 18.
+  - Andra blicken: inget fel facit, men 17 ändringar: två faktafel om lånord (omelett är från 1800-talet, köpman är inte säkert lånat), "kloster" hade två försvarbara svar, modelltexter som inte följde sin checklista, repliker som nu står på egen rad, en omtvistad uppgift om skator.
+  - Förhandsvisning: alla 270 uppgifter visade i mobilstorlek och mörkt läge utan fel, uppläsningen av lästext använder en lokal svensk röst, inga fel i konsolen.
+- **Omgång 9–10:** svenska åk 8 och 9. Inte påbörjad.
 - **Omgång 11–13:** engelska åk 7, 8, 9. Inte påbörjad.
 - **Omgång 14:** livstemana. Inte påbörjad.
 
@@ -67,6 +78,10 @@ Svar 2026-12-20 på fråga 1–10 (genomförda):
 10. Lejonet är borttaget ur återkopplingen. Texten är nu "Rätt på försök N! Bra att du inte gav upp." Lejonet finns kvar i temat Våga göra fel.
 
 Öppna frågor:
+18. **Gammalt svenskinnehåll utan plats:** Ordklasser, uttryck, synonymer, tj- och j-ljud med mera finns i dagens Elevguide i åk 7, men Lektionsguiden har ingen lektion om det i åk 7. Då försvinner det för eleverna vid bytet. Ska det ligga kvar i `gammalt/` tills Lektionsguiden får lektioner om det, eller ska det få en egen plats i appen?
+19. **Lånordslektionen i Lektionsguiden (svenska-ak7-lanord-nya-ord):** granskaren hittade tre tveksamma exempel. SAOB:s äldsta belägg för "omelett" är från 1822, inte 1700-talet. "Köpman" härleds från svenskans köpa och man, inte från lågtyskan. "Lunch" finns belagt redan 1852, inte först på 1900-talet. Elevguiden använder fåtölj, betala och bowling i stället. Ska lektionen också rättas?
+16. **Ränta och lån åk 9:** Lektionen tar upp en skuld med 18 % ränta och snabblån. Elevguiden har bara neutrala exempel (sparkonto, moped, mobil, räntor 1–12 %) och en jämförelse mellan butikens delbetalning och ett banklån. Vill du att snabblån och hög ränta också ska vara med (som varning, utan att peka på familjens ekonomi)?
+17. **Avrundning i cirkeluppgifter (åk 7–9):** uppgifterna säger "avrunda inte", men lektionerna avrundar till en decimal. En elev som svarar 81,1 när svaret är 81,12 får "inte riktigt". Vill du att appen ska godkänna svar avrundade till en decimal i sådana uppgifter? (Kräver en liten ändring i appen.)
 14. **Växelkurs åk 6:** Lektionsguidens lektion använder påhittade valutor (tali, lumo). Elevguiden använder euro, dollar, pund och danska kronor med avrundade exempelkurser ("Säg att 1 euro kostar 11 kr"). Går det bra att det skiljer sig från lektionen?
 15. **(Teknik, inget beslut behövs nu)** Svar med tre decimaler: appen godkänner ett svar som ligger mycket nära rätt svar, så den som avrundar bort tredje decimalen kan få rätt. Därför har uppgifter med tre decimaler valts bort i åk 6. Kan rättas i appen om det behövs senare.
 13. **Ordet "påhittad"** (ett påhittat recept, en påhittad buss) står i många uppgifter i åk 4–5 för att visa att fakta inte är verkliga. Granskaren tycker att det låter stelt. Ska det bort, eller stå kvar?

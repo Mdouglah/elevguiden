@@ -465,6 +465,8 @@ textarea:focus{border-color:var(--n-accent);outline:none}
 .box-head > :first-child{flex:1;min-width:0}
 .box-head .speak{flex:none}
 .speak.liten{margin-top:0;padding:4px 10px;font-size:.8rem}
+.figure .speak.liten{margin-top:10px}
+.ex-box .box-head > span{white-space:pre-wrap}
 .chk{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
 .chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--n-accent)}
@@ -604,6 +606,13 @@ function speakBtn(text, lang='sv', label='Lyssna', cls=''){
   if (!canSpeak || !bestVoice(lang)) return '';
   SAY.push([plain(text), lang]);
   return `<button class="speak ${cls}" data-act="speak" data-v="${SAY.length - 1}">${SPEAKER}<span>${label}</span></button>`;
+}
+
+/* Lästexten i en uppgift som ren text, till uppläsningen. Tom om figuren inte är en lästext. */
+function lastextTal(figur){
+  if (!String(figur).includes('class="lastext"')) return '';
+  const d = document.createElement('div'); d.innerHTML = figur;
+  return [...d.querySelectorAll('.lastext h3, .lastext p')].map(e => e.textContent + (/[.!?…”]$/.test(e.textContent) ? '' : '.')).join(' ');
 }
 
 /* ---------- Ordförklaringar: [[ord]] eller [[visat ord|nyckel]] i texten ---------- */
@@ -890,7 +899,7 @@ function viewQuiz(){
     <p class="instr">${esc(q.instr || '')}</p>
     ${listen}
     <div class="prompt-row"><p class="prompt" ${lang !== 'sv' ? `lang="${lang}"` : ''}>${esc(q.prompt)}</p>${speakBtn(sayQ, lang === 'sv' ? 'sv' : lang)}</div>
-    ${q.figure ? `<div class="figure">${q.figure}</div>` : ''}
+    ${q.figure ? `<div class="figure">${q.figure}${lastextTal(q.figure) ? speakBtn(lastextTal(q.figure), lang, 'Lyssna på texten', 'liten') : ''}</div>` : ''}
     ${answer}
     <div class="actions">${actions.join('')}</div>
     ${q.hints.slice(0, R.hints).map((h, i) => `<div class="hint"><div class="box-head"><span><strong>Ledtråd ${i + 1}:</strong> ${esc(h)}</span>${speakBtn(h, 'sv', 'Lyssna', 'liten')}</div></div>`).join('')}

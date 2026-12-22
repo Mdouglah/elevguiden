@@ -340,7 +340,6 @@ omrade({
 
 })();
 /* === SLUT: taluppfattning-och-tals-anvandning === */
-/* === SLUT: taluppfattning-och-tals-anvandning === */
 
 /* === OMRÅDE: algebra === */
 /* === OMRÅDE: algebra (matematik åk 8) === */
@@ -699,7 +698,6 @@ omrade({
 
 })();
 /* === SLUT: algebra === */
-/* === SLUT: algebra === */
 
 /* === OMRÅDE: geometri === */
 /* === OMRÅDE: geometri (matematik åk 8) === */
@@ -1049,7 +1047,6 @@ omrade({
 });
 
 })();
-/* === SLUT: geometri === */
 /* === SLUT: geometri === */
 
 /* === OMRÅDE: sannolikhet-och-statistik === */
@@ -1427,7 +1424,6 @@ omrade({
 
 })();
 /* === SLUT: sannolikhet-och-statistik === */
-/* === SLUT: sannolikhet-och-statistik === */
 
 /* === OMRÅDE: samband-och-forandring === */
 /* === OMRÅDE: samband-och-forandring (matematik åk 8) === */
@@ -1770,7 +1766,6 @@ omrade({
 
 })();
 /* === SLUT: samband-och-forandring === */
-/* === SLUT: samband-och-forandring === */
 
 /* === OMRÅDE: problemlosning === */
 /* === OMRÅDE: problemlosning (matematik åk 8) === */
@@ -2102,5 +2097,4 @@ omrade({
 });
 
 })();
-/* === SLUT: problemlosning === */
 /* === SLUT: problemlosning === */
