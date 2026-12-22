@@ -155,3 +155,13 @@ Du skriver innehåll för ett eller flera **områden** i nya Elevguiden. Det är
 - **Nivå enligt kursplanen:** åk 7 enkel och tydlig engelska (ungefär A2.1), åk 8 A2.2, åk 9 ungefär A2.2–B1.1. Ord över det förklaras i `ord` eller syns av sammanhanget.
 - **Ledtrådarna** förklarar på svenska varför formen eller ordet passar. Skriv ut grammatikregeln kort.
 - **Fler rätta svar:** engelska luckor tillåter ofta flera tempus eller ord. Se till att ett tidsord eller sammanhanget bestämmer svaret.
+
+### Vanliga fel från granskningen av engelska åk 7
+- **Tempus i verbluckor:** ”every week” och ”often” utesluter inte dåtid. Skriv tempus i instruktionen (”Skriv verbet i present simple.”) eller låt sammanhanget bestämma.
+- **Artikeln avslöjar:** ”an ___” med bara ett alternativ på vokal. Lägg artikeln i alternativen i stället.
+- **Pronomen:** upprepa inte namnet i varje mening (”Noah's key … Noah phoned”). Använd he/she/they när det är naturligt.
+- **Could:** en enda lyckad händelse i dåtid är ”opened” eller ”managed to”, inte ”could open”.
+- **Reason och example är olika saker:** ett exempel är en viss händelse eller sak, inte ett allmänt skäl.
+- **Repliker i engelska modelltexter** står på egen rad (`\n`).
+- **Ledtråden får inte citera meningen där svaret står** så att bara sista ordet återstår.
+- **Lösningen ska säga samma sak som ljudet eller texten,** också i tempus.

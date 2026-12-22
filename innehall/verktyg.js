@@ -34,7 +34,8 @@ function parseNum(raw){
   const s = String(raw).toLowerCase().replace(/[−–]/g,'-')
     .replace(/kr|%|procent|poäng|grader|timmar|liter|meter|gram|°c|°|st/g,'')
     .replace(/[\s ]/g,'').replace(/,/g,'.')
-    .replace(/(cm³|cm²|dm³|m³|m²|km|cm|dm|m|g|l|h)$/,'')
+    .replace(/^(£|rad(?=\(?\d))/,'').replace(/^\((\d+)\)$/,'$1')
+    .replace(/(cm³|cm²|dm³|m³|m²|km|cm|dm|mm|kg|hg|dl|cl|ml|kilos|kilo|pounds|£|min|m|g|l|h)$/,'')
     .replace(/^[a-z]=/,'');
   const f = s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
   if (f) { const d = parseFloat(f[2]); return d ? parseFloat(f[1]) / d : NaN; }

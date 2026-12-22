@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-22 (omgång 11 klar – engelska åk 7)
+**Senast uppdaterad:** 2026-12-22 (omgång 12 klar – engelska åk 8)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -68,7 +68,15 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Kvar i `gammalt/` utan plats: orden om skola, mat, känslor och hem, övriga falska vänner, fragor-2, resten av verb- och frågeuppgifterna. Se fråga 18.
   - Andra blicken: inget felaktigt svar. 11 ändringar, bland annat två verbluckor där även dåtid var rätt, en artikel som avslöjade svaret och "could" där det ska vara "opened". Fakta om engelska i världen är kontrollerade med sökning.
   - Förhandsvisning: alla 162 uppgifter i mobilstorlek och mörkt läge, både med och utan engelsk röst, utan fel.
-- **Omgång 12–13:** engelska åk 8 och 9. Inte påbörjad.
+- ~~**Omgång 12 – engelska åk 8**~~ (klar 2026-12-22): alla 3 områden och 6 delar i `innehall/engelska-ak8.js`, 27 fasta uppgifter och en skrivuppgift på engelska per del.
+  - Flyttat från `gammalt/ak8.js`: fler-verbtider (nya meningar om miljö och jobb), sömntexten (nedkortad) och beskrivande. Från `sprak8.js`: delar av hörförståelsen och de artiga fraserna. Från `skrivuppgifter.js`: faktatext-2 och beskrivande-2 (platsen får vara uppdiktad).
+  - Kvar i `gammalt/` utan plats: vardagsfraser (kafé, get well soon, congratulations), uttryck som "a piece of cake", flera korta hörövningar och några verbuppgifter (ever, for five years). Se fråga 18.
+  - Andra blicken: inget felaktigt svar. 13 ändringar, bland annat att panten på plastflaskor kom 1994 (burkar 1984) och en nyhetstext som sa emot sig själv. Siffrorna om pant, matsvinn, återvinning och sömn är kontrollerade med sökning. Pantsiffran gäller 2025 och kan behöva uppdateras.
+  - "Vad kan du redan?"-frågorna i åk 7 och 8 är genomlästa i huvudsessionen (visa.mjs skriver inte ut dem).
+  - Appen: sifferuppgifter godtar nu svar med enhet, till exempel 20 kg, 5 dl och £13 (gäller alla ämnen, även matematik). Förut räknades 20 kg som fel.
+  - Appen: långa områdesnamn i sökvägen överst är vänsterställda i mobilen.
+  - Förhandsvisning: alla 162 uppgifter i mobilstorlek, ljust och mörkt läge, med och utan engelsk röst, utan fel.
+- **Omgång 13:** engelska åk 9. Inte påbörjad.
 - **Omgång 14:** livstemana. Inte påbörjad.
 
 ## Så är appen byggd (för nästa arbetspass)

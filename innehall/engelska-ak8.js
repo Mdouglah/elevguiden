@@ -1,0 +1,1136 @@
+/* ==========================================================
+   ELEVGUIDEN – ENGELSKA ÅRSKURS 8
+   Områden och delar som i Lektionsguiden (se innehall/struktur.js).
+   Varje del har uppgifter i tre spår (1, 2, 3). Eleven ser aldrig spåret.
+   Varje område ligger i en egen funktion, så att namnen inte krockar.
+   Skapas och uppdateras med: node scripts/sla-ihop.mjs
+   ========================================================== */
+
+/* === OMRÅDE: kommunikationens-innehall === */
+/* === OMRÅDE: kommunikationens-innehall (engelska åk 8) === */
+/* Alla lästexter och hörtexter är egna. Personerna i dem finns inte på riktigt. */
+(function(){
+
+/* V(fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg). Fråga och alternativ på engelska om inget annat sägs. */
+const V = (prompt, ratt, fel, hints, solution, mer = {}) => fast({ kind:'choice', lang:'en', instr:'Välj det svar som passar bäst.', prompt,
+  options:[ratt, ...fel.map(f => f[0])], answer:ratt, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0] === raw); return f ? f[1] : null; }, ...mer });
+/* S(…): eleven skriver ett kort svar. fel: [[felsvar i små bokstäver, förklaring], …] */
+const S = (prompt, answer, accept, fel, hints, solution, mer = {}) => fast({ kind:'text', lang:'en', instr:'Skriv ordet som saknas.', prompt, answer, accept, hints, solution,
+  diagnose: raw => { const f = fel.find(x => norm(x[0]) === norm(raw)); return f ? f[1] : null; }, ...mer });
+const LUCKA = { instr:'Välj det som passar i luckan.' };
+const VERB = { instr:'Välj rätt form av verbet.' };
+const LYSSNA = { instr:'Lyssna och svara på frågan.' };
+const LAS = { instr:'Läs texten och svara på frågan.' };
+
+/* ---------- Del 1: Our planet ---------- */
+const CYKEL = FIG.lastext('The bike shed', [
+  'Many pupils at Hiba’s school would like to cycle to school. But the bike shed is old and small, and it is full before eight o’clock.',
+  '“I think we should ask for a bigger shed,” says Hiba. “Then more people could leave the car at home, and there would be less traffic outside the school.”'], 'en');
+const PANT = FIG.lastext('Bottles and cans in Sweden', [
+  'When you buy a drink in a can or a plastic bottle in Sweden, you usually pay a small deposit too. You get the money back when you return the empty can or bottle, often to a machine in a supermarket.',
+  'The deposit system for cans started in 1984, and plastic bottles were added in 1994. In 2025, people returned almost nine out of ten cans and bottles in the system.',
+  'The material can become new cans and bottles. Making a can from old aluminium takes much less energy than making one from new aluminium.'], 'en');
+const BIN = FIG.lastext('Flowers for the bees?', [
+  'Ali: About three out of four kinds of food crops in the world need some help from bees and other animals. I think we should plant flowers next to the football pitch, because insects can’t find much food in short grass.',
+  'Sara: That’s a good idea, but who will water the flowers in the summer holiday? We could choose wild plants, because many of them need less care.'], 'en');
+const MAT = FIG.lastext('Who can stop food waste?', [
+  'In 2022, about one fifth of the food in the world’s shops, restaurants and homes was wasted, says a report from the United Nations. Around 60 per cent of that waste came from homes.',
+  'So is it all up to families? Not really. Shops decide how big the packs are, and restaurants decide how much food they put on a plate. When packs come in different sizes, it is easier for people to buy the right amount.'], 'en');
+
+const P1 = [
+  V('What does “reuse” mean?', 'Use the same thing once again',
+    [['Make new material from old things','Det kallas ”recycle”. Vad händer med saken när man gör en ”reuse”?'],['Put waste in the right bin','Det är att sortera. Vad betyder ”use”, och vad kan ”re-” betyda?']],
+    ['Vilket kort ord finns inuti ”reuse”?','”Re-” betyder ofta ”igen” eller ”tillbaka”. Sätt ihop det med ”use”.'],
+    '”Reuse” betyder att återanvända, till exempel att fylla samma flaska många gånger. ”Recycle” betyder att göra nytt material av gamla saker.'),
+  V('We could ___ the lights when we leave the classroom.', 'switch off',
+    [['throw away','Vad händer med lamporna om man gör det? Behövs de i morgon?'],['fill up','Det gör man med till exempel en flaska. Vad gör man med en lampa?']],
+    ['Vad kan man göra med lampor för att spara energi?','Tänk på knappen vid dörren. Vilket uttryck hör ihop med den?'],
+    '”Switch off” betyder att stänga av. Lampor som är släckta använder ingen el.', LUCKA),
+  V('What is the problem with the bike shed?', 'There isn’t enough room.',
+    [['It is too far from the school.','Står det något om var skjulet ligger? Vad händer före klockan åtta?'],['Nobody wants to use it.','Vad skulle många elever vilja göra? Läs början av texten.']],
+    ['Vilket stycke beskriver problemet, och vilket ger ett förslag?','”Shed” betyder skjul. Vad får man veta om hur skjulet är?'],
+    'Skjulet är litet och fullt före klockan åtta. Det finns alltså inte plats för alla cyklar.', { ...LAS, figure:CYKEL }),
+  V('What do the players do now?', 'They bring their own bottles.',
+    [['They buy bigger bottles.','Det handlar om att köpa. Gör laget det nu, eller gjorde de det förut?'],['They recycle all the old bottles.','Nämner Noah återvinning? Vad har alla med sig till matchen?']],
+    ['Vad gjorde laget förut, och vad gör de nu?','Lyssna efter ordet ”now”. Det visar var förändringen kommer.'],
+    'Förut köpte laget vatten i plastflaskor. Nu har alla med sig en egen flaska, och därför slänger de mindre plast.',
+    { ...LYSSNA, audio:'Hi, it’s Noah. Last year my football team bought water in plastic bottles for every match. Now there is a water tap next to the pitch, and everyone has a bottle from home. We throw away much less plastic.' }),
+  V('Look! Some pupils ___ flowers for the bees right now.', 'are planting',
+    [['plant','Så skriver man om en vana eller ett faktum. Vad säger ordet ”Look!” om när det händer?'],['planted','Så skriver man om något som är klart. Vad säger ordet ”Look!” om när det händer?']],
+    ['När händer det: just nu, varje dag eller förut?','För något som pågår just nu används am, is eller are och ett verb med -ing.'],
+    '”Look!” och ”right now” visar att det händer just nu. Då blir det present continuous: ”are planting”.', VERB),
+  V('We usually ___ to school, but today we are taking the bus.', 'cycle',
+    [['are cycling','Så skriver man om det som händer just nu. Vad visar ordet ”usually”?'],['cycles','Tiden stämmer. Men passar ändelsen -s ihop med ”we”?']],
+    ['Vilket ord visar om det är en vana?','Vanor skrivs i present simple. Vilken form har verbet efter ”we”?'],
+    '”Usually” visar en vana, så det blir present simple: ”We usually cycle”. Det som händer just i dag står i present continuous: ”are taking”.', VERB),
+  V('Sara says: “Why don’t we swap books with each other?” Which answer says yes to the idea?', 'Good idea! I have lots of books at home.',
+    [['I’m not sure. Many of my books are very old.','Vad betyder ”I’m not sure”? Är det ett ja?'],['Because we don’t have any time for that today.','Det svarar på frågan ”varför inte”. Är Saras mening en riktig fråga eller ett förslag?']],
+    ['Vad betyder ”Why don’t we …?”: frågar Sara efter ett skäl, eller är det en idé?','”Swap” betyder byta. Leta efter ett svar som låter positivt.'],
+    '”Why don’t we …?” är ett förslag: ”Ska vi inte …?” Ett ja kan vara ”Good idea!” och sedan gärna ett skäl.', { instr:'Välj svaret som passar till förslaget.' }),
+  V('One word must go: “We could to sort our waste better.” Which word?', 'to',
+    [['our','”Our waste” betyder vårt avfall, och det stämmer. Vad kommer direkt efter ”could”?'],['better','”Better” berättar hur, och det stämmer. Vad kommer direkt efter ”could”?']],
+    ['Vilka ord står precis runt verbet ”sort”?','Efter could och should kommer verbet direkt, utan något ord emellan.'],
+    'Efter ”could” kommer verbet utan ”to”: ”We could sort our waste better.”', { instr:'Hitta felet.' }),
+  S('Food that people throw away is called food ___.', 'waste', [],
+    [['rubbish','”Rubbish” betyder skräp, och du tänker rätt. Vilket annat ord brukar stå ihop med ”food”?'],['garbage','Det är ett amerikanskt ord för sopor. Vilket annat ord brukar stå ihop med ”food”?'],['trash','Det är ett amerikanskt ord för skräp. Vilket annat ord brukar stå ihop med ”food”?'],['waist','Du är nära! ”Waist” betyder midja. Hur stavas ordet för avfall?'],['wast','Du är nära! En bokstav saknas. Vilken kan komma sist?']],
+    ['Vad heter ”matsvinn” eller ”matavfall” på engelska?','Ordet betyder avfall och börjar på ”w”.'],
+    '”Food waste” betyder matsvinn eller matavfall. ”Waste” kan också vara ett verb: att slösa.')
+];
+
+const P2 = [
+  V('Put the sentences in this order: problem – reason – suggestion.', 'C – A – B',
+    [['A – C – B','Förslaget är på rätt plats. Vad syftar ordet ”That” på, och kan det då stå först?'],['C – B – A','Början stämmer. Vilken mening börjar med ”We could”, och vad visar det?'],['B – C – A','Vad visar ”We could”? Var ska den meningen stå i ordningen?']],
+    ['Vilken mening beskriver något som inte fungerar bra?','Ett förslag börjar ofta med ”We could”. Skälet förklarar varför det är ett problem.'],
+    'C berättar vad problemet är. A förklarar varför det är ett problem. B föreslår vad man kan göra.', { instr:'Välj rätt ordning.', figure:FIG.lastext('Three sentences', ['A. That uses electricity when nobody needs it.', 'B. We could make a list of who checks the room each day.', 'C. The screens in our classroom are often on all night.'], 'en') }),
+  V('We ___ paper at our school since 2022, and we still do it.', 'have recycled',
+    [['recycled','Så skriver man om något som är klart. Är det klart här, eller pågår det?'],['recycle','Det händer visserligen nu också. Men vilken form behövs när ”since” visar när det började?']],
+    ['När började det, och pågår det fortfarande?','”Since” visar att något började förut och har pågått fram till nu. Då används present perfect: have eller has och verbets tredje form.'],
+    '”Since 2022” och ”still” visar att det började 2022 och pågår än. Då blir det present perfect: ”have recycled”.', VERB),
+  V('Our class ___ a swap day last week.', 'organised',
+    [['has organised','Så skriver man när det inte sägs när något hände. Vad säger ”last week”?'],['organises','Så skriver man om en vana. Vad säger ”last week” om tiden?']],
+    ['Vilka ord berättar när det hände?','När man säger exakt när något hände används past simple. ”Organise” är ett regelbundet verb.'],
+    '”Last week” säger när det hände. Då blir det past simple: ”organised”.', VERB),
+  V('Why is it good to make cans from old aluminium?', 'It saves a lot of energy.',
+    [['It makes the drinks cheaper.','Texten säger att man får tillbaka panten. Står det något om att själva drycken blir billigare?'],['It makes cans stronger.','Står det något om hur starka burkarna är? Vad jämförs i det sista stycket?']],
+    ['Vilket stycke handlar om materialet?','Texten jämför gammalt och nytt aluminium. Vad är det som skiljer?'],
+    'Det går åt mycket mindre energi när man gör en burk av gammalt aluminium än när man gör en av nytt.', { ...LAS, figure:PANT }),
+  V('What does Maja suggest?', 'Moving the bread to another place',
+    [['Serving no bread at lunch','Vems idé är det? Vad säger Maja om den?'],['Asking the kitchen for smaller slices','Nämner Maja storleken på brödet? Vad vill Maja ändra?']],
+    ['Vilka idéer nämns, och vilken är Majas egen?','Lyssna efter ”I think we should”. Det visar vems förslag det är.'],
+    'Maja vill att brödet ska stå sist i kön. Att sluta servera bröd är andras idé, och den håller Maja inte med om.',
+    { ...LYSSNA, audio:'Hello, this is Maja from the pupil council. A lot of bread is left on the plates in our canteen. Some pupils say we should stop serving it. I don’t agree, because many people like bread. I think we should put it at the end of the queue. Then you can see how much food you already have.' }),
+  V('What about ___ a repair club after school?', 'starting',
+    [['start','Så skriver man efter ”we could”. Vad behövs efter ordet ”about”?'],['to start','Så skriver man efter till exempel ”I want”. Vad behövs efter ordet ”about”?']],
+    ['Vilken sorts ord är ”about”?','Efter små ord som about, in och at får verbet ändelsen -ing.'],
+    'Efter ”What about” får verbet -ing: ”What about starting …?” Jämför med ”We could start …” och ”Why don’t we start …?”', LUCKA),
+  V('Omar says: “We should stop all cars outside the school.” Which answer is friendly but points out a problem?', 'That’s a good idea, but some people need a car.',
+    [['I agree, because the air would be much better here.','Det är vänligt. Men pekar det på något problem med förslaget?'],['No way! That will never work, so just forget about it.','Det säger nej. Men låter det vänligt, och får Omar veta vad problemet är?']],
+    ['Vilka två saker ska svaret göra?','Ett vänligt svar kan börja med något positivt. Vilket litet ord visar sedan att det kommer en invändning?'],
+    '”That’s a good idea, but …” visar respekt för förslaget och tar sedan upp ett problem. Då kan samtalet fortsätta.', { instr:'Välj svaret som passar bäst.' }),
+  V('Which sentence has a mistake?', 'We have planted a tree last spring.',
+    [['We have already planted trees.','”Already” säger inte exakt när det hände. Vilken tidsform passar då?'],['We planted some trees in April last year.','Meningen säger när det hände. Vilken tidsform passar då?']],
+    ['Vilka meningar säger exakt när något hände?','Med en bestämd tid som har passerat används past simple, inte have eller has.'],
+    '”Last spring” säger när det hände. Då behövs past simple: ”We planted a tree last spring.”', { instr:'Hitta meningen med ett fel.' }),
+  S('My school has just ___ (buy) new lamps that use less energy.', 'bought', [],
+    [['buyed','”Buy” är ett oregelbundet verb. Hur låter det i dåtid?'],['buy','Det är grundformen. Vilken form av verbet behövs efter ”has”?'],['has bought','Verbformen är rätt. Men titta före luckan: vilket ord finns redan där?'],['boght','Du är nära! En bokstav saknas. Vilken vokal hör ihop med ”o” här?'],['brought','Det kommer från ”bring”. Vilken form hör till ”buy”?']],
+    ['Vilket ord före luckan visar vilken form som behövs?','Efter has kommer verbets tredje form. ”Buy” är oregelbundet, och två av formerna är likadana.'],
+    'Efter ”has” kommer verbets tredje form: buy, bought, bought.', { instr:'Skriv verbet i rätt form.' })
+];
+
+const P3 = [
+  V('“We should use less plastic because …” Which reason is a fact that you can check?', '… it can stay in nature for a very long time.',
+    [['… plastic bags look ugly in the park, if you ask me.','Vad visar orden ”if you ask me”?'],['… paper bags are much nicer to carry than plastic ones.','Skulle alla svara likadant på vad som är ”nicer”?']],
+    ['Vad är skillnaden mellan ett faktum och en åsikt?','Pröva varje skäl: kan man undersöka det, eller beror svaret på vem man frågar?'],
+    'Man kan undersöka hur länge plast finns kvar i naturen. Vad som är fult eller trevligt är åsikter. Båda kan vara skäl, men ett faktum gör förslaget starkare.', { instr:'Välj det skäl som är ett faktum.' }),
+  V('We ___ a repair club in 2023, and since then we ___ more than forty bikes.', 'started – have repaired',
+    [['have started – repaired','Vilken lucka hör ihop med ett bestämt år, och vilken hör ihop med ”since then”?'],['started – repaired','Den första luckan stämmer. Vad visar ”since then” om tiden fram till nu?'],['have started – have repaired','Den andra luckan stämmer. Vad behövs när man säger ett bestämt år?']],
+    ['Vilket tidsuttryck hör till vilken lucka?','En bestämd tid som har passerat ger past simple. ”Since” ger present perfect.'],
+    '”In 2023” är en bestämd tid: ”started”. ”Since then” gäller från dess fram till nu: ”have repaired”.', { instr:'Välj rätt form av verben till båda luckorna.' }),
+  V('How does Sara answer Ali’s suggestion?', 'She likes it but wants to change one part.',
+    [['She is against it because flowers cost too much.','Skriver Sara om pengar? Hur börjar svaret?'],['She agrees and has nothing to add.','Hur börjar svaret, och vad händer efter ordet ”but”?']],
+    ['Vad händer i Saras svar före och efter ordet ”but”?','Jämför växterna i Alis förslag med växterna i Saras. Vad är lika, och vad är nytt?'],
+    'Sara tycker att idén är bra men ser ett problem med vattningen. Därför föreslår Sara vilda växter i stället.', { ...LAS, figure:BIN }),
+  V('What is the writer’s main point?', 'Homes and companies can both do something.',
+    [['Families have to solve the problem by themselves.','Vad svarar texten på frågan ”So is it all up to families?”'],['Shops waste more food than homes.','Hur stor del av svinnet kom från hemmen? Är det mer eller mindre än hälften?']],
+    ['Vad handlar det första stycket om, och vad lägger det andra till?','Titta på vad som kommer efter ”Not really”. Vilka fler kan påverka?'],
+    'Mest mat slängdes i hemmen, men texten visar att butiker och restauranger också påverkar, till exempel genom hur stora förpackningarna är.', { ...LAS, figure:MAT }),
+  V('What happened to the idea about solar panels?', 'Other people have to decide about it.',
+    [['The school is trying it for one month.','Vilken av de två idéerna är det som prövas? Vad gäller den?'],['The group decided that it was a bad idea.','Vad säger Hiba om hur stor skillnad idén kan göra? Vad har gruppen skickat?']],
+    ['Hiba berättar om två idéer. Vilken är vilken?','”Council” betyder här kommunen. Varför skickar man en idé dit?'],
+    'Gruppen har skickat idén till kommunen, som är den som kan bestämma. Det är värmen i idrottshallen som de prövar den här månaden.',
+    { ...LYSSNA, audio:'Hi, it’s Hiba. My group had two ideas. The first one was solar panels on the school roof. That could make a big difference, but pupils can’t decide things like that. So we have sent the idea to the council. The second one was to turn down the heating a little in the sports hall. The caretaker liked it, and we are testing it this month.' }),
+  V('Someone says: “Sorting waste takes too much time.” Which answer meets that argument best?', 'It does at first, but clear signs make it quicker.',
+    [['Maybe, but I think nature is important to all of us.','Det är ett skäl att sortera. Men handlar det om samma sak som invändningen?'],['No, and everybody has to do it anyway.','Får personen något skäl? Vad säger svaret om tiden?']],
+    ['Vad är det personen tycker är problemet?','Ett bra svar tar upp just den saken och visar en lösning eller ett skäl.'],
+    'Invändningen gäller tiden. Det bästa svaret håller med om en del av den och visar hur det kan gå snabbare.', { instr:'Välj svaret som bemöter argumentet.' }),
+  V('Which sentence promises too much?', 'If we sort our waste, the climate will be fine.',
+    [['Sorting our waste is one of many things that can help.','Vad betyder ”one of many things”? Lovar det mycket eller lite?'],['If we sort our waste, more material can be used again.','Vad kan hända med papper och metall som man sorterar? Är löftet rimligt?']],
+    ['Vilken mening säger att ett helt problem försvinner?','Jämför ”can” och ”will”. Vilket av orden låter helt säkert?'],
+    'Sortering hjälper, men klimatet påverkas av mycket mer, till exempel hur världen får sin energi. Ord som ”can help” gör påståendet rimligt.', { instr:'Jämför meningarna.' }),
+  V('“We have collected paper for two years. Last month we have filled ten boxes, and now we are planning a swap day.” Which change makes the text correct?', 'have filled → filled',
+    [['have collected → are collecting','Vad visar ”for two years”? Vilken tidsform passar när något har pågått fram till nu?'],['are planning → were planning','Vilket tidsord står före ”we are planning”? Vilken tid visar det?']],
+    ['Vilket tidsuttryck hör till vart och ett av de tre verben?','Leta efter en bestämd tid som har passerat. Vilken tidsform behövs då?'],
+    '”Last month” är en bestämd tid som har passerat, så det blir past simple: ”Last month we filled ten boxes.”', { instr:'Hitta felet och välj rättningen.' }),
+  S('Nobody has ___ (throw) away any bread today.', 'thrown', [],
+    [['threw','Det är verbets andra form. Vilken form behövs efter ”has”?'],['throwed','”Throw” är ett oregelbundet verb. Hur slutar den tredje formen av till exempel ”know”?'],['throw','Det är grundformen. Vilken form behövs efter ”has”?'],['throwen','Du är nära! Det är en bokstav för mycket. Jämför med ”know”: hur slutar dess tredje form?'],['trown','Du är nära! Hur börjar ordet ”throw”?']],
+    ['Vilket ord före luckan visar vilken form som behövs?','”Throw” böjs på samma sätt som ”know” och ”grow”.'],
+    'Efter ”has” kommer verbets tredje form: throw, threw, thrown.', { instr:'Skriv verbet i rätt form.' })
+];
+
+/* ---------- Del 2: Jobs and the future ---------- */
+const SELMA = FIG.lastext('Selma, gardener', [
+  'Selma works as a gardener in a big park. She plants flowers, cuts trees and looks after the grass. She works outdoors in all kinds of weather. “You need to be strong and careful,” she says, “and you need to like plants!”',
+  'This month Selma has an apprentice called Ali. Today he is learning how to cut old apple trees.'], 'en');
+const MINA = FIG.lastext('Mina, sound technician', [
+  'Mina works with sound at a theatre. She makes sure that everybody can hear the actors. She has worked there since 2019. Before that, she was a bus driver.',
+  '“I played the drums in my free time, and I often helped other bands with their microphones,” says Mina. “I noticed that I was good at it, so I took an evening course.”',
+  'You need to be calm in this job, because things sometimes go wrong in the middle of a show.'], 'en');
+const IDRIS = FIG.lastext('A job that changed', [
+  'Idris works in a large warehouse. Before, he lifted boxes all day. Then the company bought robots that could carry them, and some people were worried about their jobs.',
+  '“My job is still here, but it is different,” says Idris. “I took a short course, and now I check the robots and solve problems when they stop.”',
+  'Nobody knows exactly how people will work in twenty years. But if you are good at learning new things, that will probably be useful in many jobs.'], 'en');
+
+const J1 = [
+  V('What is a “skill”?', 'Something you are good at',
+    [['Something you wear at work','Det är arbetskläder. Kan man öva sig på en ”skill”?'],['Someone you work together with','Det är en kollega. Är en ”skill” en person eller något man kan?']],
+    ['Vad behöver en person kunna för att göra ett jobb bra?','Att lyssna, att räkna och att laga saker är tre exempel på ”skills”. Vad har de gemensamt?'],
+    '”Skill” betyder färdighet, alltså något man kan och har övat på, till exempel att lyssna eller att lösa problem.'),
+  V('I’m interested ___ animals, so I could work on a farm.', 'in',
+    [['of','På svenska säger man ”intresserad av”. Men vilket litet ord använder man på engelska?'],['for','Det används i till exempel ”good for you”. Vilket ord hör ihop med ”interested”?']],
+    ['Vilket litet ord brukar stå efter ”interested”?','Engelskan har ett annat litet ord än svenskans ”av”. Pröva att säga meningen högt.'],
+    'På engelska heter det ”interested in”, även om man säger ”intresserad av” på svenska.', LUCKA),
+  V('Which person has made a decision?', 'I’m planning to study music.',
+    [['I might study music after Year 9.','”Might” betyder kanske. Har personen bestämt sig?'],['I’d like to study music some day.','”I’d like to” betyder ”jag skulle vilja”. Är det bestämt eller en önskan?']],
+    ['Vad betyder might, I’d like to och I’m planning to?','Leta efter meningen som inte är ett kanske eller en önskan.'],
+    '”I’m planning to” visar en plan som man har bestämt. ”I might” betyder kanske, och ”I’d like to” är en önskan.', { instr:'Jämför meningarna.' }),
+  V('What is Ali doing today?', 'Learning to cut trees',
+    [['Planting flowers in the park','Vem är det som planterar blommor? Vad står det om Ali?'],['Cutting the grass for Selma','Vem tar hand om gräset? Vad står det om Ali?']],
+    ['Vilket stycke handlar om Ali?','”Apprentice” betyder lärling. Vad får en lärling göra på jobbet?'],
+    'Ali är lärling hos Selma, och i dag lär Ali sig att beskära gamla äppelträd.', { ...LAS, figure:SELMA }),
+  V('Why does Liam want to be a teacher?', 'He likes explaining things.',
+    [['He wants long holidays every year.','Säger Liam något om ledighet? Vad gör Liam när kompisarna inte förstår?'],['He is the best in his class at maths.','Liam säger att matte är roligt. Men jämför Liam sig med andra?']],
+    ['Vad gör Liam för sina kompisar?','Lyssna efter ”because”. Vad kommer sedan?'],
+    'Liam hjälper ofta sina kompisar och tycker om när de förstår. Därför skulle Liam vilja bli lärare.',
+    { ...LYSSNA, audio:'Hi, I’m Liam. I think maths is fun. When my friends don’t understand something, I often show them how to do it. I’d like to be a teacher, because it feels great when someone says: Now I get it!' }),
+  V('Leyla is a baker. She ___ bread every morning.', 'makes',
+    [['is making','Så skriver man om det som händer just nu. Vad visar ”every morning”?'],['make','Tiden stämmer. Men vad får verbet för ändelse efter ”she”?']],
+    ['Är det en vana, eller händer det bara just nu?','Vanor skrivs i present simple. Vad händer med verbet efter he, she och it?'],
+    '”Every morning” visar en vana, så det blir present simple. Efter ”she” får verbet -s: ”makes”.', VERB),
+  V('What job ___ you like to try in the future?', 'would',
+    [['are','”Are” hör ihop med ett verb på -ing eller ett adjektiv. Vilket ord finns i ”I’d like to”?'],['have','”Have” hör ihop med verbets tredje form. Vilket ord finns i ”I’d like to”?']],
+    ['Svaret börjar med ”I’d like to”. Vad är ”I’d” kort för?','Samma hjälpord används i frågan och i svaret.'],
+    '”I’d like to” är kort för ”I would like to”. Frågan blir ”What job would you like to try?”', LUCKA),
+  V('One word is missing: “I’d like be a mechanic one day.” Which word comes before “be”?', 'to',
+    [['for','”For” passar före till exempel en person: ”for you”. Vad behövs före ett verb här?'],['at','”At” passar före till exempel en plats: ”at school”. Vad behövs före ett verb här?']],
+    ['Vad brukar komma efter ”I’d like” när nästa ord är ett verb?','Jämför med ”I hope …” och ”I’m planning …”. De har samma lilla ord före verbet.'],
+    'Före verbet behövs ”to”: ”I’d like to be a mechanic one day.” Samma sak gäller ”I hope to” och ”I’m planning to”.', { instr:'Hitta ordet som saknas.' }),
+  S('My cousin is very good ___ solving problems.', 'at', [],
+    [['in','På engelska används ett annat litet ord efter ”good”. Vilket?'],['on','På svenska heter det ”bra på”. Men vilket litet ord använder engelskan efter ”good”?'],['with','Man kan vara ”good with people”. Men vilket ord passar när det gäller något man gör?'],['to','Efter ”to” har verbet ingen ändelse. Vilket ord passar före ”solving”?']],
+    ['Hur säger man ”bra på” på engelska?','Det är inte samma lilla ord som i ”interested in”. Det har två bokstäver.'],
+    '”Bra på” heter ”good at”. Efter ”at” får verbet -ing: ”good at solving problems”.', { instr:'Skriv det lilla ord som saknas.' })
+];
+
+const J2 = [
+  V('What do we call someone who learns a job at a workplace, together with a skilled worker?', 'an apprentice',
+    [['a customer','Det är en person som köper något. Vem är det som lär sig ett yrke?'],['an employer','Det är den som anställer andra. Vem är det som lär sig ett yrke?']],
+    ['Lär sig personen, köper personen något eller anställer personen andra?','På svenska kallas personen lärling. Vilket av de engelska orden passar?'],
+    '”Apprentice” betyder lärling. ”Customer” är kund och ”employer” är arbetsgivare.'),
+  V('Noah hasn’t decided yet. He ___ study engineering, or he may look for a job first.', 'might',
+    [['is planning to','Det säger man när man har bestämt sig. Vad säger den första meningen?'],['has to','Det betyder ”måste”. Finns det något i texten som tvingar Noah?']],
+    ['Hur säker är Noah på vad som ska hända?','Den andra delen har ”may”, som betyder kanske. Vilket svar betyder ungefär samma sak?'],
+    'Noah har inte bestämt sig. Då passar ”might”, som betyder kanske.', LUCKA),
+  V('I hope ___ in another country one day.', 'to work',
+    [['working','Så skriver man efter till exempel ”good at”. Vad behövs efter ”hope”?'],['work','Så skriver man efter ”might”. Vad behövs efter ”hope”?']],
+    ['Vilken form av verbet kommer efter ”hope”?','”Hope” fungerar på samma sätt som ”I’d like” och ”I’m planning”.'],
+    'Efter ”hope” kommer ”to” och verbet: ”I hope to work”. Efter ”might” kommer verbet direkt: ”I might work”.', VERB),
+  V('What led Mina to her job at the theatre?', 'A hobby showed her what she was good at.',
+    [['An actor at the theatre offered her a course.','Vem bestämde att Mina skulle gå en kurs? Läs det andra stycket.'],['Her old job taught her how microphones work.','Vad arbetade Mina med förut? Var lärde Mina sig om mikrofoner?']],
+    ['Vad gjorde Mina på fritiden?','Leta efter ordet ”so”. Vad kommer före det, och vad kommer efter?'],
+    'Mina spelade trummor och hjälpte band med mikrofoner på fritiden. Mina märkte att det gick bra och gick sedan en kurs.', { ...LAS, figure:MINA }),
+  V('What is Omar’s job?', 'an aircraft mechanic',
+    [['an airline pilot','Vad säger Omar om att flyga?'],['an airport security guard','Vad är det Omar kontrollerar, väskor eller något annat?']],
+    ['Vad gör Omar varje dag?','”Engine” betyder motor. Vem är det som lagar motorer?'],
+    'Omar kontrollerar och lagar flygplanens motorer. Omar säger också att det är andra som flyger planen.',
+    { ...LYSSNA, audio:'Hello, I’m Omar, and I work at an airport. People often ask me if I fly the planes, but I don’t. I check the engines and repair them when something is wrong. You need to be very careful, so we always check each other’s work.' }),
+  V('Petra ___ as a carpenter since 2021, and she still enjoys it.', 'has worked',
+    [['worked','Så skriver man om något som är klart. Vad visar ”still”?'],['is working','Så skriver man om det som händer just nu. Vilken form behövs när ”since” visar när det började?']],
+    ['När började Petra, och arbetar Petra kvar?','”Since” visar att något har pågått från en viss tid fram till nu. Vilken tidsform hör ihop med det?'],
+    '”Since 2021” och ”still” visar att det började då och pågår än. Då blir det present perfect: ”has worked”.', VERB),
+  V('My neighbour ___ jobs two years ago. Now she drives a train.', 'changed',
+    [['has changed','Så skriver man när det inte sägs när något hände. Vad säger ordet ”ago”?'],['changes','Så skriver man om en vana. Vad säger ordet ”ago”?']],
+    ['Vilka ord berättar när det hände?','”Ago” betyder ”för … sedan”. Med en bestämd tid i dåtid används past simple.'],
+    '”Two years ago” säger när det hände. Då blir det past simple: ”changed”.', VERB),
+  V('Which sentence has a mistake?', 'I’m interested in help people.',
+    [['I’m good at helping people.','”At” följs av ett verb. Vilken ändelse ska det ha, och har det den?'],['I’d like to help people at work.','Efter ”to” kommer verbet. Ska det ha någon ändelse då?']],
+    ['Vad står direkt före ordet ”help” eller ”helping” i varje mening?','Efter små ord som in och at får verbet -ing. Efter ”to” i ”I’d like to” får det ingen ändelse.'],
+    'Efter ”in” får verbet -ing: ”I’m interested in helping people.”', { instr:'Hitta meningen med ett fel.' }),
+  S('At the moment, my sister ___ (train) to be an electrician.', 'is training', ['’s training'],
+    [['trains','Så skriver man om en vana. Vad betyder ”at the moment”?'],['training','Ändelsen är rätt. Vilket hjälpord saknas före?'],['are training','Ändelsen är rätt. Men passar ”are” till ”my sister”?'],['trained','Så skriver man om något som är klart. Vad betyder ”at the moment”?'],['has trained','Då är utbildningen klar. Vad betyder ”at the moment”?']],
+    ['Vad betyder ”at the moment”?','Det pågår just nu. Använd am, is eller are och verbet med -ing.'],
+    '”At the moment” betyder just nu. ”My sister” är en person (she), så det blir ”is training”. ”Train to be” betyder att utbilda sig till.', { instr:'Skriv verbet i rätt form. Det behövs två ord.' })
+];
+
+const J3 = [
+  V('Which order goes from the least certain to the most certain?', 'B – C – A',
+    [['C – B – A','Slutet stämmer. Vilket är mest osäkert, ”might” eller ”planning to”?'],['B – A – C','Början stämmer. Vad är säkrast, något man planerar eller något som redan har börjat?'],['A – C – B','Du har en tydlig ordning. Men i vilken ände ska den börja?']],
+    ['Vilken mening betyder ”kanske”?','Jämför sedan en plan med något som redan har hänt. Vilket är säkrast?'],
+    '”Might” betyder kanske. ”I’m planning to” är en plan, men den kan ändras. ”I have started” har redan hänt.', { instr:'Välj rätt ordning.', figure:FIG.lastext('Three sentences', ['A. I have started a course in first aid.', 'B. I might take a course in first aid.', 'C. I’m planning to take a course in first aid.'], 'en') }),
+  V('Amina ___ her own company in 2020, and so far she ___ more than fifty websites.', 'started – has built',
+    [['has started – built','Vilken lucka hör ihop med ett bestämt år, och vilken hör ihop med ”so far”?'],['started – built','Den första luckan stämmer. Vad betyder ”so far”, och är det slut?'],['has started – has built','Den andra luckan stämmer. Vad behövs när man säger ett bestämt år?']],
+    ['Vilket tidsuttryck hör till vilken lucka?','”So far” betyder ”hittills”, alltså fram till nu. Vilken tidsform passar till det?'],
+    '”In 2020” är en bestämd tid: ”started”. ”So far” gäller fram till nu: ”has built”.', { instr:'Välj rätt form av verben till båda luckorna.' }),
+  V('What does the story about Idris show?', 'New technology can change the tasks in a job.',
+    [['New technology takes away most jobs in the end.','Har Idris kvar sitt jobb? Vad säger texten om hur säkert man vet något om framtiden?'],['New technology is only for people with long training.','Hur lång var kursen som Idris gick?']],
+    ['Vad gjorde Idris förut, och vad gör Idris nu?','Jämför arbetsuppgifterna. Vad har försvunnit, vad är nytt, och vad är kvar?'],
+    'Idris har kvar sitt jobb men gör andra saker: kontrollerar robotar i stället för att lyfta lådor. Det visar att teknik kan ändra uppgifterna.', { ...LAS, figure:IDRIS }),
+  V('Which word shows that the writer is not completely sure about the future?', 'probably',
+    [['useful','Det betyder ”användbar”. Säger det något om hur säkert det är?'],['different','Det ordet handlar om hur jobbet är i dag. Vilket ord säger hur säkert något är?'],['still','Det betyder ”fortfarande”. Säger det något om framtiden?']],
+    ['I vilket stycke skriver författaren om framtiden?','Pröva att ta bort ett ord i taget ur meningen om framtiden. När låter den plötsligt helt säker?'],
+    '”Probably” betyder troligen. Med ord som probably, might och could visar man att man inte är helt säker.', { ...LAS, figure:IDRIS }),
+  V('What has Noor decided to do?', 'Study construction after Year 9',
+    [['Work as an artist in the future','Vilket ord använder Noor om att bli konstnär? Är det bestämt?'],['Live abroad for a year after school','Vilket ord använder Noor om året utomlands? Är det bestämt?']],
+    ['Noor nämner tre saker. Vilken fras hör till vilken?','Jämför ”might”, ”planning to” och ”hope to”. Vilken av dem visar ett beslut?'],
+    'Noor säger ”I’m planning to study construction”. ”I might” är ett kanske, och ”I hope to” är en förhoppning.',
+    { ...LYSSNA, audio:'Hi, it’s Noor. I love drawing, so people think I’m going to be an artist. Well, I might, but I don’t know. This is what I do know. After Year 9, I’m planning to study construction, because I want to learn how houses are built. And one day I hope to live abroad for a year.' }),
+  V('Sam says: “I’m interested in animals, but I don’t want to be a vet.” Which question shows that you have listened?', 'What other jobs with animals could suit you?',
+    [['Why would you like to work as a vet one day?','Vad sa Sam om att bli veterinär?'],['What are you planning to do in the summer holiday?','Det är en vänlig fråga. Men hör den ihop med det Sam just berättade?']],
+    ['Vilka två saker får man veta om Sam?','En bra följdfråga bygger vidare på båda. Vad kan man bli nyfiken på?'],
+    'Frågan bygger på båda sakerna: Sam gillar djur men vill inte bli veterinär. Då är det naturligt att fråga om andra jobb med djur.', { instr:'Välj den bästa följdfrågan.' }),
+  V('“I have applied for a summer job yesterday. I haven’t got an answer yet, but I hope to start in June.” Which change makes the text correct?', 'have applied → applied',
+    [['haven’t got → don’t get','Vad visar ordet ”yet”? Vilken tidsform brukar höra ihop med det?'],['hope to start → hope starting','Vad kommer efter ”hope”: ”to” och verbet, eller ett verb på -ing?']],
+    ['Vilka tidsord finns i texten, och vilket verb hör de till?','”Yesterday” och ”yet” hör ihop med olika tidsformer. Stämmer båda?'],
+    '”Yesterday” säger när det hände, så det blir past simple: ”I applied for a summer job yesterday.” ”Yet” passar med ”haven’t got”.', { instr:'Hitta felet och välj rättningen.' }),
+  V('Which sentence connects an interest and a skill to a job?', 'I love maps and I’m good at planning, so I could plan bus routes.',
+    [['I love maps, and I’m planning to put a very big one up in my room.','Här finns ett intresse. Men finns det något yrke eller någon arbetsuppgift?'],['I could plan bus routes, because the bus office is close to my home.','Här finns ett jobb. Men är skälet ett intresse, en färdighet eller något annat?']],
+    ['Vilka tre delar ska finnas i meningen?','”I love” visar ett intresse och ”I’m good at” en färdighet. Vilket litet ord kan leda vidare till ett jobb?'],
+    'Meningen har alla tre delarna: ett intresse (maps), en färdighet (planning) och ett jobb (plan bus routes). ”So” binder ihop dem.', { instr:'Jämför meningarna.' }),
+  S('Kim has already ___ (write) two job applications this week.', 'written', [],
+    [['wrote','Det är verbets andra form. Vilken form behövs efter ”has”?'],['writed','”Write” är ett oregelbundet verb. Hur slutar den tredje formen av till exempel ”ride”?'],['writen','Du är nära! En av bokstäverna ska vara dubbel. Vilken?'],['write','Det är grundformen. Vilken form behövs efter ”has”?'],['writing','Så skriver man efter am, is och are. Vilken form behövs efter ”has”?']],
+    ['Vilket hjälpord står före luckan?','”Write” böjs på samma sätt som ”ride”. Vilken är den tredje formen?'],
+    'Efter ”has” kommer verbets tredje form: write, wrote, written. ”Application” betyder ansökan.', { instr:'Skriv verbet i rätt form.' })
+];
+
+omrade({ arskurs:'8', amne:'engelska', omrade:'kommunikationens-innehall', namn:'Kommunikationens innehåll',
+  vadKanDu:[
+    { del:'engelska-ak8-our-planet', spar:1, uppgift:P1[1] },
+    { del:'engelska-ak8-jobs-and-future', spar:1, uppgift:J1[2] },
+    { del:'engelska-ak8-our-planet', spar:1, uppgift:P1[4] },
+    { del:'engelska-ak8-jobs-and-future', spar:2, uppgift:J2[1] },
+    { del:'engelska-ak8-our-planet', spar:2, uppgift:P2[2] },
+    { del:'engelska-ak8-jobs-and-future', spar:2, uppgift:J2[3] },
+    { del:'engelska-ak8-our-planet', spar:3, uppgift:P3[5] },
+    { del:'engelska-ak8-jobs-and-future', spar:3, uppgift:J3[1] }
+  ],
+  delar:{
+'engelska-ak8-our-planet': {
+  titel:'Our planet',
+  forklaring:[
+    'När du pratar om en miljöfråga på engelska kan du ta tre steg: problemet, ett [[skäl|reason]] eller ett faktum, och ett [[förslag|suggestion]].',
+    'Förslag kan börja på olika sätt: ”We could …”, ”I think we should …”, ”Why don’t we …?” eller ”What about …?”. Efter could, should och ”Why don’t we” kommer verbet direkt: ”We could swap books.” Efter ”What about” får verbet -ing: ”What about swapping books?”',
+    'Svara på andras förslag med ett skäl: ”I agree, because …” eller ”That’s a good idea, but …”.',
+    'Tidsformen visar när något händer. Just nu: ”We are planting trees.” Vana: ”We recycle paper every week.” Från förr fram till nu: ”We have sorted our waste since 2022.” ([[present perfect]]) En bestämd tid som har passerat: ”We cleaned the beach last spring.” ([[past simple]]) Bra ord att kunna: [[waste]], [[recycle]], [[reuse]], [[swap]] och [[switch off]].'
+  ],
+  exempel:{ titel:'Exempel: Prata om skräp på skolgården', steg:[
+    'Problemet: ”There is a lot of litter in our playground.”',
+    'Skälet: ”That is a problem because birds can eat small pieces of plastic.”',
+    'Förslaget: ”We could put more bins near the benches.”',
+    'En kompis svarar: ”That’s a good idea, but who will empty them?”',
+    'Du svarar: ”We could ask the caretaker.”'] },
+  ord:{
+    'reason':'Skäl, alltså varför något är som det är eller varför man tycker något.',
+    'suggestion':'Förslag, alltså en idé om vad man kan göra.',
+    'present perfect':'Have eller has och verbets tredje form: we have started, she has seen.',
+    'past simple':'Verbformen för dåtid: we started, she saw.',
+    'waste':'Avfall, sopor. Som verb: att slösa.',
+    'recycle':'Återvinna, alltså göra nytt material av gamla saker.',
+    'reuse':'Återanvända, alltså använda samma sak igen.',
+    'swap':'Byta saker med någon.',
+    'switch off':'Stänga av.',
+    'deposit':'Pant, alltså pengar man får tillbaka när man lämnar in en burk eller flaska.',
+    'crops':'Grödor, alltså växter som odlas till exempel till mat.',
+    'council':'Kommunen, alltså de som styr en stad eller ett område. En ”pupil council” är ett elevråd.',
+    'caretaker':'Vaktmästare.'
+  },
+  antal:8,
+  spar:{ 1:P1, 2:P2, 3:P3 },
+  skriv:{ lang:'en',
+    uppgift:'Skriv 5–8 meningar på engelska om en miljöfråga på en skola eller där du bor. Berätta om problemet, ge ett skäl eller ett faktum, skriv något som redan har gjorts och kom med ett förslag. Du får hitta på en skola.',
+    checklista:['Har du skrivit 5–8 meningar?','Berättar du vad problemet är, och ger du ett skäl med because?','Har du med något som har gjorts, till exempel We have started … eller Last year we planted …?','Ger du minst ett förslag med We could, I think we should, Why don’t we eller What about?','Använder du past simple när du säger exakt när något hände?'],
+    exempel:'There is a problem at our school. The lights are often …',
+    modell:{
+      1:'There is a problem in our classroom. The lights are often on when nobody is there. That is bad because it wastes energy. We have put a small sign on the door. I think we should also choose a “light helper” every week.',
+      2:'Many pupils at our school buy water in plastic bottles. That is a problem because plastic can stay in nature for a very long time. Last year the school put in a water tap, but it is hard to find. We have made a map that shows where it is. We could also sell bottles with the school’s name on them. Why don’t we ask the art class to design one?',
+      3:'Our school has a big box of lost clothes, and nobody comes to collect them. This matters because it takes water and energy to make new clothes. In March we organised a swap day, and about half of the clothes got new owners. Since then, two other classes have asked us for help. I think we should have a swap day every term. Some people say that it takes too much time. That is true if one class does everything, but we could share the work. What about starting with a small group from each year?'
+    }
+  }
+},
+'engelska-ak8-jobs-and-future': {
+  titel:'Jobs and the future',
+  forklaring:[
+    'Beskriv ett yrke med tre saker: var man arbetar, vad man gör och vad man behöver vara bra på. ”A gardener works in a park. She plants flowers. You need to be careful.”',
+    'Koppla ihop ett intresse och en [[färdighet|skill]] med ett yrke: ”I’m interested in music and I’m good at explaining things, so I could …” Efter in och at får verbet -ing: ”good at fixing bikes”.',
+    'Fyra fraser visar hur säker du är på framtiden. ”I’d like to …” är något du skulle vilja. ”I might …” betyder kanske. ”I hope to …” är en förhoppning. ”I’m planning to …” är något du har bestämt. Efter might kommer verbet utan to: ”I might study music.”',
+    'Berätta om arbete med rätt tidsform: ”She has had this job since 2021” ([[present perfect]], det pågår än), men ”She started in 2021” ([[past simple]], en bestämd tid). Bra ord att kunna: [[workplace]], [[apprentice]] och [[company]].'
+  ],
+  exempel:{ titel:'Exempel: Från intresse till plan', steg:[
+    'Intresse: ”Leo is interested in food.”',
+    'Färdighet: ”He is good at working in a team.”',
+    'Yrke: ”He could be a chef, because chefs work together in a kitchen.”',
+    'Hur säker är Leo? Leo har inte bestämt sig, så ”might” passar.',
+    'Framtiden: ”He might take a cooking course next year.”'] },
+  ord:{
+    'skill':'Färdighet, alltså något man kan och har övat på.',
+    'present perfect':'Have eller has och verbets tredje form: I have worked, she has written.',
+    'past simple':'Verbformen för dåtid: I worked, she wrote.',
+    'workplace':'Arbetsplats.',
+    'apprentice':'Lärling, alltså någon som lär sig ett yrke på en arbetsplats.',
+    'company':'Företag.',
+    'warehouse':'Lager, alltså en stor byggnad där man förvarar varor.',
+    'carpenter':'Snickare.',
+    'engine':'Motor.',
+    'application':'Ansökan.',
+    'construction':'Bygg, alltså att bygga hus, vägar och annat.'
+  },
+  antal:8,
+  spar:{ 1:J1, 2:J2, 3:J3 },
+  skriv:{ lang:'en',
+    uppgift:'Skriv 5–8 meningar på engelska om en person och framtiden. Du får skriva om dig själv eller hitta på en person. Berätta om ett intresse, en färdighet, ett yrke som kan passa och planer för framtiden.',
+    checklista:['Har du skrivit 5–8 meningar?','Har du med ett intresse (interested in) och en färdighet (good at)?','Berättar du vad man gör i yrket eller var man arbetar?','Använder du minst två av fraserna would like to, planning to, might och hope to?','Ger du minst ett skäl med because?'],
+    exempel:'Alex is interested in … and good at …, so …',
+    modell:{
+      1:'Alex is interested in cars and good at repairing things. He could be a mechanic. A mechanic works in a garage and repairs engines. He would like to try this job because it is practical. Next year, he might visit a garage for a day.',
+      2:'I’m interested in languages, and I’m good at listening. I’d like to be an interpreter, because interpreters help people understand each other. They work in hospitals, in courts and at meetings. You need to be calm and careful in this job. I’m planning to study Spanish at upper secondary school. I also hope to spend a summer in Spain.',
+      3:'Tove has always been interested in the weather, and she is good at maths. She would like to be a meteorologist, because she wants to know why storms happen. Meteorologists study data from satellites and weather stations, and they often work in teams. Last year Tove built a small weather station, and she has written down the temperature every day since then. She is planning to take science courses at upper secondary school. She might also learn programming, because computers do more and more of the calculations. She knows that her plans may change, but she hopes to work with something that makes her curious.'
+    }
+  }
+}
+  }
+});
+
+})();
+/* === SLUT: kommunikationens-innehall === */
+
+/* === OMRÅDE: lyssna-och-lasa-reception === */
+/* === OMRÅDE: lyssna-och-lasa-reception === */
+/* Alla nyheter, broschyrer och scheman är egna. Personerna, orterna och händelserna i dem finns inte på riktigt. */
+(function(){
+
+/* V(fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg). Frågan är på engelska om inget annat anges. */
+const V = (prompt, ratt, fel, hints, solution, mer = {}) => fast({ kind:'choice', lang:'en', instr:'Välj det svar som passar bäst.', prompt,
+  options:[ratt, ...fel.map(f => f[0])], answer:ratt, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0] === raw); return f ? f[1] : null; }, ...mer });
+const SV = { lang:undefined };                       /* svensk fråga, svenska alternativ */
+const T = (rubrik, stycken) => FIG.lastext(rubrik, stycken, 'en');
+
+/* ---------- Del 1: Understanding the news (engelska-ak8-understanding-news) ---------- */
+const TUNNEL = T('Pupils Paint a Grey Tunnel', [
+  'Twenty-four pupils from Hillside School painted the walking tunnel under Station Road in Eastmere last Saturday.',
+  'The tunnel was dark, and many younger children did not like walking through it. Two local artists helped the pupils, and the work took six hours. The town paid £600 for the paint.',
+  '“It is the most beautiful place in town now,” says Ines Novak, 14.',
+  'Karl Webb walks through the tunnel every day. “The colours are far too bright,” he says.',
+  'In May, the town will decide if the pupils can paint a second tunnel.']);
+const MATSVINN = T('School Throws Away Half as Much Food', [
+  'The canteen at Park Lane School threw away half as much food last week as the week before. The reason is a new test with small tasting spoons.',
+  'Pupils can now taste the food before they fill their plates. In the first week, before the test, 40 kilos of food went in the bin. In the second week, it was 20 kilos.',
+  '“We weigh the leftovers every afternoon,” says Adam Osman, who works in the kitchen.',
+  '“Every school should do this,” says Lily Marsh, 15. The test continues until the end of term.']);
+const GATAN = T('Town Tests Car-Free Sundays', [
+  'Mill Street in Eastmere was closed to cars on four Sundays in June. The council wanted to see how people would use the street.',
+  'Of the 300 visitors who answered a survey in the street, 180 wanted the car-free Sundays to continue.',
+  '“It was wonderful to hear voices instead of engines,” says Dina Holm, who runs the bakery. The bakery sold 15 per cent more than on a normal Sunday.',
+  'Pete Lowe, who owns the furniture shop, sold less. “Nobody carries a sofa home on the bus,” he says.',
+  'The council will decide on 12 September.']);
+const NYHET = 'Läs nyheten och välj det svar som passar bäst.';
+const TU = { instr:NYHET, figure:TUNNEL }, MA = { instr:NYHET, figure:MATSVINN }, GA = { instr:NYHET, figure:GATAN };
+const POKAL = { instr:'Lyssna på radionyheten och svara på frågan.', audio:'Good evening. This is Radio Eastmere. A silver cup that disappeared from Hillside School thirty years ago is back. On Monday, a builder found it behind a wall in the old sports hall. Nobody knows how it got there. From Friday, you can see the cup in the school library.' };
+const ISHALL = { instr:'Lyssna på radionyheten och svara på frågan.', audio:'This is the news from Radio Eastmere. The ice rink will open on Saturday, two weeks later than planned. The ice was ready in October, but the new lights did not work. More than two hundred people have already booked tickets for the first day. “This will be the best winter ever,” says ice hockey coach Omar Reed. The rink will be open until the end of March.' };
+const TORGET = { instr:'Lyssna på reportaget och svara på frågan.', audio:'Good morning. This is Lea Brook for Radio Eastmere. The Saturday market moved from the car park to the town square last week. The council counted nine hundred visitors, compared with six hundred the week before. Flower seller Ali Moss sold everything before noon, and he hopes the market will stay in the square. I’m not so sure. For me, the old market had more charm. The council will count the visitors again next Saturday.' };
+
+const U1 = [
+  V('What is the article mainly about?', 'Pupils who have painted a tunnel',
+    [['Artists who are opening a shop in town','Vad gör konstnärerna i nyheten? Vilka hjälper de?'],['A road that is closed for repairs','Vägen nämns, men vad är det som har hänt under den?']],
+    ['Vilka delar av en nyhet berättar det viktigaste?','Läs rubriken och det första stycket en gång till. Vem har gjort något, och vad?'],
+    'Rubriken och ingressen säger samma sak: elever har målat en tunnel. Konstnärerna och vägen är detaljer.', TU),
+  V('When did the pupils paint the tunnel?', 'Last Saturday',
+    [['In May','Vad ska hända i maj: har det hänt, eller är det ett beslut som kommer?'],['Every day','Vem gör något varje dag i nyheten, och vad?']],
+    ['Vilket av orden who, what, where och when hör ihop med frågan?','Ingressen, det första stycket, brukar svara på när något hände.'],
+    'Ingressen säger ”last Saturday”, alltså i lördags. I maj ska staden fatta ett beslut.', TU),
+  V('Vad berättar ingressen (”the lead”) i en nyhetstext?', 'Det viktigaste i nyheten',
+    [['Vad läsarna tycker om nyheten','Kan läsarna ha tyckt något innan de har läst? Vad behöver de veta först?'],['Vem som har tagit bilderna','Är det något som läsaren måste veta för att förstå nyheten?']],
+    ['Var i en nyhet står ingressen?','Den kommer direkt efter rubriken. Vad vill en läsare veta först?'],
+    'Ingressen berättar det viktigaste först: ofta vem, vad, var och när. Detaljer och citat kommer längre ner.', { ...SV, instr:'Tänk på hur en nyhet är uppbyggd.' }),
+  V('Which sentence is a fact?', 'The town paid £600 for the paint.',
+    [['The colours are far too bright.','Kan man mäta när en färg är ”för” stark, eller är det något någon tycker?'],['It is the most beautiful place in town now.','Skulle alla i staden hålla med om det?']],
+    ['Vilken av meningarna kan du kontrollera?','En åsikt handlar om vad någon tycker. Vilka meningar skulle två personer kunna svara olika på?'],
+    'Man kan kontrollera vad färgen kostade. Vad som är vackrast eller för starkt tycker människor olika om.', { instr:'Skilj på fact och opinion.' }),
+  V('Which sentence is an opinion?', 'Every school should do this.',
+    [['The canteen weighs the leftovers every day.','Går det att kontrollera om köket väger maten?'],['The test continues until the end of term.','Går det att ta reda på hur länge testet pågår?']],
+    ['Vilken mening säger vad någon tycker?','Fråga om varje mening: ”Can I check it?” Vilken får svaret nej?'],
+    '”Should” betyder borde. Meningen säger vad någon tycker att skolor ska göra. De andra två går att kontrollera.', { instr:'Skilj på fact och opinion.' }),
+  V('What is the news mainly about?', 'Something lost has been found.',
+    [['Something has been stolen.','När försvann pokalen? Vad har hänt med den nu?'],['A new library is opening.','Biblioteket nämns, men vad ska man kunna se där?']],
+    ['Vad har hänt den här veckan i nyheten?','”Disappeared” betyder försvann. Vad betyder det att något ”is back”?'],
+    'En pokal som försvann för trettio år sedan är tillbaka. Det är huvudinnehållet.', POKAL),
+  V('Where was the cup found?', 'Behind a wall',
+    [['In the library','Vad händer i biblioteket: hittades pokalen där, eller ska den visas där?'],['Under the floor','Hör du ordet ”floor”? Vad säger rösten om sporthallen?']],
+    ['Vilken sorts svar söker du när frågan börjar med ”where”?','Två platser nämns. På vilken låg pokalen gömd, och på vilken ska den visas?'],
+    'Byggnadsarbetaren hittade den ”behind a wall in the old sports hall”. I biblioteket ska den visas från och med fredag.', POKAL),
+  V('You read about a film. Which sentence is a fact?', 'The film lasts 130 minutes.',
+    [['The film was a bit too long.','Vad är för långt? Skulle alla svara likadant?'],['The music was amazing.','Går det att kontrollera, eller är det något någon tycker?'],['The actors were great.','Går det att bevisa, eller är det ett omdöme?']],
+    ['Vilken mening kan du kontrollera?','Tre av meningarna säger vad någon tycker. Vilka ord visar det?'],
+    'Filmens längd går att mäta. ”Too long”, ”amazing” och ”great” visar vad någon tycker.', { instr:'Skilj på fact och opinion.' }),
+  () => numQ({ lang:'en', instr:'Läs nyheten. Skriv svaret som ett tal.', figure:MATSVINN, prompt:'How many kilos of food did the canteen throw away in the second week?', answer:20,
+    wrongs:[[40,'Vilken vecka gäller det talet: veckan före testet eller veckan med testet?'],[15,'Vad är det som är 15 i nyheten: kilo eller någons ålder?']],
+    hints:['Vilket ord i frågan visar vilken vecka det gäller?','Det finns flera tal i texten. ”First” och ”second” hjälper dig att välja rätt.'],
+    solution:'Den andra veckan slängdes 20 kilo. Första veckan, före testet, var det 40 kilo.' })
+];
+
+const U2 = [
+  V('What is the main idea of the article?', 'The school throws away less food than before.',
+    [['The school has stopped serving lunch until the end of term.','Vad är det som pågår terminen ut?'],['The pupils want to cook the food in the school kitchen.','Vad får eleverna göra nu innan de tar mat?']],
+    ['Vad har ändrats från den första veckan till den andra?','Läs rubriken och ingressen. Vilket alternativ säger samma sak med andra ord?'],
+    'Rubriken och ingressen berättar att matsvinnet har halverats. Skedarna och vägningen är detaljer som förklarar hur.', MA),
+  V('Which question does the lead (the first paragraph) not answer?', 'Why did they do it?',
+    [['Where did it happen?','Nämner det första stycket någon väg eller stad?'],['When did it happen?','Nämner det första stycket någon dag?'],['Who did it?','Nämner det första stycket någon grupp eller skola?']],
+    ['Vilka fyra saker brukar en ingress berätta?','Läs bara det första stycket. Pröva en fråga i taget och se om du får svar.'],
+    'Ingressen säger vem, vad, var och när. Skälet kommer i nästa stycke: tunneln var mörk, och många yngre barn tyckte inte om att gå där.', TU),
+  V('Which words show that Karl Webb gives an opinion?', '“far too bright”',
+    [['“every day”','Går det att kontrollera hur ofta Karl går genom tunneln?'],['“a second tunnel”','Är det Karl som säger de orden? Visar de vad någon tycker?'],['“walks through”','Säger de orden vad Karl gör eller vad Karl tycker?']],
+    ['Vad tycker Karl om tunneln?','Leta efter ord som värderar, alltså säger om något är bra eller dåligt.'],
+    '”Far too bright” betyder alldeles för starka. Vad som är ”för” mycket är något man tycker. Att Karl går där varje dag går att kontrollera.', TU),
+  V('“It is the most beautiful place in town now,” says Ines Novak. What is a fact here?', 'Ines said these words.',
+    [['The tunnel is the most beautiful place.','Går det att mäta vad som är vackrast?'],['The tunnel is more beautiful than it was.','Kan alla kontrollera det, eller handlar det om vad man tycker?']],
+    ['Vad kan reportern bevisa med en inspelning?','Skilj på två saker: att någon sa något, och det som personen sa.'],
+    'Att Ines sa meningen är ett faktum: reportern hörde det. Det Ines säger om hur vacker tunneln är är en åsikt.', { instr:'Läs citatet och svara på frågan.' }),
+  V('Which headline fits this lead best? “Eastmere’s oldest cinema will open again on 3 October after a year of repairs.”', 'Old Cinema Opens Again in October',
+    [['Old Cinema Needs a Year of Repairs','Är reparationerna något som väntar, eller är de klara?'],['New Cinema Opens in Eastmere','Är biografen ny, enligt ingressen?']],
+    ['Vad är nyheten: det som har varit eller det som ska hända?','Kontrollera varje ord i rubriken mot ingressen: ”old” eller ”new”, före eller efter reparationen?'],
+    'Nyheten är att den gamla biografen öppnar igen den 3 oktober. Reparationerna är redan gjorda då.', { instr:'Välj den rubrik som stämmer med ingressen.' }),
+  V('Why is the ice rink opening late?', 'There was a problem with the lights.',
+    [['There was a problem with the ice.','När var isen klar? Vad fungerade inte?'],['Too few people had booked tickets.','Hur många har bokat, enligt nyheten? Låter det lite?']],
+    ['Vilket litet ord visar att något inte gick som planerat?','Rösten säger att en sak var klar, ”but …”. Vad kommer efter ”but”?'],
+    'Isen var klar i oktober, men den nya belysningen fungerade inte: ”the new lights did not work”.', ISHALL),
+  V('Which piece of information is an opinion?', 'It will be the best winter ever.',
+    [['People have booked tickets for Saturday.','Kan man räkna bokningarna?'],['The rink will be open until March.','Kan man slå upp när ishallen stänger?']],
+    ['Vem i nyheten säger vad den personen tycker?','Två av uppgifterna går att kontrollera i ishallens schema eller bokningar. Vilken går inte att kontrollera?'],
+    'Tränaren säger att det blir den bästa vintern någonsin. Vad som är bäst tycker människor olika om. Resten går att kontrollera.', ISHALL),
+  V('Adam Osman says: “We weigh the leftovers every afternoon.” Fact or opinion?', 'Fact, because you can check if they do it.',
+    [['Opinion, because it is something a person says.','Är allt som står i ett citat åsikter? Hur skulle du kunna kontrollera det Adam säger?'],['Opinion, because there is no number in it.','Måste ett faktum innehålla en siffra?']],
+    ['Vad behöver du fråga dig för att skilja fakta från åsikt?','Tänk dig att du besöker köket en eftermiddag. Vad kan du se?'],
+    'Man kan besöka köket och se om de väger maten. Ett citat kan alltså innehålla fakta, även utan siffror.', { instr:'Välj rätt svar med rätt förklaring.' }),
+  V('Which sentence is the best lead for a news article?', 'Two pupils repaired forty old bikes last week.',
+    [['“It was hard work, but I loved it,” says one of the pupils.','Vet läsaren vad ”it” är om texten börjar så?'],['One of the bikes was green and had a very old bell.','Är det det viktigaste i nyheten, eller en detalj?']],
+    ['Vad vill läsaren veta allra först?','En ingress svarar på flera av frågorna who, what, where och when. Vilken mening svarar på flest?'],
+    'Meningen säger vem (two pupils), vad (repaired forty old bikes) och när (last week). Citatet och den gröna cykeln passar längre ner.', { instr:'Välj den bästa ingressen.' })
+];
+
+const U3 = [
+  V('Which headline is the most neutral?', 'Mill Street Closed to Cars on Four Sundays',
+    [['Mill Street Finally Free from Noisy Cars','Vad tycker den som skriver ”finally” och ”noisy”?'],['Shops Suffer as Mill Street Shuts Out Drivers','Gick det dåligt för alla affärer i nyheten?']],
+    ['Vilka ord i rubrikerna visar vad skribenten tycker?','En neutral rubrik säger vad som har hänt utan att ta ställning. Stryk ord som värderar.'],
+    '”Finally” och ”noisy” tar ställning för testet, och ”suffer” tar ställning emot. Den neutrala rubriken säger bara vad som hände.', { instr:'Läs nyheten och jämför rubrikerna.', figure:GATAN }),
+  V('The bakery sold 15 per cent more. What does the article not tell us?', 'Whether the car-free street was the reason',
+    [['Whether that was more than on a normal Sunday','Vad jämförs försäljningen med i nyheten?'],['Whether the person who runs the bakery liked the test','Vad säger Dina Holm om ljudet på gatan?']],
+    ['”Whether” betyder om (om något är så eller inte). Vad mer kan påverka hur mycket ett bageri säljer?','Att två saker händer samtidigt betyder inte att den ena orsakar den andra. Vilket samband är inte bevisat?'],
+    'Försäljningen gick upp under testet, men kanske var det fint väder eller något på gång i staden. Nyheten säger inte vad som var orsaken.', GA),
+  V('Why does Pete Lowe talk about a sofa?', 'To explain why his customers need cars',
+    [['To show that the buses should be bigger','Vad handlar testet om: bussarna eller bilarna?'],['To get readers to come and buy a sofa','Vad har just sagts om hur mycket Petes affär sålde?']],
+    ['Vad säljer Pete, och hur får kunderna hem det?','Pete säger inte rakt ut vad problemet är. Vad händer med en möbelaffär när inga bilar får köra fram?'],
+    'Pete sålde mindre. Soffan är ett exempel som visar varför kunderna behöver bil för att handla hos Pete.', GA),
+  V('The survey was done in the street. Whose views are probably missing?', 'People who stayed away on those Sundays',
+    [['People who enjoyed walking in the street','Var fanns de personerna när frågorna ställdes?'],['People who wanted the test to continue','Vad svarade 180 av de 300?']],
+    ['Var måste man vara för att få svara på frågorna?','Tänk på vilka som inte kom till gatan de söndagarna. Vad kan de tycka?'],
+    'Bara de som var på gatan fick frågan. De som höll sig borta, till exempel för att de behövde bil, kom inte med. Då kan resultatet bli skevt.', GA),
+  V('Which sentence contains both a fact and an opinion?', 'The test lasted four Sundays, which was too short.',
+    [['The council will meet on 12 September to decide about the street.','Finns det något ord i meningen som värderar?'],['It was a wonderful idea, and the town should do it every year.','Finns det något i meningen som går att kontrollera?']],
+    ['Vilken mening har en del som går att kontrollera och en del som inte gör det?','Dela varje mening i två halvor. Fråga om varje halva: ”Can I check it?”'],
+    'Att testet varade fyra söndagar går att kontrollera. Att det var för kort är en åsikt.', { instr:'Skilj på fact och opinion.' }),
+  V('Which is the best evidence that the article tries to be fair?', 'It quotes shop owners with different experiences.',
+    [['It tells us exactly when the council will decide.','Visar ett datum att flera sidor får komma till tals?'],['It uses numbers in more than one of the paragraphs.','Kan en text med många siffror ändå vara ensidig?']],
+    ['Vad menas med att en nyhet är rättvis (”fair”)?','Titta på vilka som får säga något i nyheten. Tycker de samma sak?'],
+    'Bagaren tyckte om testet och möbelhandlaren sålde mindre. När flera sidor får komma till tals kan läsaren själv ta ställning.', GA),
+  V('What does the reporter, Lea Brook, think?', 'The old market was nicer.',
+    [['The market should stay in the square.','Är det reportern eller någon annan som hoppas på det?'],['The council counted the visitors wrongly.','Säger reportern något om att siffrorna inte stämmer?']],
+    ['Var i reportaget börjar reportern tala om sig själv?','Lyssna efter ”I” och ”for me”. ”Charm” är något positivt.'],
+    'Reportern säger ”I’m not so sure” och ”For me, the old market had more charm”. Det är en åsikt mitt bland fakta. Det är Ali Moss som vill att marknaden stannar på torget.', TORGET),
+  V('Which piece of information can you check?', 'More people came to the square.',
+    [['The old market had more charm.','Hur skulle man kunna mäta charm?'],['The square is the right place for a market.','Skulle Lea och Ali svara likadant på det?']],
+    ['Vad har kommunen gjort som ger säkra uppgifter?','Lyssna efter siffror som jämförs: ”compared with”. Vad visar de?'],
+    'Kommunen räknade niohundra besökare, mot sexhundra veckan före. De andra två säger vad någon tycker.', TORGET),
+  V('Put the parts of the article in the usual order.', 'B – C – D – A',
+    [['C – B – A – D','Vad står alltid överst i en nyhet?'],['B – A – D – C','Förstår läsaren citatet om ingressen inte har kommit än?'],['D – C – B – A','Är lappen i radion det viktigaste, eller en detalj?']],
+    ['Vilken del är rubriken, och vilken är ingressen?','Efter rubriken och ingressen kommer detaljerna. Vilken del måste läsaren känna till för att förstå vem som ringde?'],
+    'Rubriken (B) kommer först och sedan ingressen med det viktigaste (C). Detaljen om lappen (D) förklarar hur eleven hittade ägaren, och sist kommer ägarens citat om samtalet (A).',
+    { instr:'Läs delarna och välj rätt ordning: rubrik, ingress, detalj, citat.', figure:T('Four parts of an article', ['A: “I couldn’t believe it when the phone rang,” says the owner.', 'B: Old Radio Goes Home', 'C: A pupil at Hillside School bought an old radio at a market on Sunday and gave it back to its first owner.', 'D: Inside the radio was a note with a name and a phone number, so the pupil called.']) })
+];
+
+/* ---------- Del 2: Skim and scan (engelska-ak8-skim-and-scan) ---------- */
+const SOMN = T('Why Do We Need Sleep?', [
+  'We spend about a third of our lives asleep. The body rests, but the brain is busy all night.',
+  'Sleep helps us to remember. During the day, we take in a lot of new information. While we sleep, the brain works on it and stores parts of it. This is one reason why a good night’s sleep before a test can help.',
+  'Sleep is also important for our mood. After a short night, many people get annoyed more quickly and find it harder to concentrate.',
+  'Experts recommend eight to ten hours a night for teenagers. But during the teenage years, the body’s inner clock changes. Many teenagers do not feel tired until late in the evening, so it is hard to get up early.',
+  'There are some simple ways to sleep better. Try to go to bed at about the same time every night. Put your phone away an hour before bedtime. Keep your bedroom dark, quiet and cool.']);
+const MUSEUM = T('Eastmere Toy Museum', ['Three floors of toys from 1850 to today'])
+  + T('Opening hours', ['Every day except Monday, 10.00–17.00. The café closes at 16.30.'])
+  + T('Tickets', ['Adults £8, students £5. Children under six go free.'])
+  + T('How to get here', ['Take bus number 12 from the station and get off at the third stop.']);
+const LAGER = T('Lakeside Summer Camp – your day', [
+  '8.00 Breakfast in the main hall',
+  '9.30–12.00 Group A: canoeing. Group B: climbing.',
+  '12.15 Lunch by the lake',
+  '13.30–16.00 Group A: climbing. Group B: canoeing.',
+  'Good to know: Wear good shoes for climbing. On Thursday, everybody goes to the pool after lunch, so bring your swimming things.']);
+const KLUBBAR = T('After-school clubs – autumn', [
+  'Pottery: Mondays 16.00–17.30. Ages 12 and up. £4 each time. Free tea and biscuits.',
+  'Drone club: Tuesdays 17.00–18.30. Ages 13–16. Free. Sign up by 1 October.',
+  'Comic drawing: Wednesdays 15.30–17.00. Ages 10–14. £2 each time. Bring your own pencils.',
+  'Board games: Wednesdays 18.00–20.00. All ages. Free. No need to sign up.',
+  'Cooking: Thursdays 16.30–18.30. Ages 13 and up. £3 each time. Bring a lunch box.']);
+const LOV = T('Why Do Leaves Change Colour?', [
+  'In summer, most leaves are green. The green colour comes from chlorophyll, which helps the tree to use energy from the sun.',
+  'In autumn, the days get shorter and colder. The tree stops making chlorophyll, and the green colour slowly disappears.',
+  'Yellow and orange have been in the leaf all the time. We just couldn’t see them, because there was so much green.',
+  'Red is different. Many trees with red leaves make the red colour in autumn.']);
+const SO = { instr:'Använd texten och välj det svar som passar bäst.', figure:SOMN }, MU = { instr:'Använd broschyren och välj det svar som passar bäst.', figure:MUSEUM },
+  LA = { instr:'Använd schemat och välj det svar som passar bäst.', figure:LAGER }, KL = { instr:'Använd listan och välj det svar som passar bäst.', figure:KLUBBAR },
+  LO = { instr:'Använd texten och välj det svar som passar bäst.', figure:LOV };
+
+const K1 = [
+  V('Skim the text for a few seconds. What is it?', 'Information for museum visitors',
+    [['A story about a child and an old toy','Finns det några personer eller händelser i texten?'],['An advert for a job in a museum','Står det något om arbete eller lön? Vad säger rubrikerna?']],
+    ['Vad ska du titta på när du skumläser?','Läs bara de fyra rubrikerna. Vem behöver veta öppettider och biljettpriser?'],
+    'Rubrikerna ”Opening hours”, ”Tickets” och ”How to get here” räcker: det är information till den som vill besöka museet.', MU),
+  () => textQ({ lang:'en', instr:'Sök i broschyren. Skriv en veckodag på engelska.', figure:MUSEUM, prompt:'On which day is the museum closed?', answer:'Monday', accept:['Mondays','on Monday','on Mondays','every Monday'],
+    diagnose: raw => /sunday/i.test(raw) ? 'Står den dagen i broschyren? Under vilken rubrik ska du leta?' : 'Under vilken rubrik står öppettiderna? Vilken dag är undantaget?',
+    hints:['Under vilken rubrik letar du efter öppettider?','Leta efter en veckodag. ”Except” betyder utom.'],
+    solution:'”Every day except Monday” betyder alla dagar utom måndag. Då är det stängt.' }),
+  V('How much is a ticket for a student?', '£5',
+    [['£8','Vem betalar det priset?'],['Nothing','Vilka kommer in gratis?'],['£12','Står det talet vid ett pundtecken? Vad är det som har nummer 12?']],
+    ['Vilket tecken kan ögonen leta efter när du söker ett pris?','Leta efter ordet ”students” och läs det som står alldeles bredvid.'],
+    '”Students £5.” Åtta pund gäller vuxna, och barn under sex år går in gratis.', MU),
+  V('Where should you get off the bus?', 'At the third stop',
+    [['At the twelfth stop','Vad är det som har nummer 12: hållplatsen eller bussen?'],['At the station','Är det där resan börjar eller slutar?']],
+    ['Vilken rubrik handlar om vägen till museet?','”Get off” betyder kliva av. Hitta de orden och läs hela meningen.'],
+    'Man ska kliva av vid tredje hållplatsen. Bussen har nummer 12, och resan börjar vid stationen.', MU),
+  V('Du vill veta vad en biljett kostar. Vad letar du efter när du sökläser?', 'Siffror med ett pundtecken',
+    [['Den första meningen i varje stycke','Är det så man hittar en enda uppgift, eller helheten?'],['Namn som börjar med stor bokstav','Vilken sorts svar ska du hitta: ett namn eller ett pris?']],
+    ['Hur ser svaret ut: som ett namn, en tid eller ett pris?','När du sökläser vet du i förväg hur svaret ser ut. Resten av texten hoppar du över.'],
+    'Ett pris skrivs med siffror och ett tecken, till exempel £8. Det syns snabbt i en text.', { ...SV, instr:'Tänk på hur du läser.' }),
+  V('You want tips for sleeping better. Skim the text. Where are the tips?', 'In the last paragraph',
+    [['In the first paragraph','Vad handlar det stycket om? Ger det några råd?'],['In the second paragraph','Handlar det stycket om råd eller om vad sömnen gör för minnet?']],
+    ['Vilken mening i varje stycke avslöjar ofta vad stycket handlar om?','Läs bara första meningen i varje stycke. Vilken av dem handlar om vad man kan göra?'],
+    'Sista stycket börjar ”There are some simple ways to sleep better”. Första meningen visar vad stycket handlar om.', SO),
+  V('How many hours of sleep do experts recommend for teenagers?', 'Eight to ten',
+    [['Five to six','Hittar du de talen i texten? Vilket stycke handlar om tonåringar?'],['About a third','Vad är det som är en tredjedel i texten: antalet timmar eller en del av livet?']],
+    ['Vilket ord i frågan är bra att leta efter?','Leta efter ”teenagers” och ”hours”. Läs sedan meningen runt orden.'],
+    '”Experts recommend eight to ten hours a night for teenagers.” En tredjedel är hur stor del av livet vi sover.', SO),
+  V('In which situation do you scan?', 'You look for your name on a list.',
+    [['You choose an article to read.','Letar du efter en bestämd uppgift då, eller vill du veta vad artiklarna handlar om?'],['You check what a website is about.','Söker du en enda detalj då, eller helheten?']],
+    ['Vad är skillnaden mellan att skumläsa och att sökläsa?','När du sökläser vet du exakt vad du letar efter. I vilken situation gör du det?'],
+    'När du letar efter ditt namn söker du en enda sak och hoppar över resten. I de andra situationerna vill du få en bild av helheten, alltså ”skim”.', { instr:'Välj mellan skim och scan.' }),
+  V('What does Group B do in the morning?', 'Climbing',
+    [['Canoeing','Vilken grupp paddlar på förmiddagen? När gör grupp B det?'],['Swimming','När ska alla till poolen?']],
+    ['Vilka två saker behöver du leta efter: vilken grupp och vilken tid?','”Morning” är förmiddag. Vilka klockslag i schemat är före lunch?'],
+    'Klockan 9.30–12.00 står det ”Group B: climbing”. På eftermiddagen byter grupperna.', LA)
+];
+
+const K2 = [
+  V('Which clubs are free?', 'Drone club and board games',
+    [['Pottery, drone club and board games','Vad är det som är gratis på keramiken? Vad kostar en gång?'],['Board games and cooking','Vad står det om priset för matlagningen?']],
+    ['Vilket ord ska ögonen leta efter?','När du har hittat ordet läser du orden runt omkring. Är det klubben som är gratis, eller något annat?'],
+    'Drone club och Board games är gratis. På keramiken är det bara te och kex som är gratis; en gång kostar £4.', KL),
+  V('Which club do you have to sign up for before it starts?', 'Drone club',
+    [['Board games','Läs hela meningen med ”sign up”. Vad betyder ”no need to”?'],['Comic drawing','Står det något om anmälan där, eller om något man ska ha med sig?']],
+    ['Vilka två ord i frågan kan du leta efter i listan?','”Sign up” betyder anmäla sig. Orden finns på mer än ett ställe, så läs meningen runt dem.'],
+    '”Sign up by 1 October” betyder att man måste anmäla sig senast den 1 oktober. ”No need to sign up” betyder att det inte behövs.', KL),
+  V('Skim the text. What is it mainly about?', 'Why trees look different in autumn',
+    [['How to choose a tree for a garden','Ger texten råd om att köpa eller plantera?'],['Why some trees are green all year','Vad händer med den gröna färgen i texten?']],
+    ['Vilka delar av texten räcker det att läsa när du skumläser?','Läs rubriken och första meningen i varje stycke. Vilken årstid och vad mer nämns?'],
+    'Rubriken frågar varför löven byter färg, och styckena handlar om grönt, gult, orange och rött på hösten.', LO),
+  V('Which heading fits the last paragraph?', 'Tips for a better night',
+    [['What we dream about','Nämns drömmar i det stycket? Vad ska läsaren göra?'],['A history of the bed','Handlar stycket om förr i tiden eller om vad man kan göra nu?'],['Sleep and memory','Vilket stycke handlar om att minnas?']],
+    ['Vad gör den första meningen i stycket: förklarar, berättar eller ger råd?','Meningarna börjar med ”Try to”, ”Put” och ”Keep”. Vad kallas sådana meningar?'],
+    'Stycket ger råd om hur man kan sova bättre. En bra rubrik talar om det direkt, så att den som skumläser hittar rätt.', SO),
+  V('You want to know when to put your phone away. Which word is best to scan for?', 'phone',
+    [['sleep','Hur många gånger finns det ordet i texten? Hjälper det dig att hitta rätt snabbt?'],['night','Finns det ordet på ett enda ställe eller på flera?'],['when','Brukar frågeordet stå i svaret?']],
+    ['Vad gör ett nyckelord användbart när man sökläser?','Ett bra nyckelord finns på få ställen i texten. Pröva att leta efter vart och ett.'],
+    '”Phone” finns bara på ett ställe, precis där svaret står: ”an hour before bedtime”. ”Sleep” och ”night” finns nästan överallt.', SO),
+  V('Why do many teenagers find it hard to get up early?', 'Their inner clock has changed.',
+    [['They have too many tests at school.','Vad säger texten om prov? Handlar det om att vakna?'],['They sleep more than ten hours.','Är det vad texten säger att tonåringar gör, eller en rekommendation?']],
+    ['Vilket stycke handlar om tonåringar?','Sök efter ”teenagers” och ”get up”. Vad står det strax före? Ordet ”so” visar en följd.'],
+    'Den inre klockan ändras under tonåren. Många blir trötta först sent på kvällen, och då är det tufft att gå upp tidigt.', SO),
+  V('When does Group A go to the pool?', 'On Thursday after lunch',
+    [['Every day before lunch','Vad gör grupp A före lunch enligt schemat?'],['On Thursday before lunch','Kommer poolen före eller efter lunchen?']],
+    ['Vilka ord i frågan kan du leta efter i schemat?','Uppgiften står inte vid klockslagen. ”Everybody” betyder alla, alltså båda grupperna.'],
+    'På torsdagen går alla till poolen efter lunch. Då gäller det också grupp A.', LA),
+  V('You need one detail from a long text. Put the steps in the right order.', 'C – A – B',
+    [['A – C – B','Vad behöver du veta innan ögonen kan börja leta?'],['B – A – C','Kan du läsa runt ordet innan du har hittat det?'],['C – B – A','Vilket kommer först: att hitta ordet eller att läsa meningen runt det?']],
+    ['Vad gör du redan innan du tittar i texten?','Sist kontrollerar man att man har hittat rätt. Vilket steg är det?'],
+    'Först väljer du ett nyckelord ur frågan (C). Sedan letar du efter det (A). Till sist läser du meningen runt det noga (B), så att svaret verkligen stämmer.',
+    { instr:'Läs stegen och välj rätt ordning.', figure:T('Three steps', ['A: Let your eyes jump through the text until you see the keyword.', 'B: Read the sentence around the keyword carefully.', 'C: Choose a keyword from the question.']) }),
+  () => numQ({ lang:'en', instr:'Använd broschyren. Skriv svaret som ett tal.', figure:MUSEUM, prompt:'One adult, one student and a four-year-old child visit the museum. How many pounds do they pay?', answer:13,
+    wrongs:[[21,'Vad kostar det för ett barn på fyra år? Läs alla priser under rubriken.'],[18,'Vad står det om barn som är under sex år?'],[24,'Betalar alla tre samma pris?']],
+    hints:['Vilka tre uppgifter behöver du hitta?','Gå till rubriken ”Tickets”. Hitta priset för var och en och lägg ihop.'],
+    solution:'En vuxen £8 och en student £5 blir £13. Barn under sex år går in gratis.' })
+];
+
+const K3 = [
+  V('Nora is 12. She is busy on Mondays and doesn’t want to pay. Which club can she join?', 'Board games',
+    [['Drone club','Priset stämmer, men vilken ålder gäller?'],['Comic drawing','Dagen och åldern stämmer, men vad kostar det?'],['Pottery','Vilken dag är den klubben?']],
+    ['Vilka tre villkor måste stämma för Nora?','Pröva ett villkor i taget: dag, pris och ålder. Stryk klubbarna som inte passar.'],
+    'Board games är på onsdagar, gratis och för alla åldrar. Drone club är gratis men börjar vid 13 år, och de andra kostar pengar.', KL),
+  V('Sam is 14 and wants to do two clubs on the same day. Which day is possible?', 'Wednesday',
+    [['Monday','Hur många klubbar finns det den dagen?'],['Thursday','Hur många klubbar finns det den dagen?'],['Tuesday','Hur många klubbar finns det den dagen?']],
+    ['Vad ska du leta efter först: åldern, dagen eller priset?','Sök efter en veckodag som finns två gånger. Kontrollera sedan att tiderna inte krockar och att åldern stämmer.'],
+    'Onsdag finns två gånger. Comic drawing slutar 17.00 och Board games börjar 18.00, och båda passar den som är 14.', KL),
+  V('How is the text organised?', 'It explains why sleep matters and then gives advice.',
+    [['It gives advice first and then explains how the brain works.','Vilket stycke innehåller råden: ett tidigt eller ett sent?'],['It tells us what one teenager does from morning to night.','Får vi följa en person i texten?']],
+    ['Vad handlar början om, och vad handlar slutet om?','Skumläs: första meningen i varje stycke visar ordningen.'],
+    'De första styckena förklarar vad sömnen gör och hur mycket som behövs. Det sista stycket ger råd.', SO),
+  V('Which piece of advice is not in the text?', 'Read a book before bed.',
+    [['Put your phone away.','Sök efter ”phone”. Finns ordet?'],['Keep your bedroom dark.','Sök efter ”dark”. Finns ordet?'],['Go to bed at about the same time.','Sök efter ”same time”. Finns orden?']],
+    ['Vilket stycke räcker det att söka i?','Välj ett nyckelord ur varje råd och leta efter det. Vilket ord hittar du inte?'],
+    'Telefonen, mörkret och sovtiden finns i sista stycket. Böcker nämns inte alls.', SO),
+  V('Leo writes: “Pottery is free.” What went wrong?', 'He found a keyword but didn’t read around it.',
+    [['He scanned for a word that isn’t in the list at all.','Finns ordet ”free” på raden om keramik?'],['He should have skimmed the list and guessed the price.','Hjälper skumläsning när man vill veta ett pris?']],
+    ['Vilket ord har Leo troligen letat efter?','Läs hela raden om keramik. Vad är det som är gratis?'],
+    'Ordet ”free” finns på raden, men det gäller teet och kexen. Att hitta nyckelordet räcker inte, man måste läsa det som står runt det.', { instr:'Använd listan. Vad blev fel?', figure:KLUBBAR }),
+  V('You only need to explain why some leaves turn red. What is the best plan?', 'Scan for “red”, then read that part carefully.',
+    [['Read every paragraph carefully from the first word.','Behöver du veta allt om grönt och gult för den uppgiften?'],['Skim the title and write down what you remember.','Står förklaringen i rubriken?']],
+    ['Behöver du hela texten eller en del av den?','Ofta använder man två strategier efter varandra. Vad gör du när du har hittat rätt ställe?'],
+    'Du behöver bara en del av texten. Sökläs för att hitta den, och läs sedan noga, eftersom du ska kunna förklara.', { instr:'Välj den bästa planen för texten.', figure:LOV }),
+  V('What does the text say about yellow in summer?', 'It is in the leaf, but we can’t see it.',
+    [['It is made when the days get shorter.','Vilken färg bildas på hösten enligt texten?'],['It turns into green when the sun shines.','Var kommer den gröna färgen ifrån?']],
+    ['I vilket stycke står det om gult? Vilket ord letar du efter?','Texten säger inte ”summer” i det stycket. Vad betyder ”all the time”?'],
+    '”Yellow and orange have been in the leaf all the time.” Då finns gult där också på sommaren, men det gröna döljer det.', LO),
+  V('When do the pupils in Group B need good shoes?', 'Before lunch',
+    [['After lunch','Vilken grupp klättrar på eftermiddagen?'],['All day','Vad behövs skorna till, enligt schemat?']],
+    ['Vilka två ställen i schemat måste du kombinera?','Sök först efter ”shoes”. Ta reda på vad skorna behövs till, och sök sedan efter det ordet på raden för grupp B.'],
+    'Skorna behövs till klättringen, och grupp B klättrar 9.30–12.00. Du behöver lägga ihop två uppgifter ur texten.', LA),
+  V('Which text do you need to read carefully, word for word?', 'The steps of a chemistry experiment',
+    [['The front page of a news website','Vad vill man veta där: varje ord eller vilka nyheter som finns?'],['The timetable at a large bus station','Behöver du läsa om alla bussar, eller bara om den du ska åka med?']],
+    ['När kan det bli fel om du missar ett enda ord?','Välj strategi efter syftet: helheten, en detalj eller allt.'],
+    'I ett kemiförsök är varje steg viktigt, också för säkerheten. En nyhetssajt kan man skumläsa, och i en tidtabell sökläser man.', { instr:'Välj rätt text för strategin.' })
+];
+
+omrade({
+  arskurs:8, amne:'engelska', omrade:'lyssna-och-lasa-reception', namn:'Lyssna och läsa – reception',
+  vadKanDu:[
+    { del:'engelska-ak8-understanding-news', spar:1, uppgift:U1[3] },
+    { del:'engelska-ak8-skim-and-scan', spar:1, uppgift:K1[3] },
+    { del:'engelska-ak8-understanding-news', spar:1, uppgift:U1[6] },
+    { del:'engelska-ak8-skim-and-scan', spar:2, uppgift:K2[0] },
+    { del:'engelska-ak8-understanding-news', spar:2, uppgift:U2[1] },
+    { del:'engelska-ak8-skim-and-scan', spar:2, uppgift:K2[4] },
+    { del:'engelska-ak8-understanding-news', spar:3, uppgift:U3[3] },
+    { del:'engelska-ak8-skim-and-scan', spar:3, uppgift:K3[0] }
+  ],
+  delar:{
+'engelska-ak8-understanding-news': {
+  titel:'Understanding the news',
+  forklaring:[
+    'En nyhetstext har en rubrik, [[headline]], och en ingress, [[lead]]. Ingressen berättar det viktigaste: ofta vem, vad, var och när. Detaljer och [[citat|quote]] kommer längre ner.',
+    'Ett [[faktum|fact]] går att kontrollera, till exempel ett datum, ett pris eller vad som hände. En [[åsikt|opinion]] är vad någon tycker. Ord som ”best”, ”too” och ”should” visar ofta en åsikt.',
+    'Citat är lite klurigare. Att en person sa något är ett faktum, men det personen säger kan vara en åsikt.',
+    'Fråga dig: ”Can I check it?” Är svaret ja har du troligen hittat ett faktum.'
+  ],
+  exempel:{ titel:'Exempel: Fact or opinion?', steg:[
+    'Text: ”The new bridge opened on Friday. ‘It is too narrow,’ says cyclist Amir Lund.”',
+    '”The new bridge opened on Friday.” Går det att kontrollera? Ja, så det är ett faktum.',
+    '”It is too narrow.” Vad som är för smalt tycker människor olika om. Det är en åsikt.',
+    'Amir Lund sa de orden till reportern. Det är ett faktum att Amir sa det, även om innehållet är en åsikt.'] },
+  ord:{
+    'headline':'Rubriken: den stora texten överst i en nyhet.',
+    'lead':'Ingressen: det första stycket, som berättar det viktigaste.',
+    'quote':'Ett citat: någons egna ord, inom citattecken.',
+    'fact':'Ett faktum: något som går att kontrollera.',
+    'opinion':'En åsikt: vad någon tycker.'
+  },
+  antal:8,
+  spar:{ 1:U1, 2:U2, 3:U3 },
+  skriv:{
+    lang:'en',
+    uppgift:'Skriv en kort nyhet på engelska om något vardagligt på en skola eller i en stad. Skriv en rubrik och sedan 6–8 meningar. Hitta på händelsen och personerna.',
+    checklista:['Har du en rubrik och sedan 6–8 meningar?','Berättar första meningen vem, vad, var och när?','Finns det minst två fakta som går att kontrollera?','Har du med ett citat, och får läsaren veta vem som säger det?','Är din egen åsikt utelämnad, så att bara personen i citatet tycker något?'],
+    exempel:'Pupils Build a Bench\nSix pupils at Park Lane School built a wooden bench in the school garden on Tuesday.',
+    modell:{
+      1:'Lost Cat Found at School\n\nA teacher found a grey cat in the library at Hillside School on Monday morning. The cat was asleep on a shelf. It had a small blue collar with a phone number. The teacher called the number, and the owner came at ten o’clock. The owner lives two streets from the school.\n“He is the cleverest cat in the world,” said the owner, Mina Berg.',
+      2:'Pupils Open a Repair Café\n\nFive pupils at Park Lane School opened a repair café in the school canteen last Wednesday. Visitors can bring broken lamps, old bikes and torn clothes, and the pupils help to repair them. On the first afternoon, 32 people came. The pupils repaired 19 things in three hours. A retired electrician checked all the lamps.\n“It’s much more fun than buying something new,” says Yusuf Lind, 14.\nThe café will be open every Wednesday until June.',
+      3:'School Band Plays on Bus 14\n\nPassengers on bus 14 in Eastmere heard live music on Thursday morning, when nine pupils from Hillside School played on their way to school. The band usually practises in the school hall, but the hall is closed for repairs until April. The bus company had agreed to the concert the week before. It lasted twelve minutes, from the station to the school.\n“Every bus should have a band,” says passenger Rosa Lim.\nAnother passenger, Erik Dahl, had hoped to read his book.\n“It was too loud for me at that time of the day,” he says.\nThe bus company will ask its passengers what they think before it plans another concert.'
+    }
+  }
+},
+'engelska-ak8-skim-and-scan': {
+  titel:'Skim and scan',
+  forklaring:[
+    'Du behöver inte läsa alla texter ord för ord. Välj sätt att läsa efter vad du vill veta.',
+    'När du skumläser, [[skim]], läser du snabbt för att se vad texten handlar om. Titta på rubriker, bilder och första meningen i varje stycke.',
+    'När du sökläser, [[scan]], letar du efter en enda sak: ett tal, ett namn eller ett [[nyckelord|keyword]]. Resten hoppar du över.',
+    'När du har hittat rätt ställe läser du noga just där. Annars kan du ha hittat rätt ord men få fel svar.'
+  ],
+  exempel:{ titel:'Exempel: Sökläs efter ett svar', steg:[
+    'Text: ”Boat trips: Saturdays 11.00 and 14.00. £6. Dogs are welcome on the 14.00 trip only.”',
+    'Fråga: ”Which trip can you take with a dog?” Nyckelordet är ”dog”.',
+    'Låt ögonen hoppa fram till ”Dogs”. Hoppa över priset och resten.',
+    'Läs hela meningen: ”on the 14.00 trip only”. ”Only” betyder bara. Svar: turen klockan 14.00.'] },
+  ord:{
+    'skim':'Skumläsa: läsa snabbt för att få helheten.',
+    'scan':'Sökläsa: leta efter en bestämd uppgift och hoppa över resten.',
+    'keyword':'Nyckelord: ordet du letar efter i texten.'
+  },
+  antal:8,
+  spar:{ 1:K1, 2:K2, 3:K3 },
+  skriv:{
+    lang:'en',
+    uppgift:'Skriv en kort broschyr på engelska till en kompis som vill sova bättre. Den ska gå snabbt att skumläsa. Skriv en titel, två mellanrubriker och 5–8 meningar.\n\nFakta du kan använda: Experter rekommenderar åtta till tio timmars sömn för tonåringar. Hjärnan sparar minnen medan vi sover. Den inre klockan ändras i tonåren, så många blir trötta sent.',
+    checklista:['Har du en titel och två mellanrubriker?','Har du skrivit 5–8 meningar utöver rubrikerna?','Har du med minst två fakta om sömn?','Ger du minst två tydliga råd, till exempel med Try to … eller You can …?','Kan läsaren förstå av rubrikerna var råden står?'],
+    exempel:'Sleep Well!\nWhy sleep is important\nYour brain stores memories while you sleep.',
+    modell:{
+      1:'Sleep Well!\n\nWhy sleep is important\nYour brain stores memories while you sleep. Experts recommend eight to ten hours a night for teenagers.\n\nWhat you can do\nTry to go to bed at the same time every night. Put your phone in another room. Keep your bedroom dark and quiet.',
+      2:'A Better Night’s Sleep\n\nWhat happens at night?\nYour brain is busy while you sleep, because it stores memories from the day. This is one reason why experts recommend eight to ten hours a night for teenagers. If you don’t feel tired until late, you are not alone. The body’s inner clock changes during the teenage years.\n\nThree things to try\nTry to go to bed at about the same time, even at weekends. You can put your phone away an hour before bedtime and listen to calm music instead. Open the window for a few minutes if your room is warm.',
+      3:'Tired in the Morning?\n\nIt’s not just you\nDuring the teenage years, the body’s inner clock changes, so many teenagers don’t feel tired until late. School still starts early, and the night becomes short. Experts recommend eight to ten hours for teenagers, partly because the brain stores memories while we sleep.\n\nSmall changes that can help\nYou don’t have to change everything at once. Try to choose one thing, such as putting your phone away an hour before bedtime, and do it for a week. If it helps, you can add another, for example a darker or cooler room. What works for one person may not work for another, so find your own way.'
+    }
+  }
+}
+  }
+});
+
+})();
+/* === SLUT: lyssna-och-lasa-reception === */
+
+/* === OMRÅDE: tala-skriva-och-samtala-produktion-och-interaktion === */
+/* === OMRÅDE: tala-skriva-och-samtala-produktion-och-interaktion (engelska åk 8) === */
+/* Alla mejl, tal, platser och personer är egna och finns inte på riktigt. */
+(function(){
+
+/* V(instruktion, fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg) */
+const V = (instr, prompt, ratt, fel, hints, solution, mer = {}) => fast({ kind:'choice', instr, prompt,
+  options:[ratt, ...fel.map(f => f[0])], answer:ratt, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0] === raw); return f ? f[1] : null; }, ...mer });
+/* T(instruktion, fråga, svar, [varianter], [[[felsvar, …], förklaring], …], [ledtrådar], lösning) */
+const T = (instr, prompt, answer, accept, fel, hints, solution) => fast({ kind:'text', lang:'en', instr, prompt, answer, accept, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0].includes(norm(raw))); return f ? f[1] : null; } });
+const EN = { lang:'en' };        /* fråga och svar på engelska */
+const SVEN = { optLang:'en' };   /* frågan på svenska, svaren på engelska */
+const TEXT = (rubrik, stycken) => FIG.lastext(rubrik, stycken, 'en');
+/* N(fråga, svar, figur, [[felsvar, förklaring], …], [ledtrådar], lösning) – skriv radens nummer */
+const N = (prompt, answer, figure, wrongs, hints, solution) => () => numQ({ instr:'Skriv radens nummer.', prompt, answer, figure, wrongs, hints, solution });
+
+/* ---------- Del 1: A formal email ---------- */
+const F1 = [
+  V('Välj den hälsning som passar.', 'You are writing to Ms Smith, a teacher you have never met. How do you start?', 'Dear Ms Smith,',
+    [['Hey Ms Smith!','Titeln är rätt. Men vem brukar man säga ”hey” till?'],['Hi there, teacher!','Känner du Ms Smith? Och hur visar du att du vet vem du skriver till?']],
+    ['Känner du personen, eller är det någon du aldrig har träffat?','En formell hälsning består av ett artigt ord, titel och efternamn.'],
+    '”Dear Ms Smith,” är en formell hälsning. Ms är en titel som passar för alla kvinnor, gifta eller inte.', EN),
+  V('Välj rätt del av mejlet.', 'Vilken del visar vad mejlet handlar om, redan innan man öppnar det?', 'the subject line',
+    [['the greeting','Det är hälsningen, till exempel ”Dear Mr Lee”. Säger den vad mejlet handlar om?'],['the sign-off','Den står allra sist, med namnet. Vad ser mottagaren först av allt?']],
+    ['Vad ser du i inkorgen innan du klickar på ett mejl?','”Greeting” är hälsningen i början, och ”sign-off” är hälsningsfrasen i slutet.'],
+    'The subject line är ämnesraden. Den ska vara tydlig, till exempel ”Question about the swimming course”.', SVEN),
+  V('Välj den artigaste frågan.', 'You want to know the price of a course. What do you write?', 'Could you please tell me the price?',
+    [['I wanna know the price, OK?','”Wanna” är talspråk. Hur skriver man till någon man inte känner?'],['Tell me the price as soon as you can!','Låter det som en fråga eller som en order?']],
+    ['Vilka ord gör att en fråga låter artig på engelska?','En artig fråga börjar ofta med ett hjälpverb och har med ett ord för ”snälla” eller ”tack”.'],
+    '”Could you please …?” är ett artigt sätt att fråga. ”Tell me …” är en order, och ”wanna” är talspråk.', EN),
+  T('Skriv de två ord som saknas, utan förkortning.', 'Informal: ‘I’m interested in the course.’\nFormal: ‘___ interested in the course.’', 'I am', ['I am interested in the course','I am interested'],
+    [[['i\'m','im'],'Det är den korta formen. Vilka två ord är den gjord av?'],[['i was'],'Det är dåtid. Vilken tid står ”I’m” i?'],[['am'],'Ett ord är rätt. Vem handlar meningen om?']],
+    ['Vilka två ord har blivit ett i den informella meningen?','Apostrofen visar att en bokstav är borttagen. Sätt tillbaka den.'],
+    '”I’m” är kort för ”I am”. I ett formellt mejl skriver man ut hela formen.'),
+  V('Välj det slut som passar.', 'You are writing to a museum. How do you end your email?', 'Kind regards, Ella Brook',
+    [['Bye bye!!! Ella Brook','Titta på utropstecknen. Vem brukar man skriva så till?'],['Love ya, Ella Brook','Vad betyder ”love ya”? Känner Ella dem som jobbar på museet?']],
+    ['Vad skriver man på svenska sist i ett artigt mejl?','Hälsningsfrasen ska betyda ungefär ”Vänliga hälsningar”.'],
+    '”Kind regards” betyder ”Vänliga hälsningar”. Sedan kommer hela namnet. De andra passar till någon du känner väl.', EN),
+  V('Läs mejlet och svara på frågan.', 'Why is Leo writing?', 'To ask about a course',
+    [['To book a place on a course','Har Leo bestämt sig, eller vill Leo veta något först?'],['To say that a course was bad','Har kursen redan varit? Läs meningen efter hälsningen.']],
+    ['I vilken del av mejlet brukar syftet stå?','Titta på verbet efter ”I am writing to …”. Vad vill Leo göra?'],
+    'Leo skriver: ”I am writing to ask about the pottery course.” Syftet står direkt efter hälsningen.',
+    { ...EN, figure:TEXT('An email', ['Subject: Question about the pottery course','Dear Mr Khan,','I am writing to ask about the pottery course on Saturdays. Could you please tell me how much it costs? I would also like to know if I need to bring an apron.','Thank you for your help. I look forward to hearing from you.','Kind regards,','Leo Winter']) }),
+  N('Mejlet går till någon Tilda inte känner. Vilken rad är för informell?', 4,
+    TEXT('Tilda’s email', ['(1) Dear Mr Novak,','(2) I am writing to ask about guitar lessons.','(3) Could you please tell me how much they cost?','(4) Gonna come on Monday, is that cool?','(5) Kind regards, Tilda Moss']),
+    [[1,'”Dear” + titel + efternamn är en formell hälsning. Var finns det talspråk?'],[2,'Den raden säger syftet på ett artigt sätt. Var finns det talspråk?'],[3,'”Could you please …?” är en artig fråga. Var finns det talspråk?'],[5,'”Kind regards” och hela namnet är ett formellt slut. Var finns det talspråk?']],
+    ['Vilken rad låter som ett meddelande till en kompis?','Leta efter ord som man säger men inte skriver i ett formellt mejl.'],
+    'Rad 4 har ”gonna” och ”cool”, som är talspråk. Formellt kan det bli: I would like to come on Monday. Would that be possible?'),
+  V('Lyssna på telefonsvararen och svara på frågan.', 'What do you find out about the library?', 'It is closed on Monday.',
+    [['It is closed on Tuesday.','Två dagar nämns. Vad händer på varje dag?'],['The staff are afraid of Mondays.','”I’m afraid” betyder något annat här. Handlar det om att vara rädd?']],
+    ['Vilka dagar nämns, och vad sägs om varje dag?','”I’m afraid” kan betyda ”tyvärr”. Vad är det som tyvärr inte går?'],
+    '”I’m afraid the library is closed on Monday” betyder ”Biblioteket är tyvärr stängt på måndag”. På tisdag är det öppet.',
+    { ...EN, audio:'Hello, this is Riverside Library. Thank you for your email. I’m afraid the library is closed on Monday, but you are welcome on Tuesday from ten o’clock.' }),
+  V('Sätt mejlets delar i rätt ordning.', 'I vilken ordning ska delarna stå?', 'B – D – A – C',
+    [['B – A – D – C','Början och slutet stämmer. Vet mottagaren vad ”it” är om frågan kommer före syftet?'],['D – B – A – C','Vad skriver man allra först till mottagaren?']],
+    ['Vilken rad är hälsningen, och vilken är hälsningsfrasen i slutet?','Säg först varför du skriver. Ställ frågan efter det.'],
+    'Hälsning (B), syfte (D), fråga (A) och hälsningsfras med namn (C).',
+    { figure:TEXT('A mixed-up email', ['A: Could you please tell me what time it opens?','B: Dear Ms Adams,','C: Kind regards, Noah Field','D: I am writing to ask about the climbing hall.']) })
+];
+
+const F2 = [
+  V('Välj den bästa första meningen efter hälsningen.', 'You want a job as a summer helper at a zoo. Which opening is best?', 'I am writing to apply for the job as a summer helper.',
+    [['I am a nice person who likes animals.','Vet mottagaren varför du skriver efter den meningen?'],['I would like to know which day I start my job at the zoo.','Har du fått jobbet än? Vad måste du säga först?']],
+    ['Vad behöver mottagaren få veta direkt?','Den första meningen ska säga syftet. Vad vill du att mejlet ska leda till?'],
+    '”I am writing to apply for …” betyder ”Jag skriver för att söka …”. Då vet mottagaren direkt varför du skriver.', EN),
+  T('Skriv verbet i rätt form.', 'Thank you for your help. I look forward to ___ (hear) from you.', 'hearing', [],
+    [[['hear'],'Så är det ofta efter ”to”. Men i just den här frasen är ”to” en preposition. Vilken form har verbet då?'],[['heard','hears'],'Frasen handlar om något du väntar på. Vilken form av verbet används efter en preposition?'],[['heering','hereing','haering'],'Formen är rätt. Titta på stavningen: vilka vokaler har grundformen?']],
+    ['Vilken form har verbet efter en preposition, till exempel i ”good at …”?','I ”look forward to” är ”to” en preposition. Då får verbet -ing.'],
+    '”I look forward to hearing from you” betyder ”Jag ser fram emot ditt svar”. Efter ”look forward to” står verbet i -ing-form.'),
+  V('Välj den formella versionen.', 'Make this formal: ‘I wanna know if you’ve got lockers.’', 'I would like to know if you have lockers.',
+    [['I want to know if you’ve got any lockers!!','”Wanna” är borta. Vad är kvar som inte är formellt? Titta på förkortningen och skiljetecknen.'],['Tell me if you have lockers, thanks.','Förkortningen är borta. Men är det en artig fråga eller en order?']],
+    ['Vilka två saker i meningen låter som en kompis?','Byt ut talspråket mot en artig fras och skriv ut den korta formen.'],
+    '”Wanna” blir ”would like to”, och ”you’ve got” blir ”you have”. Då är meningen både artig och utan förkortningar.', EN),
+  V('Välj det artigaste sättet att säga nej.', 'A farm offers you a job in July, but you are away then. What do you write?', 'Thank you, but I am afraid I cannot work in July.',
+    [['No way! I am away all July, sorry.','Hur låter ”no way” för någon du inte känner?'],['I cannot work in July, so ask another person instead.','Nejet är tydligt. Hur känns det för den som erbjöd jobbet?']],
+    ['Vad kan du börja med, innan du säger nej?','Ett artigt nej visar att du är tacksam och tycker att det är synd att det inte går.'],
+    '”I am afraid I cannot …” betyder ”Jag kan tyvärr inte …”. Tacket först gör svaret vänligt.', EN),
+  N('Mejlet är artigt, men en rad har en förkortning som ska skrivas ut. Vilken?', 3,
+    TEXT('A class visit', ['(1) Dear Mr Hughes,','(2) I am writing to ask about a class visit in May.','(3) There are 24 of us, and we don’t need a guide.','(4) Could you please tell me if the museum’s café is open?','(5) Kind regards, Lina Berg']),
+    [[1,'”Mr” är en titel och skrivs alltid så. Var finns två ord som har blivit ett?'],[2,'Här står ”I am” utskrivet. Var finns två ord som har blivit ett?'],[4,'Apostrofen i ”museum’s” visar vem som äger något. Var visar den att en bokstav är borta?'],[5,'Här finns ingen förkortning. Var finns två ord som har blivit ett?']],
+    ['Vilka rader har en apostrof?','En apostrof kan visa ägande eller att en bokstav är borttagen. Vilket är det på varje rad?'],
+    'Rad 3 har ”don’t”, som blir ”do not”. ”The museum’s café” på rad 4 är ingen förkortning. Där visar ’s att kaféet hör till museet.'),
+  V('Välj den bästa ämnesraden.', 'You left your jacket at a swimming centre. Which subject line is best?', 'Lost blue jacket, 5 May',
+    [['A question about something','Vet mottagaren vad mejlet handlar om? Vilken sak gäller det?'],['Hello, please read this now!','Vad får mottagaren veta om ditt ärende?']],
+    ['Vad behöver personalen veta innan de öppnar mejlet?','En bra ämnesrad är kort och säger exakt vad det gäller.'],
+    'Med saken och datumet i ämnesraden vet personalen direkt vad de ska leta efter.', EN),
+  V('Lyssna på meddelandet och svara på frågan.', 'What was missing in the email?', 'The writer’s name',
+    [['The subject line','Mr Hart säger att något fattades. Var i mejlet skulle det ha stått?'],['A polite question','Vad är det Mr Hart inte vet?']],
+    ['Vad ber Mr Hart om, och varför?','”Would you mind sending …?” är en artig fråga: ”Skulle du kunna skicka …?”. Lyssna på skälet som kommer sedan.'],
+    'Mr Hart säger att det inte stod något namn i slutet. Därför ska ett formellt mejl sluta med hela namnet.',
+    { ...EN, audio:'Hello, this is Mr Hart from the Forest Centre. Thank you for your email about the bird walk. Would you mind sending it again? There was no name at the end, so I don’t know who you are.' }),
+  T('Skriv ut den korta formen.', 'Informal: ‘I can’t come on Friday.’\nFormal: ‘Unfortunately, I ___ come on Friday.’', 'cannot', ['can not'],
+    [[['can\'t','cant'],'Det är den korta formen. Hur skrivs den utan apostrof?'],[['can'],'Vad betyder ”unfortunately”? Kan personen komma?'],[['could not','couldn\'t'],'Det är en annan form av verbet. Vilken form står i den informella meningen?']],
+    ['Vilka två ord finns i ”can’t”?','Skriv ut båda. På engelska brukar de skrivas ihop till ett ord.'],
+    '”Can’t” blir ”cannot”. Det skrivs oftast som ett ord. ”Unfortunately” betyder ”tyvärr”.'),
+  V('Välj den hälsning som passar.', 'You are writing to a company, but you do not know who will read your email. How do you start?', 'Dear Sir or Madam,',
+    [['Hello to everybody there!','Det är vänligt, och du vet ju inte vem som läser. Men hur formellt låter ”hello to everybody”?'],['Dear Ms or Mr Company,','Början är artig. Men heter någon ”Company” i efternamn?']],
+    ['Vad gör man när man inte vet mottagarens namn?','Det finns en fast fras med ord för både en man och en kvinna.'],
+    '”Dear Sir or Madam,” används när man inte vet namnet. Vet man namnet skriver man till exempel ”Dear Ms Price,”.', EN)
+];
+
+const F3 = [
+  V('Läs mejlet och svara på frågan.', 'Varför kan den första meningen efter hälsningen reta Ms Lane?', 'Den låter som om jobbet redan är klart.',
+    [['Den har en förkortning som borde skrivas ut.','Leta efter en apostrof i meningen. Finns det någon?'],['Den säger för mycket om hur gammal Max är.','Åldern står i en annan mening. Vad frågar Max om först?']],
+    ['Har Max fått jobbet?','Tänk dig att du läser mejlet som chef. Vilket steg har Max hoppat över?'],
+    'Max frågar om startdagen utan att ha sökt jobbet. Bättre: ”I am writing to apply for the job as …”.',
+    { figure:TEXT('Max writes to a museum', ['Subject: Summer job','Dear Ms Lane,','When do I start? I am 15 years old, and I am interested in history.','Kind regards,','Max Holm']) }),
+  V('Välj det som passar mottagaren.', 'You are writing a text message to your best friend. Which sentence sounds most natural?', 'Fancy a game of football on Friday?',
+    [['I am writing to ask about a game on Friday.','Hur skulle din vän reagera? Till vem passar den inledningen?'],['I would be grateful if you could play on Friday.','Den är mycket artig. Men hur brukar man skriva till en nära vän?']],
+    ['Är formellt språk alltid bäst?','Tonen ska passa mottagaren. Vilken mening skulle du säga högt till en vän?'],
+    '”Fancy a game of football?” är vardaglig brittisk engelska för ”Har du lust att spela fotboll?”. Till en vän blir formellt språk stelt.', EN),
+  N('Alla rader är artiga, men en står på fel plats. Vilken?', 2,
+    TEXT('A strange order', ['(1) Dear Ms Adams,','(2) I look forward to hearing from you.','(3) I am writing to ask about your photography course.','(4) Could you please tell me if beginners are welcome?','(5) Kind regards, Omar Reed']),
+    [[1,'Hälsningen ska stå först. Vilken rad hör till en annan del av mejlet?'],[3,'Syftet ska komma tidigt. Vad står före det nu?'],[4,'Frågan kommer efter syftet, och det är bra. Vilken rad hör till en annan del?'],[5,'Hälsningsfrasen med namnet ska stå sist. Vilken rad hör till en annan del?']],
+    ['Vad gör varje rad: hälsar, säger syftet, frågar eller avslutar?','Tänk på mejlets delar. Vilken rad hör ihop med slutet?'],
+    '”I look forward to hearing from you” är en artig avslutning. Den ska stå efter frågan, precis före ”Kind regards”.'),
+  V('Läs svaret från museet och svara på frågan.', 'What can Hiba still do?', 'Join the tour at seven',
+    [['Join the tour at five','Vad har tagit slut? ”Run out of” betyder inte att springa.'],['Buy a ticket at the door','Vad säger Mr Bell om hur man får en plats?']],
+    ['Vad gäller för varje klockslag?','”We have run out of …” betyder att något har tagit slut. Vad kommer efter ”however”?'],
+    'Biljetterna till klockan fem har tagit slut, men det finns platser klockan sju. Dem måste man boka i förväg.',
+    { ...EN, figure:TEXT('An answer from the museum', ['Dear Hiba Stone,','Thank you for your email. I am afraid we have run out of tickets for the evening tour at five o’clock. However, there are still places at seven. You cannot buy tickets at the door, so please book by email.','Kind regards,','Peter Bell']) }),
+  V('Välj den formella versionen.', 'Make this formal: ‘Can you give me a hand with my school project?’', 'I would be grateful if you could help me with my project.',
+    [['I would be grateful if you could give me your hand for my project.','Början är formell. Men vad betyder ”give me a hand”? Handlar det om en riktig hand?'],['I’d be so happy if you guys could help me!','Betydelsen stämmer. Vilka ord låter som en kompis, och finns det en förkortning?']],
+    ['Vad betyder uttrycket ”give someone a hand”?','Säg samma sak med ett vanligt verb, en artig början och inga förkortningar.'],
+    '”Give me a hand” är ett vardagligt uttryck för ”hjälpa mig”. Formellt: I would be grateful if you could help me.', EN),
+  T('Skriv ordet som saknas. Det betyder ”tacksam” och har åtta bokstäver.', 'I would be g______l if you could send me the information.', 'grateful', [],
+    [[['greatful','gratefull','greatfull','gratful'],'Rätt ord! Titta på stavningen. Början stavas inte som ”great”, och slutet har bara ett l.'],[['glad'],'Det fungerar i meningen men betyder ”glad”. Vilket ord betyder ”tacksam”?'],[['thankful'],'Betydelsen är nära. Men vilken bokstav ska ordet börja på?']],
+    ['Vilket engelskt ord hör ihop med ”gratitude”, tacksamhet?','Ordet slutar på -ful, som i ”helpful” och ”careful”.'],
+    '”I would be grateful if you could …” betyder ”Jag skulle vara tacksam om du kunde …”. Grateful stavas med grate-, inte great-.'),
+  V('Läs mejlet och svara på frågan.', 'Mejlet har varken slang eller förkortningar. Varför låter det ändå oartigt?', 'Det ger order i stället för att fråga.',
+    [['Det saknar namn i slutet.','Titta på den sista raden. Vad står där?'],['Det säger inte vad Eva vill ha av Ms Reed.','Läs den första meningen efter hälsningen. Vad gäller det?']],
+    ['Hur skulle det kännas att få mejlet?','Titta på hur meningarna börjar. Är de frågor eller något annat?'],
+    '”Send me …” är en order. Artigare: ”Could you please send me the price list?” Formell ton handlar alltså om mer än att undvika slang.',
+    { figure:TEXT('Eva’s email', ['Subject: Price list for school trips','Dear Ms Reed,','Send me the price list for school trips. I need it today.','Kind regards,','Eva Stone']) }),
+  V('Lyssna på meddelandet och svara på frågan.', 'What should the writer put in the next email?', 'The weeks when they can work',
+    [['More about their own rabbits','Vad tyckte Anna om den delen? Behövs det mer av den?'],['A more polite greeting','Vad säger Anna om tonen i mejlet?']],
+    ['Vad var bra i mejlet, och vad fattades?','Anna berättar vad hjälparna gör varje dag: ”look after” betyder ”ta hand om”. Vad behöver Anna därför veta?'],
+    'Anna tyckte att mejlet var artigt, men det stod inte vilka veckor som passar. Djuren måste skötas varje dag, så gården behöver planera.',
+    { ...EN, audio:'Hello, this is Anna from the City Farm. I read your email about the summer job. It was very polite, and I enjoyed the part about your rabbits. Our helpers look after the goats every single day in July and August, but you didn’t say when you are free. Could you write to me again, please?' }),
+  V('Välj den bästa förklaringen.', 'En elev skriver ett formellt mejl till Mr Hughes men slutar med ”Cheers, Sam”. Vad är problemet?', 'Slutet är för vardagligt, och efternamnet saknas.',
+    [['”Cheers” kan man bara skriva om man inte vet mottagarens namn.','Vad betyder ”cheers” i ett meddelande? Handlar det om namnet eller om tonen?'],['Hälsningsfrasen måste stå före frågan i mejlet.','Var i mejlet brukar hälsningsfrasen stå?']],
+    ['Passar slutet ihop med ”Dear Mr Hughes”?','Jämför med ”Kind regards, Lina Berg”. Vilka två saker skiljer?'],
+    '”Cheers” betyder ungefär ”tack” eller ”hej då” och passar till vänner. Ett formellt mejl slutar till exempel med ”Kind regards” och hela namnet.')
+];
+
+/* ---------- Del 2: Give a presentation ---------- */
+const P1 = [
+  V('Välj den bästa kroken.', 'Your talk is about the night sky. Which sentence is the best hook?', 'Have you ever tried to count the stars?',
+    [['Hello, I will start my talk now.','Blir publiken nyfiken på ämnet av den meningen?'],['My talk is five minutes long and has three parts.','Det är information om talet. Vad får publiken att undra något?']],
+    ['Vad skulle få dig att vilja lyssna?','En krok, ”hook”, är ofta en fråga eller något överraskande om ämnet.'],
+    'Frågan får publiken att tänka på stjärnorna direkt. En krok handlar om ämnet, inte om själva talet.', EN),
+  V('Välj det bästa stödordskortet.', 'Du ska prata om en stad. Vilket kort hjälper dig att titta upp på publiken?', 'river – market – trams',
+    [['There is a long river in the city, and there is a market.','Hur många ord måste du läsa? Vart tittar du då?'],['In the city you can go by tram, and it is a lot of fun.','Är det nyckelord eller en hel mening?']],
+    ['Vad händer med blicken om du läser hela meningar?','På ett stödordskort, ”cue card”, står bara de viktigaste orden.'],
+    'Tre nyckelord går fort att läsa. Sedan kan du titta upp och prata fritt.', SVEN),
+  V('Välj den fras som passar i luckan.', '‘___, guinea pigs are friendly pets that need hay, space and a friend. Thank you for listening.’', 'To sum up',
+    [['First of all','Titta på den sista meningen. Är talet i början eller i slutet?'],['Moving on to','Den frasen leder till nästa punkt. Kommer det någon mer punkt här?']],
+    ['Var i talet är vi? Vad säger den sista meningen?','Du söker frasen som betyder ”för att sammanfatta”.'],
+    '”To sum up” betyder ”för att sammanfatta” och hör till avslutningen. Sedan tackar man för att publiken har lyssnat.', EN),
+  V('Välj den mening som beskriver bäst.', 'Which sentence helps the listener smell and hear the café?', 'It smelled of fresh bread, and a radio played softly.',
+    [['It was a nice café, and I really liked it there.','Får du veta hur det luktade eller lät?'],['It had green chairs, round tables and a big window.','Den meningen beskriver vad man ser. Vilka två sinnen frågar vi efter?']],
+    ['Vad betyder ”smell” och ”hear”?','Leta efter en lukt och ett ljud i samma mening.'],
+    'Lukten är ”fresh bread” och ljudet är radion som spelar svagt. Då kan publiken föreställa sig platsen.', EN),
+  V('Välj orden som passar i båda luckorna.', 'You are describing a storm: ‘The wind ___ through the trees, and ___ waves crashed against the rocks.’', 'whistled – huge',
+    [['whistled – tidy','Verbet passar vinden. Men ”tidy” betyder ”städad”. Hur är vågor i en storm?'],['tasted – huge','Vågorna stämmer. Men ”tasted” betyder ”smakade”. Vilket ljud gör vinden?']],
+    ['Hur låter vinden, och hur stora är vågorna?','Ett ord betyder ”visslade” och ett betyder ”enorma”.'],
+    'The wind whistled, vinden visslade, och huge waves betyder enorma vågor. Exakta ord gör beskrivningen levande.', EN),
+  T('Skriv verbet i rätt form.', 'The last words of a talk: ‘Thank you for ___ (listen).’', 'listening', [],
+    [[['listen','listened','listens'],'Efter ”for” har verbet en särskild form. Hur slutar det i ”Thank you for coming”?'],[['listning','lisening','listenning','listining'],'Formen är rätt. Titta på stavningen: skriv hela grundformen och lägg till ändelsen.']],
+    ['Hur ser verbet ut i ”Thank you for coming”?','Efter en preposition, till exempel ”for”, får verbet -ing.'],
+    '”Thank you for listening” betyder ”Tack för att ni lyssnade” och är ett bra slut på en presentation.'),
+  V('Lyssna på början av ett tal och svara på frågan.', 'What will the speaker do last?', 'Play some owl sounds',
+    [['Describe owl food','Det kommer efter ”then”. Vilken signalfras visar det sista?'],['Show where owls live','Det kommer efter ”first”. Vilken signalfras visar det sista?']],
+    ['Hur många punkter har talet?','Signalfraserna visar ordningen. Vilken av dem betyder ”till sist”?'],
+    'Talaren säger ”Finally, we’ll listen to some of their sounds.” ”Finally” betyder ”till sist”.',
+    { ...EN, audio:'Good morning, everyone! Today I’m going to talk about owls. First, I’ll show you where they live. Then I’ll tell you what they eat. Finally, we’ll listen to some of their sounds.' }),
+  V('Välj det som passar att säga.', 'Someone asks a question after your talk, but you didn’t hear it. What do you say?', 'Sorry, could you repeat that, please?',
+    [['What?! Say that again!','Hur låter det för den som frågade?'],['You’re welcome. Are there any more questions?','”You’re welcome” svarar man när någon tackar. Fick personen svar på sin fråga?']],
+    ['Vad vill du att personen ska göra?','”Repeat” betyder ”upprepa”. Hur ber man om det artigt?'],
+    '”Sorry, could you repeat that, please?” är artigt. Det är helt okej att be om att få höra frågan igen.', EN),
+  V('Välj det som hjälper dig bäst.', 'You forget what to say in the middle of your talk. What is a good thing to do?', 'Take a breath and look at your card',
+    [['Talk faster so that nobody notices it','Hinner du tänka om du pratar fortare? Vad finns i din hand?'],['Say sorry and sit down','Behöver man be om ursäkt för en paus? Vad finns i din hand?']],
+    ['Vad har du förberett som kan hjälpa dig?','En kort paus är tillåten. Använd den till något.'],
+    'Många blir nervösa och tappar bort sig ibland. Ta en paus, titta på ditt stödordskort och fortsätt med nästa nyckelord.', EN)
+];
+
+const P2 = [
+  V('Sätt talets delar i rätt ordning.', 'I vilken ordning ska delarna stå?', 'C – D – A – B',
+    [['C – A – D – B','Början och slutet stämmer. Vilken av de två punkterna inleds med ”first”?'],['D – C – A – B','Får publiken veta ämnet innan den första punkten börjar?']],
+    ['Vilken del har en krok och säger ämnet?','Signalfraserna visar vägen: först, vidare till nästa punkt och till sist sammanfattningen.'],
+    'C har kroken och ämnet, D är den första punkten, A leder vidare till nästa punkt och B sammanfattar.',
+    { figure:TEXT('A talk about rabbits', ['A: Moving on to food. Rabbits eat a lot of hay.','B: To sum up, rabbits need space, hay and a friend.','C: Have you ever seen a rabbit jump for joy? Today I’m going to talk about rabbits.','D: First, let’s look at how rabbits like to live.']) }),
+  V('Välj de bästa stödorden.', 'You want to say: ‘The lighthouse was built in 1890, and it has 120 steps.’ What do you write on your cue card?', 'built 1890 – 120 steps',
+    [['The lighthouse was built in 1890.','Är det nyckelord eller en hel mening? Och vad har du glömt?'],['the – was – and – it','Kan du komma ihåg siffrorna med hjälp av de orden?']],
+    ['Vilka delar av meningen är viktigast och går fortast att glömma?','Stryk alla småord. Vad måste vara kvar för att du ska kunna säga hela meningen?'],
+    'Siffrorna är viktigast, och de är knepiga att komma ihåg utan stöd. Resten av meningen kan du säga fritt.', EN),
+  T('Skriv det lilla ord som saknas i signalfrasen. Det har två bokstäver.', '‘That was the history of the bicycle. Moving ___ to my second point: how it works.’', 'on', [],
+    [[['to'],'”To” står redan efter luckan. Vilket litet ord brukar stå före det?'],[['up','in','at','by','of'],'Rätt längd, men frasen är fast. Vilket ord finns också i ”go …”, som betyder ”fortsätta”?']],
+    ['Vad gör talaren här: börjar, går vidare eller avslutar?','Samma lilla ord finns i ”go …” och ”carry …”, som båda betyder ”fortsätta”.'],
+    '”Moving on to …” betyder ”Då går vi vidare till …”. Frasen visar publiken att en ny punkt börjar.'),
+  V('Välj den mening som är rätt.', 'Which sentence is correct?', 'In the harbour there was a beautiful red boat.',
+    [['In the harbour there was a red beautiful boat.','Adjektiven står före substantivet. Men vilket kommer först: åsikten eller färgen?'],['In the harbour there was a boat beautiful red.','Var står adjektiven på engelska: före eller efter substantivet?']],
+    ['Var står adjektiven, och i vilken ordning?','På engelska kommer det man tycker före färgen. Båda står före substantivet.'],
+    'A beautiful red boat: först åsikten (beautiful), sedan färgen (red) och sist substantivet (boat).', EN),
+  V('Välj det mest exakta verbet.', 'Which verb shows that Sara tried not to make a sound? ‘Sara ___ across the room.’', 'tiptoed',
+    [['went','Det säger att Sara tog sig över rummet. Får vi veta hur?'],['hurried','Det visar hur Sara rörde sig. Men betyder det snabbt eller tyst?']],
+    ['Hur går man om ingen ska höra?','Ett ord är byggt av ”tip” (spets) och ett ord för en del av foten.'],
+    '”Tiptoed” betyder ”smög på tå”. Ett exakt verb visar en hel bild med ett enda ord.', EN),
+  V('Välj det sambandsord som passar.', 'The beach was crowded, ___ we still found a quiet spot by the rocks.', 'but',
+    [['because','”Because” inleder ett skäl. Är den lugna platsen skälet till att det var fullt?'],['so','”So” visar en följd. Leder många människor till en lugn plats?']],
+    ['Passar delarna ihop, eller är den andra delen oväntad?','”Still” betyder här ”ändå”. Vilket sambandsord visar en motsats?'],
+    '”But” visar motsatsen: det var fullt med folk, men vi hittade ändå en lugn plats.', EN),
+  V('Välj den bästa inledningen.', 'You are going to describe your favourite place. Which opening helps the listener to see it?', 'Imagine a small bench by a calm, dark lake.',
+    [['This is a talk about a place that I like very much.','Vet du hur platsen ser ut efter den meningen?'],['My favourite place is the best one.','Det är en åsikt. Vad ser du framför dig?']],
+    ['Vilken mening kan du göra en teckning av?','Leta efter saker och adjektiv som visar platsen, inte bara vad talaren tycker.'],
+    '”Imagine …” betyder ”Föreställ dig …”. Bänken och den lugna, mörka sjön ger publiken en bild direkt.', EN),
+  V('Lyssna på en del av ett tal och svara på frågan.', 'Which part of the presentation do you hear?', 'the conclusion',
+    [['the introduction','Säger talaren vad talet ska handla om, eller vad det har handlat om?'],['the main part','Kommer det en ny punkt, eller knyter talaren ihop allt?']],
+    ['Berättar talaren något nytt, eller säger talaren det viktigaste en gång till?','Lyssna på de två sista meningarna. När brukar man säga så?'],
+    'Talaren sammanfattar, tackar för att publiken har lyssnat och frågar om någon har frågor. Det hör till avslutningen.',
+    { ...EN, audio:'So, my town is small, but it has a beautiful river, a busy market and the best skate park I know. Come and see it one day! Thank you for listening. Does anyone have any questions?' }),
+  V('Läs beskrivningen och svara på frågan.', 'Which sense is NOT used in the text?', 'touch',
+    [['sight','”Sight” är syn. Beskriver texten något man kan se?'],['hearing','”Hearing” är hörsel. Finns det något ljud i texten?'],['smell','”Smell” är lukt. Finns det någon lukt i texten?']],
+    ['Vad betyder de fyra sinnena på svenska?','Gå igenom texten mening för mening och skriv ner vilket sinne som används.'],
+    'Kanel är en lukt (smell), regnet är ett ljud (hearing) och den gula lampan syns (sight). Inget beskriver hur något känns mot huden (touch).',
+    { ...EN, figure:TEXT('My aunt’s kitchen', ['The kitchen smelled of cinnamon. Rain tapped on the window, and a yellow lamp shone over the table.']) })
+];
+
+const P3 = [
+  V('Välj den version som passar publiken.', 'Your sentence is: ‘Several species of bat hibernate during the winter months.’ How can you say it to seven-year-olds?', 'Some bats sleep almost all winter! Could you do that?',
+    [['Many kinds of bat go into hibernation when autumn is over.','Vilket ord i meningen kanske en sjuåring inte förstår?'],['Bats are small, and winter is cold.','Det är enkla ord. Men är det samma fakta som i din mening?']],
+    ['Vad behöver yngre barn för att hänga med?','Välj enkla ord, men behåll fakta. Tala gärna direkt till barnen.'],
+    'Versionen har samma fakta, men ”hibernate” har blivit ”sleep almost all winter”. Frågan gör att barnen är med.', EN),
+  V('Läs slutet på talet och svara på frågan.', 'Vad är det bästa rådet till den som skrev slutet?', 'Flytta delen om hjälmar till huvuddelen.',
+    [['Ta bort ”To sum up” och börja med en krok i stället.','Var i talet hör en krok hemma?'],['Skriv mer om hjälmar innan du tackar.','Är avslutningen rätt plats för en ny punkt?']],
+    ['Vad ska en avslutning innehålla, och vad ska den inte innehålla?','Jämför meningarna: vilken sammanfattar, och vilken kommer med något nytt?'],
+    'Avslutningen ska knyta ihop det du redan har sagt. Hjälmarna är en ny punkt och hör till huvuddelen.',
+    { figure:TEXT('The end of a talk', ['To sum up, skateboarding is fun, and you can do it almost anywhere. Oh, and there are three kinds of helmet that I want to tell you about. Thank you for listening.']) }),
+  V('Välj det bästa slutet.', 'You have described a busy market. Which ending leaves the listener with a feeling of the place?', 'The sun went down, and only the smell of spices was left.',
+    [['That was all about our town market.','Är det ett slut på beskrivningen eller bara på talet?'],['The market is open from eight to four, every day except Sunday.','Det är fakta. Vilket sinne använder den som lyssnar?']],
+    ['Vilket slut kan du se eller känna framför dig?','Ett slut som ger en känsla använder sinnena en sista gång.'],
+    'Solnedgången och lukten av kryddor stannar kvar hos den som lyssnar. De andra ger bara information.', EN),
+  V('Välj den mening som visar känslan.', 'Which sentence shows that people loved the concert, without saying it?', 'Everyone sang along until the lights came on.',
+    [['Everyone was very happy with the concert that night.','Känslan står rakt ut. Vad gjorde publiken?'],['Everyone had a ticket for the big hall.','Får du veta vad de tyckte om konserten?']],
+    ['Vad gör människor när de tycker om musiken?','En mening säger känslan rakt ut och en säger bara fakta. Vilken visar något som händer?'],
+    'Publiken sjunger med ända tills lamporna tänds. Då förstår vi själva att de tyckte om konserten.', EN),
+  V('Läs beskrivningen och svara på frågan.', 'How is the description organised?', 'From one end of the room to the other',
+    [['From the smallest thing to the biggest','Är kartan minst och katten störst? Vilka ord börjar meningarna med?'],['From the oldest thing to the newest','Vet vi hur gamla alla saker är? Vilka ord börjar meningarna med?']],
+    ['Hur skulle en kamera röra sig genom rummet?','Titta på hur varje mening börjar. Vilken sorts ord är det?'],
+    '”Just inside the door”, ”in the middle” och ”at the far end” visar platser i rummet. Med en tydlig ordning kan publiken följa med.',
+    { ...EN, figure:TEXT('The biology room', ['Just inside the door hangs an old map. In the middle of the room stands a long table full of plants. And at the far end, by the window, sleeps a grey cat.']) }),
+  V('Välj den mening som använder flest sinnen.', 'Which sentence uses the most senses?', 'The hot soup smelled of garlic and warmed my fingers.',
+    [['The soup was bright green with tiny white onions on top.','Det finns många detaljer. Men hur många olika sinnen är det?'],['The soup smelled good, so I had more.','Lukten är ett sinne. Finns det något mer?']],
+    ['Räkna sinnen, inte detaljer. Hur många finns i varje mening?','Skriv ett ord för varje sinne: syn, hörsel, lukt, smak eller känsel.'],
+    'Meningen har lukt (garlic) och känsel (hot, warmed my fingers). De andra har bara ett sinne var: syn respektive lukt.', EN),
+  V('Lyssna på talet och svara på frågan.', 'What did the speaker forget?', 'To talk about the chess club',
+    [['To say what the talk is about','Lyssna på den första meningen. Vad säger talaren där?'],['To sum up at the end','Lyssna på vad som sägs före ”thank you”. Vilken fras hör du?']],
+    ['Vad lovar talaren i inledningen?','Räkna punkterna i inledningen och jämför med huvuddelen.'],
+    'Talaren lovar tre saker: pjäserna, reglerna och schackklubben. Men bara pjäserna och reglerna kommer med. Kontrollera att huvuddelen har alla punkter du lovar.',
+    { ...EN, audio:'Today I’m going to talk about chess. I’ll tell you about the pieces, the rules and our chess club. First, the pieces. Each player has sixteen of them. Moving on to the rules. White always starts, and you win when the other king can’t escape. To sum up, chess is a game for everyone who likes to think. Thank you for listening.' }),
+  N('En signalfras lurar publiken. På vilken rad?', 3,
+    TEXT('A talk about bread', ['(1) Today I’m going to talk about bread.','(2) First, let’s look at what bread is made of.','(3) To sum up, let’s look at how the oven works.','(4) Finally, how do people eat bread in different countries?','(5) So, bread is simple, but it is different everywhere. Thank you for listening.']),
+    [[1,'Raden säger ämnet, och det passar i början. Vilken fras stämmer inte med det som kommer sedan?'],[2,'”First” passar till den första punkten. Vilken fras stämmer inte med det som kommer sedan?'],[4,'”Finally” passar till den sista punkten. Vilken fras stämmer inte med det som kommer sedan?'],[5,'”So” kan inleda en sammanfattning. Vilken fras stämmer inte med det som kommer sedan?']],
+    ['Vad lovar varje signalfras att talaren ska göra?','Jämför frasen med det som faktiskt kommer sedan: är det en ny punkt eller ett slut?'],
+    '”To sum up” lovar en sammanfattning, men här kommer en ny punkt. Bättre: Moving on to how the oven works.'),
+  V('Välj det bästa svaret.', 'After your talk, someone asks a question that you can’t answer. What is the best reply?', 'Good question! I don’t know, but I can find out.',
+    [['I’m not sure, but I’ll just say that it’s about ten.','Kan publiken lita på det svaret? Vad är ärligt att säga?'],['That wasn’t part of my talk.','Hur känns det för den som frågade?']],
+    ['Hur kan du vara både ärlig och vänlig?','Man behöver inte kunna allt. Vad kan du erbjuda dig att göra?'],
+    '”Find out” betyder ”ta reda på”. Ingen kan allt om sitt ämne, och det är bättre att säga det än att gissa.', EN)
+];
+
+omrade({
+  arskurs:8, amne:'engelska', omrade:'tala-skriva-och-samtala-produktion-och-interaktion', namn:'Tala, skriva och samtala – produktion och interaktion',
+  vadKanDu:[
+    { del:'engelska-ak8-formal-writing', spar:1, uppgift:F1[2] },
+    { del:'engelska-ak8-presentation', spar:1, uppgift:P1[2] },
+    { del:'engelska-ak8-formal-writing', spar:2, uppgift:F2[2] },
+    { del:'engelska-ak8-presentation', spar:2, uppgift:P2[0] },
+    { del:'engelska-ak8-formal-writing', spar:3, uppgift:F3[6] },
+    { del:'engelska-ak8-presentation', spar:3, uppgift:P3[1] }
+  ],
+  delar:{
+    'engelska-ak8-formal-writing': {
+      titel:'A formal email',
+      forklaring:[
+        'Du skriver ett [[formellt|formal]] mejl till någon du inte känner, till exempel på en skola, ett företag eller ett museum.',
+        'Mejlet har sex delar: [[ämnesrad|subject line]], [[hälsning|greeting]] (Dear Ms Price, eller Dear Sir or Madam, om du inte vet namnet), [[syfte|purpose]] (I am writing to …), en huvuddel med fakta och artiga frågor, en artig avslutning (I look forward to hearing from you.) och en [[hälsningsfras|sign-off]] med hela namnet (Kind regards,).',
+        '[[Tonen|tone]] är artig: Could you please …? I would like to … Skriv ut korta former (I’m blir I am) och undvik slang som wanna och gonna.'
+      ],
+      exempel:{ titel:'Exempel: Ett mejl till simhallen', steg:[
+        'Ämnesrad: Question about the diving course',
+        'Hälsning: Dear Mr Lee,',
+        'Syfte: I am writing to ask about the diving course in August.',
+        'Artig fråga: Could you please tell me what time it starts?',
+        'Avslutning: Thank you for your help. I look forward to hearing from you.',
+        'Hälsningsfras och hela namnet: Kind regards, Alex Morgan' ] },
+      ord:{
+        'formal':'Formal betyder formell: artigt och korrekt språk till någon man inte känner. Motsatsen är informal, vardaglig.',
+        'subject line':'Subject line är ämnesraden. Den visar vad mejlet handlar om.',
+        'greeting':'Greeting är hälsningen i början av mejlet, till exempel ”Dear Mr Lee,”.',
+        'purpose':'Purpose betyder syfte: varför du skriver.',
+        'sign-off':'Sign-off är hälsningsfrasen och namnet i slutet av mejlet.',
+        'tone':'Tone är tonen: hur texten låter, till exempel artig, sur eller kompisaktig.'
+      },
+      antal:8,
+      spar:{ 1:F1, 2:F2, 3:F3 },
+      skriv:{ lang:'en',
+        uppgift:'Skriv ett formellt mejl på engelska till Ms Grant på Greenhill Climbing Centre. Du vill gå på en klätterkurs för nybörjare i augusti och behöver veta mer. Skriv 5–8 meningar mellan hälsningen och hälsningsfrasen.\n\nPlatsen finns inte på riktigt, och mejlet skickas inte. Skriv under med ett uppdiktat för- och efternamn, och skriv inte din riktiga adress eller ditt telefonnummer.',
+        checklista:['Mejlet har en tydlig ämnesrad och börjar med Dear + titel + efternamn.','Den första meningen säger varför jag skriver: I am writing to …','Jag ställer minst en artig fråga, till exempel med Could you please …?','Det finns inga korta former (I’m, don’t) och ingen slang.','Mejlet slutar med en artig avslutning, Kind regards och ett uppdiktat för- och efternamn.'],
+        exempel:'Subject: Question about the climbing course\n\nDear Ms Grant,\n\nI am writing to ask about …',
+        modell:{
+          1:'Subject: Question about the climbing course\n\nDear Ms Grant,\n\nI am writing to ask about the climbing course in August. I am 14 years old, and I am a beginner. Could you please tell me how much the course costs? I would also like to know what time it starts. Thank you for your help. I look forward to hearing from you.\n\nKind regards,\nElla Brook',
+          2:'Subject: Climbing course for beginners in August\n\nDear Ms Grant,\n\nI am writing to ask about your climbing course for beginners in August. I am 14 years old, and I have only tried climbing once, at a school sports day. I enjoyed it very much and would like to learn more. Could you please tell me which days the course takes place and how much it costs? I would also like to know if I need to bring my own shoes. Thank you for your time. I look forward to hearing from you.\n\nKind regards,\nNoah Field',
+          3:'Subject: Two questions about the beginners’ course in August\n\nDear Ms Grant,\n\nI am writing to ask about the climbing course for beginners in August. I am 14 years old, and I would like to join the course together with a friend. We have never climbed before, but we are both used to training because we swim twice a week. Could you please tell me if there are still two places left? Unfortunately, we cannot come on Wednesdays, so I would be grateful if you could also send me the dates. If the course is already full, is it possible to join a waiting list? Thank you for your time. I look forward to hearing from you.\n\nKind regards,\nTilda Moss' } }
+    },
+    'engelska-ak8-presentation': {
+      titel:'Give a presentation',
+      forklaring:[
+        'En presentation har tre delar. I [[inledningen|introduction]] fångar du publiken med en [[krok|hook]] och säger vad du ska prata om. I [[huvuddelen|main part]] går du igenom dina punkter. I [[avslutningen|conclusion]] sammanfattar du och tackar.',
+        '[[Signalfraser|signposts]] visar var i talet du är: Today I’m going to talk about …, First …, Moving on to …, Finally …, To sum up …',
+        'På ett [[stödordskort|cue card]] skriver du bara nyckelord. Då kan du titta upp och prata fritt.',
+        'Beskriv levande: vad kan man se, höra, lukta, smaka eller känna? Välj exakta ord, till exempel huge i stället för very big. Många är nervösa när de ska tala, och en paus är helt okej.'
+      ],
+      exempel:{ titel:'Exempel: Från stödord till tal', steg:[
+        'Stödord: train – red seats – bread smell',
+        'Krok: Have you ever eaten breakfast on a night train?',
+        'Ämne: Today I’m going to talk about the train to the north.',
+        'Levande beskrivning: The seats are soft and red, and in the morning the whole train smells of warm bread.',
+        'Avslutning: To sum up, a night train is a hotel with a view. Thank you for listening.' ] },
+      ord:{
+        'introduction':'Introduction är inledningen, början av presentationen.',
+        'hook':'Hook betyder krok: en fråga eller ett överraskande faktum som gör publiken nyfiken.',
+        'main part':'Main part är huvuddelen, där du går igenom dina punkter.',
+        'conclusion':'Conclusion är avslutningen, där du säger det viktigaste en gång till och tackar.',
+        'signposts':'Signposts är signalfraser som visar var i talet du är, som vägskyltar.',
+        'cue card':'Cue card är ett stödordskort, ett litet kort med nyckelord.'
+      },
+      antal:8,
+      spar:{ 1:P1, 2:P2, 3:P3 },
+      skriv:{ lang:'en',
+        uppgift:'Skriv ett kort tal på engelska, 7–10 meningar, där du presenterar en plats. Den får gärna vara uppdiktad, till exempel ett bibliotek under vattnet eller en stad utan bilar. Du kan också välja en plats som många känner till. Skriv inte var du bor. Läs sedan talet högt för dig själv.',
+        checklista:['Talet börjar med en krok, till exempel en fråga.','Jag säger vad jag ska prata om.','Jag har minst två signalfraser, till exempel First och Moving on to.','Beskrivningen använder minst två sinnen, till exempel syn och hörsel.','Slutet sammanfattar och tackar publiken.'],
+        exempel:'Have you ever wanted to …? Today I’m going to talk about …',
+        modell:{
+          1:'Have you ever seen a town without cars? Today I’m going to talk about Silent Bay. First, let’s look at the streets. They are full of flowers and yellow bikes. Moving on to the sounds. You can hear birds, bells and the sea. To sum up, Silent Bay is a calm and beautiful town. Thank you for listening.',
+          2:'Would you like to read a book at the bottom of the sea? Today I’m going to talk about the Blue Library. First, let’s look at the building. The walls are made of thick glass, and huge grey fish swim slowly past the shelves. Moving on to the atmosphere. It is so quiet that you can hear the pages turn, and the air smells of salt and old paper. To sum up, the Blue Library is a place where you can read and dream at the same time. Thank you for listening. Does anyone have any questions?',
+          3:'What does a city sound like when all the engines stop? Today I’m going to talk about Lantern Hill, a city where people only walk, cycle or take the tram. First, imagine the morning. The streets smell of fresh bread, and bicycle bells ring at every corner. Moving on to the main square. A hundred paper lanterns hang above the old stone fountain, and children cool their hands in the ice-cold water. Finally, let’s climb the hill at sunset. The windows below us turn gold one by one, and the last tram hums on its way home. To sum up, Lantern Hill shows that a city can be full of life without being full of cars. Thank you for listening.' } }
+    }
+  }
+});
+})();
+/* === SLUT: tala-skriva-och-samtala-produktion-och-interaktion === */
