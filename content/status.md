@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-22 (omgång 5 klar – resten av matematik åk 7)
+**Senast uppdaterad:** 2026-12-22 (omgång 6 klar – matematik åk 8)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -31,7 +31,12 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Andra blicken: inga räknefel. Rättat bland annat: uppgifter där rätt svar alltid var detsamma (lägesmått, uthyrning, cirkel i kvadrat), en mening som avslöjade svaret, "1 bussar/biljetter/plåtar", "två krona", otydliga träddiagram för skärmläsare. Instruktionen har fått punkten "Samma rätta svar varje gång".
   - Förhandsvisning: alla 30 frågor i "Vad kan du redan?" utan fel, vinkelfigur i mörkt läge i mobilstorlek, inga fel i konsolen.
   - Smått: `sla-ihop.mjs` skriver ibland en dubbel slutmarkering, som tas bort nästa gång skriptet körs. Ofarligt.
-- **Omgång 6–7:** matematik åk 8, 9. Inte påbörjad.
+- ~~**Omgång 6 – matematik åk 8**~~ (klar 2026-12-22): alla 6 områden och 12 delar i `innehall/matematik-ak8.js`.
+  - Flyttat från `gammalt/matte8.js`: POT8 g1–g3, f1, f3, u1 (potenser), VOL8 g3, f1, f2, u1, u2 (volym), PROP8 u1–u3 (blev lösningar att granska). Från `gammalt/ak8.js`: AL u3 och f2 (formler), statistikens andel i procent och frågan om y-axel som börjar på 90 (vilseledande diagram), skoltimmen SKT g1, g2, f3, u1 och tre av frågorna (ungefär hur många).
+  - Kvar i `gammalt/` utan plats: POT8 f2, u2, u3 (grundpotensform, negativ exponent – hör till åk 9, flyttas i omgång 7), VOL8:s vinkeluppgifter och PROP8 g1–f3 (täcks i åk 7), statistikens lägesmått (åk 7), SKT g3, f1, f2, u2 (skatt och nettolön), AL och EQ på åk 7-nivå. Inget är slängt.
+  - Andra blicken: inga räknefel. Rättat bland annat: = där det ska vara ≈, en ledtråd som påstod "tio gånger" fel, en graf som inte gick att lösa med skärmläsare (aria-label har nu värden), dubbla felsvar, uppgifter med för få varianter, "ett djurpark", "gånga", ungefär 60 felförklaringar som nu slutar med en ledande fråga, en ledtråd i PlingPlong som nämnde tal utanför programmet.
+  - Förhandsvisning: alla 36 frågor i "Vad kan du redan?" utan fel, programkort i mörkt läge och Pythagorasfigur i ljust läge i mobilstorlek, inga fel i konsolen.
+- **Omgång 7:** matematik åk 9. Inte påbörjad.
 - **Omgång 8–10:** svenska åk 7, 8, 9. Inte påbörjad.
 - **Omgång 11–13:** engelska åk 7, 8, 9. Inte påbörjad.
 - **Omgång 14:** livstemana. Inte påbörjad.

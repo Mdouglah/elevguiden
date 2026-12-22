@@ -577,7 +577,6 @@ omrade({
 
 })();
 /* === SLUT: algebra === */
-/* === SLUT: algebra === */
 
 /* === OMRÅDE: geometri === */
 /* === OMRÅDE: geometri (matematik åk 7) === */
@@ -933,7 +932,6 @@ omrade({
 
 })();
 /* === SLUT: geometri === */
-/* === SLUT: geometri === */
 
 /* === OMRÅDE: sannolikhet-och-statistik === */
 /* === OMRÅDE: sannolikhet-och-statistik (matematik åk 7) === */
@@ -1243,7 +1241,6 @@ omrade({
 });
 
 })();
-/* === SLUT: sannolikhet-och-statistik === */
 /* === SLUT: sannolikhet-och-statistik === */
 
 /* === OMRÅDE: samband-och-forandring === */
@@ -1597,7 +1594,6 @@ omrade({
 
 })();
 /* === SLUT: samband-och-forandring === */
-/* === SLUT: samband-och-forandring === */
 
 /* === OMRÅDE: problemlosning === */
 /* === OMRÅDE: problemlosning (matematik åk 7) === */
@@ -1924,5 +1920,4 @@ omrade({
 });
 
 })();
-/* === SLUT: problemlosning === */
 /* === SLUT: problemlosning === */
