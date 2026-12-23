@@ -176,6 +176,29 @@ Du skriver innehåll för ett eller flera **områden** i nya Elevguiden. Det är
 - **Exempel i mejlform** har samma tomrader som modelltexterna.
 - **Whether** i stället för ”If …” i fristående alternativ, med förklaring på svenska i ledtråden.
 
+## Särskilt för engelska åk 4–6 (från omgång 20)
+Går före reglerna för engelska åk 7–9 när de säger olika. Reglerna i "Särskilt för svenska åk 4–6" om inga lektionstexter, muntliga delar, ton och trygghet gäller också, liksom alla listor "Vanliga fel".
+- **Språk:** förklaring, instr, fråga, ledtrådar, felförklaringar, lösning och ordförklaringar på svenska. Lästext, ljud, alternativ och det eleven skriver på engelska. Fältet: utelämna `lang`, skriv `optLang:'en'` när alternativen är engelska. I åk 6 får korta frågor med kända ord vara på engelska (`lang:'en'`).
+- **Engelska i frågan:** ett ord eller en kort mening inom citattecken går bra i en svensk fråga. En längre engelsk mening eller dialog läggs i `FIG.lastext(rubrik, […], 'en')`, så att den läses upp med engelsk röst. En lucka `___` i engelsk mening ligger också i lästexten.
+- **Hörövning:** `audio:'…', audioLang:'en'` med svensk fråga. Uppgiften ska gå att lösa även när ljudet visas som text, och då inte bli meningslös. En sak i taget: högst 2 korta meningar i åk 4, 3 i åk 5, 4–5 i åk 6.
+- **Nivå:** åk 4 ungefär A1, åk 5 A1–A2, åk 6 A2. Åk 4: vanliga ord, presens, meningar på högst 8 ord. Nya ord förklaras i `ord` eller syns av sammanhanget. Fråga hellre om betydelse i en situation än om ren översättning.
+- **Lästexter:** åk 4 20–50 ord, åk 5 40–80, åk 6 70–120.
+- **Skriva ett ord:** ordet ska vara klart bestämt av sammanhanget. Vid stavning: ge första bokstaven eller välj bland ord i en ruta. Godkänn brittisk och amerikansk stavning (colour, color), siffra och ord (7, seven) när båda är rimliga.
+- **Skrivuppgift:** 2–4 meningar i åk 4, 4–6 i åk 5, 5–8 i åk 6. Checklista på svenska. Modelltexten i spår 1 ligger nära det eleven själv kan skriva. Eleven skriver om en påhittad person eller får veta att den kan hitta på.
+- **Privat:** eleven uppmanas aldrig att skriva sitt riktiga namn, sin adress, sin skola eller vad familjen firar. Familjer ser olika ut: en vuxen, två mammor, mormor, bonussyskon.
+- **Annat modersmål:** jämför inte bara med svenska. Visa mönstret med exempel (I am, you are, she is).
+- **Ledtråden** får inte innehålla det engelska svaret.
+- **Uttal:** låt aldrig ett svar bero på hur den inlästa rösten uttalar något (bara tydliga ord, inte ship/sheep).
+
+### Vanliga fel från granskningen av engelska åk 4
+- **Mat efter like:** apple, carrot och banana utan -s går att försvara (maten i sig). Använd djur och saker när -s är poängen.
+- **Tider:** "three thirty" och "half three" är också riktig engelska. Säg i frågan hur tiden ska skrivas och ge vänlig förklaring.
+- **Don’t you like …?** är också en fråga. Säg hur många bokstäver ordet har om bara Do ska passa.
+- **His och her** i gåtor får inte kunna syfta på två personer. Använd namn.
+- **Regler med "alltid"** stämmer sällan ("efter I kommer alltid am"). Skriv vad som gäller i uppgiften.
+- **Färger i texten** ska stämma med färgen på bilden.
+- **"Innan du lyssnar"** får bara stå där det finns ett ljud.
+
 ## Särskilt för svenska åk 4–6 (från omgång 16)
 Går före reglerna för åk 7–9 när de säger olika.
 - **Språk:** korta meningar, vardagsord, en tanke i taget. Fråga och svarsalternativ ska gå snabbt att läsa. I åk 4: helst högst 12 ord per mening och högst 10 ord per alternativ. Ett nytt ämnesord åt gången, förklarat i `ord`.

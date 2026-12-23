@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-23 (Ord och språkregler åk 4–6 publicerat)
+**Senast uppdaterad:** 2026-12-23 (engelska åk 4 publicerad)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -159,6 +159,13 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - Inte läst av någon som kan språket: de korta danska och norska meningarna.
 - Förhandsvisning: alla 183 uppgifter i mobilstorlek, ljust och mörkt läge, utan fel.
 - Planen för svenska åk 4–6 är därmed klar.
+
+### Omgång 20 – engelska åk 4 (klar 2026-12-23)
+- Plan: `content/plan-engelska-ak4-6.md`. 4 områden och 8 delar i `innehall/engelska-ak4.js`, 27 fasta uppgifter per del, 31 frågor i "Vad kan du redan?", skrivuppgift i 6 delar (inte Listen for key words och Numbers, colours and family).
+- Appen: fältet `audioLang` – ljudet kan vara på engelska när frågan är på svenska.
+- Andra blicken (två granskare): inget fel facit, 35 punkter rättade, bland annat några frågor där två svar gick att försvara (I like carrot, eight a.m., gåtan om kusinen).
+- Förhandsvisning: alla 216 uppgifter i mobilstorlek, ljust läge med röst och mörkt läge utan röst (rösten efterliknad), utan fel. Engelska åk 7 provad igen efter ändringen av ljudet, utan fel. Uppläsningen är inte avlyssnad.
+- Lektionsguiden, My day åk 4: lärartexten om "half eight" kan behöva förtydligas (i brittiskt vardagstal betyder det 7.30). Inte ändrat.
 
 ## Så är appen byggd (för nästa arbetspass)
 - `index.html` – appen. `innehall/verktyg.js` – frågebyggare (numQ, choiceQ, textQ, fracQ, fast), figurer (FIG, även `FIG.tallinje`) och registret `omrade({...})`.

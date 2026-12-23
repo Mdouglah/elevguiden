@@ -8,6 +8,10 @@
    ========================================================== */
 const EGNA_OMRADEN = {
   '4': {
+    engelska: { id:'ord-och-sprakregler', namn:'Ord och språkregler', delar:[
+      { id:'engelska-ak4-words-numbers', titel:'Numbers, colours and family', mal:'Förstå och skriva vanliga engelska ord för siffror, färger och familj.' },
+      { id:'engelska-ak4-am-is-are', titel:'Am, is, are', mal:'Välja rätt form av verbet be när du berättar om dig själv och andra.' }
+    ]},
     svenska: { id:'ord-och-sprakregler', namn:'Ord och språkregler', delar:[
       { id:'svenska-ak4-dubbelteckning', titel:'Dubbelteckning', mal:'Höra skillnad på lång och kort vokal och veta när konsonanten ska skrivas dubbelt.' },
       { id:'svenska-ak4-stor-bokstav-punkt', titel:'Stor bokstav, punkt och frågetecken', mal:'Dela in en text i meningar med stor bokstav, punkt, frågetecken och utropstecken.' }
