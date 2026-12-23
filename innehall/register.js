@@ -7,6 +7,7 @@
    ========================================================== */
 const INNEHALLSFILER = {
   '4-matematik': ['taluppfattning-och-tals-anvandning', 'algebra', 'geometri', 'sannolikhet-och-statistik', 'samband-och-forandring', 'problemlosning'],
+  '4-svenska': ['lasa-och-skriva', 'tala-lyssna-och-samtala', 'texter', 'sprakbruk', 'informationssokning-och-kallkritik'],
   '5-matematik': ['taluppfattning-och-tals-anvandning', 'algebra', 'geometri', 'sannolikhet-och-statistik', 'samband-och-forandring', 'problemlosning'],
   '6-matematik': ['taluppfattning-och-tals-anvandning', 'algebra', 'geometri', 'sannolikhet-och-statistik', 'samband-och-forandring', 'problemlosning'],
   '7-engelska': ['kommunikationens-innehall', 'lyssna-och-lasa-reception', 'tala-skriva-och-samtala-produktion-och-interaktion', 'ord-och-sprakregler'],

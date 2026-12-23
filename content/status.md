@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-23 (nya Elevguiden är publicerad)
+**Senast uppdaterad:** 2026-12-23 (svenska åk 4 publicerad)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -118,6 +118,20 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - Kontrollerat på elevguiden.norvayapp.se och norvayapp.se: ny version, ljust och mörkt läge, Umami laddas, nya texter och bilder. `content/`, `gammalt/`, `scripts/`, `README.md` och `api/feedback` går inte att öppna.
 - **Kvar:** Mustafa tar bort ANTHROPIC_API_KEY i Elevguidens Vercel-projekt. Tre frågor om Lektionsguiden (19, 21, 23). Fler ämnen än matematik, svenska och engelska visas som "Kommer snart".
 
+### Tre lektioner rättade i Lektionsguiden 2026-12-23 (fråga 19, 21 och 23)
+- Lånord åk 7 (köpman, omelett och lunch bytta mot skräddare, fåtölj och jazz), The Note åk 7 (Sam berättar för bibliotekarien, mötet är på skolgården på lunchrasten) och Nya Zeeland åk 9 (engelska är officiellt språk sedan augusti 2026).
+- Publicerat i Lektionsguiden (1d2c6f4) och kontrollerat på den riktiga sidan.
+- Nästa: svenska åk 4–6, se `plan-svenska-ak4-6.md`.
+
+### Omgång 16 – svenska åk 4 (klar 2026-12-23)
+- Alla 5 områden och 10 delar i `innehall/svenska-ak4.js`, 27 fasta uppgifter per del, 37 frågor i "Vad kan du redan?". Skrivuppgift i 7 delar (inte i Ordens jobb, Hitta snabbt och Bra sökord).
+- Skrivregler för åk 4–6 finns i `instruktion-innehall.md` ("Särskilt för svenska åk 4–6").
+- Andra blicken (två granskare): inget fel facit, 17 fynd rättade, bland annat ett omtvistat årtal, en ordningsuppgift med två möjliga svar och två modelltexter som inte följde checklistan. Texten om kardborrbandet fanns i två delar; i Hur är en faktatext byggd? är den bytt mot en text om tåget och kungsfiskaren (500-serien, Eiji Nakatsu, kontrollerad via sökning).
+- Inte kontrollerat mot ordbok: nyanserna i synonymerna.
+- Förhandsvisning: alla 307 uppgifter i mobilstorlek, ljust och mörkt läge, utan fel.
+- Tveksamt i Lektionsguiden (inte ändrat): Läsdetektiven kallar rödlistan "en lista över arter som minskar". Ordens jobb skriver "samma ordform" om dans och dansa, som är två olika former.
+- Nästa: omgång 17, svenska åk 5.
+
 ## Så är appen byggd (för nästa arbetspass)
 - `index.html` – appen. `innehall/verktyg.js` – frågebyggare (numQ, choiceQ, textQ, fracQ, fast), figurer (FIG, även `FIG.tallinje`) och registret `omrade({...})`.
 - `innehall/register.js` – vilka områden som har innehåll (`'7-matematik': ['taluppfattning-och-tals-anvandning']`). Nya områden läggs till här.
@@ -144,9 +158,6 @@ Svar 2026-12-20 på fråga 1–10 (genomförda):
 10. Lejonet är borttaget ur återkopplingen. Texten är nu "Rätt på försök N! Bra att du inte gav upp." Lejonet finns kvar i temat Våga göra fel.
 
 Öppna frågor:
-23. **Lektionsguiden, engelska-ak9-cultures-compared:** engelska blev officiellt språk i Nya Zeeland i augusti 2026 (enligt sökning, inte läst i själva lagen). Kortet, facit till mening 7 och faktakällorna nämner bara maori och teckenspråk. Ska lektionen uppdateras?
-21. **Novellen The Note i Lektionsguiden (engelska-ak7-short-story):** en elev går ensam till ett möte efter en anonym lapp, och det slutar bra. Elevguiden använder den inte. Ska novellen ändras i Lektionsguiden, till exempel så att eleven berättar för en vuxen först?
-19. **Lånordslektionen i Lektionsguiden (svenska-ak7-lanord-nya-ord):** granskaren hittade tre tveksamma exempel. SAOB:s äldsta belägg för "omelett" är från 1822, inte 1700-talet. "Köpman" härleds från svenskans köpa och man, inte från lågtyskan. "Lunch" finns belagt redan 1852, inte först på 1900-talet. Elevguiden använder fåtölj, betala och bowling i stället. Ska lektionen också rättas?
 15. **(Teknik, inget beslut behövs nu)** Svar med tre decimaler: appen godkänner ett svar som ligger mycket nära rätt svar, så den som avrundar bort tredje decimalen kan få rätt. Därför har uppgifter med tre decimaler valts bort i åk 6. Kan rättas i appen om det behövs senare.
 
 ## Förslag till skillen

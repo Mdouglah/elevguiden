@@ -176,6 +176,17 @@ Du skriver innehåll för ett eller flera **områden** i nya Elevguiden. Det är
 - **Exempel i mejlform** har samma tomrader som modelltexterna.
 - **Whether** i stället för ”If …” i fristående alternativ, med förklaring på svenska i ledtråden.
 
+## Särskilt för svenska åk 4–6 (från omgång 16)
+Går före reglerna för åk 7–9 när de säger olika.
+- **Språk:** korta meningar, vardagsord, en tanke i taget. Fråga och svarsalternativ ska gå snabbt att läsa. I åk 4: helst högst 12 ord per mening och högst 10 ord per alternativ. Ett nytt ämnesord åt gången, förklarat i `ord`.
+- **Lästexter (egna):** åk 4 60–100 ord, åk 5 90–130, åk 6 120–170. I åk 4 har spår 1 texter på 25–60 ord. Återanvänd samma text till flera uppgifter i samma spår, så att eleven slipper läsa nytt varje gång. Dela i stycken. Texter ska ha något att bry sig om: en gåta, ett djur, en uppfinning, något som går fel och löser sig.
+- **Inga lektionstexter:** lektionens egna texter och exempel används inte igen. Träna samma mål med nya.
+- **Skrivuppgift:** 3–5 meningar i åk 4, 4–7 i åk 5, 6–10 i åk 6. 3–4 punkter i checklistan, som eleven själv kan se i sin text. Modelltexten i spår 1 är kort och ligger nära det eleven själv kan skriva.
+- **Muntliga delar:** appen kan inte höra eleven. Träna på att välja, ordna och förbereda. Skrivuppgiften blir en förberedelse, till exempel stödord.
+- **Inte barnsligt:** varm och rak ton, inga utropstecken i rad, inget överdrivet beröm.
+- **Trygghet:** barn följer inte med, möter eller går hem till okända, är inte ute ensamma på farliga platser (is, vatten, tåg, eld) och löser inte farliga saker utan en vuxen. Hemligheter som gör ont ska berättas för en vuxen.
+- **Inte samma uppgift som i åk 7–9:** sök i innehall/svenska-ak7.js till -ak9.js.
+
 # Livstemana (Livet i skolan, omgång 14)
 
 Sex teman i två versioner: `innehall/livsteman-ak4-6.js` (`LIVSTEMAN['4-6'] = [ … ];`) och
