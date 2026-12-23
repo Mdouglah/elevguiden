@@ -183,7 +183,7 @@ Sex teman i två versioner: `innehall/livsteman-ak4-6.js` (`LIVSTEMAN['4-6'] = [
 Ordning och id: hjalp, vanskap, grupptryck, natet, studieteknik, vagafel. `badge`: Hj, Vä, Ne, Nä, St, Vå.
 Titlarna: Att be om hjälp, Vänskap och konflikter, Grupptryck och att säga nej, Livet på nätet, Studieteknik, Våga göra fel.
 
-**Per tema:** 3–5 faktarutor, 6 frågor (`quiz`), 5 situationer med 3 val, ett uppdrag (`exercise`). Kontrollskriptet kräver minst detta.
+**Per tema:** 3–6 faktarutor, 6 frågor (`quiz`), 5–6 situationer med 3 val, ett uppdrag (`exercise`). Kontrollskriptet kräver minst detta.
 - `quiz`: första alternativet är rätt (appen blandar). `fel` har en ledande fråga för varje fel alternativ, `why` förklarar. Rätt svar får inte vara tydligt längst eller det enda rimliga. Felalternativ ska vara sådant elever faktiskt tror, inte skämt.
 - `scenarios`: minst ett, gärna två val som fungerar. `good:false` är något vanligt och begripligt, inte något dumt. Svaret bekräftar känslan först och visar sedan vad som kan hända. Aldrig skam, aldrig "du borde ha". Blanda var de fungerande valen står.
 - `exercise`: `reflect` { title, questions:[3] }, `message` { title, task, template, check:[4] } (hjalp), `plan` { title, min:'10–15' } (studieteknik; åk 7–9 '20–30').

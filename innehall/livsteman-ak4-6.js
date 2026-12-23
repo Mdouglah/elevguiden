@@ -17,7 +17,7 @@ LIVSTEMAN['4-6'] = [
       ]},
       {h:'Så kan du be om hjälp', steps:['Välj en vuxen som känns bra för dig.','Säg till exempel: ”Kan jag få prata med dig en stund?”','Berätta med egna ord. Du kan också skriva en lapp eller ta med en kompis.','Om det inte blir bättre: säg till igen, eller berätta för en annan vuxen.']},
       {h:'När något känns fel hemma', p:'Ingen får slå dig, hota dig eller göra något med din kropp som känns fel. Barn ska inte heller behöva vara rädda hemma eller ta hand om vuxna. Om det är så är det aldrig ditt fel. Berätta för en vuxen som du litar på, till exempel kuratorn eller din lärare. Du får berätta även om någon har sagt att det är hemligt. Ring 112 om du är i fara just nu.'},
-      {h:'Vad händer när jag har berättat?', p:'Den vuxna lyssnar och funderar på vad som kan hjälpa. Om ett barn kanske inte har det tryggt måste vuxna i skolan berätta det för [[socialtjänsten]]. Det gäller också kuratorn och skolsköterskan. De gör det för att barnet ska få hjälp. Du får alltid fråga: ”Vem kommer du att berätta det här för?”'}
+      {h:'Vad händer när jag har berättat?', p:'Den vuxna lyssnar och funderar på vad som kan hjälpa. Om ett barn kanske inte har det tryggt måste vuxna i skolan berätta det för [[socialtjänsten]]. Det gäller också kuratorn och skolsköterskan. De gör det för att barnet ska få hjälp. Du får alltid fråga: ”Vem kommer du att berätta det här för? Får någon hemma veta det?” Är du rädd för att någon hemma ska få veta, så säg det också.'}
     ],
     ord:{
       'tystnadsplikt':'En regel som säger att den vuxna i vanliga fall inte får berätta vidare vad du har sagt. Men om ett barn kan fara illa måste den vuxna se till att barnet får hjälp.',
@@ -56,7 +56,7 @@ LIVSTEMAN['4-6'] = [
         ['Jag frågar den som sitter bredvid. Vet inte hen heller frågar vi läraren.', true, 'Bra tänkt. En klasskamrat kan ibland förklara snabbt, och ni kan gå till läraren tillsammans.']]},
       {s:'Du är ledsen nästan varje dag, men du vet inte riktigt varför.', c:[
         ['Jag går till kuratorn eller skriver en lapp till hen.', true, 'Det är jobbigt att vara ledsen så ofta. Du behöver inte veta varför innan du går dit. Kuratorn kan hjälpa dig att ta reda på det.'],
-        ['Jag säger ingenting, för jag vet ju inte vad det är.', false, 'Det kan vara knepigt att förklara, och då är det vanligt att vara tyst. Men du kan börja med att säga: ”Jag är ledsen och vet inte varför.” Det räcker.'],
+        ['Jag säger ingenting, för jag vet ju inte vad det är.', false, 'Det kan vara knepigt att förklara, och då är det vanligt att vara tyst. Men du kan börja med att säga: ”Jag är ledsen och vet inte varför.” Det räcker. Om du ibland tänker att du inte vill leva: berätta för en vuxen i dag, eller ring BRIS på 116 111.'],
         ['Jag berättar för en vuxen som jag litar på.', true, 'Bra att du inte är ensam med det. Den vuxna kan lyssna och hjälpa dig att prata med kuratorn eller skolsköterskan.']]},
       {s:'En kompis berättar att någon hemma slår hen. Din kompis säger: ”Du får inte berätta för någon!”', c:[
         ['Jag lovar att vara tyst, för annars sviker jag min kompis.', false, 'Man vill hålla det man lovar, och det visar att du bryr dig. Men det här är för stort för två barn. Din kompis behöver en vuxen som kan hjälpa till.'],
@@ -73,7 +73,8 @@ LIVSTEMAN['4-6'] = [
     ],
     exercise:{type:'message', title:'Skriv en lapp', task:'Öva på att skriva en lapp eller ett meddelande till en vuxen på skolan. Hitta gärna på vad det gäller. Du behöver inte skriva något privat här. Skriv bara att du vill prata.',
       template:'Hej [namn]!\nJag skulle vilja prata med dig om … \nKan vi prata på … ?\nHälsningar [ditt namn]',
-      check:['Står det vem lappen är till?','Står det att du vill prata eller få hjälp?','Står det när ni kan ses?','Har du skrivit ditt namn?']}
+      check:['Står det vem lappen är till?','Står det att du vill prata eller få hjälp?','Står det när ni kan ses?','Har du skrivit ditt namn?']},
+    extraHelp:'Om du tänker att du inte vill leva ska du inte vara ensam med det. Berätta för en vuxen i dag, eller ring BRIS på 116 111. De svarar dygnet runt. Är det fara just nu: ring 112.'
   },
   {
     id:'vanskap', title:'Vänskap och konflikter', badge:'Vä',
@@ -146,7 +147,8 @@ LIVSTEMAN['4-6'] = [
       {h:'Vad är grupptryck?', p:'[[Grupptryck]] är när du känner att du måste göra som de andra, fast du inte vill. Ibland säger någon: ”Alla andra vågar!” Ibland säger ingen något, men det känns ändå. Nästan alla känner så någon gång, även vuxna.'},
       {h:'Olika sätt att säga nej', steps:['Säg det kort: ”Nej, jag vill inte.” Du behöver inte förklara varför.','Föreslå något annat: ”Vi kan väl spela fotboll i stället?”','Gå därifrån. Det är också ett nej.','Gå till en vuxen om någon tjatar, hotar eller tvingar dig.']},
       {h:'När någon säger ”Du vågar inte!”', p:'Fråga dig själv: Kan någon bli skadad? Kan någon bli ledsen? Skulle jag göra det om en vuxen såg på? Om det känns fel i magen är det ett bra skäl att låta bli. Det är också modigt att säga nej när andra säger ja.'},
-      {h:'Rökning och vejp', p:'Cigaretter och många vejpar innehåller [[nikotin]]. Det är skadligt, och kroppen kan snabbt vilja ha mer. Därför får ingen sälja det till den som är under 18 år. Du får alltid säga nej. Har du redan provat kan du prata med skolsköterskan. Du kan få hjälp i stället för att vara ensam med det.'}
+      {h:'Rökning och vejp', p:'Cigaretter och många vejpar innehåller [[nikotin]]. Det är skadligt, och kroppen kan snabbt vilja ha mer. Därför får ingen sälja det till den som är under 18 år. Du får alltid säga nej. Har du redan provat kan du prata med skolsköterskan. Du kan få hjälp i stället för att vara ensam med det.'},
+      {h:'Om någon vill att du ska göra ett uppdrag', p:'Ibland försöker någon få barn att göra något för pengar eller presenter, till exempel att lämna ett paket, gömma en sak eller förstöra något. Det kan vara någon du känner eller någon som skriver i ett spel eller en chatt. Det kan låta enkelt, men det är farligt. Säg nej och berätta för en vuxen direkt. Har du redan sagt ja kan du ändå berätta. Det är de vuxna som ska lösa det, inte du.'}
     ],
     ord:{
       'grupptryck':'Känslan av att man måste göra som de andra för att få vara med.',
@@ -215,7 +217,7 @@ LIVSTEMAN['4-6'] = [
       'hemlighet':'En bra hemlighet gör någon glad, till exempel en present. En dålig hemlighet gör dig rädd eller orolig. Den ska du berätta för en vuxen.',
       'skärmdump':'En bild av det som syns på skärmen. Den visar vad någon har skrivit.'
     },
-    extraHelp:'Polisen: om någon har hotat dig eller velat ha bilder på din kropp kan du och en vuxen ringa polisen på 114 14. Är det bråttom och någon är i fara ringer ni 112.',
+    extraHelp:'Polisen: om någon har hotat dig eller velat ha bilder på din kropp kan du och en vuxen ringa polisen på 114 14. Är det bråttom och någon är i fara ringer ni 112. Ditt Ecpat: ring 020-112 100 om det gäller bilder på din kropp eller någon som tjatar om sådana bilder. Du behöver inte säga vem du är. De har stängt på natten och på helgen, men BRIS har alltid öppet: 116 111.',
     quiz:[
       {p:'Du har tagit en rolig bild på en kompis. När är det okej att skicka den i klasschatten?',
        opts:['När kompisen har sagt ja till det','När bilden är snäll och alla skrattar','När bara klassen kan se den'],

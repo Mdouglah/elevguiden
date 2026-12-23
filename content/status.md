@@ -89,7 +89,8 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Livstemana har inga dolda spår och inget "Vad kan du redan?": personliga situationer ska inte nivåbedömas. De två åldersversionerna är anpassningen.
   - Kontrollskriptet kontrollerar nu livstemana (avsnitt 6): alla teman, svar, ordförklaringar, nivåord.
   - Andra blicken: inget farligt råd, 15 ändringar, främst att 112 och en vuxen nämns på fler ställen. Skollagen 6 kap. 10 och 10 a §§ i ny lydelse (SFS 2026:1096, från 1 augusti 2026) är läst.
-  - Fakta som kan ändras och bör kontrolleras varje år: BRIS 116 111, Självmordslinjen 90101, Ditt Ecpat 020-112 100 (stängt nätter och helger), Ungarelationer.se (kvällar), 114 14, skollagens regler om kränkningar.
+  - Tillägg efter Mustafas ja till fråga 24–28 (2026-12-23): Ditt Ecpat även i åk 4–6, vad någon hemma får veta (båda), att inte vilja leva (åk 4–6), hedersförtryck och stödlinjen Rätt att välja (åk 7–9), "uppdrag" mot pengar (båda, med en egen situation i åk 7–9). Källor: polisen.se, rattattvalja.se, dittecpat.se, lästa 2026-12-23. Ditt Ecpat anger ingen nedre åldersgräns.
+  - Fakta som kan ändras och bör kontrolleras varje år: Rätt att välja 020-57 70 70 (dygnet runt), BRIS 116 111, Självmordslinjen 90101, Ditt Ecpat 020-112 100 (stängt nätter och helger), Ungarelationer.se (kvällar), 114 14, skollagens regler om kränkningar.
   - Förhandsvisning: alla 12 teman genomspelade från början till mål i mobilstorlek, utan fel.
 
 ## Så är appen byggd (för nästa arbetspass)
@@ -118,11 +119,6 @@ Svar 2026-12-20 på fråga 1–10 (genomförda):
 10. Lejonet är borttaget ur återkopplingen. Texten är nu "Rätt på försök N! Bra att du inte gav upp." Lejonet finns kvar i temat Våga göra fel.
 
 Öppna frågor:
-24. **Livstemana, stödlinjer:** Självmordslinjen, Ungarelationer.se och Ditt Ecpat är nya i åk 7–9. Är de rätt? Ska Ditt Ecpat också stå i åk 4–6?
-25. **Livstemana, vad får föräldrarna veta?** Ingen version svarar på det. Förslag i "Vad händer när jag berättar?": "Vad dina föräldrar får veta beror bland annat på hur gammal du är och vad det gäller. Fråga innan du berättar."
-26. **Livstemana åk 4–6, att inte vilja leva** nämns inte. Förslag i svaret till eleven som är ledsen nästan varje dag: "Om du ibland tänker att du inte vill leva: berätta för en vuxen i dag, eller ring BRIS på 116 111."
-27. **Livstemana åk 7–9, kontroll från familj eller släkt (heder)** nämns inte, bara kompisar och partner. Ska det med?
-28. **Livstemana, kriminella som värvar barn** ("uppdrag" mot pengar i en chatt) nämns inte. Ska det med, i så fall i Grupptryck eller Livet på nätet?
 22. **Thanksgiving (engelska åk 9, cultures compared):** en kort mening säger att dagen för en del av USA:s urfolk handlar om sorg över förlorad mark. Granskaren bedömer den som saklig. Får den stå kvar?
 23. **Lektionsguiden, engelska-ak9-cultures-compared:** engelska blev officiellt språk i Nya Zeeland i augusti 2026 (enligt sökning, inte läst i själva lagen). Kortet, facit till mening 7 och faktakällorna nämner bara maori och teckenspråk. Ska lektionen uppdateras?
 20. **Enhet utan engelsk röst:** då står det "Lyssna på intervjun" fast eleven bara ser texten. Förslag på en kort rad: "Den här enheten har ingen engelsk röst. Läs texten i stället." Går det bra?
