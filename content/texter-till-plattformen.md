@@ -81,7 +81,7 @@ Ersätt:
 med:
 
 ```tsx
-      <p>Vi sparar inte det du skriver. Tre verktyg använder AI: Modersmålsguiden, Svaguiden och Specialguiden. Där skickas texten via vår server till AI-tjänsten Claude från Anthropic, och svaret skickas tillbaka. Skriv aldrig namn eller annat som kan identifiera en elev. Elevguiden, som eleverna använder, använder ingen AI och skickar ingenting.</p>
+      <p>Vi sparar inte det du skriver. Tre verktyg använder AI: Modersmålsguiden, Svaguiden och Specialguiden. Där skickas texten via vår server till AI-tjänsten Claude från Anthropic, och svaret skickas tillbaka. Skriv aldrig namn eller annat som kan identifiera en elev. Elevguiden, som eleverna använder, har ingen AI, och inget av det eleven gör eller skriver skickas någonstans.</p>
 ```
 
 ---

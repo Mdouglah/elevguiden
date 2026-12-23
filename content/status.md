@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-23 (fyra beslut införda: avrundning, engelsk röst, ordet "påhittad", snabblån)
+**Senast uppdaterad:** 2026-12-23 (livstemana godkända av Mustafa, bytet återstår)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -111,6 +111,15 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Växelkurs åk 6 (fråga 14):** Elevguiden behåller riktiga valutor, fast lektionen har påhittade.
 - **Delad skoldator (fråga 11):** ingen ändring nu. Mustafa kan fråga lärare om eleverna delar datorer.
 - **Används skrivuppgifterna (fråga 12):** Umami ska inte räkna dem. Mustafa kan fråga lärare.
+
+### Inför bytet
+- **Livstemana är lästa och godkända av Mustafa 2026-12-23**, även de fem tilläggen.
+- Kvar: Mustafas ja till bytet. Vid bytet ska `content/`, `gammalt/`, `scripts/` och `README.md` undantas från publiceringen med `.vercelignore`, annars kan vem som helst öppna arbetsanteckningarna på appens adress.
+- Texterna i `texter-till-plattformen.md` är jämförda med startsidan 2026-12-23: alla ställen som ska ersättas finns kvar oförändrade.
+- CLAUDE.md i Norvay-mappen nämner Elevguiden bland apparna som använder AI. Det ändras vid bytet.
+
+- **Förberett 2026-12-23, inte publicerat:** `.vercelignore` finns i grenen. Texterna och två nya bilder av Elevguiden ligger ändrade men osparade i mappen `norvayplattform`. Alla uppgifter är visade och besvarade rätt i mobilstorlek, och övade dagar och Livet i skolan följer med från gamla appen.
+- **Ordning vid bytet:** 1) skicka Elevguiden till main, 2) skicka norvayplattform, 3) kontrollera båda sidorna och att /content/status.md inte går att öppna, 4) Mustafa tar bort ANTHROPIC_API_KEY i Elevguidens Vercel-projekt, 5) ändra CLAUDE.md.
 
 ## Så är appen byggd (för nästa arbetspass)
 - `index.html` – appen. `innehall/verktyg.js` – frågebyggare (numQ, choiceQ, textQ, fracQ, fast), figurer (FIG, även `FIG.tallinje`) och registret `omrade({...})`.

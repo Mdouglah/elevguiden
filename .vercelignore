@@ -1,0 +1,7 @@
+# Arbetsmaterial som inte ska gå att öppna på appens adress
+/content
+/gammalt
+/scripts
+/arbete
+/.claude
+/README.md
