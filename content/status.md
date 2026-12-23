@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-23 (svenska åk 4 publicerad)
+**Senast uppdaterad:** 2026-12-23 (svenska åk 5 publicerad)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -131,6 +131,15 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - Förhandsvisning: alla 307 uppgifter i mobilstorlek, ljust och mörkt läge, utan fel.
 - Tveksamt i Lektionsguiden (inte ändrat): Läsdetektiven kallar rödlistan "en lista över arter som minskar". Ordens jobb skriver "samma ordform" om dans och dansa, som är två olika former.
 - Nästa: omgång 17, svenska åk 5.
+
+### Omgång 17 – svenska åk 5 (klar 2026-12-23)
+- Alla 5 områden och 10 delar i `innehall/svenska-ak5.js`, 27 fasta uppgifter per del, 36 frågor i "Vad kan du redan?". Skrivuppgift i 9 delar (inte i Sammansatta ord).
+- Andra blicken (två granskare): 33 punkter rättade. Två uppgifter hade två rätta svar (ett ord som passar på två ställen, och vad som saknas i en sammanfattning). En ledtråd kunde bilda ett grovt ord och är borta. Vikbeskrivningen av pappersflygplanet är tydligare. Några texter låg för nära lektionen eller åk 4 och är omskrivna.
+- Fakta kontrollerade via sökning: bläckfisken Inky, rymdstationen, geocaching, choklad, cykelns historia, flamingon. Bara bedömda av granskaren: hajtänder, geckoödlor, popcorn, vulkaner.
+- Bygg- och vikinstruktionerna är följda i tanken, inte provade med papper.
+- Förhandsvisning: alla 306 uppgifter i mobilstorlek, ljust och mörkt läge, utan fel.
+- Nytt avsnitt i `instruktion-innehall.md`: vanliga fel från granskningen av åk 4.
+- Nästa: omgång 18, svenska åk 6.
 
 ## Så är appen byggd (för nästa arbetspass)
 - `index.html` – appen. `innehall/verktyg.js` – frågebyggare (numQ, choiceQ, textQ, fracQ, fast), figurer (FIG, även `FIG.tallinje`) och registret `omrade({...})`.

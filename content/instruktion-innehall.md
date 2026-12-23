@@ -187,6 +187,15 @@ Går före reglerna för åk 7–9 när de säger olika.
 - **Trygghet:** barn följer inte med, möter eller går hem till okända, är inte ute ensamma på farliga platser (is, vatten, tåg, eld) och löser inte farliga saker utan en vuxen. Hemligheter som gör ont ska berättas för en vuxen.
 - **Inte samma uppgift som i åk 7–9:** sök i innehall/svenska-ak7.js till -ak9.js.
 
+### Vanliga fel från granskningen av svenska åk 4
+- **Ordningsuppgifter:** pröva alla ordningar. En händelse som berättaren kan nämna tidigare ger två rätta svar.
+- **Frågan ska stå för sig själv.** Inget "även" eller "också" som syftar på en annan uppgift. "Vad kan du redan?" visar frågan utan sammanhang.
+- **Ledtrådar som citerar texten** ska citera exakt.
+- **Modelltexter** följer varje punkt i checklistan, även att mellanrubriken passar till hela stycket under.
+- **Omtvistade årtal och siffror** tas bort eller skrivs ungefärligt.
+- **Samma ämne i två delar:** varje lästext har ett eget ämne i hela årskursen.
+- **Lektionens inledningar och exempelmeningar** får inte återkomma, inte ens lätt ändrade.
+
 # Livstemana (Livet i skolan, omgång 14)
 
 Sex teman i två versioner: `innehall/livsteman-ak4-6.js` (`LIVSTEMAN['4-6'] = [ … ];`) och
