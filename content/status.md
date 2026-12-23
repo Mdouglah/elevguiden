@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-23 (svenska åk 6 publicerad)
+**Senast uppdaterad:** 2026-12-23 (Ord och språkregler åk 4–6 publicerat)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -150,6 +150,15 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - Förhandsvisning: alla 306 uppgifter i mobilstorlek, ljust och mörkt läge, utan fel.
 - Nytt avsnitt i `instruktion-innehall.md`: vanliga fel från granskningen av åk 5.
 - Nästa: omgång 19, Ord och språkregler för åk 4–6 (6 delar).
+
+### Omgång 19 – Ord och språkregler för åk 4–6 (klar 2026-12-23)
+- Nytt område sist i svenska åk 4, 5 och 6 (`innehall/egna-omraden.js`), 6 delar med 27 fasta uppgifter var, 7 frågor per årskurs i "Vad kan du redan?". Skrivuppgift i 3 delar: Stor bokstav, punkt och frågetecken; Huvudsats och bisats; Språk i Sverige och Norden.
+- Bygger på kursplanen (GRGRSVE01), ingen lektion i Lektionsguiden.
+- Andra blicken (två granskare): 25 punkter, 24 rättade (en fick stå kvar enligt granskaren). Ett jiddiskt ord var felstavat och är utbytt.
+- Kontrollerat: svenska ord mot SAOL/SO, dubbelteckningsreglerna mot Skolverkets lärportal, danska mot ordnet.dk, norska mot ordbøkene.no, dialekter mot Isof, minoritetsspråken mot språklagen. Isländska, finska och jiddiska ord bara mot Wiktionary.
+- Inte läst av någon som kan språket: de korta danska och norska meningarna.
+- Förhandsvisning: alla 183 uppgifter i mobilstorlek, ljust och mörkt läge, utan fel.
+- Planen för svenska åk 4–6 är därmed klar.
 
 ## Så är appen byggd (för nästa arbetspass)
 - `index.html` – appen. `innehall/verktyg.js` – frågebyggare (numQ, choiceQ, textQ, fracQ, fast), figurer (FIG, även `FIG.tallinje`) och registret `omrade({...})`.

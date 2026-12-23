@@ -1,12 +1,30 @@
 /* ==========================================================
    ELEVGUIDEN – EGNA OMRÅDEN (finns inte i Lektionsguiden)
-   Innehåll från den gamla Elevguiden som ingen lektion täcker.
+   Innehåll från den gamla Elevguiden (åk 7–9) och ur kursplanen (åk 4–6) som ingen lektion täcker.
    Laddas direkt efter struktur.js och läggs sist i ämnet.
    Den här filen ändras för hand. struktur.js skrivs om av bygg-struktur.mjs,
    men det som står här ligger kvar. Får Lektionsguiden en lektion om samma sak:
    ta bort delen här och flytta innehållet till lektionens område.
    ========================================================== */
 const EGNA_OMRADEN = {
+  '4': {
+    svenska: { id:'ord-och-sprakregler', namn:'Ord och språkregler', delar:[
+      { id:'svenska-ak4-dubbelteckning', titel:'Dubbelteckning', mal:'Höra skillnad på lång och kort vokal och veta när konsonanten ska skrivas dubbelt.' },
+      { id:'svenska-ak4-stor-bokstav-punkt', titel:'Stor bokstav, punkt och frågetecken', mal:'Dela in en text i meningar med stor bokstav, punkt, frågetecken och utropstecken.' }
+    ]}
+  },
+  '5': {
+    svenska: { id:'ord-och-sprakregler', namn:'Ord och språkregler', delar:[
+      { id:'svenska-ak5-huvudsats-bisats', titel:'Huvudsats och bisats', mal:'Känna igen huvudsatser och bisatser och binda ihop dem till tydliga meningar.' },
+      { id:'svenska-ak5-ord-som-andrar-form', titel:'Ord som ändrar form', mal:'Böja substantiv, verb och adjektiv så att de passar i meningen.' }
+    ]}
+  },
+  '6': {
+    svenska: { id:'ord-och-sprakregler', namn:'Ord och språkregler', delar:[
+      { id:'svenska-ak6-sla-upp-stava-ratt', titel:'Slå upp och stava rätt', mal:'Använda en ordbok för att ta reda på hur ord stavas, böjs och används.' },
+      { id:'svenska-ak6-sprak-sverige-norden', titel:'Språk i Sverige och Norden', mal:'Känna till språken i Norden, de nationella minoritetsspråken och några svenska dialekter.' }
+    ]}
+  },
   '7': {
     svenska: { id:'ord-och-sprakregler', namn:'Ord och språkregler', delar:[
       { id:'svenska-ak7-ordklasser', titel:'Ordklasser', mal:'Känna igen ordklasser och använda dem för att beskriva språket.' },

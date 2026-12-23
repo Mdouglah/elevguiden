@@ -1975,3 +1975,349 @@ omrade({
 
 })();
 /* === SLUT: informationssokning-och-kallkritik === */
+
+/* === OMRÅDE: ord-och-sprakregler === */
+/* === OMRÅDE: ord-och-sprakregler (eget område, finns inte i Lektionsguiden) === */
+/* Svenska åk 6. Ordboksuppslagen är egna och förenklade. Böjning och betydelse är kontrollerade i SAOL och SO (svenska.se).
+   Danska ord: Den Danske Ordbog (ordnet.dk). Norska ord: ordbøkene.no. Isländska och finska ord: Wiktionary.
+   Språk och dialekter: norden.org, isof.se, språklagen (2009:600) och Finlands grundlag 17 §. December 2026. */
+(function(){
+
+/* V(fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg) */
+const V = (prompt, ratt, fel, hints, solution, mer = {}) => fast({ kind:'choice', instr:'Välj det svar som passar bäst.', prompt,
+  options:[ratt, ...fel.map(f => f[0])], answer:ratt, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0] === raw); return f ? f[1] : null; }, ...mer });
+/* T(fråga, ord, [andra godkända svar], ledtrådar, lösning, felförklaring, tillägg): eleven skriver ett ord */
+const T = (prompt, answer, accept, hints, solution, fel, mer = {}) => fast({ kind:'text', instr:'Skriv ett ord.', prompt, answer, accept, hints, solution,
+  diagnose: raw => String(raw).trim() ? fel : null, ...mer });
+/* N(fråga, nummer, [[felnummer, förklaring], …], ledtrådar, lösning, tillägg): eleven skriver ett nummer */
+const N = (prompt, answer, wrongs, hints, solution, mer = {}) => () => numQ({ instr:'Skriv numret.', prompt, answer, wrongs, hints, solution, ...mer });
+const RAD = { instr:'Välj rätt ordning.' };
+
+/* ---------- Del 1: Slå upp och stava rätt ---------- */
+const KRONA = FIG.lastext('krona', ['Substantiv: kronan, kronor', '(1) smycke som en kung eller drottning har på huvudet', '(2) översta delen av ett träd', '(3) svensk peng']);
+const KOMPASS = FIG.lastext('kompass', ['Substantiv: kompassen, kompasser', 'Ett instrument som visar väderstreck.']);
+const MUSEUM = FIG.lastext('museum', ['Substantiv: museet, museer', 'En plats där man visar en samling föremål.']);
+const FIL = FIG.lastext('Fyra uppslag för ”fil”', ['(1) fil, filen, filer: ett körfält på en väg', '(2) fil, filen, filar: ett verktyg som gör ytor släta', '(3) fil, filen: syrad mjölk', '(4) fil, filen, filer: sparad text eller bild i en dator']);
+const KNYTA = FIG.lastext('knyta', ['Verb: knyter, knöt, knutit', 'Göra en knut.']);
+const KAK = FIG.lastext('käk', ['Substantiv: käket', 'Vardagligt: mat.']);
+const SPRINGA = FIG.lastext('Två uppslag för ”springa”', ['springa, substantiv: springan, springor', 'En lång och smal öppning.', 'springa, verb: springer, sprang, sprungit', 'Röra sig framåt med snabba steg.']);
+const HAMMARE = FIG.lastext('Saras uppslag', ['hammare', 'Substantiv: ett hammare, hammaren, flera hammare', 'Ett verktyg som man slår in spikar med.']);
+
+const A1 = [
+  V('Vilken rad står i bokstavsordning?', 'björn – hare – räv – uggla',
+    [['björn – räv – hare – uggla','Titta på r och h. Vilken av dem kommer först i alfabetet?'],['hare – björn – uggla – räv','Titta på h och b. Vilken av dem kommer först i alfabetet?']],
+    ['Vilken bokstav börjar varje ord på?','Säg alfabetet tyst för dig själv. Stanna vid varje begynnelsebokstav.'],
+    'Ordningen är b, h, r, u. Så står orden också i en ordbok.', RAD),
+  T('Vilket av orden kommer sist i en ordbok?\n\nåska\nzebra\nörn\näpple', 'örn', [],
+    ['Vilka tre bokstäver står sist i det svenska alfabetet?','Säg slutet av alfabetet från x och framåt. Vilken bokstav säger du sist?'],
+    'Alfabetet slutar med z, å, ä, ö. Därför kommer örn sist.',
+    'Inte riktigt. Vilket av orden börjar på den allra sista bokstaven i alfabetet?'),
+  T('”Fågeln flög över taket.”\n\nVilket uppslagsord ska du leta efter för att hitta ”flög”?', 'flyga', ['att flyga'],
+    ['Vad gör fågeln? Vad heter det verbet efter ”att”?','Fyll i: Fågeln kan ___.'],
+    'Verb står i grundform i ordboken: att flyga. Där står också att det heter flög.',
+    'Ett verb slår man upp i grundform. Vilken form passar efter ”att”?'),
+  T('”Två möss kilade över golvet.”\n\nVilket uppslagsord ska du leta efter för att hitta ”möss”?', 'mus', ['en mus'],
+    ['Hur många djur handlar meningen om? Vad heter det om det bara är ett?','Fyll i: Där kilade en ___.'],
+    'Substantiv står i ental i ordboken. En mus blir flera möss.',
+    'Ett substantiv slår man upp i ental. Vad heter ett enda sådant djur?'),
+  N('”Eken har en bred krona.”\n\nVilken betydelse har ordet här?', 2,
+    [[1,'Den betydelsen handlar om något man har på huvudet. Vad är en ek?'],[3,'Den betydelsen handlar om pengar. Vad är en ek?']],
+    ['Vad är en ek för något?','Byt ut ”krona” mot varje förklaring. Vilken mening blir rimlig?'],
+    'En ek är ett träd. Då är kronan den översta delen, med grenar och blad.', { figure:KRONA }),
+  V('Elias undrar om det heter ”en” eller ”ett” kompass. Vad visar uppslaget?', 'En, för det står ”kompassen”.',
+    [['Ett, för det är ett instrument.','Ordet ”ett” hör till ”instrument”. Vilken form av ”kompass” finns i uppslaget?'],['En, för det står ”substantiv”.','Både en-ord och ett-ord är substantiv. Vilken form av ”kompass” visar skillnaden?']],
+    ['Jämför: stolen och bordet. Vilket är ett en-ord?','Titta på hur ordet slutar i bestämd form, alltså när man talar om en viss sak.'],
+    'En-ord slutar ofta på -n i bestämd form: stolen, kompassen. Ett-ord slutar på -t: bordet.', { figure:KOMPASS }),
+  V('Hiba skrev: ”Jag åt en glas med två kulor.” Datorn markerade inget fel. Varför?', 'Glas är också ett riktigt ord.',
+    [['Glas och glass betyder samma sak.','Vad dricker man ur, och vad äter man? Är det samma sak?'],['Datorn kan inga korta ord.','Vad är det datorn letar efter när den kontrollerar stavning?']],
+    ['Vad skulle Hiba ha skrivit?','Finns ordet ”glas” i en ordbok?'],
+    'Hiba menade glass. Glas är rätt stavat men betyder något annat. Därför måste man läsa själv också.'),
+  V('Omar ska slå upp ett djur med horn. Det låter som ”jort”, men finns inte under jo. Var ska Omar leta?', 'Under hj',
+    [['Under gj','Så börjar ”gjorde”. Vilken annan stum bokstav kan stå före j?'],['Under lj','Så börjar ”ljus”. Vilken annan stum bokstav kan stå före j?']],
+    ['Vilka bokstäver kan stå tysta före j?','Hur stavas ”hjul”? Djurets namn börjar likadant.'],
+    'Djuret stavas hjort. H hörs inte. Pröva flera sätt att börja ordet när du inte hittar det.'),
+  T('Vilket ord ska stå i luckan? Ta hjälp av uppslaget.\n\n”På lovet besökte vi två ___.”', 'museer', [],
+    ['Handlar luckan om en sak eller flera?','Uppslaget visar två former efter ordklassen. Vilken används om flera?'],
+    'Uppslaget visar böjningen: ett museum, museet, flera museer.',
+    'Titta på formerna efter ordet ”Substantiv”. Vilken form passar efter ”två”?', { figure:MUSEUM })
+];
+
+const A2 = [
+  V('Vilken rad står i bokstavsordning?', 'skal – sked – skog – skåp',
+    [['skal – sked – skåp – skog','Var i alfabetet står å? Är det före eller efter o?'],['sked – skal – skog – skåp','De två första orden skiljer sig i den tredje bokstaven. Vilken av dem kommer först?']],
+    ['Alla ord börjar på sk. Vilken bokstav ska du då jämföra?','Skriv ner den tredje bokstaven i varje ord. Ordna sedan bokstäverna.'],
+    'Den tredje bokstaven avgör: a, e, o, å. Å kommer efter z i det svenska alfabetet.', RAD),
+  N('Orden står i bokstavsordning. ”Bryta” ska in i listan. Efter vilket nummer?\n\n1. broms\n2. brunn\n3. bräda\n4. bröd', 2,
+    [[1,'Kommer y direkt efter o, eller finns det ord emellan i listan?'],[3,'Vilken bokstav kommer först i alfabetet, y eller ä?'],[4,'Vilken bokstav kommer först i alfabetet, y eller ö?']],
+    ['Alla ord börjar på br. Vilken bokstav ska du jämföra?','Den tredje bokstaven i ”bryta” är y. Mellan vilka bokstäver i listan ska y stå?'],
+    'De tredje bokstäverna är o, u, ä och ö. Y kommer efter u men före ä. Därför ska bryta stå efter brunn.'),
+  T('”Grannen bjöd på saft.”\n\nVilket uppslagsord ska du leta efter för att hitta ”bjöd”?', 'bjuda', ['att bjuda'],
+    ['Vad är det för ordklass, och vilken form står i ordboken?','Fyll i: Grannen tycker om att ___ på saft.'],
+    'Bjöd är dåtid av bjuda. Verb står i grundform i ordboken.',
+    'Meningen berättar om något som har hänt. Vilken form passar efter ”att”?'),
+  N('”Snickaren köpte två filar.”\n\nVilket uppslag hör ihop med meningen?', 2,
+    [[1,'Titta på hur ordet böjs där. Heter det ”filar” när körbanorna är flera?'],[3,'Kan man köpa två sådana? Vilka former visar uppslaget?'],[4,'Titta på hur ordet böjs där. Heter det ”filar” i datorn?']],
+    ['Vilken form har ordet i meningen?','Leta efter samma form i uppslagen. Passar betydelsen till en snickare?'],
+    'Formen ”filar” finns bara i ett uppslag, det om verktyget. Böjningen kan alltså visa vilken betydelse som gäller.', { figure:FIL }),
+  T('Vilken form ska stå i luckan? Ta hjälp av uppslaget.\n\n”Har du ___ skorna?”', 'knutit', [],
+    ['Vilket litet hjälpord står i början av meningen?','Jämför med ”Har du skrivit?” och ”Har du ätit?”. Vilken form i uppslaget liknar dem?'],
+    'Efter ”har” kommer formen knutit. I uppslaget står formerna i ordningen nutid, dåtid och formen efter ”har”.',
+    'Pröva formerna i uppslaget en i taget efter ”har du”. Vilken låter rätt?', { figure:KNYTA }),
+  V('Stavningskontrollen letar bara efter ord som inte finns. Vilken mening har ett fel som den missar?', 'Tavlan hänger på vägen i hallen.',
+    [['Vi plockade blåbär i skågen.','Finns ordet ”skågen”? Vad gör datorn då?'],['Katten sov hela dagen i soffan.','Leta efter ett fel i meningen. Finns det något?']],
+    ['I vilken mening är alla ord riktiga ord, men ett av dem är fel?','Se varje mening framför dig. Vad ser konstigt ut?'],
+    'Det ska vara väggen. Vägen är ett riktigt ord, så datorn reagerar inte.'),
+  V('Amira vill slå upp ett yrke som låter som ”sjurnalist”. Det finns inte under sj. Vad är ett bra nästa steg?', 'Leta på fler ställen, som ch, g och j',
+    [['Skriva sj ändå, för det är så det låter','Räcker det att lyssna? Hur många sätt kan sj-ljudet skrivas på?'],['Byta yrke i texten, för ordet finns inte','Kan ordet finnas fast det står någon annanstans?']],
+    ['Kan samma ljud skrivas på flera sätt?','Tänk på choklad och giraff. Hur börjar de?'],
+    'Ordet stavas journalist. Sj-ljudet kan skrivas på många sätt. Pröva ett i taget tills du hittar rätt.'),
+  T('Ordet låter som ”jungel” och betyder tät skog i varma länder.\n\nHur stavas det?', 'djungel', ['en djungel'],
+    ['Kan det finnas en bokstav först som inte hörs?','Hur stavas ”djur” och ”djup”?'],
+    'Ordet stavas djungel. D hörs inte, precis som i djur och djup.',
+    'Det saknas kanske en stum bokstav, eller så är det en annan. Hur börjar ordet ”djur”?', { instr:'Skriv ordet rätt.' }),
+  V('Läs uppslaget. Var passar ordet ”käk” bäst?', 'I ett sms till en kompis',
+    [['I ett brev till kommunen','Vad betyder ”vardagligt”? Hur brukar man skriva till en kommun?'],['I en faktatext om mat','Vad betyder ”vardagligt”? Vilka ord brukar en faktatext ha?']],
+    ['Vilket ord i uppslaget berättar hur ordet används?','Vardagligt betyder att man säger så i avslappnat tal. Var skriver man ungefär som man talar?'],
+    'Ordboken visar att ordet är vardagligt. I ett brev till kommunen eller en faktatext skriver man hellre mat.', { figure:KAK })
+];
+
+const A3 = [
+  V('”Löparna värmde upp på banan.”\n\nVilket uppslagsord hör ihop med meningen?', 'bana',
+    [['banan','Det är en frukt. Står löparna på en sådan?'],['banor','Det är flera. Vilken form står i ordboken?']],
+    ['Vad står löparna på?','Fyll i: Löparna sprang på en ___.'],
+    'Banan är här bestämd form av bana: en bana, banan. Det ser ut som frukten, men meningen visar vad som menas.'),
+  T('”Hiba har satt en lapp på dörren.”\n\nVilket uppslagsord ska du leta efter för att hitta ”satt”?', 'sätta', ['att sätta'],
+    ['Finns det två verb som kan bli ”satt”?','Fyll i: Hiba ska ___ en lapp på dörren.'],
+    'Hiba sätter upp lappen, alltså sätta. I ”Hiba satt på stolen” hade det varit sitta.',
+    'Vad gör Hiba med lappen? Vilket verb passar efter ”Hiba ska”?'),
+  V('Vilken rad står i bokstavsordning?', 'tal – tala – tall – tallrik',
+    [['tal – tall – tala – tallrik','Jämför den fjärde bokstaven i ”tall” och ”tala”. Vilken kommer först i alfabetet?'],['tala – tal – tall – tallrik','Det ena ordet är slut efter tre bokstäver. Ska det stå före eller efter det längre?']],
+    ['Vad gör man när ett ord är början på ett annat?','Jämför bokstav för bokstav. Ett ord som tar slut kommer före ett som fortsätter.'],
+    'Det kortaste ordet kommer först när resten är lika. Sedan avgör den fjärde bokstaven: a före l.', RAD),
+  V('”Musen kröp in genom en springa i väggen.”\n\nHur ser du vilket uppslag som passar?', 'Ordet ”en” visar att det är ett substantiv.',
+    [['Ordet ”musen” visar att någon springer fort.','Vad är det musen gör i meningen? Vilket ord är verbet?'],['Ordet ”kröp” visar att springa är ett verb.','”Kröp” är ett verb. Men vad är ”springa” i samma mening?']],
+    ['Vilken ordklass har ordet i meningen?','Vad brukar komma efter ”en” eller ”ett”?'],
+    'Efter ”en” kommer ett substantiv. Här är springa alltså en smal öppning.', { figure:SPRINGA }),
+  V('Sara har skrivit ett eget uppslag. Ett ord behöver ändras. Vilket?', '”ett” före ”hammare”',
+    [['”flera” före ”hammare”','Pröva att säga ”flera hammare”. Fungerar det?'],['”verktyg” i förklaringen','Vad använder man en hammare till? Passar ordet?']],
+    ['Pröva varje form högt för dig själv. Vilken låter konstig?','Jämför med bestämd form i uppslaget. Slutar den på -n eller -t?'],
+    'Det heter en hammare. Formen hammaren slutar på -n, och det visar att det är ett en-ord.', { figure:HAMMARE }),
+  T('En stavningskontroll markerar bara ord som inte finns. Vilket ord markerar den här?\n\n”Vi badade fast det var kalt. Vatnet låg stila hela dagen.”', 'vatnet', ['vattnet'],
+    ['Tre ord är felskrivna. Vilka av dem betyder något annat?','Ett kalt träd har inga löv. Att stila är att visa upp sig. Vilket ord är kvar?'],
+    'Kalt och stila är riktiga ord med andra betydelser. Bara vatnet saknas i ordboken. Det ska stå kallt, vattnet och stilla.',
+    'Fundera på om ordet kan betyda något annat. Då markeras det inte. Vilket felskrivet ord betyder ingenting?', { instr:'Skriv ordet som det står i texten.' }),
+  T('Vilket verb betyder att kasta och fånga flera bollar i luften, om och om igen? En del säger det med sj-ljud i början.', 'jonglera', ['att jonglera'],
+    ['Hur kan sj-ljudet skrivas i ord som har kommit från franskan?','Ordet börjar på samma bokstav som journalist.'],
+    'Ordet stavas jonglera. I en del lånord skrivs sj-ljudet med j, som i journalist och jour.',
+    'Rätt ord kan ha fel stavning. Pröva andra sätt att skriva det första ljudet. Hur börjar ”journalist”?', { instr:'Skriv ordet rätt.' }),
+  V('Vilken förklaring av ”termos” passar bäst i en ordbok?', 'Kärl som håller drycker varma eller kalla',
+    [['Kärl av plast eller metall som man kan bära med sig','Stämmer det också på en hink? Vad är speciellt med en termos?'],['Bra sak att ha med på utflykter','Är det fakta eller en åsikt? Får du veta vad saken är?']],
+    ['Vad måste läsaren få veta för att förstå just det ordet?','Pröva om förklaringen passar på andra saker också. Då är den för vid.'],
+    'En bra förklaring säger vad saken är och vad som skiljer den från andra saker. Den tycker ingenting.'),
+  V('Noah hittar inte ordet ”skolgårdsfest” i ordlistan. Vad är klokast att göra?', 'Slå upp ”skolgård” och ”fest” var för sig',
+    [['Skriva ”skolgårds fest” med mellanrum','Är det en fest eller två olika saker? Hur skriver man ”födelsedagsfest”?'],['Välja ett annat ord, för det är felaktigt','Kan ett ord vara riktigt fast det inte står i ordlistan?']],
+    ['Hur är ordet byggt?','Kan alla sammansatta ord få plats i en ordlista?'],
+    'Man kan bygga hur många sammansatta ord som helst. Alla får inte plats. Kontrollera delarna. Skriv sedan ihop dem med s emellan: skolgårdsfest.')
+];
+
+/* ---------- Del 2: Språk i Sverige och Norden ---------- */
+const ORD4 = FIG.lastext('Samma ord på fyra språk', ['svenska: bok, häst, fisk', 'danska: bog, hest, fisk', 'isländska: bók, hestur, fiskur', 'finska: kirja, hevonen, kala']);
+const NORSKA = FIG.lastext('Samma mening på två sätt', ['Bokmål: Jeg er ikke hjemme.', 'Nynorska: Eg er ikkje heime.', 'Svenska: Jag är inte hemma.']);
+const ABC = FIG.lastext('Tre hemliga språk', ['Språk A: bog, hest, fisk', 'Språk B: kirja, hevonen, kala', 'Språk C: bók, hestur, fiskur']);
+const HVA = FIG.lastext('Ordet ”vad” i två grannländer', ['Danska: hvad', 'Norska, bokmål: hva', 'Norska, nynorska: kva']);
+
+const B1 = [
+  V('Vilket av språken är nära släkt med svenska?', 'danska',
+    [['finska','Finland är ett grannland. Men liknar finska ord som ”kirja” (bok) de svenska?'],['grönländska','Det talas på Grönland. Vilket av språken kan en svensk ofta läsa lite av?']],
+    ['Vilket av språken kan du förstå en del av utan att ha lärt dig det?','På ett av språken heter häst ”hest” och fisk ”fisk”. Vilket kan det vara?'],
+    'Danska, norska och svenska är nära släkt. Finska och grönländska hör till andra språkfamiljer.'),
+  V('Jämför orden i rutan. Vilket språk hör till en annan språkfamilj än de andra?', 'finska',
+    [['danska','Jämför ”hest” med ”häst”. Hur lika är de?'],['isländska','Jämför ”bók” med ”bok”. Hur lika är de?']],
+    ['På vilket språk ser alla tre orden helt annorlunda ut?','Läs ordet för häst på varje språk. Vilket sticker ut?'],
+    'De finska orden liknar inte de svenska. Finska hör till en annan språkfamilj.', { figure:ORD4 }),
+  T('En dansk mening: ”Drengen spiser et æble.” (Dreng betyder pojke.)\n\nVad betyder ”æble” på svenska?', 'äpple', ['ett äpple','äpplet'],
+    ['”Spiser” betyder äter. Vad kan man äta som liknar ordet ”æble”?','Byt æ mot ä. Läs sedan ordet igen.'],
+    'Æble betyder äpple. Meningen är: Pojken äter ett äpple. Den danska bokstaven æ motsvarar ofta vårt ä.',
+    'Tänk på något som man äter. Vilket svenskt ord liknar ”æble” om du byter æ mot ä?'),
+  V('En dansk klass skriver: ”Kl. 12.00 spiser vi frokost.” Vad äter de?', 'lunch',
+    [['frukost','Ordet liknar frukost. Men vilken tid står det i meningen?'],['kvällsmat','Vilken tid står det i meningen? Är det kväll då?']],
+    ['Vilken tid äter klassen?','Vad kallar vi maten som man äter mitt på dagen?'],
+    'På danska betyder frokost lunch. Det är en falsk vän: ordet liknar ett svenskt ord men betyder något annat.'),
+  N('Hur många nationella minoritetsspråk finns det i Sverige?', 5,
+    [[1,'Samiska är ett av dem. Vilka fler känner du till?'],[4,'Nästan. Har du med både finska och meänkieli?'],[6,'Nästan. Har du räknat med svenskt teckenspråk? Det nämns för sig i lagen.']],
+    ['Vilka känner du till? Räkna på fingrarna.','Två av dem är finska och samiska. Vilka fler kan du komma på?'],
+    'De är finska, jiddisch, meänkieli, romani chib och samiska.', { instr:'Skriv svaret som ett tal.' }),
+  V('Orden ”vaja” (renhona) och ”jokk” (bäck i fjällen) har svenskan lånat från ett minoritetsspråk. Vilket?', 'samiska',
+    [['jiddisch','Jiddisch växte fram i Tyskland. Vilket språk har länge talats i fjällen?'],['romani chib','Från romani chib kommer andra ord, till exempel jycke. Vilket språk har länge talats i fjällen?']],
+    ['Var finns det gott om renar och fjällbäckar?','Vilket av språken har talats länge i norra Sverige?'],
+    'Båda orden kommer från samiska. När människor möts lånar språken ord av varandra.'),
+  T('Ett dialektord från Skåne: ”Förr malde bönderna säd till mjöl i möllan.”\n\nVad är en mölla?', 'kvarn', ['en kvarn','kvarnen','väderkvarn','en väderkvarn','vattenkvarn','en vattenkvarn'],
+    ['Vad gör man i möllan enligt meningen?','Vad heter byggnaden där säd blir till mjöl?'],
+    'En mölla är en kvarn. Ofta kan du förstå ett dialektord av orden runt omkring.',
+    'Läs vad bönderna gjorde där. Vad kallas platsen där säd mals till mjöl?'),
+  V('I vilket av länderna är svenska ett av två nationalspråk?', 'Finland',
+    [['Norge','I Norge talar man norska, som liknar svenska. I vilket land bor det många som har svenska som modersmål?'],['Danmark','I Danmark talar man danska, som liknar svenska. I vilket land bor det många som har svenska som modersmål?']],
+    ['Vilket land var en gång samma rike som Sverige?','Där står en del vägskyltar på två språk. Det andra språket är inte släkt med svenska.'],
+    'Finland har två nationalspråk, finska och svenska. Där bor många som har svenska som modersmål.'),
+  V('Vad betyder den norska meningen ”Jeg liker å lese”?', 'Jag gillar att läsa.',
+    [['Jag lär mig att läsa.','Titta på ”liker”. Vilket engelskt ord liknar det?'],['Jag brukar läsa högt.','Finns det något ord för ”högt” i meningen? Vad kan ”liker” betyda?']],
+    ['Vilka ord känner du igen direkt?','”Liker” liknar ett engelskt ord. Vad betyder det?'],
+    'Jeg är jag, liker är gillar och å lese är att läsa. Norska och svenska är nära släkt.')
+];
+
+const B2 = [
+  V('Varför kan en svensk ofta läsa norska men inte finska?', 'Svenska och norska har samma ursprung.',
+    [['Norge ligger närmare Sverige än Finland gör.','Båda är grannländer. Är det avståndet som gör att orden liknar varandra?'],['Norska har färre ord och kortare meningar.','Hjälper det om orden ändå är helt främmande? Vad gör att ord liknar varandra?']],
+    ['Vad menas med att två språk är släkt?','Tänk på bok: norska ”bok”, finska ”kirja”. Vad kan likheten bero på?'],
+    'Svenska och norska kommer från samma äldre språk. Finska hör till en annan språkfamilj.'),
+  V('En norsk väderapp skriver: ”Sjøen er rolig i dag.” Vad betyder det?', 'Havet är lugnt i dag.',
+    [['Havet är kul i dag.','Skulle en väderapp skriva så? Vad kan ”ro” betyda?'],['Havet är kallt i dag.','Finns det ett ord för kyla i meningen? Vad kan ”ro” betyda?']],
+    ['Vad brukar en väderapp berätta om havet?','I ”rolig” finns ordet ”ro”. Vad betyder det att ha ro?'],
+    'På norska betyder rolig lugn. Det är en falsk vän, för på svenska betyder ordet kul.'),
+  T('En norsk elev skriver: ”Jeg bor i en by med 100 000 innbyggere.”\n\nVad betyder ”by” här?', 'stad', ['en stad','storstad','en storstad','staden','stor stad','en stor stad'],
+    ['Hur många bor på platsen? Är det ett litet eller ett stort ställe?','Vad kallar vi en plats med så många människor?'],
+    'By betyder stad på norska och danska. En svensk by är mycket mindre.',
+    'På svenska är en by liten. Hur många bor på den här platsen? Vad kallar vi en sådan plats?'),
+  T('Norska kan skrivas på två sätt: bokmål och nynorska.\n\nVilket nynorskt ord i rutan betyder ”inte”?', 'ikkje', [],
+    ['Vilken rad är skriven på nynorska?','Orden står i samma ordning på alla rader. Var i den svenska meningen står ”inte”?'],
+    'Ikkje är nynorska och ikke är bokmål. Båda skriftspråken är norska.',
+    'Kontrollera att du läser på raden för nynorska. Vilket ord står på samma plats som ”inte”?', { figure:NORSKA }),
+  V('Samiska språk talas i flera länder. Vilka?', 'Norge, Sverige, Finland och Ryssland',
+    [['Norge, Danmark, Island och Färöarna','Samernas område Sápmi ligger längst i norr på fastlandet. Vilka länder finns där?'],['Sverige, Finland, Estland och Lettland','Två av länderna stämmer. Men når Sápmi så långt söderut?']],
+    ['Var ligger Sápmi, området där samer har levt länge?','Tänk dig en karta över den nordligaste delen av Norden. Vilka länder möts där?'],
+    'Sápmi sträcker sig över fyra länder. Språkens gränser är alltså inte samma som ländernas.'),
+  V('”Pojke” kommer från det finska ordet ”poika”. Vad visar det?', 'Finska och svenska har mötts länge.',
+    [['Finska och svenska är nära släkt.','Kan ett språk låna ord av ett språk som det inte är släkt med?'],['Pojke är inte ett svenskt ord.','Används ordet i svenskan i dag? Kan ett lånat ord bli svenskt?']],
+    ['Vad behöver hända för att ett ord ska flytta till ett annat språk?','Skilj på två saker: att låna ord och att vara släkt.'],
+    'Ord lånas när människor möts. Språken behöver inte vara släkt. Sverige och Finland var länge samma rike.'),
+  N('Raderna visar hur dialekter kan skilja sig från standardsvenska. I vilken rad är det uttalet som skiljer?\n\n1. Gotland: ”sork” betyder pojke.\n2. Norrland: ”nalta” betyder lite.\n3. Norra Skåne: ”gås” kan låta som ”gaos”.\n4. Skåne: ”rälig” betyder ful.', 3,
+    [[1,'Här används ett helt annat ord. I vilken rad är ordet detsamma, men ljudet ett annat?'],[2,'Här används ett helt annat ord. I vilken rad är ordet detsamma, men ljudet ett annat?'],[4,'Här används ett helt annat ord. I vilken rad är ordet detsamma, men ljudet ett annat?']],
+    ['Vad är skillnaden mellan ett eget ord och ett eget uttal?','Leta efter raden där man säger samma ord, men med andra ljud.'],
+    'Gås är samma ord, men det långa å-ljudet blir två ljud. De andra raderna visar egna dialektord.'),
+  N('Hur många av språken är nationella minoritetsspråk i Sverige?\n\nfinska\ndanska\njiddisch\nisländska\nmeänkieli', 3,
+    [[2,'Titta en gång till. Vilket av språken hör ihop med Tornedalen?'],[4,'Ett av dem du räknade talas mest i ett annat nordiskt land. Vilket?'],[5,'Alla språken är lika mycket värda. Men är danska och isländska med bland de fem?']],
+    ['Vilka fem språk är nationella minoritetsspråk?','Stryk språken som är huvudspråk i Danmark och på Island.'],
+    'Finska, jiddisch och meänkieli är med. De andra två är romani chib och samiska.', { instr:'Skriv svaret som ett tal.' }),
+  V('Vad betyder den danska meningen ”Pigen læser en bog om heste”?', 'Flickan läser en bok om hästar.',
+    [['Flickan lånar en bok om hästar.','Titta på ”læser”. Byt æ mot ä. Vad blir det?'],['Flickan läser en bok om hösten.','Titta på ”heste”. Vilket djur liknar det?']],
+    ['Vilka ord liknar svenska ord?','Jämför ”læser” och ”heste” med orden i svaren.'],
+    'Pige betyder flicka. Læser är läser, bog är bok och heste är hästar.')
+];
+
+const B3 = [
+  V('Nora från Norge och Emil från Danmark ska äta ”frokost” ihop. Nora kommer klockan åtta. Emil kommer klockan tolv. Varför?', 'Ordet betyder olika saker i de två språken.',
+    [['Klockan är fyra timmar mer i Danmark än i Norge.','Norge och Danmark är nära varandra. Kan skillnaden vara så stor? Vad betyder ordet för var och en?'],['Emil har försovit sig och missat hela måltiden.','Kan Emil ha kommit i rätt tid för sin måltid? Vad betyder ordet för Emil?']],
+    ['Vilken måltid äter man klockan åtta, och vilken klockan tolv?','Vad tänker Nora på när ordet nämns? Vad tänker Emil på?'],
+    'På norska (bokmål) är frokost frukost. På danska är det lunch. Falska vänner finns alltså också mellan danska och norska.'),
+  T('Jämför svenska och isländska:\n\nhund – hundur\nfisk – fiskur\nhäst – hestur\n\nVad heter troligen ”ost” på isländska?', 'ostur', [],
+    ['Vad har de isländska orden gemensamt?','Vad läggs till i slutet av ”hund” och ”fisk”? Gör likadant med ”ost”.'],
+    'Många isländska substantiv slutar på -ur. Ost heter ostur. Mönstret hjälper, men det gäller inte alla ord.',
+    'Jämför slutet på de isländska orden. Vilka två bokstäver återkommer?'),
+  V('Vilka är språken A, B och C?', 'A danska, B finska, C isländska',
+    [['A isländska, B finska, C danska','Isländska ord slutar ofta på -ur. I vilken rad ser du det?'],['A danska, B isländska, C finska','Vilket språk är inte släkt med svenska? Vilken rad liknar svenska minst?']],
+    ['Orden är bok, häst och fisk. Vilken rad liknar inte svenska alls?','Börja med det språk som sticker ut. Leta sedan efter ändelsen -ur.'],
+    'B liknar inte svenska och är finska. C har ändelsen -ur och är isländska. Då är A danska.', { figure:ABC }),
+  V('Danska, norska och svenska är så lika att många förstår varandra. Ändå räknas de som tre språk. Vad visar det?', 'Historia och politik avgör, inte bara likhet.',
+    [['Språk och land hör ihop, ett språk i varje land.','Hur många språk talas i Sverige? Och i Finland?'],['Språken måste vara mer olika än man tror.','Många förstår varandra. Vad kan då ha avgjort, om det inte var hur orden ser ut?']],
+    ['Vad skiljer Danmark, Norge och Sverige åt, förutom orden?','Pröva varje svar mot det du vet om Sverige. Vilket håller?'],
+    'Det finns ingen skarp gräns mellan språk och dialekt. Att länderna har egen historia och eget skriftspråk spelar stor roll.'),
+  V('På Gotland kan en igelkott kallas ”pinnsvin”. På norska kan djuret också heta ”pinnsvin”. Vad visar det?', 'En dialekt och ett grannspråk kan dela ord.',
+    [['Gotländska är egentligen en sorts norska.','Räcker ett enda gemensamt ord för att dra den slutsatsen?'],['Ordet igelkott är fel på Gotland.','Kan det finnas två riktiga ord för samma djur?']],
+    ['Hur nära släkt är svenska och norska?','Dra en slutsats som inte är större än exemplet. Det handlar om ett ord.'],
+    'Svenska dialekter och norska är släkt. Därför kan de ha ord gemensamt. Ett ord räcker inte för att säga mer.'),
+  V('En dansk vän skriver: ”Det er en rolig by.” Vilken översättning är bäst?', 'Det är en lugn stad.',
+    [['Det är en lugn by.','Ett av orden är rätt översatt. Vad betyder det andra på danska?'],['Det är en rolig stad.','Ett av orden är rätt översatt. Vad betyder det andra på danska?']],
+    ['Meningen har två falska vänner. Vilka?','I ”rolig” finns ”ro”. Och en dansk ”by” kan ha många tusen invånare.'],
+    'Rolig betyder lugn, och by betyder stad. Båda ser svenska ut men betyder något annat.'),
+  N('En av meningarna stämmer inte. Vilken?\n\n1. Isländska är nära släkt med färöiska.\n2. Grönländska är en dansk dialekt.\n3. Norska har två skriftspråk.\n4. Meänkieli är nära släkt med finska.', 2,
+    [[1,'Isländska och färöiska kommer båda från det språk som talades i Norden på vikingatiden. Vilken annan mening kan du pröva?'],[3,'De heter bokmål och nynorska. Vilken annan mening kan du pröva?'],[4,'Båda hör till samma språkfamilj. Vilken annan mening kan du pröva?']],
+    ['Vilka språk hör till samma familj?','Ett av språken är släkt med språk i norra Kanada. Vilket kan det vara?'],
+    'Grönländska är ett eget språk. Det är släkt med språk i norra Kanada och Alaska, inte med danska.'),
+  V('På jiddisch heter hand ”hant” och hus ”hoyz”, om man skriver med våra bokstäver. Vilken slutsats är rimligast?', 'Jiddisch och svenska är släkt med varandra.',
+    [['Jiddisch är en svensk dialekt.','Räcker några lika ord för att det ska vara samma språk? Var växte jiddisch fram?'],['Jiddisch och svenska låter precis likadant.','Titta på ”hoyz” och ”hus”. Är de helt lika?']],
+    ['Hur lika är orden? Är de lika, eller bara liknande?','Välj en slutsats som inte säger för mycket.'],
+    'Språken har många liknande ord, för de är släkt på långt håll. Jiddisch skrivs med hebreiska bokstäver, från höger till vänster.'),
+  V('Du ser frågan ”Kva er klokka?” på en skärm. Vilket skriftspråk är det?', 'nynorska',
+    [['bokmål','Jämför första ordet i frågan med rutan. Hur skrivs ”vad” på bokmål?'],['danska','Jämför första ordet i frågan med rutan. Hur skrivs ”vad” på danska?']],
+    ['Vilket ord i frågan betyder ”vad”?','Jämför de två första bokstäverna med raderna i rutan.'],
+    'Kva är nynorska. Frågan betyder: Vad är klockan? Små ord avslöjar ofta vilket språk det är.', { figure:HVA })
+];
+
+omrade({
+  arskurs:'6', amne:'svenska', omrade:'ord-och-sprakregler', namn:'Ord och språkregler',
+  vadKanDu:[
+    { del:'svenska-ak6-sla-upp-stava-ratt', spar:1, uppgift:A1[2] },
+    { del:'svenska-ak6-sprak-sverige-norden', spar:1, uppgift:B1[3] },
+    { del:'svenska-ak6-sla-upp-stava-ratt', spar:2, uppgift:A2[0] },
+    { del:'svenska-ak6-sprak-sverige-norden', spar:2, uppgift:B2[7] },
+    { del:'svenska-ak6-sla-upp-stava-ratt', spar:2, uppgift:A2[5] },
+    { del:'svenska-ak6-sprak-sverige-norden', spar:3, uppgift:B3[5] },
+    { del:'svenska-ak6-sla-upp-stava-ratt', spar:3, uppgift:A3[3] }
+  ],
+  delar:{
+'svenska-ak6-sla-upp-stava-ratt': {
+  titel:'Slå upp och stava rätt',
+  forklaring:[
+    'I en ordbok står orden i bokstavsordning. Är första bokstaven lika jämför du den andra, sedan den tredje. Å, ä och ö kommer sist.',
+    'Leta efter [[uppslagsordet|uppslagsord]]. Verb står i [[grundform]]: ”sprang” finns under springa. [[Substantiv]] står i ental: ”böcker” finns under bok.',
+    'Ett [[uppslag]] visar hur ordet stavas, hur det [[böjs|böja]] och vad det betyder. Har ordet flera betydelser väljer du den som passar i meningen. ”Vardagligt” betyder att ordet mest används i avslappnat tal.',
+    'Hittar du inte ordet? Pröva andra sätt att skriva ljudet. Kom också ihåg att [[stavningskontrollen|stavningskontroll]] kan missa ett rättstavat ord som är fel i meningen.'
+  ],
+  exempel:{ titel:'Exempel: Vad betyder ”gav”?', steg:[
+    'Meningen är: ”Trädet gav skugga.”',
+    '”Gav” är ett verb i dåtid. Grundformen är: att ge.',
+    'Leta under g, sedan e. Där står: ge, ger, gav, gett.',
+    'Läs betydelserna. Trädet lämnar ingen present. Här betyder ordet att något skapar skugga.',
+    'Läs meningen igen och pröva om betydelsen passar.'] },
+  ord:{
+    'uppslagsord':'Ordet som man letar efter i ordboken, i den form som står där.',
+    'grundform':'Formen av verbet som passar efter ”att”: att springa.',
+    'substantiv':'Ord för till exempel saker, personer, djur och platser. De kan ha ”en” eller ”ett” framför sig.',
+    'uppslag':'Allt som står om ett ord i ordboken.',
+    'böja':'Att ändra formen på ett ord: bok, boken, böcker.',
+    'stavningskontroll':'Ett hjälpmedel i datorn som markerar ord som inte finns i dess ordlista.'
+  },
+  antal:8,
+  spar:{ 1:A1, 2:A2, 3:A3 }
+},
+'svenska-ak6-sprak-sverige-norden': {
+  titel:'Språk i Sverige och Norden',
+  forklaring:[
+    'Svenska, danska, norska, isländska och färöiska är släkt. De kommer från samma gamla språk. Finska, meänkieli och samiska hör till en annan [[språkfamilj]]. Grönländska hör till en tredje.',
+    'Du kan ofta förstå danska och norska om du letar efter ord som liknar svenska. Se upp för [[falska vänner|falsk vän]]. Norska kan skrivas på två sätt: [[bokmål]] och [[nynorska]].',
+    'Sverige har fem [[nationella minoritetsspråk|nationellt minoritetsspråk]]: finska, jiddisch, meänkieli, romani chib och samiska. Enligt lag ska samhället skydda språken och hjälpa dem att leva vidare. Svenskt teckenspråk har ett liknande skydd.',
+    'En [[dialekt]] är ett sätt att tala som hör till en plats. Dialekter kan ha egna ord och eget uttal. Ingen dialekt och inget språk är finare än något annat.'
+  ],
+  exempel:{ titel:'Exempel: Förstå en norsk mening', steg:[
+    'Meningen är: ”Gutten har en hund hjemme.”',
+    'Leta efter ord som är lika: har, en, hund.',
+    'Leta efter ord som liknar: ”hjemme” liknar hemma.',
+    'Vad är kvar? ”Gutten” slutar på -en, som pojken eller bilen. Det är någon som har en hund.',
+    'Slå upp ordet om du är osäker. Gutt betyder pojke.',
+    'Svar: Pojken har en hund hemma.'] },
+  ord:{
+    'språkfamilj':'Språk som är släkt och kommer från samma äldre språk.',
+    'falsk vän':'Ett ord som liknar ett svenskt ord men betyder något annat.',
+    'bokmål':'Det vanligaste av de två sätten att skriva norska.',
+    'nynorska':'Ett av de två sätten att skriva norska. Det bygger på dialekter.',
+    'nationellt minoritetsspråk':'Ett av fem språk som har talats länge i Sverige och har ett särskilt skydd i lagen.',
+    'dialekt':'Ett sätt att tala som hör till en plats.'
+  },
+  antal:8,
+  spar:{ 1:B1, 2:B2, 3:B3 },
+  skriv:{
+    uppgift:'Jämför minst fyra av orden på svenska och minst två andra språk. Skriv 6–10 meningar. Berätta vad som är likt, vad som är olika och vad du tror att det visar.\n\nsvenska – danska – norska (bokmål) – finska\nhäst – hest – hest – hevonen\nbok – bog – bok – kirja\näpple – æble – eple – omena\nfisk – fisk – fisk – kala\nflicka – pige – jente – tyttö',
+    checklista:['Har jag med minst fyra ord från listan?','Har jag med minst två språk förutom svenska?','Berättar jag både vad som är likt och vad som är olika?','Slutar texten med vad jag tror att det visar?'],
+    exempel:'Häst heter hest på både danska och norska. På finska heter det hevonen.',
+    modell:{
+      1:'Jag jämför svenska, danska och norska. Häst heter hest på både danska och norska. Bok heter bog på danska och bok på norska. Fisk heter likadant på alla tre språken. Men flicka är olika: pige på danska och jente på norska. Jag tror att språken är släkt, för många ord liknar varandra.',
+      2:'Jag har jämfört svenska med norska och finska. De norska orden känner jag ofta igen. Bok och fisk stavas precis som på svenska. Häst och hest skiljer sig bara i en bokstav, och eple liknar äpple. De finska orden är helt annorlunda. Bok heter kirja, häst heter hevonen och fisk heter kala. Ett norskt ord förvånade mig, för flicka heter jente. Orden visar nog att svenska är nära släkt med norska men inte med finska.',
+      3:'Vad kan fyra små ord berätta om fyra språk? Jag började med fisk, som är likadant på svenska, danska och norska. Häst heter hest i båda grannländerna. För bok är skillnaden också liten: bog på danska och bok på norska. På finska heter samma saker kala, hevonen och kirja. Där hittar jag inget som liknar svenska. Flicka passar inte in i mönstret, för danskan har pige och norskan har jente. Språk som är släkt kan alltså ändå ha helt olika ord för samma sak. Jag tror att orden visar att de tre första språken har samma ursprung. Men fyra ord är få, så jag skulle vilja jämföra fler för att vara säker.'
+    }
+  }
+}
+  }
+});
+})();
+/* === SLUT: ord-och-sprakregler === */

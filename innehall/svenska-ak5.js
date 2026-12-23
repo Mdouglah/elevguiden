@@ -1872,3 +1872,326 @@ omrade({
 
 })();
 /* === SLUT: informationssokning-och-kallkritik === */
+
+/* === OMRÅDE: ord-och-sprakregler === */
+/* === OMRÅDE: ord-och-sprakregler (eget område, finns inte i Lektionsguiden) === */
+/* Svenska åk 5. Alla meningar är egna. Bisatsens ordföljd (inte före verbet) prövas bara i satser med om,
+   där skrift och tal är överens. I delen om ord som ändrar form används bara ord med en godkänd form. */
+(function(){
+
+/* V(fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg) */
+const V = (prompt, ratt, fel, hints, solution, mer = {}) => fast({ kind:'choice', instr:'Välj det svar som passar bäst.', prompt,
+  options:[ratt, ...fel.map(f => f[0])], answer:ratt, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0] === raw); return f ? f[1] : null; }, ...mer });
+/* T(fråga, ord, [andra godkända svar], ledtrådar, lösning, felförklaring, tillägg): eleven skriver ett ord */
+const T = (prompt, answer, accept, hints, solution, fel, mer = {}) => fast({ kind:'text', instr:'Skriv ett ord.', prompt, answer, accept, hints, solution,
+  diagnose: raw => String(raw).trim() ? fel : null, ...mer });
+/* N(fråga, nummer, [[felnummer, förklaring], …], ledtrådar, lösning, tillägg): eleven skriver ett nummer */
+const N = (prompt, answer, wrongs, hints, solution, mer = {}) => () => numQ({ instr:'Skriv numret.', prompt, answer, wrongs, hints, solution, ...mer });
+
+/* ---------- Del 1: Huvudsats och bisats ---------- */
+const H1 = [
+  V('Vilken sats kan stå ensam som en hel mening?', 'katten gömde sig under soffan',
+    [['när åskan mullrade','Sätt en punkt efter satsen. Väntar du på att få veta mer?'],['eftersom katten blev rädd','Sätt en punkt efter satsen. Får du veta vad som hände då?']],
+    ['Vilken sats känns färdig när du har läst den?','Läs varje sats högt och gör en paus efter. Vilka två behöver en fortsättning?'],
+    '”Katten gömde sig under soffan.” är en hel mening. Satsen är en huvudsats. De andra två är bisatser och behöver en fortsättning.', { instr:'Välj rätt sats.' }),
+  V('Vilken sats är en bisats?', 'om glassen smälter',
+    [['glassen är kall','Sätt en punkt efter satsen. Kan den stå ensam?'],['glassen smälter','Sätt en punkt efter satsen. Kan den stå ensam?']],
+    ['Vilken sats låter som om den inte är klar?','Titta på det första ordet i varje sats. Vilket brukar börja en bisats?'],
+    '”Om glassen smälter” är inte färdig. Man undrar vad som händer då. Därför är det en bisats.', { instr:'Välj rätt sats.' }),
+  T('Vilket ord passar i luckan? Välj bland: att, medan, om.\n\nSara upptäckte ___ sköldpaddan hade rymt.', 'att', [],
+    ['Vad var det Sara upptäckte?','Pröva orden ett i taget och läs hela meningen högt.'],
+    'Sara upptäckte att sköldpaddan hade rymt. Bisatsen börjar med ”att” och berättar vad Sara upptäckte.',
+    'Inte riktigt. Läs meningen högt med ditt ord. Berättar den vad Sara upptäckte?'),
+  N('En av meningarna är inte färdig. Vilken?\n\n1. Vi hittade en igelkott på gården.\n2. Medan vi krattade löv vid staketet.\n3. Igelkotten rullade ihop sig direkt.', 2,
+    [[1,'Den meningen berättar något helt. Vilken lämnar dig med en fråga?'],[3,'Den meningen berättar något helt. Vilken lämnar dig med en fråga?']],
+    ['Läs en mening i taget. När vill du fråga ”vad hände då”?','Titta på det första ordet i varje mening. Vilket brukar börja en bisats?'],
+    '”Medan vi krattade löv vid staketet” är en bisats. Den behöver höra ihop med en huvudsats: Medan vi krattade löv vid staketet hittade vi en igelkott.'),
+  V('Ali har skrivit: ”Alla hoppade till. När ballongen sprack.”\n\nHur kan Ali laga texten?', 'Alla hoppade till när ballongen sprack.',
+    [['Alla hoppade till. Och när ballongen sprack.','Kan ”Och när ballongen sprack” stå ensamt?'],['När alla hoppade till. Ballongen sprack.','Kan ”När alla hoppade till” stå ensamt?']],
+    ['Vilken del av Alis text kan inte stå ensam?','Bisatsen behöver en huvudsats i samma mening. Vad händer med punkten?'],
+    '”När ballongen sprack” är en bisats. Ta bort punkten, så hör den ihop med ”Alla hoppade till”.', { instr:'Välj den version som är rätt.' }),
+  V('Hur ska meningen fortsätta?\n\nNär klockan ringde ___', 'sprang alla ut.',
+    [['alla sprang ut.','Läs hela meningen högt. Vad brukar komma direkt efter bisatsen: verbet eller den som gör något?'],['ut alla sprang.','Läs hela meningen högt. Var brukar verbet stå?']],
+    ['Vad kommer först i huvudsatsen när bisatsen står före?','Jämför med ”Sedan sprang alla ut”. Vilket ord kommer efter ”sedan”?'],
+    'När bisatsen står först kommer verbet direkt efter: När klockan ringde sprang alla ut.'),
+  V('Vilket ord binder ihop satserna bäst?\n\nElias vattnade fröet varje dag, ___ inget växte upp.', 'men',
+    [['så','”Så” visar vad något leder till. Brukar vatten leda till att inget växer?'],['att','Läs meningen högt med ”att”. Hänger satserna ihop?']],
+    ['Blev det som Elias hade hoppats?','Leta efter ordet som visar att något blev tvärtom.'],
+    '”Men” visar en motsats. Elias vattnade, men inget växte upp. Här är det två huvudsatser som hör ihop.', { instr:'Välj rätt ord.' }),
+  N('Den här meningen är delad i tre bitar. Vilken bit är en bisats?\n\n1. Hunden skällde\n2. när dörren gnisslade,\n3. och papegojan skällde tillbaka.', 2,
+    [[1,'Sätt en punkt efter ”Hunden skällde”. Är det en hel mening?'],[3,'Ta bort ”och”. Kan resten stå ensamt?']],
+    ['Pröva att läsa varje bit för sig. Vilken kan inte stå ensam?','Titta på det första ordet i varje bit. ”Och” binder ihop två huvudsatser.'],
+    '”När dörren gnisslade” kan inte stå ensam. Det är en bisats. ”Hunden skällde” och ”papegojan skällde tillbaka” är huvudsatser.'),
+  V('Sätt in ordet ”inte” i bisatsen ”om du hittar vägen”. Vad blir rätt?', 'om du inte hittar vägen',
+    [['om du hittar inte vägen','Var står ”inte”: före eller efter verbet ”hittar”? Hur är det i en bisats?'],['om hittar du inte vägen','Läs högt. I vilken ordning ska ”du” och ”hittar” stå?']],
+    ['Vad skulle du säga? Pröva: Ring mig om …','I en bisats står ”inte” före verbet. Vilket ord är verbet?'],
+    'Verbet är ”hittar”. I en bisats står ”inte” före verbet: om du inte hittar vägen.', { instr:'Välj rätt sats.' })
+];
+
+const H2 = [
+  N('Var ska ordet ”inte” stå?\n\nBoken blir försenad om Omar (1) lämnar (2) tillbaka (3) den i dag.', 1,
+    [[2,'Där hamnar ”inte” efter verbet ”lämnar”. Hur brukar det vara i en bisats?'],[3,'Där hamnar ”inte” långt efter verbet. Hur brukar det vara i en bisats?']],
+    ['Vilket ord är verbet i bisatsen?','I en bisats står ”inte” före verbet. Pröva platserna och läs högt.'],
+    'Boken blir försenad om Omar inte lämnar tillbaka den i dag. ”Inte” står före verbet ”lämnar”, för det är en bisats.'),
+  V('”Vi hittade Liams vante när snön smälte.”\n\nVilken mening säger samma sak, med bisatsen först?', 'När snön smälte hittade vi Liams vante.',
+    [['När snön smälte vi hittade Liams vante.','Läs högt. Vad ska komma direkt efter bisatsen: ”vi” eller verbet?'],['När vi hittade Liams vante smälte snön.','Vilken sats börjar med ”när” i den första meningen? Är det samma här?']],
+    ['Vilken del av meningen är bisatsen?','Flytta hela bisatsen till början. Vilka två ord byter plats i huvudsatsen?'],
+    'Bisatsen är ”när snön smälte”. När den står först kommer verbet före ”vi”: hittade vi.', { instr:'Välj rätt mening.' }),
+  V('Noah har skrivit: ”Hela tornet rasade. Eftersom jag drog ut en kloss.”\n\nVilken version lagar texten och säger samma sak?', 'Hela tornet rasade eftersom jag drog ut en kloss.',
+    [['Eftersom hela tornet rasade drog jag ut en kloss.','Vad hände först? Vad är orsaken i den här versionen?'],['Eftersom hela tornet rasade. Jag drog ut en kloss.','Kan ”Eftersom hela tornet rasade” stå ensamt?']],
+    ['Vad var det som gjorde att tornet rasade?','Orsaken ska stå efter ”eftersom”. Hör den ihop med en huvudsats i samma mening?'],
+    'Att Noah drog ut en kloss är orsaken. Bisatsen med ”eftersom” ska sitta ihop med huvudsatsen ”Hela tornet rasade”.', { instr:'Välj den bästa versionen.' }),
+  T('Vilket ord passar i luckan? Välj bland: att, eftersom, men.\n\nKlassen läste med ficklampor ___ strömmen hade gått.', 'eftersom', [],
+    ['Hur hänger strömmen och ficklamporna ihop?','Fråga dig: Varför hade de ficklampor? Vilket ord visar en orsak?'],
+    'Strömmen hade gått. Det är orsaken till att de behövde ficklampor. ”Eftersom” börjar en bisats som berättar varför.',
+    'Inte riktigt. Vad visar ditt ord? Tänk på varför de behövde ficklampor.'),
+  N('I vilken mening står bisatsen först?\n\n1. Fisken slet sig när Ali drog i linan.\n2. Ali drog i linan, men fisken slet sig.\n3. När Ali drog i linan slet fisken sig.\n4. Då slet sig fisken, och Ali skrattade.', 3,
+    [[1,'Där finns en bisats. Står den först eller sist?'],[2,'Kan båda delarna stå ensamma? Finns det någon bisats?'],[4,'”Då slet sig fisken” kan stå ensamt. Är det en bisats?']],
+    ['Vilka meningar har en bisats?','Titta på början av varje mening. Vilken början kan inte stå ensam?'],
+    '”När Ali drog i linan” kan inte stå ensam. Den bisatsen står först i mening 3. I mening 1 står den sist.'),
+  V('Vilken mening är byggd av två huvudsatser?', 'Lampan blinkade, och sedan blev det mörkt.',
+    [['Lampan blinkade hela tiden medan vi läste.','Kan ”medan vi läste” stå ensamt?'],['Lampan som blinkade hängde högt uppe i hallen.','Kan ”som blinkade” stå ensamt?']],
+    ['Kan du dela meningen i två hela meningar?','Pröva att sätta punkt mellan delarna. Klarar sig båda på egen hand?'],
+    '”Lampan blinkade.” och ”Sedan blev det mörkt.” kan båda stå ensamma. Ordet ”och” binder ihop dem.', { instr:'Välj rätt mening.' }),
+  V('”Hunden som hade en gul boll vann tävlingen.”\n\nVilken del är bisatsen?', 'som hade en gul boll',
+    [['Hunden vann tävlingen','Kan den delen stå ensam som en hel mening?'],['en gul boll vann tävlingen','Var det bollen som vann? Vilka ord hör ihop?']],
+    ['Vad är det viktigaste som händer? Vad är tillagt om hunden?','Ta bort den del som berättar vilken hund det är. Fungerar resten som en mening?'],
+    'Huvudsatsen är ”Hunden vann tävlingen”. Bisatsen ”som hade en gul boll” berättar vilken hund det var. En bisats kan alltså stå mitt i en mening.', { instr:'Välj rätt del.' }),
+  V('Ordna bitarna till en mening.\n\nA. åt vi lunch på en klippa\nB. när\nC. vi hade gått runt sjön', 'B – C – A',
+    [['B – A – C','Läs högt i den ordningen. Hänger ”när åt vi lunch” ihop med slutet?'],['C – B – A','Läs högt i den ordningen. Vad händer efter ”när”?']],
+    ['Vad hände först: lunchen eller promenaden?','Bygg bisatsen först. Vilken bit passar direkt efter ”när”?'],
+    'När vi hade gått runt sjön åt vi lunch på en klippa. Bisatsen är B och C. Sedan kommer huvudsatsen med verbet först.', { instr:'Välj rätt ordning.' }),
+  V('”Vi får spela trummor om grannen är borta.”\n\nVad berättar bisatsen?', 'Vad som krävs för att de ska få spela',
+    [['Vad de gjorde när grannen kom tillbaka','Har något redan hänt i meningen? Vad betyder ”om”?'],['Vilka det är som gillar att spela trummor','Vilka ord är bisatsen? Handlar de om vem som gillar något?']],
+    ['Vilken del av meningen är bisatsen?','Får de spela när grannen är hemma? Vad gör ordet ”om”?'],
+    'Bisatsen är ”om grannen är borta”. Med ”om” berättar man vad som måste stämma för att det andra ska gälla.')
+];
+
+const H3 = [
+  N('Första ordet saknas i varje sats. En av satserna är en bisats. Vilken?\n\n1. ___ hittade Maja inte kartan\n2. ___ kartan inte låg i väskan\n3. ___ låg kartan inte i väskan', 2,
+    [[1,'Var står ”inte” när du jämför med verbet ”hittade”? Hur är det i en bisats?'],[3,'Var står ”inte” när du jämför med verbet ”låg”? Hur är det i en bisats?']],
+    ['Du ser inte det första ordet. Vilket annat prov kan du använda?','Hitta verbet i varje sats. Står ”inte” före eller efter det?'],
+    'I sats 2 står ”inte” före verbet ”låg”. Så är det i en bisats. Ordet som saknas kan till exempel vara ”eftersom” eller ”om”.'),
+  V('Omar säger: ”Alla satser som börjar med när är bisatser.”\n\nVilket exempel visar att det inte stämmer?', 'När börjar filmen?',
+    [['När filmen börjar släcks lampan.','Kan ”när filmen börjar” stå ensamt här?'],['När filmen är slut går vi hem.','Kan ”när filmen är slut” stå ensamt här?']],
+    ['I vilket exempel är satsen med ”när” färdig?','Använd provet: Kan satsen med ”när” stå ensam som en hel mening?'],
+    '”När börjar filmen?” är en hel fråga och kan stå ensam. Det är en huvudsats. Det räcker alltså inte att titta på det första ordet.', { instr:'Välj rätt exempel.' }),
+  N('Hur många bisatser finns det i meningen?\n\n”När filmen var slut gick vi hem, och Elias sa att monstret var snällt.”', 2,
+    [[1,'Du har hittat en. Pröva resten av meningen också. Vad sa Elias?'],[3,'Pröva varje sats: kan den stå ensam? Vilka två kan inte det?'],[4,'Räkna satserna en gång till. Vilka av dem kan inte stå ensamma?']],
+    ['Hur många verb hittar du? Vilka satser hör de till?','Dela meningen i satser. Vilka av dem kan inte stå ensamma?'],
+    'Bisatserna är ”När filmen var slut” och ”att monstret var snällt”. Huvudsatserna är ”gick vi hem” och ”Elias sa”.', { instr:'Skriv svaret som ett tal.' }),
+  V('I vilken mening vet vi säkert att bussen är sen?', 'Sara ringer eftersom bussen är sen.',
+    [['Sara ringer hem till oss om bussen är sen.','Vad betyder ”om” här? Har det redan hänt?'],['Om bussen är sen ringer Sara hem till oss.','Ändras betydelsen av att bisatsen står först? Har det redan hänt?']],
+    ['Vad är det för skillnad på ”om” och ”eftersom”?','Fråga dig i varje mening: Kan bussen komma i tid?'],
+    '”Eftersom” berättar en orsak som stämmer. ”Om” berättar vad som gäller ifall det händer. Då kan bussen lika gärna komma i tid.', { instr:'Välj rätt mening.' }),
+  V('Hiba har skrivit: ”Vi skulle tälta i skogen. Men när vi kom fram. Tältet låg kvar hemma.”\n\nVad kan stå efter den första meningen?', 'Men när vi kom fram låg tältet kvar hemma.',
+    [['Men när vi kom fram tältet låg kvar hemma.','Bisatsen står först. Vad ska komma direkt efter den?'],['Men vi kom fram när tältet låg kvar hemma.','Säger meningen samma sak som Hiba ville säga? Vad börjar bisatsen med nu?']],
+    ['Vilken av Hibas meningar kan inte stå ensam?','Sätt ihop bisatsen med satsen efter. Hur ändras ordningen i huvudsatsen?'],
+    '”När vi kom fram” är en bisats och ska höra ihop med nästa sats. Bisatsen står före, så verbet kommer direkt efter den: låg tältet.', { instr:'Välj den bästa versionen.' }),
+  V('Maja säger: ”En bisats är alltid kortare än huvudsatsen.”\n\nVilken mening visar att det inte stämmer?', 'Vi log när den lilla valpen äntligen vågade hoppa.',
+    [['Den lilla valpen gjorde ett enormt hopp när vi log.','Räkna orden i huvudsatsen och i bisatsen. Vilken är kortare?'],['Den lilla valpen vågade hoppa, och då log vi länge.','Finns det någon bisats i meningen? Pröva om båda delarna kan stå ensamma.']],
+    ['Vilken del av varje mening kan inte stå ensam?','Räkna orden i huvudsatsen och i bisatsen. Var är bisatsen längre än huvudsatsen?'],
+    'Huvudsatsen är ”Vi log”. Bisatsen har sju ord. Längden avgör inte. Det som avgör är om satsen kan stå ensam.', { instr:'Välj rätt mening.' }),
+  N('Roboten stannade. Batteriet var slut.\n\nTre elever binder ihop meningarna. En av dem har bytt plats på orsaken och det som hände sedan. Vem?\n\n1. Amira: Roboten stannade eftersom batteriet var slut.\n2. Liam: Batteriet var slut eftersom roboten stannade.\n3. Hiba: Batteriet var slut, så roboten stannade.', 2,
+    [[1,'Vad är orsaken i Amiras mening? Kan det stämma?'],[3,'”Så” visar vad något leder till. Vad leder till vad hos Hiba?']],
+    ['Vad är troligast: att batteriet fick roboten att stanna, eller tvärtom?','Efter ”eftersom” står orsaken. Före ”så” står orsaken. Kontrollera varje mening.'],
+    'I Liams mening är det robotens stopp som gör att batteriet tar slut. Det är tvärtom. Amira och Hiba säger samma sak på två sätt.'),
+  V('Elias har skrivit: ”Eftersom det var halt på den långa bron över ån.”\n\nElias säger: ”Den är lång, så det måste vara en hel mening.” Vad är bästa svaret?', 'Läsaren vet inte vad som hände.',
+    [['Det finns inget verb i den.','Läs orden ett i taget. Vilket ord är ett verb?'],['Den har för många ord för en mening.','Finns det en gräns för hur många ord en mening får ha?']],
+    ['Vad undrar du när du har läst Elias mening?','Sätt en punkt efter. Får du veta vad halkan ledde till?'],
+    'Meningen är bara en bisats. Den ger en orsak men berättar inte till vad. Så här blir den hel: Eftersom det var halt på den långa bron över ån gick vi sakta.'),
+  T('”Hiba räknade stjärnor tills molnen kom.”\n\nVilket ord gör att den andra satsen inte kan stå ensam?', 'tills', [],
+    ['Vilka två satser är meningen byggd av?','Den andra satsen handlar om molnen. Ta bort ett ord, så att satsen kan stå ensam. Vilket tog du bort?'],
+    '”Molnen kom” kan stå ensamt, men inte ”tills molnen kom”. Ordet ”tills” gör satsen till en bisats. Det finns alltså fler sådana ord än ”när” och ”om”.',
+    'Inte riktigt. Leta upp satsen om molnen. Vilket ord kan du ta bort så att resten blir en hel mening?')
+];
+
+/* ---------- Del 2: Ord som ändrar form ---------- */
+const F1 = [
+  T('Skriv ordet som passar i luckan.\n\nett äpple – en hel korg med ___', 'äpplen', [],
+    ['Är det ett eller flera i korgen?','Jämför: ett piano – flera pianon. Vad har kommit till i slutet?'],
+    'Ett äpple – flera äpplen. Många ett-ord som slutar på en vokal får -n när det är flera.',
+    'Inte riktigt. Det är flera i korgen. Jämför med: ett piano – flera pianon. Hur slutar ordet?'),
+  V('Vilket ord passar i luckan?\n\nI går ___ vi pannkakor vid lägerelden.', 'åt',
+    [['äter','Händer det nu eller har det redan hänt?'],['ätit','Det ordet behöver ”har” eller ”hade” framför sig. Finns det i meningen?']],
+    ['När hände det? Vilka ord visar det?','Det har hänt, så verbet ska stå i dåtid. Finns det något ”har” i meningen?'],
+    '”I går” visar att det är dåtid. Nutid: vi äter. Dåtid: vi åt. Med har: vi har ätit.', { instr:'Välj rätt ord.' }),
+  V('Vilket ord passar i luckan?\n\nVid sjön står ett ___ tält.', 'grönt',
+    [['grön','Så säger man om ett en-ord, som ”en grön båt”. Är det ”en tält” eller ”ett tält”?'],['gröna','Så säger man om flera, som ”två gröna båtar”. Hur många tält är det här?']],
+    ['Vilket litet ord står före luckan?','Efter ”ett” slutar adjektivet ofta på t. Vilket ord gör det?'],
+    'En grön båt, ett grönt tält, två gröna tält. Adjektivet följer ordet som det beskriver.', { instr:'Välj rätt ord.' }),
+  T('Skriv verbet i dåtid.\n\nI dag biter hunden på ett ben.\nI går ___ den på en pinne.', 'bet', [],
+    ['När händer det på rad två?','Några verb byter vokal i dåtid, som skriver – skrev. Vilken vokal får det här verbet?'],
+    'Nutid: biter. Dåtid: bet. Med har: har bitit. Vokalen byts: i – e – i.',
+    'Inte riktigt. Det här verbet byter vokal i dåtid, så som skriver – skrev. Hur blir det?'),
+  V('Vilket ord passar i luckan?\n\nVar är ___? Jag lade den på bordet nyss.', 'nyckeln',
+    [['nycklar','Läs den andra meningen. Handlar den om en eller flera?'],['nycklarna','Läs den andra meningen. Står det ”den” eller ”dem”?']],
+    ['Är det en eller flera som är borta?','Titta på ordet ”den”. Pröva att byta ut ”den” mot ditt ord.'],
+    '”Den” visar att det bara är en. En nyckel – nyckeln. Formen med -n på slutet betyder att vi vet vilken det gäller.', { instr:'Välj rätt ord.' }),
+  N('Vilken mening berättar om något som redan har hänt?\n\n1. Maja ritar en drake på väggen.\n2. Maja vill rita en drake på väggen.\n3. Maja ritade en drake på väggen.', 3,
+    [[1,'Händer det nu eller har det redan hänt? Vilken ändelse har verbet?'],[2,'Har Maja börjat rita, eller är det något Maja vill göra?']],
+    ['I vilken mening är draken redan klar?','Jämför verben: ritar, rita, ritade. Vilken ändelse visar dåtid?'],
+    '”Ritade” är dåtid. Många verb slutar på -ade i dåtid: ritade, hoppade, målade.'),
+  V('Vilket ord passar i luckan?\n\nEn myra är ___ än en mus.', 'mindre',
+    [['minst','Det ordet använder man om den som är minst av alla. Hur många djur jämförs här?'],['litet','Titta på ordet ”än”. Vilken form behövs när man jämför två?']],
+    ['Hur många djur jämförs?','Vad heter det? Liten – ___ – minst. Det är formen i mitten du behöver.'],
+    'Liten – mindre – minst. Före ”än” står formen som jämför två: mindre än.', { instr:'Välj rätt ord.' }),
+  T('Skriv ordet som passar i luckan.\n\nen bok – en hel hylla med ___', 'böcker', [],
+    ['Finns det en eller flera på hyllan?','Ordet får en ny vokal och slutar på -er. Det blir så här med hand också: händer.'],
+    'En bok – flera böcker. Några ord byter vokal när det är flera. Sådana ord får man lära sig ett i taget.',
+    'Inte riktigt. Vokalen o byts ut när det är flera. Vilken vokal blir det, och hur stavas slutet?'),
+  V('Vilket ord ser likadant ut när det är flera?', 'ett får',
+    [['en get','Pröva: tre … Vad händer i slutet av ordet?'],['en kalv','Pröva: tre … Vad händer i slutet av ordet?']],
+    ['Vad säger du om det står tre av varje på ängen?','Säg ”en eller ett” och sedan ”tre” framför varje ord. Vilket ändras inte?'],
+    'Ett får – tre får. En get – tre getter. En kalv – tre kalvar. Många ett-ord får ingen ändelse när det är flera.', { instr:'Välj rätt ord.' })
+];
+
+const F2 = [
+  T('Skriv rätt form av verbet ”flyga”.\n\nBuren är tom! Fågeln har ___ ut genom fönstret.', 'flugit', [],
+    ['Vilket litet ord står före luckan?','Efter ”har” slutar många verb på -it, som i ”har sprungit”. Vilken vokal får ”flyga”?'],
+    'Nutid: flyger. Dåtid: flög. Med har: har flugit. Vokalen byts: y – ö – u.',
+    'Inte riktigt. Formen efter ”har” behövs. Jämför: bjuda – har bjudit, sjunga – har sjungit. Hur blir ”flyga”?'),
+  V('Vilken rad är rätt?', 'ett öga – ögat – ögon – ögonen',
+    [['ett öga – ögat – ögor – ögorna','Titta på formen för flera. Vad har du två av i ansiktet?'],['en öga – ögan – ögon – ögonen','Titta på det första ordet. Heter det ”mitt öga” eller ”min öga”?']],
+    ['Vilka former säger du när du pratar om ditt eget ansikte?','Kontrollera ett led i taget: ett eller två, och sedan slutet på varje ord.'],
+    'Ett öga – ögat – två ögon – ögonen. Ordet ”öra” böjs på samma sätt: ett öra – örat – öron – öronen.', { instr:'Välj rätt rad.' }),
+  N('Berättelsen står i dåtid, men en mening har hamnat i nutid. Vilken?\n\n1. Klockan ringde till rast.\n2. Vi rusade ut på skolgården.\n3. Då kommer en älg ut ur skogen.\n4. Älgen åt upp allt gräs vid målet.', 3,
+    [[1,'”Ringde” är dåtid. Vilket verb visar att något händer nu?'],[2,'”Rusade” är dåtid. Vilket verb visar att något händer nu?'],[4,'”Åt” är dåtid. Vilket verb visar att något händer nu?']],
+    ['Vilket ord är verbet i varje mening?','Pröva att sätta ”just nu” framför varje verb. Var passar det?'],
+    '”Kommer” är nutid. I dåtid blir det: Då kom en älg ut ur skogen. Håll dig till samma tid, så hänger läsaren med.', { instr:'Hitta felet. Skriv numret.' }),
+  T('Skriv rätt form av ordet ”mus”.\n\nI ladan bor en katt som är rädd för små ___.', 'möss', [],
+    ['Är det en eller flera?','Ordet byter vokal, precis som en gås – två gäss. Hur blir ”mus”?'],
+    'En mus – två möss. Vokalen byts från u till ö, och s-ljudet stavas med två s eftersom vokalen är kort.',
+    'Inte riktigt. ”Små” visar att det är flera. Vokalen byts, och den nya vokalen är kort. Hur stavas det?'),
+  V('Vilket ord passar i luckan?\n\nBron är gammal. Kyrkan är ___. Slottet är äldst av alla tre.', 'äldre',
+    [['gamlare','Många ord får -are, men det här ordet byter form helt. Vad säger man om ett syskon som föddes före dig?'],['äldst','Vilken byggnad är äldst? Kan två vara det?']],
+    ['Vad jämförs med vad?','Du behöver formen som passar före ”än”: Kyrkan är … än bron.'],
+    'Gammal – äldre – äldst. De flesta adjektiv får -are och -ast, men några vanliga har egna former.', { instr:'Välj rätt ord.' }),
+  V('Omar skriver: ”Jag drömde om ett snäll lejon.” Hur ska det vara?', 'ett snällt lejon',
+    [['en snällt lejon','Heter det ”lejonen” eller ”lejonet” om ett enda? Vad säger det om en och ett?'],['ett snälla lejon','Den formen passar om flera: två snälla lejon. Hur många är det här?']],
+    ['Är ”lejon” ett en-ord eller ett ett-ord?','Jämför med ”ett rött hus”. Vad händer med adjektivet efter ”ett”?'],
+    'Det heter ett lejon. Då får adjektivet ett t på slutet: en snäll hund, ett snällt lejon, två snälla lejon.', { instr:'Välj rätt svar.' }),
+  V('Du är osäker: heter det ”en bi” eller ”ett bi”?\n\nI en bok står det: ”Biet kröp in i blomman.” Vad i ordet ”biet” hjälper dig?', 'Slutet på ordet',
+    [['Antalet bokstäver','Kan både en-ord och ett-ord vara korta? Titta på hur ordet är byggt.'],['Den stora bokstaven','Varför har ordet stor bokstav? Var i meningen står det?']],
+    ['Vad har kommit till när ”bi” blir ”biet”?','Jämför: huset – ett hus, båten – en båt. Vad visar vilket det är?'],
+    '”Biet” slutar på -et. Då heter det ett bi. Gäller det bara en, och ordet slutar på -en eller -n, heter det en: båten – en båt.'),
+  T('Skriv verbet ”frysa” i dåtid.\n\nI söndags ___ jag om fötterna hela matchen.', 'frös', [],
+    ['Hände det nu eller förut?','Verbet byter vokal och får ingen ändelse, precis som krypa – kröp.'],
+    'Nutid: fryser. Dåtid: frös. Med har: har frusit. Samma mönster finns i kryper – kröp och flyger – flög.',
+    'Inte riktigt. Tänk på krypa – kröp. Vad händer med vokalen i ”frysa”?'),
+  V('”På bänken låg fem ägg. Plötsligt rullade ___ mot kanten.”\n\nVilket ord visar att det är de fem äggen vi nyss läste om?', 'äggen',
+    [['ägget','Hur många ägg låg på bänken? Hur många betyder den formen?'],['ägg','Då kan det vara vilka ägg som helst. Vilken form visar att vi vet vilka det är?']],
+    ['Hur många är det, och vet vi vilka de är?','Säg de fyra formerna i ordning: ett ägg, ägget, två … Vilken kommer sist?'],
+    'Ett ägg – ägget – två ägg – äggen. Den sista formen betyder flera som vi redan känner till.', { instr:'Välj rätt ord.' })
+];
+
+const F3 = [
+  V('Tänk dig att någon hittar på ett nytt verb: att plonka. ”I dag plonkar jag.”\n\nHur blir det troligen i dåtid?', 'I går plonkade jag.',
+    [['I går plank jag.','Några gamla verb byter vokal. Hur gör vi med nya verb, som mejla och googla?'],['I går plonkar jag.','Vilken tid är ”plonkar”? Stämmer det med ”i går”?']],
+    ['Hur böjs andra nya verb, till exempel ”mejla”?','I dag mejlar jag, i går mejlade jag. Vilken ändelse visar dåtid?'],
+    'Nya verb får nästan alltid -ade i dåtid: mejlade, googlade, plonkade. Det är det vanligaste mönstret.', { instr:'Välj rätt mening.' }),
+  N('Tre av verben böjs efter samma mönster. Vilket gör inte det?\n\n1. hoppar – hoppade\n2. målar – målade\n3. kastar – kastade\n4. dricker – drack', 4,
+    [[1,'Vad händer i slutet av ordet i dåtid? Vilka fler verb gör likadant?'],[2,'Vad händer i slutet av ordet i dåtid? Vilka fler verb gör likadant?'],[3,'Vad händer i slutet av ordet i dåtid? Vilka fler verb gör likadant?']],
+    ['Vad är det som ändras från nutid till dåtid i varje par?','Jämför både vokalerna och ändelserna.'],
+    'Hoppa, måla och kasta får -ade i dåtid. ”Dricka” byter vokal i stället: dricker – drack – har druckit.'),
+  V('ett tåg – två tåg\nett berg – två berg\nett horn – två horn\nett piano – två pianon\n\nVilken regel stämmer med alla fyra raderna?', 'Slutar ett-ordet på vokal får det -n.',
+    [['Inget ett-ord ändras när det blir flera.','Pröva regeln på varje rad. Vad händer på den sista?'],['Långa ord ändras inte när det blir flera.','Vilket av orden är längst? Vad händer med det?']],
+    ['Vad skiljer ”piano” från de andra orden?','Titta på den sista bokstaven i varje ord. Pröva sedan reglerna rad för rad.'],
+    'Tåg, berg och horn slutar på konsonant och ser likadana ut. Piano slutar på vokal och får -n, precis som ett äpple – två äpplen. Några ord följer inte regeln, till exempel ett bageri – två bagerier.', { instr:'Välj rätt regel.' }),
+  T('Skriv rätt form av ordet ”liten”.\n\nI trädet satt en liten fågel i ett litet bo och matade tre ___ ungar.', 'små', [],
+    ['Hur många ungar är det?','Ordet byter form helt när det är flera. Vad är motsatsen till ”tre stora ungar”?'],
+    'En liten fågel, ett litet bo, tre små ungar. ”Liten” är speciellt, för det har ett helt eget ord för flera.',
+    'Inte riktigt. Säg motsatsen till ”tre stora ungar”. Vilket ord använder du?'),
+  V('”När vi kom till perrongen hade tåget gått.”\n\nI vilken ordning hände det?', 'Tåget gick innan vi kom.',
+    [['Vi kom innan tåget gick.','Hann de med tåget? Vad visar ”hade gått”?'],['Tåget gick just när vi kom.','Jämför: ”När vi kom gick tåget.” Vad ändras med ”hade gått”?']],
+    ['Stod tåget kvar när de kom fram?','Formen med ”hade” berättar om något som var klart redan före något annat i dåtid.'],
+    '”Hade gått” visar att det redan var klart när de kom. Med verbets form kan du berätta vad som hände först.'),
+  N('I en av meningarna har adjektivet fått fel form. Vilken?\n\n1. De största fiskarna simmade längst ner.\n2. Den minsta fisken gömde sig bakom en sten.\n3. Sköldpaddan var mest störst i hela dammen.\n4. Grodan var snabbare än alla andra.', 3,
+    [[1,'”De största fiskarna” följer mönstret stor – större – störst. Vilken mening säger samma sak två gånger?'],[2,'”Den minsta fisken” följer mönstret liten – mindre – minst. Vilken mening säger samma sak två gånger?'],[4,'”Snabbare än” jämför två. Det stämmer. Vilken mening säger samma sak två gånger?']],
+    ['Vilket ord beskriver djuret i varje mening?','Säg de tre formerna för varje adjektiv. Finns det något ord som inte behövs?'],
+    '”Störst” betyder redan mest av alla. Det räcker med: Sköldpaddan var störst i hela dammen.', { instr:'Hitta felet. Skriv numret.' }),
+  N('Titta noga på ordens former.\n\n”De gröna äpplena var surare än det röda.”\n\nHur många röda äpplen handlar meningen om?', 1,
+    [[2,'Titta på det lilla ordet före ”röda”. Vad hade det stått om det var två?'],[0,'Läs slutet av meningen igen. Vad jämförs de gröna äpplena med?']],
+    ['Vilket litet ord står före ”gröna”, och vilket står före ”röda”?','Pröva att säga hela ordet efter ”röda”. Blir det äpplet eller äpplena?'],
+    '”Det röda” betyder det röda äpplet, alltså ett enda. Om det var flera hade det stått ”de röda”.', { instr:'Skriv svaret som ett tal.' }),
+  V('”Ali bär in lådan, sätter sig och dricker vatten.”\n\nVilken mening är rätt skriven i dåtid?', 'Ali bar in lådan, satte sig och drack vatten.',
+    [['Ali bar in lådan, satt sig och drack vatten.','Kontrollera ett verb i taget. Vad heter ”sätter” i dåtid?'],['Ali bärde in lådan, satte sig och drack vatten.','Kontrollera ett verb i taget. Vad heter ”bär” i dåtid?']],
+    ['Vilka tre verb finns i meningen?','Säg ”i går” före varje verb. Tänk på att sitta och sätta är två olika verb.'],
+    'Bär – bar, sätter – satte, dricker – drack. ”Satt” kommer av sitta: Ali sitter – Ali satt.', { instr:'Välj rätt mening.' }),
+  V('I en bok står det: ”Kajorna skränade.”\n\nAnta att du inte kan något av orden. Vad kan du ändå se på formerna?', 'Det är flera, och det har redan hänt.',
+    [['Det är en enda, och det har redan hänt.','Jämför: flickan – flickorna. Vad visar slutet -orna?'],['Det är flera, och det händer just nu.','Jämför: hoppar – hoppade. Vad visar slutet -ade?']],
+    ['Vilka ändelser har de två orden?','Jämför med ord du kan: ”Flickorna ropade.” Vad berättar -orna och -ade?'],
+    'Ändelsen -orna visar flera, och -ade visar dåtid. Så kan du förstå en del av en mening även när orden är nya. Kajor är fåglar, och skräna betyder att skrika och föra oväsen.')
+];
+
+omrade({ arskurs:'5', amne:'svenska', omrade:'ord-och-sprakregler', namn:'Ord och språkregler',
+  vadKanDu:[
+    { del:'svenska-ak5-huvudsats-bisats', spar:1, uppgift:H1[0] },
+    { del:'svenska-ak5-ord-som-andrar-form', spar:1, uppgift:F1[2] },
+    { del:'svenska-ak5-huvudsats-bisats', spar:2, uppgift:H2[1] },
+    { del:'svenska-ak5-ord-som-andrar-form', spar:2, uppgift:F2[0] },
+    { del:'svenska-ak5-ord-som-andrar-form', spar:2, uppgift:F2[4] },
+    { del:'svenska-ak5-huvudsats-bisats', spar:3, uppgift:H3[2] },
+    { del:'svenska-ak5-ord-som-andrar-form', spar:3, uppgift:F3[7] }
+  ],
+  delar:{
+'svenska-ak5-huvudsats-bisats': {
+  titel:'Huvudsats och bisats',
+  forklaring:[
+    'En [[sats]] är ord som hör ihop kring ett [[verb]]. ”Hunden skäller” är en sats. En mening kan ha en eller flera satser.',
+    'En [[huvudsats]] kan stå ensam: Vi gick in. En [[bisats]] kan inte stå ensam: när det regnade. Den hör ihop med en annan sats och börjar ofta med när, om, eftersom, medan, att eller som.',
+    'Pröva så här: Sätt en punkt efter satsen. Är den färdig? Du kan också sätta in ordet ”inte”. I en bisats brukar ”inte” stå före verbet: om jag inte hinner. I en huvudsats står det efter: Jag hinner inte.',
+    'Bisatsen kan stå först. Då kommer verbet direkt efter den: När det regnade gick vi in. Två huvudsatser kan du binda ihop med och, men eller så.'
+  ],
+  exempel:{ titel:'Exempel: Laga en mening som inte är färdig', steg:[
+    'Texten är: ”Vi fick springa. Eftersom bussen redan stod där.”',
+    'Kan ”Vi fick springa” stå ensamt? Ja, det är en huvudsats.',
+    'Kan ”Eftersom bussen redan stod där” stå ensamt? Nej, det är en bisats.',
+    'Sätt ihop dem: Vi fick springa eftersom bussen redan stod där.'] },
+  ord:{
+    'sats':'Ord som hör ihop kring ett verb, till exempel: hunden skäller.',
+    'verb':'Ord för vad någon gör eller vad som händer, till exempel springer och regnar.',
+    'huvudsats':'En sats som kan stå ensam som en hel mening.',
+    'bisats':'En sats som inte kan stå ensam. Den hör ihop med en annan sats.'
+  },
+  antal:8,
+  spar:{ 1:H1, 2:H2, 3:H3 },
+  skriv:{
+    uppgift:'Skriv om en dag när vädret ändrade planerna. Det kan ha hänt på riktigt, eller så hittar du på. Skriv 4–7 meningar. Använd minst två bisatser, och låt en av dem stå först i sin mening.',
+    checklista:['Finns det minst två bisatser, till exempel med när, om eller eftersom?','Börjar minst en mening med en bisats?','Sitter varje bisats ihop med en huvudsats?','Har varje mening stor bokstav och punkt?'],
+    exempel:'Vi skulle ha picknick i parken. När vi hade dukat klart …',
+    modell:{
+      1:'Vi skulle cykla till badet. När vi kom ut på gården började det hagla. Vi sprang in igen eftersom haglen gjorde ont. Till slut badade jag i badkaret i stället.',
+      2:'I somras skulle min kusin och jag sova i tält på gården. När vi hade krupit ner i sovsäckarna började det blåsa. Vi höll i tältduken medan regnet smattrade. Efter en stund gav vi upp och sprang in. Eftersom sovsäckarna var blöta fick vi låna varsin filt. Vi somnade på golvet i vardagsrummet.',
+      3:'Klassen hade längtat efter pulkadagen i flera veckor. När jag vaknade den morgonen droppade det från taket. Snön som hade legat så fint i backen var nästan borta. Eftersom ingen kunde åka pulka fick vi hitta på något annat. Amira föreslog att vi skulle bygga båtar av bark. Medan smältvattnet rann över skolgården seglade våra båtar i kapp. Min båt välte direkt, men det blev ändå vinterns roligaste dag.'
+    }
+  }
+},
+'svenska-ak5-ord-som-andrar-form': {
+  titel:'Ord som ändrar form',
+  forklaring:[
+    'Många ord ändrar form så att de passar i meningen. [[Substantiv|substantiv]] har ofta fyra former: ett äpple – äpplet – två äpplen – äpplena.',
+    '[[Verb|verb]] visar när något händer. [[Nutid|nutid]]: jag springer. [[Dåtid|dåtid]]: jag sprang. Efter har och hade: jag har sprungit.',
+    '[[Adjektiv|adjektiv]] följer ordet de beskriver: en röd båt, ett rött hus, två röda hus. De kan också jämföra: stor – större – störst.',
+    'Är du osäker? Titta på orden runt omkring, till exempel ett, flera, i går och har. Lär dig nya ord som en hel rad: skriver – skrev – har skrivit. Då får du med alla former på en gång.'
+  ],
+  exempel:{ titel:'Exempel: Hitta rätt form', steg:[
+    'Meningen är: ”I går ___ vi tre sånger.” Verbet är ”sjunga”.',
+    'Leta efter ord som hjälper. ”I går” visar att det är dåtid.',
+    'Säg hela raden: sjunger – sjöng – har sjungit.',
+    'Det finns inget ”har” i meningen. Då blir det: I går sjöng vi tre sånger.'] },
+  ord:{
+    'substantiv':'Namn på saker, djur, personer och platser. Du kan ofta sätta en eller ett framför.',
+    'verb':'Ord för vad någon gör eller vad som händer.',
+    'adjektiv':'Ord som säger hur något är, till exempel röd eller snabb.',
+    'nutid':'Formen som visar att det händer nu, till exempel hoppar.',
+    'dåtid':'Formen som visar att det redan har hänt, till exempel hoppade.'
+  },
+  antal:8,
+  spar:{ 1:F1, 2:F2, 3:F3 }
+}
+  }
+});
+})();
+/* === SLUT: ord-och-sprakregler === */

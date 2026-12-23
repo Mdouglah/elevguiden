@@ -1855,3 +1855,340 @@ omrade({
 
 })();
 /* === SLUT: informationssokning-och-kallkritik === */
+
+/* === OMRÅDE: ord-och-sprakregler === */
+/* === OMRÅDE: ord-och-sprakregler === */
+/* Svenska åk 4: dubbelteckning, och stor bokstav med punkt, frågetecken och utropstecken.
+   Eget område (finns inte i Lektionsguiden, se innehall/egna-omraden.js). Alla meningar är egna.
+   Appens svarsjämförelse bortser från stor/liten bokstav och . ! ? sist. Därför skriver eleven aldrig
+   svar där det avgör: del 2 har bara val, antal och radnummer. */
+(function(){
+
+/* V(fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg) */
+const V = (prompt, ratt, fel, hints, solution, mer = {}) => fast({ kind:'choice', instr:'Välj det svar som passar bäst.', prompt,
+  options:[ratt, ...fel.map(f => f[0])], answer:ratt, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0] === raw); return f ? f[1] : null; }, ...mer });
+/* T(fråga, ord, [andra godkända svar], ledtrådar, lösning, felförklaring, tillägg): eleven skriver ett ord */
+const T = (prompt, answer, accept, hints, solution, fel, mer = {}) => fast({ kind:'text', instr:'Skriv ett ord.', prompt, answer, accept, hints, solution,
+  diagnose: raw => String(raw).trim() ? fel : null, ...mer });
+/* N(fråga, tal, [[feltal, förklaring], …], ledtrådar, lösning, tillägg): eleven skriver ett nummer eller ett antal */
+const N = (prompt, answer, wrongs, hints, solution, mer = {}) => () => numQ({ instr:'Skriv numret.', prompt, answer, wrongs, hints, solution, ...mer });
+const ANTAL = { instr:'Skriv antalet som en siffra.' };
+const LUCKA = { instr:'Välj det som passar i luckan.' };
+const LUCKOR = { instr:'Välj orden som passar i luckorna.' };
+const HELA = { instr:'Skriv hela ordet, även bokstäverna i luckan.' };
+const rader = (...r) => ({ figure: FIG.lastext(null, r) });
+
+/* ---------- Del 1: Dubbelteckning ---------- */
+const D1 = [
+  V('I vilket ord är den första vokalen lång?', 'apa',
+    [['kappa','Två p följer efter a. Vad säger det om vokalen?'],['natt','Två t följer efter a. Vad säger det om vokalen?']],
+    ['I vilket ord kan du dra ut på a när du säger det?','Titta efter vokalen a. Hur många konsonanter följer i varje ord?'],
+    'I ”apa” är det första a långt. Då skrivs p en gång. I ”kappa” och ”natt” är a kort, och konsonanten är dubbel.'),
+  V('”Amira höll ett ___ på scenen. Utanför stod en hög ___.”', 'tal – tall',
+    [['tall – tal','Vad gör man på en scen? Vad kan vara högt och stå ute?'],['tall – tall','Det ena ordet är ett träd. Kan man hålla det på scenen?']],
+    ['Vad betyder orden? Ett av dem är ett träd.','Trädet har kort a. Vad händer då med l?'],
+    'Ett tal är något man säger inför andra. Det har långt a och ett l. En tall är ett träd. Det har kort a och två l.', LUCKOR),
+  T('Djuret säger mjau och jagar möss. Ordet har fyra bokstäver och börjar på ”ka”. Vad heter djuret?', 'katt', ['en katt'],
+    ['Låter a långt eller kort i ordet?','Två bokstäver är kvar. Bara ett konsonantljud hörs efter a. Hur visar du det?'],
+    'Det är en katt. A är kort och bara ett konsonantljud följer. Därför skrivs t dubbelt.',
+    'Inte riktigt. Ordet ska ha fyra bokstäver. Hur skriver du konsonanten efter ett kort a?'),
+  T('”Noah sprang till bu_en, men den hade redan åkt.”\n\nI luckan ska det stå s eller ss. Vilket ord är det?', 'bussen', [],
+    ['Vad var det som hade åkt?','Man kan busa med någon. Där är u långt. Är u långt eller kort i ordet här?'],
+    'Det är bussen. U är kort och bara ett konsonantljud följer. Därför skrivs s dubbelt.',
+    'Inte riktigt. Jämför med ”busa”, där u är långt. Hur låter u i ordet här, och hur syns det?', HELA),
+  V('I vilket ord hörs två olika konsonanter efter vokalen?', 'kant',
+    [['boll','Där står två bokstäver, men är de olika?'],['mugg','Där står två bokstäver, men är de olika?']],
+    ['Vilka bokstäver står efter vokalen i varje ord?','Leta efter ordet där de två sista bokstäverna inte är likadana.'],
+    'I ”kant” hörs både n och t efter a. Då skrivs de en gång var. I ”boll” och ”mugg” är det samma konsonant två gånger.'),
+  N('I hur många av orden är den första vokalen kort?\n\nsol\nhatt\npenna\nbil\nkudde', 3,
+    [[2,'Du har hittat några. I ”penna” är det den första vokalen du ska titta på. Vad följer efter den?'],[5,'Jämför ”bil” med ”sill”. I vilket av dem är vokalen lång?'],[4,'Titta på konsonanterna efter vokalen. I vilka ord är de dubbla?']],
+    ['Vad brukar stå efter en kort vokal?','Titta på den första vokalen i varje ord. Vilka ord har dubbel konsonant efter den?'],
+    'Det är tre ord: hatt, penna och kudde. Där är konsonanten dubbel. ”Sol” och ”bil” har lång vokal och en konsonant.', ANTAL),
+  V('”Hiba tittade på sin ___. Den visade halv åtta.”', 'klocka',
+    [['klokka','Du har hört att o är kort. Men dubbelt k skrivs på ett eget sätt. Hur är det i ”tack”?'],['kloka','Det ordet betyder smarta. Är o långt eller kort i ordet som visar tiden?']],
+    ['Hur skrivs dubbelt k i svenska ord?','Tänk på hur ”tack” och ”jacka” skrivs.'],
+    'O är kort i ”klocka”. Dubbelt k skrivs ck. ”Kloka” har långt o och betyder smarta.', LUCKA),
+  T('”Maja hade glömt boken hemma. Därför gick Maja he_ och hämtade den.”\n\nI luckan ska det stå m eller mm. Vilket ord är det?', 'hem', [],
+    ['Vad brukar hända med m när det står sist i ett ord?','Tänk på hur du skriver ”rum”. Det slutar på samma sätt.'],
+    'Det är hem. M skrivs oftast enkelt sist i ett ord, fast vokalen är kort. I ”hemma” är e kort och m står mellan två vokaler. Då skrivs det dubbelt.',
+    'Inte riktigt. Luckan står sist i ordet. Hur brukar m skrivas där?', HELA),
+  V('I vilket ordpar kommer den långa vokalen först?', 'sil – sill',
+    [['tack – tak','Vilket av de två orden har ck? Hur låter vokalen före ck?'],['buss – bus','Vilket av de två orden har dubbelt s? Hur låter vokalen där?']],
+    ['Hur många konsonanter står efter en lång vokal?','Titta på det första ordet i varje par. Vilket slutar med en enda konsonant?'],
+    '”Sil” har långt i och ett l. ”Sill” har kort i och två l. I de andra paren står ordet med kort vokal först.')
+];
+
+const D2 = [
+  V('”Elias cyklade på en smal ___. Cykeln fick stå lutad mot en ___.”', 'väg – vägg',
+    [['vägg – väg','Vad cyklar man på, och vad kan en cykel luta mot?'],['väg – väg','Kan en cykel stå lutad mot det man cyklar på?']],
+    ['Vilket av orden är en del av ett hus?','Delen av huset har kort ä. Hur skrivs g då?'],
+    'Man cyklar på en väg. Ordet har långt ä och ett g. En vägg är en del av ett hus. Ordet har kort ä och två g.', LUCKOR),
+  T('”I dag läcker kranen lite. I går ___ den mycket.”\n\nSkriv ”läcker” i dåtid.', 'läckte', [],
+    ['Vad ändras när något hände i går?','Börja med läck- och lägg till en ändelse. Behåll stavningen från ”läcker”.'],
+    'Läcker blir läckte. Ck finns kvar när ordet böjs, även om t kommer efter.',
+    'Inte riktigt. Ordet ska passa efter ”i går”. Ser början ut som i ”läcker”?'),
+  V('Varför skrivs ”sand” med bara ett n?', 'Efter a hörs två olika konsonanter.',
+    [['A är långt i ordet.','Jämför med ”sal”. Låter a likadant i båda orden?'],['N skrivs aldrig dubbelt.','Hur skriver du ”penna” och ”tunna”?']],
+    ['Vilka ljud hörs efter a?','Jämför med ”lampa” och ”vante”. Vad har de gemensamt med ”sand”?'],
+    'A är kort, men både n och d hörs efter det. När två olika konsonanter följer skrivs de oftast en gång var.'),
+  V('I vilket ordpar skrivs m enkelt sist men dubbelt mellan två vokaler?', 'rum – rummet',
+    [['lampa – lampor','Titta på vad som står efter m. Är det en vokal?'],['larm – larmet','Hur många m finns i det andra ordet?']],
+    ['I vilket par ändras antalet m?','Titta på det andra ordet i varje par. Var står m mellan två vokaler?'],
+    'I ”rum” står m sist och skrivs enkelt. I ”rummet” är u kort och m står mellan två vokaler. Då skrivs det dubbelt. Så är det också i hem – hemma.'),
+  N('I en av raderna saknas en konsonant. Ett ord betyder därför något annat. Vilken rad är det?', 3,
+    [[1,'I den raden säger alla ord det de ska. Vilken rad låter konstig om du läser precis det som står?'],[2,'”Letade” har långt e, så ett t räcker. Vilken rad låter konstig om du läser precis det som står?'],[4,'”Gott” har kort å-ljud och dubbelt t. Vilken rad låter konstig om du läser precis det som står?']],
+    ['Vilken rad låter konstig om du läser precis det som står?','Titta på korta ord. Vad skulle ordet betyda om den sista konsonanten var dubbel?'],
+    'I rad 3 står ”hat”, som är en känsla. Det ska vara ”hatt”. A är kort, så t skrivs dubbelt.',
+    { instr:'Skriv radens nummer.', ...rader('1. Kattungen Sot var försvunnen.','2. Maja letade bakom varje buske.','3. I skjulet låg en gammal hat.','4. Där sov Sot gott.') }),
+  V('”Sara gjorde sin ___ vid köksbordet.”', 'läxa',
+    [['läxxa','Du har hört att ä är kort. Men finns det några ord med dubbelt x?'],['läcksa','Så låter det. Vilken enda bokstav har just de ljuden?']],
+    ['Vilken bokstav låter som k och s tillsammans?','Tänk på hur du skriver ”yxa” och ”växa”.'],
+    'Det heter läxa. X låter som två ljud, k och s. Det skrivs aldrig dubbelt i vanliga svenska ord.', LUCKA),
+  T('”Vi fick le_a länge innan vi hittade nyckeln.”\n\nI luckan ska det stå t eller tt. Vilket ord är det?', 'leta', [],
+    ['Vad gör man när något är borta?','Jämför med ”veta” och ”heta”. Är e långt eller kort där?'],
+    'Det är leta. E är långt, precis som i ”veta” och ”heta”. Då skrivs t en gång.',
+    'Inte riktigt. Jämför med ”veta”. Låter e likadant, och hur många t har det ordet?', HELA),
+  V('Hiba skriver: ”Korgen är ful av äpplen.”\n\nHiba menar att inga fler får plats. Vad behöver ändras?', 'Skriv ”full” i stället för ”ful”.',
+    [['Skriv ”korrgen” i stället för ”korgen”.','Efter o hörs både r och ett ljud till. Behövs då två r?'],['Skriv ”äplen” i stället för ”äpplen”.','Är ä långt eller kort i äpple? Vad händer då med p?']],
+    ['Vad säger meningen om korgen just nu?','Vilket ord är motsatsen till ”tom”? Jämför med det som står.'],
+    'Ful är motsatsen till vacker. Full är motsatsen till tom. Full har kort u och därför två l. ”Korgen” och ”äpplen” var redan rätt stavade.'),
+  V('I vilken rad är ordningen kort – lång – kort vokal?', 'tupp – gris – häst',
+    [['gris – tupp – häst','Det första ordet ska ha kort vokal. Hur låter i här?'],['tupp – häst – gris','Det sista ordet ska ha kort vokal. Hur låter i här?']],
+    ['Vilket av de tre djuren har lång vokal i namnet?','Titta på konsonanterna efter vokalen. Vilket ord har bara en?'],
+    '”Tupp” har dubbel konsonant och ”häst” har två olika konsonanter. Båda har kort vokal. ”Gris” har en konsonant och lång vokal.')
+];
+
+const D3 = [
+  V('”Känna” har två n, men ”kände” har ett. Vad är den bästa förklaringen?', 'N skrivs enkelt när d följer.',
+    [['Ä är långt i ”kände”.','Säg ”känna” och ”kände”. Låter ä olika?'],['I dåtid skrivs konsonanten alltid en gång.','Pröva med hoppa – hoppade. Hur många p finns i dåtid?']],
+    ['Vilken bokstav står direkt efter n i de två orden?','Jämför med bränna – brände och känna – känt. Vad är likadant?'],
+    'Ä är kort i båda orden. Men när ett ord böjs och n hamnar före d eller t skrivs det enkelt: kände, brände, känt.'),
+  T('”En sann historia, ett sant svar.”\n\n”En tunn filt, ett ___ täcke.”\n\nSkriv rätt form av ”tunn”.', 'tunt', [],
+    ['Vad händer med ”fin” när det står efter ”ett”?','Jämför ”sann” och ”sant”. Vad händer med n när t läggs till?'],
+    'En tunn filt, ett tunt täcke. När t läggs till skrivs n enkelt, precis som i sann – sant.',
+    'Inte riktigt. Det ska heta ”ett … täcke”. Vad läggs till sist, och vad händer med n då?'),
+  V('I vilket ord är vokalen kort fast det bara står en konsonant efter?', 'den',
+    [['ben','Säg ”ben” långsamt. Går det att dra ut på e?'],['tält','Vokalen är kort, men räkna konsonanterna efter ä. Hur många är de?']],
+    ['Vilka av orden har kort vokal?','Räkna konsonanterna efter vokalen i de ord som har kort vokal.'],
+    '”Den” har kort e men bara ett n. Några vanliga småord är undantag: den, han, hon, men, min. Dem får man lära sig.'),
+  N('Alla luckor ska ha p eller pp. Hur många av orden ska ha pp?', 2,
+    [[1,'Du är på väg. Finns det ett ord till med kort vokal före luckan?'],[3,'I ett av orden är vokalen lång. Pröva att dra ut på den. Vilket är det?'],[4,'Säg ”ropa” och ”hoppa”. I vilket av dem är vokalen lång? Vilka luckor är likadana?']],
+    ['Är vokalen före luckan lång eller kort?','Jämför varje ord med ”ropa” och ”hoppa”. Vilket av dem liknar det?'],
+    'Trappan och kappan har kort a och ska ha pp. Sopade och ropade har lång vokal och ska ha ett p.',
+    { ...ANTAL, ...rader('Vi sprang uppför tra_an.','Farmor so_ade golvet.','Ta på dig ka_an, det blåser!','Ali ro_ade på hunden.') }),
+  V('I vilken mening får klassen se svaret?', 'Läraren viste svaret för klassen.',
+    [['Läraren visste svaret före klassen.','Ordet hör ihop med ”veta”. Får någon annan se svaret då?'],['Läraren visste att klassen kunde svaret.','Ordet hör ihop med ”veta”. Vad gör läraren med svaret här?']],
+    ['Vad heter verben i grundform? Det ena är ”visa”.','Titta på antalet s. Vilket ord har långt i, som ”visa”?'],
+    'Viste kommer av visa och har långt i. Visste kommer av veta och har kort i. Ett enda s ändrar vad som händer.'),
+  V('I ”byggde” hörs både g och d efter y. Varför skrivs det ändå med två g?', 'Ordet är en form av ”bygga”.',
+    [['Y är långt i ”byggde”.','Jämför med y i ”by”. Låter det likadant?'],['Alla verb i dåtid har dubbel konsonant.','Pröva med ”lekte” och ”läste”. Stämmer det?']],
+    ['Vad heter verbet i grundform?','Jämför med hoppa – hoppade och läcka – läckte. Vad finns kvar när orden böjs?'],
+    'Byggde är en form av bygga. Dubbla konsonanter brukar finnas kvar när ett ord böjs. Men m och n är undantag: glömma – glömde, känna – kände.'),
+  V('Omar säger: ”Efter kort vokal skrivs alltid dubbel konsonant.”\n\nVilket ord visar att det inte alltid stämmer?', 'vind',
+    [['snö','Kommer det någon konsonant efter vokalen här?'],['sol','Är vokalen lång eller kort? Omar talar bara om den ena sorten.']],
+    ['Vilket ord måste ha kort vokal för att kunna motbevisa Omar?','Hitta ordet med kort vokal. Vilka konsonanter följer?'],
+    'I ”vind” är i kort, men n och d är två olika konsonanter. Då skrivs de en gång var. ”Sol” och ”snö” har lång vokal och säger inget om Omars regel.'),
+  V('Vilket ordpar visar att en enda konsonant kan ge ett helt nytt ord?', 'mata – matta',
+    [['rum – rummet','Ett m till kom med. Men betyder orden olika saker?'],['hoppa – hoppade','Är det två olika ord, eller samma ord i två tider?']],
+    ['I vilket par betyder orden helt olika saker?','Förklara varje ord för dig själv. Vilka två hör inte ihop?'],
+    'Man kan mata en fågel, och en matta ligger på golvet. De andra paren är samma ord i olika former.'),
+  V('”Vi väntade på bussen vid fel ___.”\n\nTänk på vilka två ord som det långa ordet är byggt av.', 'hållplats',
+    [['hålplats','Då är det byggt av ”hål” och ”plats”. Vad gör bussen på platsen?'],['hållplatts','Början stämmer. Men hur många olika konsonanter hörs efter a i ”plats”?']],
+    ['Vad gör bussen på platsen?','Skriv de två orden var för sig. Sätt sedan ihop dem utan att ändra något.'],
+    'Ordet är byggt av ”håll” och ”plats”. Bussen håller, alltså stannar, där. I ”plats” är t och s två olika konsonanter, så inget skrivs dubbelt.', LUCKA)
+];
+
+/* ---------- Del 2: Stor bokstav, punkt och frågetecken ---------- */
+const TECKEN = { instr:'Välj det tecken som passar bäst.' };
+const P1 = [
+  V('Vilket tecken ska stå sist?\n\n”Var är min cykelhjälm”', 'Frågetecken',
+    [['Punkt','Punkt passar när man berättar något. Vad vill personen här?'],['Komma','Ett komma står inne i en mening. Vad ska stå när meningen är slut?']],
+    ['Berättar personen något, eller vill den veta något?','Titta på det första ordet. Vad brukar man göra när man börjar så?'],
+    'Personen vill ha ett svar. ”Var” är ett frågeord, och meningen är en fråga. Då ska det stå frågetecken sist.', TECKEN),
+  N('Punkterna och de stora bokstäverna är borta. Hur många meningar är det?\n\n”lampan blinkade dörren gnisslade ingen var där”', 3,
+    [[1,'Hur många saker händer? Pröva att stanna efter varje sak.'],[2,'Du har hittat en gräns. Läs delarna igen. Finns det två tankar i någon av dem?'],[4,'Läs varje del högt. Finns det någon del som inte är en hel mening?']],
+    ['Vad är det första som händer? Var slutar det?','Sätt ett streck varje gång det börjar handla om något nytt.'],
+    'Det är tre meningar: Lampan blinkade. Dörren gnisslade. Ingen var där.', ANTAL),
+  V('Efter vilket ord slutar den första meningen?\n\n”liam tappade sin macka en kråka tog den”', 'macka',
+    [['tappade','Får du veta vad Liam tappade om det blir punkt där?'],['kråka','Då börjar nästa mening med ”tog den”. Vem är det som tar?']],
+    ['Vad får du veta om Liam?','Läs högt och pröva att stanna efter olika ord. När är båda delarna hela?'],
+    'Liam tappade sin macka. En kråka tog den. Efter ”macka” börjar en ny mening, som handlar om kråkan.', { instr:'Välj det ord som passar.' }),
+  V('Alla ord här är skrivna med liten bokstav. Vilket av dem ska ha stor bokstav även mitt i en mening?', 'malmö',
+    [['stad','Det finns många städer. Är ordet ett namn på en av dem?'],['torg','Det finns många torg. Är ordet ett namn på ett av dem?']],
+    ['Vilket ord är ett namn?','Pröva att sätta ”en” eller ”ett” framför. Vilket ord går det inte med?'],
+    'Malmö är namnet på en bestämd stad. Namn på platser har stor bokstav. ”Stad” och ”torg” är vanliga substantiv.'),
+  V('I vilken mening är alla stora bokstäver rätt?', 'Vi åker till Gotland i juli.',
+    [['Vi åker till gotland i juli.','Titta på platsen. Vad gäller för namn på platser?'],['Vi åker till Gotland i Juli.','Titta på månaden. Hur skrivs månader på svenska?']],
+    ['Vilket ord i meningen är namnet på en plats?','Titta på två ord: platsen och månaden. Det ena ska ha stor bokstav.'],
+    'Gotland är namnet på en ö och har stor bokstav. Månader skrivs med liten bokstav på svenska: juli.', { instr:'Läs noga och välj en mening.' }),
+  V('”___ börjar filmen?”\n\nSvaret är: klockan sju. Vilket frågeord passar?', 'När',
+    [['Var','Det ordet frågar efter en plats. Är ”klockan sju” en plats?'],['Vem','Det ordet frågar efter en person. Är ”klockan sju” en person?']],
+    ['Vad berättar svaret: en tid, en plats eller en person?','Läs frågan högt med ett frågeord i taget. Passar svaret?'],
+    '”När” frågar efter en tid. Klockan sju är en tid.', LUCKA),
+  N('Tecknen sist i meningarna är borta. Vilken rad är en fråga?', 2,
+    [[1,'Den raden berättar var tältet står. Vilken rad väntar på ett svar?'],[3,'Den raden berättar vad vi ska göra. Vilken rad väntar på ett svar?'],[4,'Den raden berättar hur vädret är. Vilken rad väntar på ett svar?']],
+    ['På vilken rad vill någon ha ett svar?','Pröva att svara ”ja” eller ”nej” efter varje rad. Var passar det?'],
+    'Rad 2 är en fråga: Har du packat ficklampan? Den har inget frågeord, men man kan svara ja eller nej.',
+    { instr:'Skriv radens nummer.', ...rader('1. Tältet står bakom huset','2. Har du packat ficklampan','3. Vi steker pannkakor i kväll','4. Regnet har slutat') }),
+  V('Tecknen är borta. Var passar utropstecken bäst?', 'Se upp för bollen',
+    [['Vilken färg har bollen','Vill personen varna någon, eller få ett svar?'],['Bollen ligger i förrådet','Är det bråttom, eller berättar personen bara var något är?']],
+    ['Vilken av meningarna skulle du ropa?','Tänk att det är bråttom. Vad behöver någon höra direkt?'],
+    'Se upp för bollen! Det är en varning som man ropar. Då passar utropstecken.'),
+  V('”I går hittade Sara en groda.”\n\nVarför har ”Sara” stor bokstav?', 'Det är ett namn.',
+    [['Det står först i meningen.','Vilket ord är det allra första i meningen?'],['Det är ett viktigt ord.','Grodan är också viktig här. Hur börjar ordet ”groda”?']],
+    ['Vad är ”Sara” för slags ord?','Byt ut ordet mot ”Omar”. Vad har de två orden gemensamt?'],
+    'Sara är ett namn på en person. Namn har stor bokstav var de än står i meningen.')
+];
+
+const P2 = [
+  N('Punkterna och de stora bokstäverna är borta. Hur många meningar är det?\n\n”bussen stannade alla tittade ut en svan satt på vägen chauffören väntade”', 4,
+    [[3,'Du har hittat nästan alla gränser. Läs varje del igen. Handlar någon av dem om två saker?'],[2,'Vem gör något? Leta efter flera: bussen, alla, svanen och en till.'],[5,'Någon av dina delar är nog inte en hel mening. Får du veta både vem och vad i alla?']],
+    ['Vem eller vad handlar det om i början? När byter det?','Sätt ett streck varje gång någon ny gör något.'],
+    'Det är fyra meningar: Bussen stannade. Alla tittade ut. En svan satt på vägen. Chauffören väntade.', ANTAL),
+  V('Vilken fråga har inget frågeord?', 'Har hunden ätit?',
+    [['Varför skäller hunden?','Titta på det första ordet. Frågar det efter något särskilt?'],['Hur gammal är hunden?','Titta på det första ordet. Frågar det efter något särskilt?']],
+    ['Vilka ord brukar frågor börja med?','Vilken fråga går att svara ja eller nej på?'],
+    '”Har hunden ätit?” börjar med ett verb. Det är ändå en fråga och ska ha frågetecken. Varför och hur är frågeord.'),
+  V('”På fredag ska Elias åka till Kiruna och prata Finska med mormor.”\n\nVilket ord ska ha liten bokstav i stället?', 'Finska',
+    [['Kiruna','Är det ett vanligt ord eller namnet på en plats?'],['Elias','Är det ett vanligt ord eller namnet på en person?']],
+    ['Vilka av orden är namn på en person eller en plats?','Ett av orden är ett språk. Hur skrivs språk på svenska?'],
+    'Det ska stå finska. Språk skrivs med liten bokstav på svenska. Elias och Kiruna är namn och har stor bokstav.'),
+  V('Var går gränsen mellan meningarna?\n\n”vi letade efter nyckeln på bordet låg en lapp”', 'Vi letade efter nyckeln. På bordet låg en lapp.',
+    [['Vi letade efter nyckeln på bordet. Låg en lapp.','Läs bara den andra meningen. Får du veta var lappen låg?'],['Vi letade. Efter nyckeln på bordet låg en lapp.','Läs bara den andra meningen. Kan en lapp ligga ”efter nyckeln på bordet”?']],
+    ['Låter båda meningarna hela när du läser dem var för sig?','Täck över den första meningen. Går den andra att förstå ensam?'],
+    'Båda delarna ska vara hela meningar. ”På bordet låg en lapp” berättar både vad som låg där och var.', { instr:'Välj den uppdelning som fungerar.' }),
+  N('Allt är skrivet med små bokstäver. Hur många ord ska börja med stor bokstav?\n\n”i lördags åkte maja och hunden pluto till örebro.”', 4,
+    [[3,'Du har hittat nästan alla. Vad gäller för det första ordet i en mening? Och har husdjuret ett namn?'],[5,'Något ord har fått stor bokstav i onödan. Hur skrivs veckodagar på svenska?'],[2,'Leta efter tre namn: en person, ett djur och en plats. Vad gäller för det första ordet?']],
+    ['Vilka ord är namn? Och vad gäller för början av meningen?','Skriv upp alla namn. Lägg sedan till det första ordet.'],
+    'Det är fyra ord: I, Maja, Pluto och Örebro. ”I” står först, och de andra är namn. Veckodagar som lördag har liten bokstav.', ANTAL),
+  V('Vilka tecken ska stå sist på rad 1, 2 och 3?', 'utropstecken – frågetecken – punkt',
+    [['punkt – frågetecken – utropstecken','Vilken rad ropar någon ut när det är bråttom?'],['frågetecken – utropstecken – punkt','Vilken rad börjar med ett frågeord?']],
+    ['Vilken rad är ett rop, vilken är en fråga och vilken berättar?','Börja med raden som har ett frågeord.'],
+    'Hjälp, tältet blåser bort! Vem har pinnarna? Vi fick låna nya av grannen. Först kommer ett rop, sedan en fråga och sist något som berättas.',
+    { instr:'Välj rätt ordning.', ...rader('1. Hjälp, tältet blåser bort','2. Vem har pinnarna','3. Vi fick låna nya av grannen') }),
+  V('En av raderna är inte en hel mening. Vilken?', 'När tåget stannade.',
+    [['Då stannade tåget.','Vad händer här? Väntar du på en fortsättning?'],['Tåget stannade plötsligt.','Vad händer här? Väntar du på en fortsättning?']],
+    ['Efter vilken rad vill du fråga ”vad hände då?”','Läs varje rad ensam. Vilken känns som början på något längre?'],
+    '”När tåget stannade” är bara en del av en mening. Den behöver en fortsättning: När tåget stannade gick vi av.'),
+  N('En av raderna har fel tecken sist. Vilken?', 3,
+    [[1,'Den raden berättar något. Vilket tecken passar då?'],[2,'Den raden berättar vad Amira har gjort. Vilket tecken passar då?'],[4,'Den raden berättar var filmen visas. Vilket tecken passar då?']],
+    ['Vill någon ha ett svar på någon av raderna?','Titta på det första ordet på varje rad. Är något av dem ett frågeord?'],
+    'Rad 3 börjar med ”vem” och är en fråga. Den ska sluta med frågetecken: Vem kan poppa popcorn?',
+    { instr:'Skriv radens nummer.', ...rader('1. Klass 4 ska ha filmkväll i maj.','2. Amira har redan gjort en affisch.','3. Vem kan poppa popcorn.','4. Filmen visas i matsalen.') }),
+  V('Ordet ”björn” ska ha stor bokstav i en av meningarna. Vilken?', 'Vår granne björn spelar trumma.',
+    [['En hungrig björn letade efter blåbär.','Vad är björnen här: ett djur eller någon som heter så?'],['På bilden syns en björn och en älg.','Vad är björnen här: ett djur eller någon som heter så?']],
+    ['I vilken mening är ”björn” ett namn?','Pröva att byta ”björn” mot ”Liam”. I vilken mening går det?'],
+    'Grannen heter Björn. Då är ordet ett namn och ska ha stor bokstav. I de andra meningarna är björn ett djur.')
+];
+
+const P3 = [
+  V('Tecknen är borta. Två av raderna är frågor. Vilken ska sluta med punkt?', 'Jag undrar var fjärrkontrollen är',
+    [['Var har du lagt fjärrkontrollen','Det första ordet är ett frågeord. Väntar personen på ett svar?'],['Har du sett fjärrkontrollen någonstans','Går det att svara ja eller nej? Vad är meningen då?']],
+    ['Vilken rad berättar något om den som talar?','Titta på hur raderna börjar. Vilka ord brukar en fråga börja med?'],
+    '”Jag undrar var fjärrkontrollen är.” Meningen berättar vad jag gör: jag undrar. Därför slutar den med punkt, fast den handlar om en fråga.'),
+  N('Punkterna och de stora bokstäverna är borta. Hur många meningar är det?\n\n”det skrapade i källaren bakom lådorna satt en padda den blinkade”', 3,
+    [[2,'Du har hittat en gräns. Vem är det som blinkar? Kan det bli en egen mening?'],[4,'En av dina delar är nog inte hel. Hör ”bakom lådorna” ihop med det som kommer före eller efter?'],[1,'Hur många saker får du veta? Pröva att stanna efter varje.']],
+    ['Var satt paddan?','”Bakom lådorna” kan höra till det som står före eller efter. Pröva båda. När blir alla meningar hela?'],
+    'Det är tre meningar: Det skrapade i källaren. Bakom lådorna satt en padda. Den blinkade.', ANTAL),
+  V('Tre kompisar skickar nästan samma meddelande. Vem är osäker på om du kommer?', 'Hiba: ”Du kommer i kväll?”',
+    [['Ali: ”Du kommer i kväll.”','Punkten visar att något är klart. Låter Ali osäker?'],['Maja: ”Du kommer i kväll!”','Utropstecknet visar en stark känsla. Låter Maja osäker?']],
+    ['Orden är likadana. Vad skiljer meddelandena åt?','Läs meddelandena högt och låt tecknet styra rösten. Vem vill ha ett svar?'],
+    'Hiba använder frågetecken och vill ha ett svar. Ali slår fast det med punkt. Maja verkar ivrig eller glad. Tecknet ändrar hur läsaren förstår orden.', { instr:'Titta noga på tecknet sist och välj.' }),
+  V('Noah har delat texten så här:\n\n”Vi badade i sjön på kvällen. Grillade vi korv.”\n\nVarför fungerar det inte?', 'Den andra delen låter som en fråga.',
+    [['Den första meningen är för lång.','Den har sex ord. Finns det någon regel om hur lång en mening får vara?'],['Man får inte sluta med ”kvällen”.','Pröva: ”Vi ses på kvällen.” Går det bra?']],
+    ['Vilken av delarna låter konstig när du läser den ensam?','Titta på vilket ord som kommer först i den andra delen. I vilka meningar brukar verbet stå först?'],
+    '”Grillade vi korv” börjar med verbet, precis som en fråga. Flytta gränsen: Vi badade i sjön. På kvällen grillade vi korv.'),
+  V('Varför skrivs ”Spanien” med stor bokstav men ”spanska” med liten?', 'Bara landet räknas som ett namn.',
+    [['Länder är viktigare än språk.','Handlar stor bokstav om vad som är viktigt? Tänk på ”måndag” och ”Maja”.'],['Stor bokstav är bara till för länder.','Hur skrivs ”Sara” och ”Malmö”? Är de länder?']],
+    ['Vad har ”Spanien”, ”Malmö” och ”Sara” gemensamt?','Tänk på vad som gäller för namn på platser. Vad gäller för språk?'],
+    'Spanien är namnet på en plats. Språk räknas inte som namn i svenskan, så de har liten bokstav: spanska, svenska, arabiska.'),
+  N('På en av raderna har två meningar råkat hamna ihop. Vilken?', 4,
+    [[1,'Hur många gör något på den raden? Räcker en punkt?'],[2,'Där finns två delar, men ett ord binder ihop dem. Vilket?'],[3,'”När” binder ihop de två delarna. På vilken rad finns inget sådant ord?']],
+    ['På vilken rad händer två saker utan att något ord binder ihop dem?','Leta efter ord som ”men” och ”när”. Vilken rad saknar ett sådant ord men borde delas?'],
+    'Rad 4 ska delas: Omar skrattade. Sara tog en bild. På rad 2 och 3 binder ”men” och ”när” ihop delarna.',
+    { instr:'Skriv radens nummer.', ...rader('1. Vi byggde en båt av mjölkkartonger.','2. Den var sned, men den flöt.','3. När vinden kom snurrade båten runt.','4. Omar skrattade Sara tog en bild.') }),
+  V('”Vi såg en räv och den stod still och den tittade på oss.”\n\nTexten har många ”och”. Vilken version är bäst?', 'Vi såg en räv. Den stod still och tittade på oss.',
+    [['Vi såg. En räv stod still och den tittade. På oss.','Läs bara den sista delen. Är den en hel mening?'],['Vi såg en räv och. Den stod still och. Den tittade på oss.','Vad händer när ”och” står sist i en mening? Vad väntar du på då?']],
+    ['I vilken version är varje mening hel?','Läs en mening i taget och stanna vid varje punkt. Var hakar det upp sig?'],
+    'Punkten står där den första tanken är klar. Ett ”och” får vara kvar, eftersom räven gör två saker samtidigt.', { instr:'Läs högt för dig själv och välj.' }),
+  N('Alla tecken och stora bokstäver är borta. Hur många frågetecken behövs?\n\n”vad är det som surrar är det ett bi det är fläkten i fönstret”', 2,
+    [[1,'Du har hittat en fråga. En fråga kan också börja med ett verb. Finns det en sådan?'],[3,'Läs den sista meningen. Frågar den något, eller ger den ett svar?']],
+    ['Hur många meningar är det? Vilka av dem väntar på ett svar?','Dela först upp texten i meningar. Titta sedan på hur varje mening börjar.'],
+    'Vad är det som surrar? Är det ett bi? Det är fläkten i fönstret. De två första är frågor, och den sista är svaret.', ANTAL),
+  V('Elias sätter utropstecken efter varje mening i en berättelse. Vilket råd är bäst?', 'Spara det till rop och starka känslor.',
+    [['Sätt två när något är viktigt.','Om alla meningar ropar, vad händer om några ropar ännu mer?'],['Byt alla utropstecken mot frågetecken.','Är alla meningar i en berättelse frågor?']],
+    ['Hur låter en text där varje mening ropas ut?','Tänk på en spännande plats i en berättelse. Hur ska läsaren märka just den?'],
+    'Om allt ropas ut märks inget särskilt. Med punkt i de flesta meningar får ett enda utropstecken mer kraft.')
+];
+
+omrade({ arskurs:'4', amne:'svenska', omrade:'ord-och-sprakregler', namn:'Ord och språkregler',
+  vadKanDu:[
+    { del:'svenska-ak4-dubbelteckning', spar:1, uppgift:D1[1] },
+    { del:'svenska-ak4-stor-bokstav-punkt', spar:1, uppgift:P1[2] },
+    { del:'svenska-ak4-dubbelteckning', spar:2, uppgift:D2[6] },
+    { del:'svenska-ak4-stor-bokstav-punkt', spar:2, uppgift:P2[4] },
+    { del:'svenska-ak4-dubbelteckning', spar:2, uppgift:D2[2] },
+    { del:'svenska-ak4-stor-bokstav-punkt', spar:3, uppgift:P3[0] },
+    { del:'svenska-ak4-dubbelteckning', spar:3, uppgift:D3[2] }
+  ],
+  delar:{
+'svenska-ak4-dubbelteckning': {
+  titel:'Dubbelteckning',
+  forklaring:[
+    '[[Vokalerna|vokal]] är a, o, u, å, e, i, y, ä och ö. De andra bokstäverna är [[konsonanter|konsonant]]. En vokal kan vara lång, som i ”glas”, eller kort, som i ”glass”.',
+    'Efter en kort vokal som är [[betonad]] skrivs konsonanten oftast dubbelt: glass, villa. Det kallas [[dubbelteckning]]. Men om två olika konsonanter följer skrivs de oftast en gång var: hund, fest.',
+    'Några bokstäver har egna regler. Dubbelt k skrivs ck: tack. X skrivs aldrig dubbelt: yxa. Efter kort vokal skrivs m oftast enkelt sist i ett ord: hem. Mellan två vokaler skrivs det dubbelt: hemma. Några småord har bara ett n: han, men, min.',
+    'Är du osäker? Jämför med ett ord du redan kan stava. Du kan också [[böja|böja]] ordet. Dubbla konsonanter brukar finnas kvar: hoppa, hoppar, hoppade.'
+  ],
+  exempel:{ titel:'Exempel: Ett eller två s?', steg:[
+    'Meningen är: ”Elias har en röd mö_a på huvudet.”',
+    'Vokalen före luckan är ö. Den är kort.',
+    'Efter ö hörs bara ett konsonantljud, s. Då skriver jag det dubbelt: mössa.',
+    'Jag jämför med ”lösa”. Där är ö långt, och s skrivs en gång. Det stämmer.'] },
+  ord:{
+    'vokal':'Bokstäverna a, o, u, å, e, i, y, ä och ö.',
+    'konsonant':'Alla bokstäver som inte är vokaler, till exempel b, k, s och t.',
+    'betonad':'Den del av ordet som du säger starkast. I ”kalas” är det den sista delen.',
+    'dubbelteckning':'Att en konsonant skrivs två gånger, till exempel tt i ”katt”.',
+    'böja':'Att ändra ett ord så att det passar i meningen, till exempel hoppa – hoppade.'
+  },
+  antal:8,
+  spar:{ 1:D1, 2:D2, 3:D3 }
+},
+'svenska-ak4-stor-bokstav-punkt': {
+  titel:'Stor bokstav, punkt och frågetecken',
+  forklaring:[
+    'En [[mening]] börjar med stor bokstav och slutar med punkt, frågetecken eller utropstecken. Läs högt. Där en tanke är klar och nästa börjar går gränsen.',
+    'Punkt passar när du berättar något. Frågetecken visar att du frågar. Många frågor börjar med ett [[frågeord]]: Var är boken? Andra börjar med ett [[verb]]: Kommer du i morgon?',
+    'Utropstecken passar när någon ropar eller känner något starkt: Akta dig! Använd det sällan, så märks det bättre.',
+    'Namn på personer, husdjur och platser har stor bokstav: Amira, Malmö. Veckodagar, månader och språk har liten bokstav på svenska: måndag, maj, engelska.'
+  ],
+  exempel:{ titel:'Exempel: Hitta gränsen', steg:[
+    'Texten är: ”det knakade på taket en mås hade landat där”',
+    'Det första jag får veta är att det knakade på taket. Där är tanken klar.',
+    'Sedan börjar en ny tanke, om en mås.',
+    'Jag läser delarna var för sig. Båda är hela.',
+    'Nu skriver jag: Det knakade på taket. En mås hade landat där.'] },
+  ord:{
+    'mening':'Några ord som hör ihop och säger något helt. Den börjar med stor bokstav.',
+    'frågeord':'Ord som man frågar med, till exempel vem, vad, var, när, hur och varför.',
+    'verb':'Ord för det man gör eller det som händer, till exempel springer, är och har.'
+  },
+  antal:8,
+  spar:{ 1:P1, 2:P2, 3:P3 },
+  skriv:{
+    uppgift:'Klassen har hittat en låst låda i kapprummet. Skriv en lapp till skolans anslagstavla, 3–5 meningar.\n\nBerätta vad ni har hittat och var den finns nu. Ställ också en fråga till den som läser. Ta med minst ett namn på en person eller en plats.',
+    checklista:['Varje mening börjar med stor bokstav och slutar med punkt, frågetecken eller utropstecken.','Minst en mening är en fråga med frågetecken.','Alla namn har stor bokstav.','Jag har skrivit 3–5 meningar.'],
+    exempel:'Vi har hittat en låst låda i kapprummet. Den är …',
+    modell:{
+      1:'Vi har hittat en låst låda. Den står hos Amira i klass 4. Är den din?',
+      2:'I måndags hittade vi en låst låda i kapprummet. Den är blå och ganska tung. Vet du vems den är? Prata med Omar i klass 4, som har lådan nu.',
+      3:'Hjälp oss att lösa en gåta! I tisdags stod en låst låda under bänken i kapprummet. På locket finns ett klistermärke från Göteborg. Vem har varit där, och vem har nyckeln? Lådan väntar hos Hiba i klass 4.'
+    }
+  }
+}
+  }
+});
+})();
+/* === SLUT: ord-och-sprakregler === */
