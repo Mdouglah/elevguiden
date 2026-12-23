@@ -723,7 +723,7 @@ omrade({
 
 /* ---------- Hjälpfunktioner ---------- */
 const NAMN = ['Amira','Elias','Noah','Sara','Liam','Hiba','Omar','Maja','Leo','Nora','Sami','Mira','Adam','Lea'];
-const PI_INSTR = enh => `Använd π ≈ 3,14 och avrunda inte. Svara i ${enh}, bara talet.`;
+const PI_INSTR = enh => `Använd π ≈ 3,14. Du får avrunda till en decimal. Svara i ${enh}, bara talet.`;
 const avr = v => Math.round(v * 1000) / 1000;
 const pi = v => avr(3.14 * v);
 /* Rätt svar först, sedan felalternativ utan dubbletter */
@@ -1724,6 +1724,22 @@ const RL = {
       hints:['Räntan för ett år är belopp gånger räntesats. Hur skriver du räntesatsen som decimaltal?', `${pctText(p)} = ${fmt(p / 100)}. Räkna ${numSp(B)} · ${fmt(p / 100)}.`],
       solution:`${pctText(p)} = ${fmt(p / 100)}. ${numSp(B)} · ${fmt(p / 100)} = ${kr(ans)} kr.`,
       wrongs:[[B * p, `Du räknade med ${fmt(p)} i stället för ${pctText(p)}. Hur skriver du ${pctText(p)} som decimaltal?`], [B + ans, 'Det är beloppet plus räntan. Hur mycket är bara räntan?'], [B * p / 10, `${pctText(p)} är ${fmt(p)} ${p === 1 ? 'hundradel' : 'hundradelar'}, inte tiondelar. Vad blir ${pctText(p)} som decimaltal?`]] }); },
+  /* Snabblån: vad det kostar (Mustafas svar på fråga 16). Avgift per månad och 18 % ränta; hela kostnaden är alltid lägre än lånet. */
+  snabbKostnad(){ const [Lv, F] = pick([[2000, 40], [2000, 50], [3000, 40], [4000, 50], [4000, 55], [5000, 55]]), R = Lv * 0.18, ans = 12 * F + Math.round(R);
+    return numQ({ instr:'Skriv svaret i kronor, bara talet.', prompt:`Ett snabblån på ${numSp(Lv)} kr har en avgift på ${F} kr i månaden. Räntan är ${numSp(Math.round(R))} kr för ett år. Hur mycket kostar lånet under ett år, utöver de ${numSp(Lv)} kronorna?`, answer:ans,
+      hints:['Avgiften betalas varje månad. Hur många gånger blir det på ett år?', `Avgifterna är 12 · ${F} kr. Lägg sedan till räntan.`],
+      solution:`Avgifter: 12 · ${F} = ${numSp(12 * F)} kr. Med räntan: ${numSp(12 * F)} + ${numSp(Math.round(R))} = ${numSp(ans)} kr. Dessutom ska de ${numSp(Lv)} kronorna betalas tillbaka.`,
+      wrongs:[[F + Math.round(R), 'Du räknade med avgiften för en enda månad. Hur många månader har ett år?'], [12 * F, 'Det är avgifterna. Vad mer kostar lånet?'], [Lv + ans, `Det är allt som ska betalas, även de ${numSp(Lv)} kronorna. Hur mycket är bara kostnaden?`]] }); },
+  snabbAr(){ const [Lv, F] = pick([[2000, 40], [2000, 50], [3000, 40], [4000, 50], [4000, 55], [5000, 55], [6000, 45]]), p = pick([18, 20]), R = Lv * p / 100, ans = 12 * F + R;
+    return numQ({ instr:'Skriv svaret i kronor, bara talet.', prompt:`Ett snabblån på ${numSp(Lv)} kr har ${p} % ränta per år och en avgift på ${F} kr i månaden. Hela lånet betalas tillbaka efter ett år. Hur mycket kostar lånet, utöver de ${numSp(Lv)} kronorna?`, answer:ans,
+      hints:['Vilka två delar består kostnaden av? Hur ofta betalas avgiften?', `Räntan är ${numSp(Lv)} · ${fmt(p / 100)}. Avgifterna är 12 · ${F}.`],
+      solution:`Räntan: ${numSp(Lv)} · ${fmt(p / 100)} = ${numSp(R)} kr. Avgifterna: 12 · ${F} = ${numSp(12 * F)} kr. Totalt: ${numSp(ans)} kr. Det är ungefär ${Math.round(100 * ans / Lv)} % av lånet, mycket mer än räntan på ${p} %.`,
+      wrongs:[[R + F, 'Du räknade med avgiften för en enda månad. Hur många månader har ett år?'], [R, 'Det är bara räntan. Vad kostar avgifterna på ett år?'], [12 * F, 'Det är bara avgifterna. Hur stor är räntan?'], [Lv + ans, `Det är allt som ska betalas, även de ${numSp(Lv)} kronorna. Hur mycket är bara kostnaden?`]] }); },
+  snabbMotBank(){ const [Lv, F, b] = pick([[4000, 40, 5], [5000, 50, 6], [2000, 45, 5], [3000, 45, 6], [6000, 35, 5], [5000, 50, 5]]), bank = Lv * b / 100, R = Lv * 18 / 100, snabb = R + 12 * F, ans = snabb / bank;
+    return numQ({ instr:'Skriv svaret som ett tal.', prompt:`Någon jämför två lån på ${numSp(Lv)} kr i ett år. Snabblånet har 18 % ränta och en avgift på ${F} kr i månaden. Banklånet har ${b} % ränta och ingen avgift. Hur många gånger så mycket kostar snabblånet som banklånet?`, answer:ans,
+      hints:['Vad kostar varje lån på ett år? Glöm inte att avgiften betalas varje månad.', `Snabblånet: ${numSp(Lv)} · 0,18 + 12 · ${F}. Banklånet: ${numSp(Lv)} · ${fmt(b / 100)}.`],
+      solution:`Snabblånet: ${numSp(R)} + ${numSp(12 * F)} = ${numSp(snabb)} kr. Banklånet: ${numSp(bank)} kr. ${numSp(snabb)} : ${numSp(bank)} = ${fmt(ans)}. Snabblånet kostar ${fmt(ans)} gånger så mycket, både för att räntan är högre och för att avgifterna läggs till.`,
+      wrongs:[[Math.round(1800 / b) / 100, 'Du jämförde bara räntorna. Vad blir det när avgifterna är med?'], [Math.round(100 * (R + F) / bank) / 100, 'Du räknade med avgiften för en enda månad. Hur många månader har ett år?'], [snabb - bank, 'Det är skillnaden i kronor. Hur många gånger så mycket är det?']] }); },
   /* Från gamla Elevguiden (FF9.g1), nu om ränta */
   faktor(){ const p = pick([1, 1.5, 2, 2.5, 3, 4, 5, 6]), f = r4(1 + p / 100), omvand = Math.random() < .4;
     if (omvand) return numQ({ instr:'Skriv svaret i procent, bara talet.', prompt:`Pengarna på ett sparkonto multipliceras med ${fmt(f)} varje år. Hur stor är räntesatsen?`, answer:p,
@@ -1857,7 +1873,7 @@ omrade({
         '[[Ränta]] är priset för att låna pengar, eller det man får för att spara. [[Räntesats]]en är hur många procent räntan är per år.',
         'Räntan för ett år = belopp · räntesats. 3 % ränta på 10 000 kr är 10 000 · 0,03 = 300 kr.',
         'Läggs räntan till varje år blir det [[ränta på ränta]]. Multiplicera med förändringsfaktorn en gång för varje år, till exempel 1,03 för 3 %.',
-        'Ett [[lån]] kostar ränta plus avgifter. Därför jämför man lån med den [[effektiva räntan|effektiv ränta]]. Den som [[amorterar|amortering]] betalar av på skulden, och då blir räntan mindre för varje år. Hög ränta, höga avgifter och lång tid gör ett lån dyrt.'
+        'Ett [[lån]] kostar ränta plus avgifter. Därför jämför man lån med den [[effektiva räntan|effektiv ränta]]. Den som [[amorterar|amortering]] betalar av på skulden, och då blir räntan mindre för varje år. Hög ränta, höga avgifter och lång tid gör ett lån dyrt. [[Snabblån]] har ofta både hög ränta och höga avgifter.'
       ],
       exempel:{ titel:'Exempel: 1 500 kr på ett sparkonto med 6 % ränta i två år', steg:['6 % = 0,06. Räntan första året: 1 500 · 0,06 = 90 kr.','Förändringsfaktorn är 1,06.','Efter två år: 1 500 · 1,06 · 1,06 = 1 685,40 kr.','Räntan blir 185,40 kr, mer än 2 · 90 = 180 kr, eftersom det andra året ger ränta på ränta.'] },
       ord:{
@@ -1866,13 +1882,14 @@ omrade({
         'ränta på ränta':'När räntan läggs till och nästa års ränta räknas på det nya, större beloppet.',
         'lån':'Pengar man får låna och betala tillbaka, oftast med ränta.',
         'effektiv ränta':'Vad ett lån kostar per år i procent, när avgifterna är medräknade.',
+        'snabblån':'Ett litet lån som går fort att få. Det kostar ofta mycket i förhållande till hur lite man lånar.',
         'amortering':'Att betala tillbaka en del av lånet, så att skulden blir mindre.'
       },
       antal:8,
       spar:{
-        1:[RL.rantaEttAr, RL.faktor, RL.sparaTvaAr, RL.tvaLan],
-        2:[RL.rantaPaRanta, RL.amortering, RL.vilkenRantesats, RL.procentenheter],
-        3:[RL.fordubbling, RL.tvaSatt, RL.avgiftKostar, RL.baklanges]
+        1:[RL.rantaEttAr, RL.faktor, RL.sparaTvaAr, RL.tvaLan, RL.snabbKostnad],
+        2:[RL.rantaPaRanta, RL.amortering, RL.vilkenRantesats, RL.procentenheter, RL.snabbAr],
+        3:[RL.fordubbling, RL.tvaSatt, RL.avgiftKostar, RL.baklanges, RL.snabbMotBank]
       },
       skriv:{
         uppgift:'Elias vill låna 20 000 kr i ett år till en moped. Lån A har 7 % ränta och ingen avgift. Lån B har 5 % ränta och 300 kr i avgift. Räkna ut vad lånen kostar, välj lån och förklara vad som gör ett lån dyrt.',

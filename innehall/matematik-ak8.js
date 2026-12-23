@@ -705,7 +705,7 @@ omrade({
 (function(){
 
 /* ---------- Hjälpfunktioner ---------- */
-const PI_INSTR = enh => `Använd π ≈ 3,14 och avrunda inte. Svara i ${enh}, bara talet.`;
+const PI_INSTR = enh => `Använd π ≈ 3,14. Du får avrunda till en decimal. Svara i ${enh}, bara talet.`;
 const AVR_INSTR = 'Svara i cm, bara talet. Avrunda till en decimal.';
 const NAMN = ['Amira','Elias','Noah','Sara','Liam','Hiba','Omar','Maja','Leo','Nora','Sami','Mira','Adam','Lea'];
 const avr = v => Math.round(v * 1000) / 1000;

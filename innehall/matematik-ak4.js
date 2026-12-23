@@ -1725,7 +1725,7 @@ const L = {
       diagnose: () => `Byt till samma enhet. Hur många cm är ${b} m?` }); },
   loparslinga(){ const Ls=pick([250,400,600,750,800]), X=rnd(2,6), exakt=X*1000/Ls, ans=Math.ceil(exakt), n=pick(NAMN);
     const w = ans !== exakt ? [[Math.floor(exakt), `Då blir det ${numSp(Math.floor(exakt)*Ls)} m. Räcker det till ${X} km?`]] : [];
-    return numQ({ instr:'Skriv antalet varv som ett tal.', prompt:`En påhittad skola har en löparslinga som är ${Ls} m. Hur många varv måste ${n} springa för att det ska bli minst ${X} km?`, answer:ans,
+    return numQ({ instr:'Skriv antalet varv som ett tal.', prompt:`En skola har en löparslinga som är ${Ls} m. Hur många varv måste ${n} springa för att det ska bli minst ${X} km?`, answer:ans,
       hints:[`Hur många meter är ${X} km?`, `${X} km = ${numSp(X*1000)} m. Hur många gånger ryms ${Ls} m i det? Räcker det inte jämnt behövs ett varv till.`],
       solution:`${X} km = ${numSp(X*1000)} m. ${ans} varv är ${numSp(ans*Ls)} m${ans!==exakt ? `, men ${ans-1} varv är bara ${numSp((ans-1)*Ls)} m` : ''}. Det behövs ${ans} varv.`,
       wrongs:w.concat([[X, 'Det är antalet kilometer. Hur många meter är det, och hur många varv blir det?']]) }); },
@@ -2191,10 +2191,10 @@ const T = {
     for (let i=1; i<4; i++) { const d=rnd(8,16); t1.push(t1[i-1]+d); t2.push(t2[i-1]+d+rnd(-2,2)); }
     let s = txt(10,20,'Hållplats','start') + txt(160,20,'Tur 1') + txt(240,20,'Tur 2') + `<line x1="5" y1="28" x2="285" y2="28" stroke="currentColor" stroke-width="1.5"/>`;
     st.forEach((n,i) => { s += txt(10, 50+i*24, n, 'start') + txt(160, 50+i*24, tStr(t1[i])) + txt(240, 50+i*24, tStr(t2[i])); });
-    const fig=svg(290, 135, `En påhittad tidtabell för buss 4. Tur 1: ${st.map((n,i) => n + ' ' + tStr(t1[i])).join(', ')}. Tur 2: ${st.map((n,i) => n + ' ' + tStr(t2[i])).join(', ')}`, s);
+    const fig=svg(290, 135, `En tidtabell för buss 4. Tur 1: ${st.map((n,i) => n + ' ' + tStr(t1[i])).join(', ')}. Tur 2: ${st.map((n,i) => n + ' ' + tStr(t2[i])).join(', ')}`, s);
     const tur=Math.random()<.5 ? 1 : 2, T_=tur===1 ? t1 : t2; let a, b; do { a=rnd(0,2); b=rnd(a+1,3); } while (b-a<2 && Math.random()<.5);
     const ans=T_[b]-T_[a];
-    return numQ({ instr:MIN_INSTR, prompt:`Tidtabellen är påhittad. Hur många minuter tar tur ${tur} från ${st[a]} till ${st[b]}?`, answer:ans, figure:fig,
+    return numQ({ instr:MIN_INSTR, prompt:`Titta på tidtabellen. Hur många minuter tar tur ${tur} från ${st[a]} till ${st[b]}?`, answer:ans, figure:fig,
       hints:[`Leta upp tiderna för tur ${tur} vid ${st[a]} och vid ${st[b]}.`, `Bussen går ${tStr(T_[a])} och är framme ${tStr(T_[b])}. Räkna i hopp, gärna via hel timme.`],
       solution:`Från ${tStr(T_[a])} till ${tStr(T_[b])} är det ${ans} minuter.`,
       wrongs:decWrong(T_[a], T_[b], ans) }); },
@@ -3807,7 +3807,7 @@ const H = {
       wrongs:[[b*t,`Det är hur långt ${n2} har kommit. Hur långt har ${n1} kommit?`],[(a+b)*t,'De går åt samma håll. Ska du lägga ihop eller räkna skillnaden?'],[b-a,'Det är skillnaden efter en timme. Hur blir det efter ' + t + ' timmar?']] }); },
   langResa(){ let v; do { v=rnd(61,95); } while (v % 10 === 0);
     const t=rnd(2,5), tio=Math.floor(v/10)*10, ent=v-tio, ans=v*t;
-    return numQ({ prompt:`Ett påhittat tåg kör ${v} km på en timme i jämn takt. Hur långt kör det på ${t} timmar?`, answer:ans,
+    return numQ({ prompt:`Ett tåg kör ${v} km på en timme i jämn takt. Hur långt kör det på ${t} timmar?`, answer:ans,
       hints:['Hur långt på en timme? Hur många timmar?',`Räkna ${t} · ${v}. Dela upp: ${t} · ${tio} = ${t*tio} och ${t} · ${ent} = ${t*ent}.`],
       solution:`${t} · ${v} = ${t*tio} + ${t*ent} = ${ans} km.`,
       wrongs:[[v+t,`Du lade till ${t}. Tåget kör ${v} km varje timme. Vad blir ${t} · ${v}?`],[t*tio+ent,`Du tog bara tiotalen gånger ${t}. Ska entalen också tas gånger ${t}?`]] }); },
@@ -3832,7 +3832,7 @@ const H = {
       solution:`${n1} behöver ${tM} ${tM===1 ? 'timme' : 'timmar'}. ${n2} behöver ${tN} timmar men startar ${s} före, så ${n2} är framme ${n2Klar === 0 ? 'när ' + n1 + ' startar' : `${Math.abs(n2Klar)} ${Math.abs(n2Klar)===1 ? 'timme' : 'timmar'} ${n2Klar > 0 ? 'efter' : 'före'} att ${n1} startar`}. ${ans === 'De kommer fram samtidigt' ? 'De kommer fram samtidigt.' : `${ans} kommer fram först.`}`,
       diagnose: () => 'Inte riktigt. Räkna tiden för var och en. Glöm inte att den ena startar före.' }); },
   perTimme(){ const v=rnd(52,95), t=rnd(2,4), T=v*t;
-    return numQ({ prompt:`Ett påhittat tåg kör ${T} km på ${t} timmar i jämn takt. Hur långt kör det på en timme?`, answer:v,
+    return numQ({ prompt:`Ett tåg kör ${T} km på ${t} timmar i jämn takt. Hur långt kör det på en timme?`, answer:v,
       hints:['Vilket räknesätt delar sträckan lika på timmarna?',`Räkna ${T} / ${t}. Börja med ${t} · ${Math.floor(v/10)*10} = ${t*Math.floor(v/10)*10}. Hur mycket är kvar att dela?`],
       solution:`${T} / ${t} = ${v} km. Kontroll: ${t} · ${v} = ${T}.`,
       wrongs:[[T*t,`Blir det längre eller kortare på en timme än på ${t} timmar?`],[T-t,`Du drog bort ${t}. Sträckan ska delas lika på ${t} timmar.`]] }); },

@@ -53,7 +53,7 @@ const norm = s => String(s).toLowerCase().trim().replace(/[’‘´`]/g, "'").re
    diagnose(raw) ger en förklaring av ett vanligt fel, eller null. */
 function numQ(o){
   const wrongs = (o.wrongs || []).filter(x => !near(x[0], o.answer));
-  return { kind:'number', instr:'Skriv svaret som ett tal.', ...o,
+  return { kind:'number', instr:'Skriv svaret som ett tal.', enDecimal:/Du får avrunda till en decimal/.test(o.instr || ''), ...o,
     diagnose: raw => { const v = parseNum(raw); const w = wrongs.find(x => near(x[0], v)); return w ? w[1] : null; } };
 }
 function fracQ(o){ return { kind:'fraction', instr:'Skriv svaret som ett bråk, till exempel 2/3.', ...o }; }

@@ -104,7 +104,7 @@ Du skriver innehåll för ett eller flera **områden** i nya Elevguiden. Det är
 - **Två rätta svar:** i choiceQ får inget felalternativ också gå att försvara som rätt (till exempel en figur som bara är vriden).
 - **Samma rätta svar varje gång** (från åk 7): i choiceQ ska rätt alternativ variera mellan körningarna, annars lär sig eleven gissa. Undvik också meningar i frågan som avslöjar svaret ("linjen går inte genom origo" när bara ett alternativ har ett startvärde). Kontrollera med ditt testskript hur ofta varje svar blir rätt.
 - **Onödiga steg:** skriv inte "3 / 1 = 3" i lösningar.
-- Undvik ordet "påhittad" tills Mustafa har bestämt sig (det är en öppen fråga).
+- Skriv inte "påhittad" om recept, tåg, affärer och liknande (beslut av Mustafa 2026-12-23). Skriv bara "Ett recept …".
 
 ## Kontrollera innan du lämnar
 1. Kör `node scripts/kontrollera-elevguiden.mjs --fil <din fil>` från repots rot tills det står **"Allt godkänt."** Varningar om livstemana gör inget.

@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-23 (omgång 15 klar – ord och språkregler)
+**Senast uppdaterad:** 2026-12-23 (fyra beslut införda: avrundning, engelsk röst, ordet "påhittad", snabblån)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -100,6 +100,12 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Fakta som kan ändras och bör kontrolleras varje år: Rätt att välja 020-57 70 70 (dygnet runt), BRIS 116 111, Självmordslinjen 90101, Ditt Ecpat 020-112 100 (stängt nätter och helger), Ungarelationer.se (kvällar), 114 14, skollagens regler om kränkningar.
   - Förhandsvisning: alla 12 teman genomspelade från början till mål i mobilstorlek, utan fel.
 
+### Fyra beslut av Mustafa, införda 2026-12-23
+- **Avrundning (fråga 17):** cirkeluppgifterna i åk 7–9 godkänner svar avrundade till en decimal. Instruktionen är "Använd π ≈ 3,14. Du får avrunda till en decimal." Det är den meningen som slår på regeln (`enDecimal` i `verktyg.js`, används i `isCorrect` i `index.html`).
+- **Ingen engelsk röst (fråga 20):** då visas "Den här enheten har ingen engelsk röst. Läs texten i stället." ovanför hörtexten.
+- **"Påhittad" (fråga 13):** ordet är borttaget ur matematiken i åk 4–5. Bussen i medelfart-uppgiften i åk 5 fick samtidigt rimliga farter (förut kunde den köra 12 km/h).
+- **Snabblån (fråga 16):** tre nya uppgifter i Ränta och lån åk 9, en per spår, plus en mening i genomgången och en ordförklaring. Lånen är 2 000–6 000 kr med 18 eller 20 % ränta och månadsavgift. Ingen familj eller egen ekonomi nämns. Kostnaden är alltid lägre än lånet.
+
 ## Så är appen byggd (för nästa arbetspass)
 - `index.html` – appen. `innehall/verktyg.js` – frågebyggare (numQ, choiceQ, textQ, fracQ, fast), figurer (FIG, även `FIG.tallinje`) och registret `omrade({...})`.
 - `innehall/register.js` – vilka områden som har innehåll (`'7-matematik': ['taluppfattning-och-tals-anvandning']`). Nya områden läggs till här.
@@ -128,14 +134,10 @@ Svar 2026-12-20 på fråga 1–10 (genomförda):
 Öppna frågor:
 22. **Thanksgiving (engelska åk 9, cultures compared):** en kort mening säger att dagen för en del av USA:s urfolk handlar om sorg över förlorad mark. Granskaren bedömer den som saklig. Får den stå kvar?
 23. **Lektionsguiden, engelska-ak9-cultures-compared:** engelska blev officiellt språk i Nya Zeeland i augusti 2026 (enligt sökning, inte läst i själva lagen). Kortet, facit till mening 7 och faktakällorna nämner bara maori och teckenspråk. Ska lektionen uppdateras?
-20. **Enhet utan engelsk röst:** då står det "Lyssna på intervjun" fast eleven bara ser texten. Förslag på en kort rad: "Den här enheten har ingen engelsk röst. Läs texten i stället." Går det bra?
 21. **Novellen The Note i Lektionsguiden (engelska-ak7-short-story):** en elev går ensam till ett möte efter en anonym lapp, och det slutar bra. Elevguiden använder den inte. Ska novellen ändras i Lektionsguiden, till exempel så att eleven berättar för en vuxen först?
 19. **Lånordslektionen i Lektionsguiden (svenska-ak7-lanord-nya-ord):** granskaren hittade tre tveksamma exempel. SAOB:s äldsta belägg för "omelett" är från 1822, inte 1700-talet. "Köpman" härleds från svenskans köpa och man, inte från lågtyskan. "Lunch" finns belagt redan 1852, inte först på 1900-talet. Elevguiden använder fåtölj, betala och bowling i stället. Ska lektionen också rättas?
-16. **Ränta och lån åk 9:** Lektionen tar upp en skuld med 18 % ränta och snabblån. Elevguiden har bara neutrala exempel (sparkonto, moped, mobil, räntor 1–12 %) och en jämförelse mellan butikens delbetalning och ett banklån. Vill du att snabblån och hög ränta också ska vara med (som varning, utan att peka på familjens ekonomi)?
-17. **Avrundning i cirkeluppgifter (åk 7–9):** uppgifterna säger "avrunda inte", men lektionerna avrundar till en decimal. En elev som svarar 81,1 när svaret är 81,12 får "inte riktigt". Vill du att appen ska godkänna svar avrundade till en decimal i sådana uppgifter? (Kräver en liten ändring i appen.)
 14. **Växelkurs åk 6:** Lektionsguidens lektion använder påhittade valutor (tali, lumo). Elevguiden använder euro, dollar, pund och danska kronor med avrundade exempelkurser ("Säg att 1 euro kostar 11 kr"). Går det bra att det skiljer sig från lektionen?
 15. **(Teknik, inget beslut behövs nu)** Svar med tre decimaler: appen godkänner ett svar som ligger mycket nära rätt svar, så den som avrundar bort tredje decimalen kan få rätt. Därför har uppgifter med tre decimaler valts bort i åk 6. Kan rättas i appen om det behövs senare.
-13. **Ordet "påhittad"** (ett påhittat recept, en påhittad buss) står i många uppgifter i åk 4–5 för att visa att fakta inte är verkliga. Granskaren tycker att det låter stelt. Ska det bort, eller stå kvar?
 11. **Delad skoldator:** spåren sparas i webbläsaren. På en dator som flera elever delar ärver nästa elev den förras spår i tysthet. Ingen ändring görs nu.
 12. **Används skrivuppgifterna?** Appen skickar ingenting, så det går inte att se om elever gör skrivuppgifterna. Umami räknar bara sidbesök. Förslag: fråga några lärare, eller låt Umami räkna en händelse "skrivuppgift klar" utan innehåll. Det kräver ditt ja, eftersom det är en ny sak som skickas.
 

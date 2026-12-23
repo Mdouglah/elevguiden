@@ -1634,7 +1634,7 @@ const M = {
       solution:`${a} l = ${a*100} cl. ${b} dl = ${b*10} cl. Tillsammans ${ans} cl.`,
       wrongs:[[a*10+b,'Det är antalet dl. Hur många cl är 1 dl?']] }); },
   bron(){ const L=rnd(6,12), T=rnd(3,L-2), w=pick([200,250,500]), last=(L-T)*1000, ans=last/w;
-    return numQ({ prompt:`En påhittad bro tål högst ${L} ton. En lastbil väger ${T} ton utan last. Den ska lasta lådor som väger ${w} kg var. Hur många lådor kan lastbilen högst ha med sig över bron?`, answer:ans,
+    return numQ({ prompt:`En bro tål högst ${L} ton. En lastbil väger ${T} ton utan last. Den ska lasta lådor som väger ${w} kg var. Hur många lådor kan lastbilen högst ha med sig över bron?`, answer:ans,
       hints:[`Hur mycket får lasten väga, om lastbilen själv väger ${T} ton?`,`Lasten får väga ${L-T} ton = ${numSp(last)} kg. Hur många gånger ryms ${w} kg i det?`],
       solution:`${L} − ${T} = ${L-T} ton = ${numSp(last)} kg. ${numSp(last)} / ${w} = ${ans} lådor.`,
       wrongs:[[L*1000/w,'Då räknade du som om lastbilen inte vägde något. Hur mycket får bara lasten väga?']] }); },
@@ -2564,7 +2564,7 @@ const V = {
       solution:`${e} ligger långt från de andra och drar upp medelvärdet. Medianen, ${median(v)}, beskriver bäst en vanlig morgon.`,
       diagnose: () => `Räkna ut medelvärdet och jämför med de flesta morgnarna. Passar det en vanlig morgon?` }); },
   medianExtrem(){ const { v, e } = extremData(), md = median(v), m = summa(v) / 5;
-    return numQ({ prompt:`Fem påhittade tåg var så här många minuter sena: ${v.join(', ')}. Ett tåg var mycket sent, så medianen passar bäst. Vad är medianen?`, answer:md,
+    return numQ({ prompt:`Fem tåg var så här många minuter sena: ${v.join(', ')}. Ett tåg var mycket sent, så medianen passar bäst. Vad är medianen?`, answer:md,
       hints:['Vad gör du med talen först när du letar efter medianen?', `I ordning: ${sortera(v).join(', ')}. Vilket tal står i mitten?`],
       solution:`I ordning: ${sortera(v).join(', ')}. Medianen är ${md}. ${e} ligger långt från de andra, men det ändrar inte vilket tal som står i mitten.`,
       wrongs:[[m, 'Det är medelvärdet. Hur hittar du talet i mitten?'],[v[2], 'Det är talet i mitten innan talen står i ordning. Vad gör du först?']] }); },
@@ -2605,7 +2605,7 @@ const V = {
   /* Spår 3 */
   vemBeskriver(){ let v, e; do { v = Array.from({length:6}, () => rnd(34, 44)); e = rnd(140, 180); } while ((summa(v) + e) % 7 || new Set(v).size < 6);
     const all = shuffle([...v, e]), m = (summa(v) + e) / 7, md = median(all);
-    return numQ({ prompt:`Sju påhittade klasser samlade pantburkar: ${all.join(', ')}. Ali säger: ”En typisk klass samlade ${m}.” Vilket tal beskriver bättre vad en typisk klass samlade?`, answer:md,
+    return numQ({ prompt:`Sju klasser samlade pantburkar: ${all.join(', ')}. Ali säger: ”En typisk klass samlade ${m}.” Vilket tal beskriver bättre vad en typisk klass samlade?`, answer:md,
       hints:[`Hur fick Ali ${m}? Ligger det nära vad de flesta klasser samlade?`, `Ali räknade medelvärdet. ${e} drar upp det. Ordna talen och ta talet i mitten.`],
       solution:`Ali räknade medelvärdet: ${summa(all)} / 7 = ${m}. Men sex av sju klasser samlade under ${Math.max(...v) + 1}. ${e} drar upp medelvärdet. Medianen beskriver bättre: i ordning ${sortera(all).join(', ')}, och talet i mitten är ${md}.`,
       wrongs:[[m, `Det är Alis tal, medelvärdet. Samlade en typisk klass verkligen så många?`]] }); },
@@ -2680,7 +2680,7 @@ const L = {
   /* Spår 2 */
   lasAvHalv(){ let v; do { v = [rnd(1, 4)]; const top = rnd(1, 3); for (let i = 1; i < 5; i++) v.push(v[i - 1] + (i <= top ? rnd(1, 6) : -rnd(1, 6))); } while (v.some(x => x < 1 || x > 14));
     v = v.map(x => x * 50); const i = rnd(0, 4);
-    return numQ({ prompt:`Diagrammet visar hur många som besökte en påhittad badplats varje månad. Hur många besökare kom i ${xText(MANAD[i])}?`, answer:v[i],
+    return numQ({ prompt:`Diagrammet visar hur många som besökte en badplats varje månad. Hur många besökare kom i ${xText(MANAD[i])}?`, answer:v[i],
       figure:linjeSvg({ xs:MANAD, ymax:700, ystep:50, etikettVar:100, serier:[{v}], enhet:'besökare', beskr:`Linjediagram: besökare på en badplats. Den lodräta axeln går från 0 till 700 med steg om 100 och tunna linjer vid varje 50. Punkterna: ${vardeLista(MANAD, v)}.` }),
       hints:['Hur mycket är det mellan två tunna linjer?', 'Talen står vid var hundrade. Linjen mitt emellan är 50.'],
       solution:`Punkten för ${xText(MANAD[i])} ligger vid ${v[i]} besökare.`,
@@ -2696,7 +2696,7 @@ const L = {
   skillnad(){ let v; do { v = [rnd(1, 4)]; const top = rnd(1, 3); for (let i = 1; i < 5; i++) v.push(v[i - 1] + (i <= top ? rnd(2, 6) : -rnd(2, 6))); } while (v.some(x => x < 1 || x > 14));
     v = v.map(x => x * 50); const im = v.indexOf(Math.max(...v)); let j; do { j = rnd(0, 4); } while (j === im);
     const d = v[im] - v[j];
-    return numQ({ prompt:`Diagrammet visar besökare på en påhittad badplats. Hur många färre besökare kom i ${xText(MANAD[j])} än i ${xText(MANAD[im])}?`, answer:d,
+    return numQ({ prompt:`Diagrammet visar besökare på en badplats. Hur många färre besökare kom i ${xText(MANAD[j])} än i ${xText(MANAD[im])}?`, answer:d,
       figure:linjeSvg({ xs:MANAD, ymax:700, ystep:50, etikettVar:100, serier:[{v}], enhet:'besökare', beskr:`Linjediagram: besökare på en badplats. Den lodräta axeln går från 0 till 700 med steg om 100 och tunna linjer vid varje 50. Punkterna: ${vardeLista(MANAD, v)}.` }),
       hints:['Läs av båda månaderna först. Vad betyder ”färre än”?', `${cap(xText(MANAD[im]))}: ${v[im]}. Läs av ${xText(MANAD[j])} och räkna skillnaden.`],
       solution:`${cap(xText(MANAD[im]))}: ${v[im]}. ${cap(xText(MANAD[j]))}: ${v[j]}. ${v[im]} − ${v[j]} = ${d} färre besökare.`,
@@ -3222,12 +3222,12 @@ const perPerson = e => pick(PER_PERSON[e]);
 const Rc = {
   /* Spår 1 */
   dubbla(){ const [r,e]=pick(RATT), p=pick([2,3]), q=perPerson(e), a=p*q, ans=2*a;
-    return numQ({ instr:BARA, prompt:`Ett påhittat recept på ${r} för ${p} personer har ${fmt(a)} ${e}. Hur många deciliter behövs till ${2*p} personer?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`Ett recept på ${r} för ${p} personer har ${fmt(a)} ${e}. Hur många deciliter behövs till ${2*p} personer?`, answer:ans,
       hints:[`Hur många gånger fler är ${2*p} personer än ${p}?`,`Det är dubbelt så många personer. Ta allt gånger 2: ${fmt(a)} · 2.`],
       solution:`${2*p} personer är dubbelt så många. ${fmt(a)} · 2 = ${fmt(ans)} dl.`,
       wrongs:[[a+p,`Du lade till ${p}. När det blir dubbelt så många personer, vad gör du då med allt i receptet?`]] }); },
   halvera(){ const p=pick([4,6,8]), q=rnd(1,3), a=p*q, ans=a/2;
-    return numQ({ instr:BARA, prompt:`Ett påhittat recept på soppa för ${p} personer har ${a} morötter. Hur många morötter behövs till ${p/2} personer?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`Ett recept på soppa för ${p} personer har ${a} morötter. Hur många morötter behövs till ${p/2} personer?`, answer:ans,
       hints:[`Hur stor del av ${p} är ${p/2}?`,`${p/2} personer är hälften. Dela allt med 2: ${a} / 2.`],
       solution:`Hälften så många personer behöver hälften så mycket. ${a} / 2 = ${ans} morötter.`,
       wrongs:[[2*a,'Blir det fler eller färre personer? Ska det bli fler eller färre morötter?'],[a-p/2,`Du drog bort ${p/2}. Vad gör du med allt när det blir hälften så många?`]] }); },
@@ -3237,7 +3237,7 @@ const Rc = {
       solution:`${n} personer är ${k} gånger så många som ${p}. Därför tar du allt gånger ${k}.`,
       diagnose: () => `I ett recept lägger vi inte till. Hur många gånger fler personer blir det?` }); },
   viaEn(){ const [r,e]=pick(RATT), p=pick([2,3,4]), q=perPerson(e), a=p*q, n=pick([5,6,7].filter(x=>x!==p)), ans=n*q;
-    return numQ({ instr:BARA, prompt:`Ett påhittat recept på ${r} för ${p} personer har ${fmt(a)} ${e}. Hur många deciliter behövs till ${n} personer?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`Ett recept på ${r} för ${p} personer har ${fmt(a)} ${e}. Hur många deciliter behövs till ${n} personer?`, answer:ans,
       figure:tabell([['Personer',p,1,n],['Deciliter',fmt(a),'?','?']], `En tabell. ${p} personer behöver ${fmt(a)} deciliter. Deciliter för 1 person och för ${n} personer saknas.`),
       hints:['Hur mycket behöver 1 person?',`${fmt(a)} / ${p} = ${fmt(q)} dl till 1 person. Ta sedan gånger ${n}.`],
       solution:`1 person: ${fmt(a)} / ${p} = ${fmt(q)} dl. ${n} personer: ${n} · ${fmt(q)} = ${fmt(ans)} dl.`,
@@ -3245,34 +3245,34 @@ const Rc = {
 
   /* Spår 2 */
   sexPersoner(){ const [r,e]=pick(RATT), [p,n,g]=pick([[4,6,2],[6,4,2],[6,9,3],[2,5,1],[4,10,2]]), q=perPerson(e), a=p*q, ans=n*q;
-    return numQ({ instr:BARA, prompt:`Ett påhittat recept på ${r} för ${p} personer har ${fmt(a)} ${e}. Hur många deciliter behövs till ${n} personer?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`Ett recept på ${r} för ${p} personer har ${fmt(a)} ${e}. Hur många deciliter behövs till ${n} personer?`, answer:ans,
       hints:['Välj en väg: via 1 person eller via ett smidigt steg. Vilket antal personer passar?', g===1 ? `${fmt(a)} / ${p} = ${fmt(q)} dl per person. Ta sedan gånger ${n}.` : `Via ${g} personer: ${fmt(a)} / ${p/g} = ${fmt(g*q)} dl. Ta sedan gånger ${n/g}.`],
       solution:`1 person behöver ${fmt(a)} / ${p} = ${fmt(q)} dl. ${n} personer: ${n} · ${fmt(q)} = ${fmt(ans)} dl.`,
       wrongs:[[a+(n-p),'Allt i receptet ändras lika många gånger. Vi lägger inte till. Hur mycket behöver 1 person?']] }); },
   farre(){ const m=rnd(3,6), a=4*m, n=pick([2,6]), ans=n/2*m;
-    return numQ({ instr:BARA, prompt:`En påhittad soppa för 8 personer har ${a} dl vatten. Hur mycket vatten behövs till ${n} personer?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`En soppa för 8 personer har ${a} dl vatten. Hur mycket vatten behövs till ${n} personer?`, answer:ans,
       hints:['Hur mycket behövs till 2 personer? 2 är en fjärdedel av 8.',`2 personer: ${a} / 4 = ${m} dl.${n===6 ? ` 6 personer är 3 gånger så många: ${m} · 3.` : ''}`],
       solution: n===2 ? `2 personer är en fjärdedel av 8. ${a} / 4 = ${ans} dl.` : `2 personer: ${a} / 4 = ${m} dl. 6 personer: ${m} · 3 = ${ans} dl.`,
       wrongs:[[a-(8-n),`Du drog bort ${8-n}. Vi drar inte bort, vi delar. Hur mycket behövs till 2 personer?`]] }); },
   gramPerPerson(){ const g=pick([120,125,135,145,150,160]), n=rnd(3,8), ans=g*n;
-    return numQ({ instr:BARA, prompt:`En påhittad gryta behöver ${g} g grönsaker per person. Hur många gram behövs till ${n} personer?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`En gryta behöver ${g} g grönsaker per person. Hur många gram behövs till ${n} personer?`, answer:ans,
       hints:['Per person betyder för en person. Vilket räknesätt behöver du?',`Dela upp talet: ${n} · 100 = ${n*100} och ${n} · ${g-100} = ${n*(g-100)}. Lägg ihop.`],
       solution:`${n} · ${g} = ${n*100} + ${n*(g-100)} = ${numSp(ans)} g.`,
       wrongs:[[g+n,`Du lade till ${n}. Varje person behöver ${g} g. Hur mycket blir det för ${n} personer?`]] }); },
   lokar(){ const p=pick([4,6,8]), lok=p/2, n=pick([2,6,10,12,14].filter(x=>x!==p)), ans=n/2;
-    return numQ({ instr:BARA, prompt:`Ett påhittat recept för ${p} personer har ${lok} lökar. Hur många lökar behövs till ${n} personer?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`Ett recept för ${p} personer har ${lok} lökar. Hur många lökar behövs till ${n} personer?`, answer:ans,
       hints:['Hur många personer räcker en lök till?',`${p} / ${lok} = 2. En lök räcker till 2 personer. Räkna ${n} / 2.`],
       solution:`En lök räcker till 2 personer. ${n} / 2 = ${ans} lökar.`,
       wrongs:[[lok+(n-p),'Allt ändras lika många gånger. Hur många personer räcker en lök till?']] }); },
 
   /* Spår 3 */
   smidigVag(){ const [p,n]=pick([[6,9],[4,6],[8,12],[10,15],[6,4],[9,6]]), g=gcd(p,n), j=rnd(1,4), a=j*(p/g), ans=j*(n/g);
-    return numQ({ instr:BARA, prompt:`Ett påhittat recept för ${p} personer har ${a} lökar. Hur många lökar behövs till ${n} personer?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`Ett recept för ${p} personer har ${a} lökar. Hur många lökar behövs till ${n} personer?`, answer:ans,
       hints:[`Via 1 person blir det delar av en lök. Vilket mindre antal personer passar både ${p} och ${n}?`,`Räkna via ${g} personer: ${a} / ${p/g} = ${j} ${j===1?'lök':'lökar'}. Ta sedan gånger ${n/g}.`],
       solution:`${g} personer behöver ${a} / ${p/g} = ${j} ${j===1?'lök':'lökar'}. ${n} personer är ${n/g} gånger så många: ${j} · ${n/g} = ${ans} lökar.`,
       wrongs:[[a+(n-p),`Allt ändras lika många gånger. Vad behöver ${g} personer?`]] }); },
   baklanges(){ const q=pick([2,3]), p=pick([2,4,6]), n=pick([3,5,7,8,9,10].filter(x=>x!==p)), rec=p*q, anv=n*q;
-    return numQ({ instr:BARA, prompt:`Någon räknade om ett påhittat recept för ${p} personer. Hen använde ${anv} dl vatten. I receptet står det ${rec} dl vatten. För hur många personer räknade hen?`, answer:n,
+    return numQ({ instr:BARA, prompt:`Någon räknade om ett recept för ${p} personer. Hen använde ${anv} dl vatten. I receptet står det ${rec} dl vatten. För hur många personer räknade hen?`, answer:n,
       hints:['Hur mycket vatten är det per person i receptet?',`${rec} / ${p} = ${q} dl per person. Hur många gånger ${q} dl blir ${anv} dl?`],
       solution:`${rec} / ${p} = ${q} dl per person. ${anv} / ${q} = ${n} personer.`,
       wrongs:[[anv,'Det är antalet deciliter. Hur många personer räcker det till?'],[p+(anv-rec),'Du lade till skillnaden i deciliter. Hur mycket vatten behöver varje person?']] }); },
@@ -3282,7 +3282,7 @@ const Rc = {
       solution:`${n} personer är ${k} gånger så många. ${a} · ${k} = ${ans} dl. Sam lade till, men allt ska ändras lika många gånger.`,
       wrongs:[[sam,`Det är Sams svar. Sam lade till ${n-p}. Hur många gånger fler personer blir det?`]] }); },
   morotter(){ const p=pick([2,4]), n=pick([3,5,6,7,9]), q=pick([2,3]), c=pick([1,2]), ans=p*c;
-    return numQ({ instr:BARA, prompt:`Någon räknade om ett påhittat recept för ${p} personer och fick ${n*q} dl vatten och ${n*c} morötter. I receptet står det ${p*q} dl vatten. Hur många morötter står det i receptet?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`Någon räknade om ett recept för ${p} personer och fick ${n*q} dl vatten och ${n*c} morötter. I receptet står det ${p*q} dl vatten. Hur många morötter står det i receptet?`, answer:ans,
       hints:['Ta först reda på hur många personer hen räknade för.',`${p*q} / ${p} = ${q} dl per person, så ${n*q} dl räcker till ${n} personer. Hur många morötter är det per person?`],
       solution:`Hen räknade för ${n*q} / ${q} = ${n} personer. ${n*c} / ${n} = ${c} ${c===1?'morot':'morötter'} per person. Receptet för ${p} personer: ${p} · ${c} = ${ans} morötter.`,
       wrongs:[[n*c,`Det är antalet i det omräknade receptet. Hur många behövs till ${p} personer?`]] }); }
@@ -3293,17 +3293,17 @@ const VARA_KG = ['ris','fågelfrö','mjöl','havregryn'], VARA_L = ['diskmedel',
 const J = {
   /* Spår 1 */
   mindrePase(){ const v=pick(VARA_KG), [g,f]=pick([[500,2],[250,4]]), Pr=rnd(6,20), ans=Pr*f;
-    return numQ({ instr:BARA, prompt:`En påhittad påse ${v} med ${g} g kostar ${Pr} kr. Vad är jämförpriset i kronor per kilo?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`En påse ${v} med ${g} g kostar ${Pr} kr. Vad är jämförpriset i kronor per kilo?`, answer:ans,
       hints:[`1 kg är 1 000 g. Hur många påsar på ${g} g blir 1 kg?`,`${f} påsar blir 1 kg. Räkna ${f} · ${Pr}.`],
       solution:`${f} påsar på ${g} g blir 1 kg. ${f} · ${Pr} = ${ans} kr/kg.`,
       wrongs:[[Pr,'Det är priset för en påse. Hur många påsar blir 1 kg?']] }); },
   liter(){ const v=pick(VARA_L), Pr=rnd(8,25), ans=2*Pr;
-    return numQ({ instr:BARA, prompt:`En påhittad flaska ${v} med 500 ml kostar ${Pr} kr. Vad är jämförpriset i kronor per liter?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`En flaska ${v} med 500 ml kostar ${Pr} kr. Vad är jämförpriset i kronor per liter?`, answer:ans,
       hints:['1 liter är 1 000 ml. Hur många flaskor på 500 ml blir 1 liter?',`2 flaskor blir 1 liter. Räkna 2 · ${Pr}.`],
       solution:`2 flaskor på 500 ml blir 1 liter. 2 · ${Pr} = ${ans} kr/l.`,
       wrongs:[[Pr,'Det är priset för en flaska. Hur många flaskor blir 1 liter?']] }); },
   storrePase(){ const v=pick(VARA_KG), kg=pick([2,3]), q=rnd(10,30), Pr=kg*q;
-    return numQ({ instr:BARA, prompt:`En påhittad påse ${v} med ${kg} kg kostar ${Pr} kr. Vad är jämförpriset i kronor per kilo?`, answer:q,
+    return numQ({ instr:BARA, prompt:`En påse ${v} med ${kg} kg kostar ${Pr} kr. Vad är jämförpriset i kronor per kilo?`, answer:q,
       hints:['Är påsen större eller mindre än 1 kg?',`Påsen är ${kg} kg. Dela priset: ${Pr} / ${kg}.`],
       solution:`${Pr} / ${kg} = ${q} kr/kg.`,
       wrongs:[[Pr*kg,'Du tog gånger. Är påsen större eller mindre än 1 kg?'],[Pr,'Det är priset för hela påsen. Vad kostar 1 kg?']] }); },
@@ -3316,23 +3316,23 @@ const J = {
 
   /* Spår 2 */
   storSack(){ const kg=pick([4,5,6]), q=rnd(12,30), Pr=kg*q;
-    return numQ({ instr:BARA, prompt:`En påhittad säck hundmat med ${kg} kg kostar ${Pr} kr. Räkna ut jämförpriset i kronor per kilo.`, answer:q,
+    return numQ({ instr:BARA, prompt:`En säck hundmat med ${kg} kg kostar ${Pr} kr. Räkna ut jämförpriset i kronor per kilo.`, answer:q,
       hints:['Säcken är större än 1 kg. Ska du ta gånger eller dela?',`Dela priset med antalet kilo: ${Pr} / ${kg}.`],
       solution:`${Pr} / ${kg} = ${q} kr/kg.`,
       wrongs:[[Pr*kg,'Du tog gånger. Säcken är större än 1 kg. Hur får du priset för 1 kg?'],[Pr,'Det är priset för hela säcken. Vad kostar 1 kg?']] }); },
   tvaSackar(){ const [a,b]=shuffle([9,10,11,12,13,14]).slice(0,2), A=6*a, B=10*b;
     const opt=['Säcken med 6 kg','Säcken med 10 kg','De har samma jämförpris'], ans=a<b?opt[0]:opt[1];
-    return choiceQ({ instr:'Välj den säck som har lägst jämförpris.', prompt:`Påhittad kattsand: 6 kg för ${A} kr eller 10 kg för ${B} kr. Vilken har lägst jämförpris?`, options:opt, answer:ans,
+    return choiceQ({ instr:'Välj den säck som har lägst jämförpris.', prompt:`Kattsand: 6 kg för ${A} kr eller 10 kg för ${B} kr. Vilken har lägst jämförpris?`, options:opt, answer:ans,
       hints:['Räkna jämförpriset för båda säckarna. Vad kostar 1 kg?',`${A} / 6 och ${B} / 10.`],
       solution:`6 kg: ${A} / 6 = ${a} kr/kg. 10 kg: ${B} / 10 = ${b} kr/kg. ${ans} har lägst jämförpris.`,
       diagnose: () => 'Den största säcken är inte alltid billigast per kilo. Vad kostar 1 kg i varje säck?' }); },
   perStyck(){ const [a,b]=shuffle([5,6,7,8,9]).slice(0,2), lo=Math.min(a,b), hi=Math.max(a,b);
-    return numQ({ instr:BARA, prompt:`Påhittade batterier: 12 st för ${12*a} kr eller 4 st för ${4*b} kr. Räkna jämförpriset per styck för båda. Vilket jämförpris är lägst, i kronor per styck?`, answer:lo,
+    return numQ({ instr:BARA, prompt:`Batterier: 12 st för ${12*a} kr eller 4 st för ${4*b} kr. Räkna jämförpriset per styck för båda. Vilket jämförpris är lägst, i kronor per styck?`, answer:lo,
       hints:['Jämförpris per styck är priset för ett batteri. Vilket räknesätt behöver du?',`${12*a} / 12 och ${4*b} / 4.`],
       solution:`12 st: ${12*a} / 12 = ${a} kr/st. 4 st: ${4*b} / 4 = ${b} kr/st. Lägst är ${lo} kr/st.`,
       wrongs:[[hi,'Det är jämförpriset för den andra förpackningen. Vilket är lägst?']] }); },
   smaGram(){ const v=pick(VARA_KG), [g,f]=pick([[250,4],[200,5],[100,10]]), Pr=rnd(5,15), ans=Pr*f;
-    return numQ({ instr:BARA, prompt:`En påhittad påse ${v} med ${g} g kostar ${Pr} kr. Vad är jämförpriset i kronor per kilo?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`En påse ${v} med ${g} g kostar ${Pr} kr. Vad är jämförpriset i kronor per kilo?`, answer:ans,
       hints:[`Påsen är mindre än 1 kg. Hur många påsar på ${g} g blir 1 000 g?`,`1 000 / ${g} = ${f}. Räkna ${f} · ${Pr}.`],
       solution:`${f} påsar på ${g} g blir 1 kg. ${f} · ${Pr} = ${ans} kr/kg.`,
       wrongs:[[Pr,'Det är priset för en påse. Hur många påsar blir 1 kg?']] }); },
@@ -3340,17 +3340,17 @@ const J = {
   /* Spår 3 */
   storpack(){ const n=rnd(26,36), s=n+pick([-4,-3,-2,-1,1,2,3,4]);
     const opt=['Storpacket','Den vanliga förpackningen','De har samma jämförpris'], ans=s<n?opt[0]:opt[1];
-    return choiceQ({ instr:'Välj den förpackning som har lägst jämförpris.', prompt:`En påhittad affär skriver: ”Storpack! 3 kg tvättmedel för ${3*s} kr.” Den vanliga förpackningen är 1 kg för ${n} kr. Vilken har lägst jämförpris?`, options:opt, answer:ans,
+    return choiceQ({ instr:'Välj den förpackning som har lägst jämförpris.', prompt:`En affär skriver: ”Storpack! 3 kg tvättmedel för ${3*s} kr.” Den vanliga förpackningen är 1 kg för ${n} kr. Vilken har lägst jämförpris?`, options:opt, answer:ans,
       hints:['Vad kostar 1 kg i storpacket?',`${3*s} / 3 = ${s} kr/kg. Jämför med ${n} kr/kg.`],
       solution:`Storpacket: ${3*s} / 3 = ${s} kr/kg. Den vanliga: ${n} kr/kg. ${ans} har lägst jämförpris. Storpack är inte alltid billigast.`,
       diagnose: () => 'Dela storpackets pris med 3. Är det lägre eller högre än priset för den vanliga?' }); },
   ta3(){ const Pr=pick([18,21,24,27,30]), del=2*Pr/3, ans=4*del;
-    return numQ({ instr:BARA, prompt:`En påhittad flaska schampo med 250 ml kostar ${Pr} kr. Erbjudande: ta 3, betala för 2. Vad blir jämförpriset i kronor per liter med erbjudandet?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`En flaska schampo med 250 ml kostar ${Pr} kr. Erbjudande: ta 3, betala för 2. Vad blir jämförpriset i kronor per liter med erbjudandet?`, answer:ans,
       hints:['Hur många milliliter får du, och hur mycket betalar du?',`Du får 750 ml för ${2*Pr} kr. Då kostar 250 ml ${2*Pr} / 3 = ${del} kr. 1 liter är 4 · 250 ml.`],
       solution:`750 ml för ${2*Pr} kr. 250 ml kostar ${del} kr. 1 liter: 4 · ${del} = ${ans} kr/l. Utan erbjudandet är det 4 · ${Pr} = ${4*Pr} kr/l.`,
       wrongs:[[4*Pr,'Det är jämförpriset utan erbjudandet. Hur mycket betalar du för 750 ml?'],[2*Pr,'Det är vad du betalar för 3 flaskor. Hur många milliliter är det, och hur många är 1 liter?']] }); },
   halvaKilo(){ const w=pick([1.5,2.5]), h=w*2, m=rnd(4,10), Pr=h*m, ans=2*m;
-    return numQ({ instr:BARA, prompt:`En påhittad påse lök med ${fmt(w)} kg kostar ${Pr} kr. Vad är jämförpriset i kronor per kilo?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`En påse lök med ${fmt(w)} kg kostar ${Pr} kr. Vad är jämförpriset i kronor per kilo?`, answer:ans,
       hints:['Hur många halva kilon är påsen?',`${fmt(w)} kg är ${h} halva kilon. Ett halvt kilo kostar ${Pr} / ${h} = ${m} kr. Vad kostar då 1 kg?`],
       solution:`Ett halvt kilo kostar ${Pr} / ${h} = ${m} kr. 1 kg kostar 2 · ${m} = ${ans} kr/kg.`,
       wrongs:[[Pr,'Det är priset för hela påsen. Vad kostar 1 kg?'],[m,'Det är priset för ett halvt kilo. Vad kostar 1 kg?']] }); },
@@ -3468,7 +3468,7 @@ const G = {
 /* ---------- Del 5: Sträcka och tid (matematik-ak5-stracka-och-tid) ---------- */
 const FORDON = ['buss','bil','tåg'];
 /* Rätt genus: ett tåg … det, en buss/bil … den */
-const FA = f => f==='tåg' ? { en:'Ett påhittat tåg', den:'det', Den:'Det' } : { en:`En påhittad ${f}`, den:'den', Den:'Den' };
+const FA = f => f==='tåg' ? { en:'Ett tåg', den:'det', Den:'Det' } : { en:`En ${f}`, den:'den', Den:'Den' };
 const timText = t => t===0.5 ? 'en halvtimme' : t===1 ? '1 timme' : `${fmt(t)} timmar`;
 const S = {
   /* Spår 1 */
@@ -3483,7 +3483,7 @@ const S = {
       solution:`${d} / ${t} = ${v} km/h.`,
       wrongs:[[d*t,'Du tog gånger. Fart är hur långt på en timme. Ska svaret bli större eller mindre än sträckan?'],[d,`Det är sträckan på ${t} timmar. Hur långt på en timme?`]] }); },
   betyder(){ const f=pick(FORDON), d=pick([70,80,90,110,120]), r=`${d} km/h`;
-    return choiceQ({ instr:'Välj rätt fart.', prompt:`Ett påhittat ${f==='tåg'?'tåg':f==='buss'?'buss':'bil'} kör ${d} km på en timme. Vilken fart har det?`.replace(/^Ett påhittat (buss|bil)/, 'En påhittad $1').replace(/(buss|bil) kör (.*) har det\?$/, '$1 kör $2 har den?'), options:[r, '1 km/h', '60 km/h'], answer:r,
+    return choiceQ({ instr:'Välj rätt fart.', prompt:`Ett ${f==='tåg'?'tåg':f==='buss'?'buss':'bil'} kör ${d} km på en timme. Vilken fart har det?`.replace(/^Ett (buss|bil)/, 'En $1').replace(/(buss|bil) kör (.*) har det\?$/, '$1 kör $2 har den?'), options:[r, '1 km/h', '60 km/h'], answer:r,
       hints:['Fart säger hur långt man kommer på en timme.',`km/h betyder kilometer per timme. Hur många kilometer på en timme?`],
       solution:`${d} km på en timme är ${d} km/h.`,
       diagnose: () => 'h betyder timme, inte minut. Hur många kilometer på en timme?' }); },
@@ -3501,20 +3501,20 @@ const S = {
       wrongs:[[d-v,`Du drog bort ${v}. Hur många gånger ${v} km får plats i ${d} km?`]] }); },
   hogstFart(){ const nm=shuffle(NAMN).slice(0,3), v=shuffle([12,14,16,18,20,22,24]).slice(0,3), t=[0,1,2].map(()=>pick([0.5,1.5,2,2.5,3])), d=v.map((x,i)=>x*t[i]);
     const best=v.indexOf(Math.max(...v));
-    return choiceQ({ instr:'Välj den som har högst fart.', prompt:`Påhittade cyklister i jämn fart: ${nm.map((x,i)=>`${x} cyklar ${d[i]} km på ${timText(t[i])}.`).join(' ')} Vem har högst fart?`, options:nm, answer:nm[best],
+    return choiceQ({ instr:'Välj den som har högst fart.', prompt:`Cyklister i jämn fart: ${nm.map((x,i)=>`${x} cyklar ${d[i]} km på ${timText(t[i])}.`).join(' ')} Vem har högst fart?`, options:nm, answer:nm[best],
       hints:['Räkna ut allas fart: hur långt på en timme?',`Fart = sträcka / tid. En halvtimme är 0,5 timmar: då tar du sträckan gånger 2.`],
       solution:`${nm.map((x,i)=>`${x}: ${v[i]} km/h`).join(', ')}. ${nm[best]} har högst fart.`,
       diagnose: () => 'Längst sträcka betyder inte högst fart. Hur långt kommer var och en på en timme?' }); },
   langResa(){ const v=rnd(62,98), t=rnd(2,4), ans=v*t;
-    return numQ({ instr:BARA, prompt:`Ett påhittat tåg kör ${v} km/h i ${t} timmar. Hur långt kör det?`, answer:ans,
+    return numQ({ instr:BARA, prompt:`Ett tåg kör ${v} km/h i ${t} timmar. Hur långt kör det?`, answer:ans,
       hints:['Vet du farten och tiden. Ska du ta gånger eller dela?',`Sträcka = fart · tid. Dela upp: ${Math.floor(v/10)*10} · ${t} = ${Math.floor(v/10)*10*t} och ${v%10} · ${t} = ${(v%10)*t}.`],
       solution:`${v} · ${t} = ${ans} km.`,
       wrongs:[[v+t,`Du lade till ${t}. Tåget kör ${v} km varje timme. Hur långt på ${t} timmar?`]] }); },
   vadSaknas(){ const t=rnd(2,4), v=pick([40,50,60,70]), d=v*t, typ=rnd(0,2);
     const fall=[
-      { p:`Ett påhittat tåg kör ${d} km på ${t} timmar. Hur räknar du ut farten?`, r:'sträcka / tid', o:['sträcka · tid','tid / sträcka'], s:`Fart = sträcka / tid = ${d} / ${t} = ${v} km/h.` },
-      { p:`Ett påhittat tåg kör ${v} km/h i ${t} timmar. Hur räknar du ut sträckan?`, r:'fart · tid', o:['fart / tid','tid / fart'], s:`Sträcka = fart · tid = ${v} · ${t} = ${d} km.` },
-      { p:`Ett påhittat tåg kör ${d} km i ${v} km/h. Hur räknar du ut tiden?`, r:'sträcka / fart', o:['sträcka · fart','fart / sträcka'], s:`Tid = sträcka / fart = ${d} / ${v} = ${t} timmar.` }
+      { p:`Ett tåg kör ${d} km på ${t} timmar. Hur räknar du ut farten?`, r:'sträcka / tid', o:['sträcka · tid','tid / sträcka'], s:`Fart = sträcka / tid = ${d} / ${t} = ${v} km/h.` },
+      { p:`Ett tåg kör ${v} km/h i ${t} timmar. Hur räknar du ut sträckan?`, r:'fart · tid', o:['fart / tid','tid / fart'], s:`Sträcka = fart · tid = ${v} · ${t} = ${d} km.` },
+      { p:`Ett tåg kör ${d} km i ${v} km/h. Hur räknar du ut tiden?`, r:'sträcka / fart', o:['sträcka · fart','fart / sträcka'], s:`Tid = sträcka / fart = ${d} / ${v} = ${t} timmar.` }
     ][typ];
     return choiceQ({ instr:'Välj rätt sätt att räkna.', prompt:fall.p, options:[fall.r, ...fall.o], answer:fall.r,
       hints:['Vad vet du, och vad saknas: fart, tid eller sträcka?','Fart är hur långt på en timme. Pröva sättet med talen i uppgiften. Blir svaret rimligt?'],
@@ -3532,12 +3532,11 @@ const S = {
       hints:[`På 60 minuter springer ${n} ${v} km. Hur lång tid tar 1 km?`,`1 km tar 60 / ${v} = ${fmt(60/v)} minuter. Ta gånger ${d}.`],
       solution:`1 km tar 60 / ${v} = ${fmt(60/v)} minuter. ${d} km tar ${fmt(60/v)} · ${d} = ${ans} minuter.`,
       wrongs:[[d/v,'Det är svaret i timmar. Hur många minuter är det?'],[v*d,'Du tog gånger. Ska det ta mer eller mindre än en timme att springa så långt?']] }); },
-  medelfart(){ let v1, v2, ok=false;
-    while (!ok) { v1=pick([60,30,20]); v2=pick([30,20,15,12]); ok = v1>v2 && 120 % (60/v1+60/v2) === 0; }
-    const t1=60/v1, t2=60/v2, ans=120/(t1+t2), mitt=(v1+v2)/2;
-    return numQ({ instr:BARA, prompt:`En påhittad buss kör 120 km. De första 60 km kör den ${v1} km/h. De sista 60 km kör den ${v2} km/h. Vilken är medelfarten för hela resan?`, answer:ans,
-      hints:['Hur lång tid tar varje del av resan?',`60 / ${v1} = ${t1} ${t1===1?'timme':'timmar'} och 60 / ${v2} = ${t2} timmar. Dela hela sträckan med hela tiden.`],
-      solution:`Tiden blir ${t1} + ${t2} = ${t1+t2} timmar. 120 / ${t1+t2} = ${ans} km/h. Bussen kör längre tid med den lägre farten, så medelfarten blir inte mitt emellan.`,
+  medelfart(){ const [s, v1, v2] = pick([[60,60,30],[120,60,40],[120,60,30],[90,90,45],[180,90,60],[150,75,50]]); /* halva sträckan, två farter; tiderna blir hela timmar */
+    const t1=s/v1, t2=s/v2, ans=2*s/(t1+t2), mitt=(v1+v2)/2;
+    return numQ({ instr:BARA, prompt:`En buss kör ${2*s} km. De första ${s} km kör den ${v1} km/h. De sista ${s} km kör den ${v2} km/h. Vilken är medelfarten för hela resan?`, answer:ans,
+      hints:['Hur lång tid tar varje del av resan?',`${s} / ${v1} = ${t1} ${t1===1?'timme':'timmar'} och ${s} / ${v2} = ${t2} timmar. Dela hela sträckan med hela tiden.`],
+      solution:`Tiden blir ${t1} + ${t2} = ${t1+t2} timmar. ${2*s} / ${t1+t2} = ${ans} km/h. Bussen kör längre tid med den lägre farten, så medelfarten blir inte mitt emellan.`,
       wrongs:[[mitt,'Det är mitt emellan farterna. Men bussen kör längre tid med den lägre farten. Hur lång tid tar hela resan?']] }); },
   rimligt(){ const n=pick(NAMN), hog=Math.random()<.5, d=hog?pick([8,10,12]):pick([2,3]), v=2*d, rimm=!hog;
     const r=`${v} km/h – ${rimm?'rimligt':'inte rimligt'}`;
@@ -3697,7 +3696,7 @@ omrade({
         3:[J.storpack, J.ta3, J.halvaKilo, J.citroner]
       },
       skriv:{
-        uppgift:'En kompis säger: ”Den största förpackningen är alltid billigast.” Skriv till kompisen och förklara hur man kan ta reda på det med jämförpris. Använd ett eget exempel med påhittade priser.',
+        uppgift:'En kompis säger: ”Den största förpackningen är alltid billigast.” Skriv till kompisen och förklara hur man kan ta reda på det med jämförpris. Använd ett eget exempel där du hittar på priserna.',
         checklista:['Har du förklarat vad jämförpris är?','Har du räknat jämförpriset för två förpackningar?','Har du skrivit vilken som är billigast per kilo eller liter?','Har du skrivit hela meningar?'],
         exempel:'Du kan börja så här: ”Hej! Det stämmer inte alltid. Jämförpris är …”',
         modell:{
@@ -4235,7 +4234,7 @@ const P = {
 
   /* Spår 2 */
   procentKvar(){ const q = rnd(10,25), T = 4*q;
-    return numQ({ prompt:`En påhittad affär har ${T} tröjor. 75 % av tröjorna säljs på en dag. Hur många tröjor är kvar?`, answer:q, figure:FIGP.stapel(4, `${T} tröjor`),
+    return numQ({ prompt:`En affär har ${T} tröjor. 75 % av tröjorna säljs på en dag. Hur många tröjor är kvar?`, answer:q, figure:FIGP.stapel(4, `${T} tröjor`),
       hints:['Hur stor del är 75 %? Hur stor del är då kvar?', `75 % är 3/4. Kvar är 1/4: ${T} / 4.`],
       solution:`75 % = 3/4, så 1/4 är kvar. ${T} / 4 = ${q}. Svar: ${q} tröjor kvar.`,
       wrongs:[[3*q,'Det är tröjorna som såldes. Hur många är kvar?']] }); },

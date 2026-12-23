@@ -908,7 +908,7 @@ function viewQuiz(){
   const sayQ = [[q.instr || '', 'sv'], [q.prompt, lang], [q.kind === 'choice' ? q.options.map((o, i) => `${i + 1}: ${o}.`).join(' ') : '', optLang]].filter(d => d[0]);
   const listen = q.audio ? `<div class="listen">${canSpeak && bestVoice(lang)
       ? `${speakBtn(q.audio, lang, 'Lyssna')}<span class="n-small">Lyssna så många gånger du vill.</span>`
-      : `<p style="margin:0" lang="${lang}">${esc(q.audio)}</p>`}</div>` : '';
+      : `<p class="n-small" style="margin:0 0 8px">Den här enheten har ingen ${lang === 'en' ? 'engelsk' : 'svensk'} röst. Läs texten i stället.</p><p style="margin:0" lang="${lang}">${esc(q.audio)}</p>`}</div>` : '';
   return `<div class="qhead"><span>${head}${tryInfo}</span><span>${vkd ? 'Fråga' : 'Uppgift'} ${R.i + 1} av ${n}</span></div>
     <div class="bar" aria-hidden="true"><span style="width:${(R.i / n) * 100}%"></span></div>
     ${q.meta ? `<p class="meta">${esc(q.meta)}</p>` : ''}
@@ -1288,6 +1288,8 @@ function isCorrect(q, raw){
     const v = parseNum(raw);
     if (near(v, q.answer)) return true;
     const dec = String(raw).match(/[.,](\d+)/);
+    /* Cirkeluppgifter: svaret får vara avrundat till en decimal (står i uppgiftens instruktion) */
+    if (q.enDecimal && (!dec || dec[1].length === 1) && near(v, Math.round((q.answer + 1e-9) * 10) / 10)) return true;
     return !!dec && dec[1].length >= 2 && Math.round(q.answer * 1000) % 10 !== 0 && Math.abs(v - q.answer) < 0.006;
   }
   if (q.kind === 'fraction') { const f = parseFrac(raw); return !!f && f.n === q.answer.n && f.d === q.answer.d; }

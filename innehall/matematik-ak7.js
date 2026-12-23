@@ -585,7 +585,7 @@ omrade({
 
 /* ---------- Hjälpfunktioner ---------- */
 const GRAD_INSTR = 'Skriv svaret i grader, bara talet.';
-const PI_INSTR = 'Använd π ≈ 3,14 och avrunda inte. Skriv svaret som ett tal.';
+const PI_INSTR = 'Använd π ≈ 3,14. Du får avrunda till en decimal. Skriv svaret som ett tal.';
 const NAMN = ['Amira','Elias','Noah','Sara','Liam','Hiba','Omar','Maja','Leo','Nora','Sami','Mira','Adam','Lea'];
 const D2R = Math.PI / 180;
 const r1 = v => Math.round(v * 10) / 10;
@@ -806,13 +806,13 @@ const C = {
       solution:`r = ${d} : 2 = ${r} cm. A = 3,14 · ${r} · ${r} = ${fmt(ans)} cm²`,
       wrongs:[[pi(d * d), 'Du räknade med diametern. Vilken sträcka står i formeln för arean?'],[pi(d), 'Det där är omkretsen. Vilken formel gäller för arean?']] }); },
   cykelhjul(){ const d = pick([50,55,60,65,70]), n = pick([10,50,100]), ett = pi(d), ans = avr(ett * n / 100);
-    return numQ({ instr:'Använd π ≈ 3,14 och avrunda inte. Svara i meter, bara talet.', prompt:`Ett cykelhjul har diametern ${d} cm. Hur många meter rullar cykeln när hjulet snurrar ${n} varv?`, answer:ans,
+    return numQ({ instr:'Använd π ≈ 3,14. Du får avrunda till en decimal. Svara i meter, bara talet.', prompt:`Ett cykelhjul har diametern ${d} cm. Hur många meter rullar cykeln när hjulet snurrar ${n} varv?`, answer:ans,
       hints:['Hur långt rullar cykeln på ett varv? Det är hjulets omkrets.', `Ett varv: 3,14 · ${d} = ${fmt(ett)} cm. Gångra med ${n} och gör om till meter.`],
       solution:`Ett varv: 3,14 · ${d} = ${fmt(ett)} cm. ${n} varv: ${fmt(ett)} · ${n} = ${numSp(avr(ett * n))} cm = ${fmt(ans)} m.`,
       wrongs:[[avr(ett * n), 'Det är i centimeter. Hur många centimeter är en meter?'],[avr(ett / 100), `Det är ett varv. Hur långt blir ${n} varv?`],[ett, `Det är ett varv i centimeter. Hur långt blir ${n} varv, i meter?`]] }); },
   rundYta(){ const sak = pick([['En rund matta', [1, 1.5, 2]], ['En rund trampolin', [1.5, 2, 2.5]], ['En rund rabatt', [1, 1.5, 2, 3]], ['En rund uteplats', [2, 2.5, 3]]]);
     const r = pick(sak[1]), medD = Math.random() < 0.5, ans = pi(r * r);
-    return numQ({ instr:'Använd π ≈ 3,14 och avrunda inte. Svara i m², bara talet.', prompt:`${sak[0]} har ${medD ? `diametern ${fmt(2 * r)} m` : `radien ${fmt(r)} m`}. Hur stor är arean?`, answer:ans,
+    return numQ({ instr:'Använd π ≈ 3,14. Du får avrunda till en decimal. Svara i m², bara talet.', prompt:`${sak[0]} har ${medD ? `diametern ${fmt(2 * r)} m` : `radien ${fmt(r)} m`}. Hur stor är arean?`, answer:ans,
       hints:[medD ? 'Formeln för arean använder radien. Hur lång är radien?' : 'Vilken formel använder du för arean?', medD ? `Radien är ${fmt(2 * r)} : 2 = ${fmt(r)} m. Räkna 3,14 · ${fmt(r)} · ${fmt(r)}.` : `Räkna 3,14 · ${fmt(r)} · ${fmt(r)}.`],
       solution:`${medD ? `r = ${fmt(2 * r)} : 2 = ${fmt(r)} m. ` : ''}A = 3,14 · ${fmt(r)} · ${fmt(r)} = 3,14 · ${fmt(r * r)} = ${fmt(ans)} m²`,
       wrongs:[[pi(2 * r), 'Det där är omkretsen. Vilken formel gäller för arean?'],[pi(r), 'Du glömde gånga med radien en gång till. Hur många gånger står r i formeln?'],[pi(4 * r * r), 'Du räknade med diametern. Formeln för arean använder radien.']] }); },
@@ -833,11 +833,11 @@ const C = {
       wrongs:[[d, 'Det är diametern. Hur fortsätter du till arean?'],[r, 'Det är radien. Vad blir arean med den radien?'],[pi(d * d), 'Du använde diametern i formeln för arean. Vilken sträcka ska stå där?']] }); },
   cirkelIKvadrat(){ const s = pick([4,6,8,10,20,100]), r = s / 2, Ac = pi(r * r);
     if (Math.random() < 0.5) { const yt = avr(s * s - Ac);
-      return numQ({ instr:'Använd π ≈ 3,14 och avrunda inte. Skriv svaret i cm², bara talet.', prompt:`En cirkel ligger inuti en kvadrat och nuddar alla fyra sidorna. Kvadratens sida är ${s} cm. Hur stor är ytan som ligger inuti kvadraten men utanför cirkeln, i cm²?`, answer:yt, figure:kvadratCirkelFig(s),
+      return numQ({ instr:'Använd π ≈ 3,14. Du får avrunda till en decimal. Skriv svaret i cm², bara talet.', prompt:`En cirkel ligger inuti en kvadrat och nuddar alla fyra sidorna. Kvadratens sida är ${s} cm. Hur stor är ytan som ligger inuti kvadraten men utanför cirkeln, i cm²?`, answer:yt, figure:kvadratCirkelFig(s),
         hints:['Hur lång är cirkelns radie när cirkeln precis får plats i kvadraten?', `Radien är ${s} : 2 = ${fmt(r)} cm. Räkna kvadratens area och dra bort cirkelns area.`],
         solution:`Kvadraten: ${s} · ${s} = ${numSp(s * s)} cm². Cirkeln: 3,14 · ${fmt(r)} · ${fmt(r)} = ${numSp(Ac)} cm². Utanför cirkeln: ${numSp(s * s)} − ${numSp(Ac)} = ${numSp(yt)} cm².`,
         wrongs:[[Ac, 'Det är cirkelns area. Hur stor är ytan som blir kvar av kvadraten?'],[s * s, 'Det är hela kvadratens area. Vilken del ska dras bort?'],[21.5, 'Det är andelen i procent. Frågan gäller ytan i cm². Hur många cm² är det?']] }); }
-    return numQ({ instr:'Använd π ≈ 3,14 och avrunda inte. Skriv svaret i procent, bara talet.', prompt:`En cirkel ligger inuti en kvadrat och nuddar alla fyra sidorna. Kvadratens sida är ${s} cm. Hur många procent av kvadraten täcker cirkeln?`, answer:78.5, figure:kvadratCirkelFig(s),
+    return numQ({ instr:'Använd π ≈ 3,14. Du får avrunda till en decimal. Skriv svaret i procent, bara talet.', prompt:`En cirkel ligger inuti en kvadrat och nuddar alla fyra sidorna. Kvadratens sida är ${s} cm. Hur många procent av kvadraten täcker cirkeln?`, answer:78.5, figure:kvadratCirkelFig(s),
       hints:['Hur lång är cirkelns radie när cirkeln precis får plats i kvadraten?', `Radien är ${s} : 2 = ${fmt(r)} cm. Räkna cirkelns area och kvadratens area, och sedan cirkeln : kvadraten.`],
       solution:`Cirkeln: 3,14 · ${fmt(r)} · ${fmt(r)} = ${numSp(Ac)} cm². Kvadraten: ${s} · ${s} = ${numSp(s * s)} cm². ${numSp(Ac)} : ${numSp(s * s)} = 0,785 = 78,5 %. Det blir samma för alla kvadrater, eftersom kvoten alltid blir 3,14 : 4.`,
       wrongs:[[314, 'Cirkeln kan inte täcka mer än hela kvadraten. Har du räknat med sidan som radie?'],[21.5, 'Det är delen utanför cirkeln. Hur stor del täcker cirkeln?'],[0.785, 'Det är andelen i decimalform. Hur många procent är det?']] }); },
