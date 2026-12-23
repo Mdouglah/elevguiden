@@ -1,6 +1,6 @@
 /* ==========================================================
    ELEVGUIDEN – ENGELSKA ÅRSKURS 7
-   Områden och delar som i Lektionsguiden (se innehall/struktur.js).
+   Områden och delar som i Lektionsguiden (se innehall/struktur.js och innehall/egna-omraden.js).
    Varje del har uppgifter i tre spår (1, 2, 3). Eleven ser aldrig spåret.
    Varje område ligger i en egen funktion, så att namnen inte krockar.
    Skapas och uppdateras med: node scripts/sla-ihop.mjs
@@ -1104,3 +1104,335 @@ omrade({
 });
 })();
 /* === SLUT: tala-skriva-och-samtala-produktion-och-interaktion === */
+
+/* === OMRÅDE: ord-och-sprakregler === */
+/* === OMRÅDE: ord-och-sprakregler (engelska åk 7) === */
+/* Eget område (se innehall/egna-omraden.js). Alla lästexter och hörtexter är egna. Personerna i dem finns inte på riktigt. */
+(function(){
+
+/* V(instruktion, fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg) */
+const V = (instr, prompt, ratt, fel, hints, solution, mer = {}) => fast({ kind:'choice', instr, prompt,
+  options:[ratt, ...fel.map(f => f[0])], answer:ratt, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0] === raw); return f ? f[1] : null; }, ...mer });
+/* T(…): eleven skriver ett ord. fel: [[[felsvar, …], förklaring], …] */
+const T = (instr, prompt, answer, accept, fel, hints, solution, mer = {}) => fast({ kind:'text', lang:'en', instr, prompt, answer, accept, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0].some(w => norm(w) === norm(raw))); return f ? f[1] : null; }, ...mer });
+const EN = { lang:'en' };                    // fråga och alternativ på engelska
+const SVEN = { optLang:'en' };               // fråga på svenska, alternativ på engelska
+const TEXT = (rubrik, stycken) => FIG.lastext(rubrik, stycken, 'en');
+
+/* ---------- Del 1: Everyday words ---------- */
+const W1 = [
+  V('Välj ordet som passar i luckan.', 'It is cold in my room at night, so I sleep under two ___.', 'blankets',
+    [['curtains','De hänger framför fönstret. Vad lägger man över sig i sängen?'],['towels','Dem torkar man sig med efter duschen. Vad värmer i sängen?']],
+    ['Vad gör personen, och varför?','Orden ”cold” och ”sleep under” visar vad det är för sorts sak.'],
+    '”Blankets” betyder filtar. ”Curtains” är gardiner och ”towels” är handdukar.', EN),
+  V('Välj det som passar i samtalet.', '“Can I borrow your ruler?” “Sure! What do you need it for?”', '“I have to draw a straight line.”',
+    [['“I have to cut this paper in two.”','Till det behöver man en sax, ”scissors”. Vad gör man med en ”ruler”?'],['“I have to remove a wrong word.”','Till det behöver man ett suddgummi. Vad gör man med en ”ruler”?']],
+    ['Vilken sak i pennskrinet är en ”ruler”?','Den är lång och rak och har siffror på kanten.'],
+    '”Ruler” betyder linjal. Med den drar man raka streck: ”a straight line”.', EN),
+  T('Skriv ordet som saknas. Det är ett rum.', 'You sleep in the bedroom, and you cook in the ___.', 'kitchen', ['the kitchen'],
+    [[['kichen','kitchin','kithen','kitshen','kitchn'],'Rätt rum! Titta på stavningen. Vilka tre konsonanter står efter varandra mitt i ordet?'],[['chicken'],'Det betyder kyckling. Orden liknar varandra. Vad heter rummet?'],[['kök','köket'],'Det är det svenska ordet. Vad heter det på engelska?']],
+    ['I vilket rum står spisen?','Ordet börjar på ”k” och har sju bokstäver.'],
+    '”Kitchen” betyder kök. Det stavas med -tch- i mitten.'),
+  V('Välj ordet som passar bäst.', 'Amira has the biggest part in the school play tonight. Her hands are shaking, and she can’t eat. How does she feel?', 'nervous',
+    [['bored','Så känner man sig när inget händer. Vad händer i kväll?'],['proud','Så känner man sig när något har gått bra. Har pjäsen börjat än?']],
+    ['Vad ska Amira göra i kväll?','Skakiga händer och ingen matlust: vilken känsla passar före ett framträdande?'],
+    '”Nervous” betyder nervös. ”Bored” är uttråkad och ”proud” är stolt.', EN),
+  V('Lyssna och svara på frågan.', 'What does Maja ask Sam to buy?', 'butter and eggs',
+    [['bread and milk','Maja nämner dem. Men finns de redan hemma?'],['eggs and bread','Äggen stämmer. Vad säger Maja om brödet?']],
+    ['Vad finns redan hemma, och vad saknas?','Maja nämner fyra saker. Vilka två har de redan?'],
+    'Bröd och mjölk finns redan hemma. Smör och ägg saknas: ”butter and eggs”.',
+    { ...EN, audio:'Hi Sam, it’s Maja. Are you still at the shop? I want to make breakfast for everyone tomorrow. We have bread and milk at home, but we don’t have any butter or eggs. Can you get some, please?' }),
+  V('Hitta ordet som inte hör ihop med de andra.', 'Which word is the odd one out?', 'pillow',
+    [['fork','Den ligger bredvid tallriken. Vad har tre av sakerna gemensamt?'],['spoon','Den använder man till soppa. Vad har tre av sakerna gemensamt?'],['knife','Den skär man med. Vad har tre av sakerna gemensamt?']],
+    ['Var i hemmet hittar du de fyra sakerna?','Tre av sakerna använder man när man äter.'],
+    '”Fork”, ”spoon” och ”knife” är gaffel, sked och kniv. ”Pillow” betyder kudde och hör till sängen.', EN),
+  V('Läs menyn och gissa ordet av sammanhanget.', 'Vad betyder ”stew”?', 'gryta',
+    [['smörgås','Äter man en smörgås varm med sked? Vad står det om såsen?'],['efterrätt','Brukar det vara kött och lök i en efterrätt?']],
+    ['Vad finns det i en ”stew”, och hur äter man den?','Kött och grönsaker som kokas länge i en sås. Vad kallas det på svenska?'],
+    '”Stew” betyder gryta. Ledtrådarna är köttet, grönsakerna, såsen och att den kokar länge.',
+    { figure:TEXT('Today’s school lunch', ['Stew with meat, carrots and onions. We cook it slowly for three hours in a thick brown sauce. Eat it hot, with a spoon and some bread.']) }),
+  V('Välj ordet som passar i luckan.', '“Which lesson do we have after lunch?” “I’m not sure. Let’s look at the ___.”', 'timetable',
+    [['homework','Det gör man efter skolan. Var står det vilka lektioner man har?'],['playground','Där är man på rasten. Var står det vilka lektioner man har?']],
+    ['Vad vill den som frågar veta?','Ordet är sammansatt. Den första delen har med klockan att göra.'],
+    '”Timetable” betyder schema. ”Homework” är läxa och ”playground” är skolgård.', EN),
+  V('Hitta ordet som är fel.', '“I was so hungry after training that I drank two big cheese sandwiches.” Which word is wrong?', 'drank',
+    [['hungry','Det betyder hungrig, och det passar före en måltid. Vilket ord passar inte ihop med smörgåsar?'],['training','Det betyder träning, och man kan bli hungrig av det. Vad gör man med en smörgås?']],
+    ['Vad gör personen med smörgåsarna?','Pröva att översätta meningen. Vilket verb låter konstigt?'],
+    'Smörgåsar äter man: ”I ate two big cheese sandwiches.” ”Drank” är dåtid av ”drink”.', EN)
+];
+
+const W2 = [
+  V('Läs texten och gissa ordet av sammanhanget.', 'What is a “neighbour”?', 'a person who lives near you',
+    [['a person who owns the building','Står det att Mrs Khan äger huset? Var finns hennes dörr?'],['a person who teaches cooking','Hon bakade en paj. Men var bor hon?']],
+    ['Vad får du veta om var Mrs Khan bor?','Jämför hennes dörr med familjens dörr.'],
+    '”Neighbour” betyder granne. Mrs Khans dörr är bredvid familjens dörr.',
+    { ...EN, figure:TEXT('Our new home', ['We moved last week. Our flat is on the third floor. The door next to ours is green, and that is where Mrs Khan lives. She is a very friendly neighbour. On our first evening she brought us an apple pie.']) }),
+  V('Välj ordet som passar i luckan.', 'I drew this line in the wrong place. Can I borrow your ___? I want to remove it.', 'rubber',
+    [['sharpener','Med den gör man pennan vass. Vad behöver man för att ta bort ett streck?'],['ruler','Med den drar man raka streck. Vad behöver man för att ta bort ett?']],
+    ['Vad vill personen göra med strecket?','”Remove” betyder ta bort. Vad använder du när du har skrivit fel med blyerts?'],
+    '”Rubber” är suddgummi på brittisk engelska. På amerikansk engelska heter det ”eraser”.', EN),
+  T('Skriv ordet som saknas. Det beskriver hur personen känner sig.', 'I haven’t eaten anything since seven o’clock this morning. I’m so ___ that my stomach is making noises!', 'hungry', ['starving'],
+    [[['hungrey','hungy','hungary','hunger','hungrig','hungri'],'Du är på rätt väg. Ordet ska vara ett adjektiv på engelska. Hur slutar det?'],[['angry'],'Orden liknar varandra, men det betyder arg. Vad känner man när man inte har ätit?'],[['thirsty'],'Det betyder törstig. Vad har personen inte gjort sedan i morse?'],[['full'],'Det betyder mätt här. Har personen ätit mycket eller lite?']],
+    ['Vad har personen inte gjort på många timmar?','Vad brukar det bero på när magen låter?'],
+    '”Hungry” betyder hungrig. ”Hunger” är substantivet hunger.'),
+  V('Välj ordet som passar i luckan.', 'Noah’s little sister swam 25 metres for the first time. Noah told all his friends about it. He was very ___ of her.', 'proud',
+    [['afraid','”Afraid of” betyder rädd för. Varför berättar Noah för alla?'],['tired','”Tired of” betyder trött på. Är det något bra eller dåligt som har hänt?']],
+    ['Har något gått bra eller dåligt?','Hur känner man sig när någon man tycker om har lyckats?'],
+    '”Proud of” betyder stolt över. Noah berättar för alla, för att systern har klarat något nytt.', EN),
+  V('Lyssna och svara på frågan.', 'Which job does Leo not need to do?', 'set the table',
+    [['take out the rubbish','Vad säger rösten att Leo ska göra på väg ut?'],['put away the towels','Vad säger rösten om handdukarna?']],
+    ['Vilka tre saker nämns?','Lyssna efter ”don’t worry about”. Vad kommer sedan?'],
+    'Leo ska lägga undan handdukarna och gå ut med soporna. Någon annan dukar bordet: ”set the table”.',
+    { ...EN, audio:'Hi Leo, it’s Dad. Before you go to football, please put the clean towels in the bathroom cupboard. And take the rubbish out when you leave. Don’t worry about the table. I’ll set it when I get home.' }),
+  V('Välj ordet som passar i luckan.', '“How was the film?” “Two hours and nothing happened! I was so ___ that I almost fell asleep.”', 'bored',
+    [['boring','Det beskriver filmen, inte hur personen kände sig. Vilken ändelse beskriver en känsla?'],['sad','Det betyder ledsen. Vad säger personen om det som hände i filmen?']],
+    ['Beskriver ordet filmen eller personen?','Ändelsen -ed beskriver ofta hur någon känner sig. Ändelsen -ing beskriver det som ger känslan.'],
+    'Filmen är ”boring” (tråkig), och personen är ”bored” (uttråkad).', EN),
+  V('Välj rätt ordning.', 'How do you make pancakes? Put the steps in order.', 'B – C – A',
+    [['C – B – A','Slutet stämmer. Men vad måste du ha innan du kan hälla något i pannan?'],['B – A – C','Början stämmer. Kan man lägga på sylt innan pannkakan är stekt?']],
+    ['Vad behöver vara klart innan man steker?','”Mix” betyder blanda, ”pour” hälla och ”serve” servera.'],
+    'Först blandar man smeten (B), sedan steker man (C) och till sist serverar man (A).',
+    { ...EN, figure:TEXT('Pancakes', ['A: Serve them warm with jam.','B: Mix flour, milk and eggs in a bowl.','C: Pour a little into a hot pan and fry it on both sides.']) }),
+  V('Hitta meningen där ett ord är fel.', 'One of these sentences has a wrong word. Which one?', 'I cut the bread with a sharp spoon.',
+    [['She put the plates in the cupboard.','”Plates” är tallrikar. Är det konstigt att de står i ett skåp?'],['He hung his jacket behind the door.','”Hung” är dåtid av ”hang”. Kan en jacka hänga där?']],
+    ['Se varje mening som en bild. Vilken bild blir konstig?','Kontrollera att saken passar till det personen gör.'],
+    'Bröd skär man med en kniv: ”a sharp knife”. ”Spoon” betyder sked.', EN),
+  V('Läs meddelandet och gissa ordet av sammanhanget.', 'Vad är ”leftovers”?', 'mat som blev över',
+    [['mat från en restaurang','Vem lagade maten, och när?'],['mat som är utan kött','Står det något om vad maten innehåller? Varför finns den kvar?']],
+    ['Vad hände i går, och vad finns i kylen i dag?','Dela ordet: ”left” + ”over”. Vad betyder ”over” här?'],
+    '”Leftovers” är rester, alltså mat som blev över. I går lagades det för mycket pasta.',
+    { figure:TEXT('A note on the fridge', ['Hi Sara! I made far too much pasta last night, so there are leftovers in the blue box. Heat them up for lunch if you like. See you at six!']) })
+];
+
+const W3 = [
+  V('Läs texten och gissa ordet av sammanhanget.', 'Vad betyder ”attic”?', 'vind',
+    [['källare','Var i huset ligger källaren, och vad står det om taket?'],['garderob','Kan man gå uppför en stege till en garderob? Vad står det om taket?']],
+    ['Var i huset ligger rummet?','Sätt ihop flera ledtrådar: stegen, taket och värmen.'],
+    '”Attic” betyder vind. Man går upp för en stege, taket är nära och det blir varmt på sommaren.',
+    { figure:TEXT('Old things', ['We climbed a ladder to get into the attic. I had to bend my head, because the roof was so low. In summer it gets very hot up there. There were boxes of toys everywhere, and an old lamp covered in dust.']) }),
+  V('Välj den ledtråd som hjälper mest.', 'Du kan inte ordet ”spicy”. Vilka ord hjälper dig mest att förstå det?', 'his lips were burning',
+    [['he finished the bowl','Det visar att soppan tog slut. Får du veta hur den smakade?'],['the soup was so','Det visar att ordet beskriver soppan. Men soppa kan vara på många sätt. Vad hände med Elias?']],
+    ['Vilken del visar hur soppan var?','”So … that” visar en följd. Vad blev följden av att soppan var ”spicy”?'],
+    'Läpparna brände, alltså var soppan stark. ”Spicy” betyder starkt kryddad. Leta efter följden när du gissar ett ord.', { ...SVEN, figure:TEXT(null, ['The soup was so spicy that Elias’s lips were burning, but he finished the bowl.']) }),
+  V('Läs meddelandet och välj ordet som passar.', '“Sorry, I can’t come yet. I have to vacuum the living room and wash the floors.” What does Omar have to do?', 'some housework',
+    [['some homework','Det är uppgifter från skolan. Är det skolarbete att dammsuga?'],['some woodwork','Det är slöjd med trä. Vad ska Omar göra med golven?']],
+    ['Var gör man sådana sysslor, och för vem?','Alla tre orden slutar på ”work”. Vad säger den första delen?'],
+    '”Housework” är hushållsarbete, till exempel att dammsuga. ”Homework” är läxor från skolan.', EN),
+  V('Välj ordet som beskriver känslan.', 'Hiba thought she had lost her keys. She looked everywhere. Then she felt something hard in her pocket. How did she feel at that moment?', 'relieved',
+    [['jealous','Det betyder avundsjuk. Vill Hiba ha något som någon annan har?'],['disappointed','Det betyder besviken. Slutade det bra eller dåligt?']],
+    ['Vad är det hårda i fickan?','Känslan kommer när man har varit orolig och det sedan löser sig.'],
+    '”Relieved” betyder lättad. Det hårda i fickan var nycklarna, så oron försvann.', EN),
+  V('Lyssna och dra en slutsats.', 'What is happening in the classroom?', 'A test is about to start.',
+    [['A lesson is coming to an end.','Ska eleverna börja eller sluta? Vad får de fyrtio minuter till?'],['A group is going on a trip.','Var ska väskorna vara? Skulle man lämna dem där på en utflykt?']],
+    ['Vad får ligga på bänken, och vad får det inte?','Det sägs aldrig rakt ut. Lägg ihop väskorna, tystnaden och tiden.'],
+    'Väskorna ska bort, det ska vara tyst och eleverna har fyrtio minuter. Tillsammans visar det att ett prov ska börja.',
+    { ...EN, audio:'Good morning, everyone. Please put your bags under your desks. You need a pencil, a ruler and a rubber, nothing else. No talking from now on, please. You have forty minutes.' }),
+  V('Välj den förklaring som hjälper lyssnaren mest.', 'You have forgotten the word “towel”. What can you say so that people understand exactly what you mean?', 'You dry yourself with it after a shower.',
+    [['It is soft, and you often find it in the bathroom at home.','Det kan också vara en badrumsmatta. Vad är det bara en handduk används till?'],['You can buy it in many colours, both big and small.','Det stämmer på nästan allt. Vad är det bara en handduk används till?']],
+    ['Vilken förklaring passar bara på en enda sak?','När du saknar ett ord hjälper det ofta att berätta vad saken används till.'],
+    'Att berätta vad man gör med saken är ofta tydligast. De andra förklaringarna stämmer på många saker.', EN),
+  T('Lös gåtan. Skriv svaret på engelska.', 'You find them in many houses. They go up and down, but they never move. What are they?', 'stairs', ['the stairs','staircase','a staircase','the staircase','staircases','stairway','a stairway','stairways','steps','the steps'],
+    [[['lift','a lift','the lift','elevator','an elevator','lifts','elevators'],'Den går upp och ner. Men står den stilla?'],[['trappa','trappor'],'Du har löst gåtan! Vad heter det på engelska?'],[['stars'],'Du är nära! Det betyder stjärnor. En bokstav saknas. Vilken?'],[['stair'],'Du är nära! Gåtan säger ”they”. Vilken ändelse behövs?'],[['stears','steirs','staires','stares'],'Rätt sak! Titta på stavningen. Vilka två vokaler står i mitten?']],
+    ['Vad använder du för att komma till en annan våning?','”Go up and down” kan betyda att något leder upp och ner, inte att det rör sig.'],
+    '”Stairs” betyder trappa. Ordet står nästan alltid i plural på engelska.'),
+  V('Samma ord kan betyda olika saker. Välj rätt mening.', '“Let’s play cards in the break.” In which sentence does “break” mean the same thing?', 'We needed a break after two lessons.',
+    [['Be careful, or you will break the glass.','Här är ordet ett verb. Vad händer med glaset?'],['How did you break your new phone?','Vad har hänt med mobilen? Är det en stund att vila?']],
+    ['Är ordet något man gör eller något man har i exemplet?','Pröva att byta ut ordet mot ”rest”, vila. I vilken mening går det?'],
+    'I exemplet är ”break” ett substantiv: rast eller paus. Som verb betyder det att ha sönder något.', EN),
+  V('Välj orden som passar i luckorna.', 'On Saturdays I have to ___ my bed, ___ the table and ___ the dishes.', 'make – set – do',
+    [['do – make – set','Vilket ord hör ihop med ”the table”? Vad gör man med tallrikarna då?'],['set – do – make','Vilket ord hör ihop med ”the dishes”, alltså disken?']],
+    ['Börja med den lucka du är säkrast på. Vilket verb hör ihop med ”the table”?','Orden hör ihop i fasta par och går sällan att översätta rakt av. ”Bädda sängen” har samma verb som ”göra ett misstag”.'],
+    '”Make the bed” är bädda sängen, ”set the table” duka och ”do the dishes” diska. Lär dig sådana ord som hela fraser.', EN)
+];
+
+/* ---------- Del 2: False friends ---------- */
+const F1 = [
+  V('Välj rätt betydelse på svenska.', 'Vad betyder ”chef” i meningen?', 'kock',
+    [['chef','Så ser ordet ut på svenska. Men vem lagar soppan på en restaurang?'],['servitör','Den personen bär ut maten. Vem lagar den?']],
+    ['Vad gjorde personen?','Ordet lurar dig om du bara tittar på hur det ser ut. Läs vad personen lagade.'],
+    '”Chef” betyder kock. En chef på jobbet heter ”boss” eller ”manager”.', { figure:TEXT(null, ['The chef made a wonderful soup.']) }),
+  V('Välj rätt betydelse på svenska.', 'Vad fick Sara?', 'en present',
+    [['ett gift','Så ser ordet ut på svenska. Vad brukar man få när man fyller år?'],['en kram','Det kan man också få. Men vad betyder ”gift”?']],
+    ['Vilken dag är det i meningen?','Ordet lurar, för det ser ut som något farligt på svenska. Vad passar på en födelsedag?'],
+    '”Gift” betyder present. Det farliga ämnet gift heter ”poison” på engelska.', { figure:TEXT(null, ['Sara got a small gift from her cousin on her birthday.']) }),
+  V('Välj ordet som passar i luckan.', 'It’s hot today! Do you want your strawberry ___ in a cup or in a cone?', 'ice cream',
+    [['glass','Så ser det svenska ordet ut. Vad betyder ”glass” på engelska?'],['jam','Det betyder sylt. Vad äter man ur en strut, ”a cone”?']],
+    ['Vad äter man gärna när det är varmt?','”Cone” betyder strut. Se upp för ordet som ser svenskt ut.'],
+    'Glass som man äter heter ”ice cream”. Det engelska ordet ”glass” betyder glas.', EN),
+  V('Välj rätt betydelse på svenska.', 'Vad är ”a barn”?', 'en lada',
+    [['ett barn','Så ser ordet ut på svenska. Kan man lägga hö i det?'],['en åker','Den ligger utomhus. Blir höet torrt där när det regnar?']],
+    ['Vad behöver bonden när det regnar?','”Hay” betyder hö. Var ligger höet torrt?'],
+    '”Barn” betyder lada, en byggnad på en bondgård. Barn heter ”child” eller ”children”.', { figure:TEXT(null, ['It’s raining. The farmer wants the hay to stay dry, so he puts it in the barn.']) }),
+  V('Lyssna och svara på frågan.', 'What has Liam found for Nora?', 'a long story in a book',
+    [['a short story in a magazine','Det svenska ordet ”novell” lurar. Hur många sidor har det Liam har hittat?'],['a new film about an island','Ön är med. Men var är Liam, och vad kan man låna där?']],
+    ['Hur många sidor nämns?','”Novel” liknar ett svenskt ord men betyder något annat. Tänk på längden.'],
+    '”Novel” betyder roman, en lång berättelse. En novell heter ”short story”.',
+    { ...EN, audio:'Hi Nora, it’s Liam. I’m at the library, and I’ve found a novel for you. It’s about two friends on an island, and it’s three hundred pages long. I think you’ll love it.' }),
+  T('Skriv ordet som saknas. På svenska heter det karta.', 'We were lost, so we looked at a ___ of the town to find the station.', 'map', ['a map'],
+    [[['karta','carta'],'Det är det svenska ordet. Det engelska ser i stället ut som något man lägger papper i. Vilket?'],[['card','cart','chart'],'Det liknar ”karta” men betyder något annat. Vilket kort ord ser ut som något man lägger papper i?'],[['mapp'],'Så stavas ett svenskt ord. Hur många ”p” har det engelska?'],[['maps'],'Vad säger ”a” framför luckan: är det en eller flera?']],
+    ['Vad behöver man när man har gått vilse?','Ordet har tre bokstäver och liknar något som man samlar papper i.'],
+    '”Map” betyder karta. En mapp heter ”folder” på engelska.'),
+  V('Välj rätt förklaring.', 'Vad vill personen veta om skorna?', 'vilket märke de har',
+    [['om de har brunnit','Så lurar det svenska ordet ”brand”. Vad brukar man fråga om fina skor?'],['vilken storlek de har','Det heter ”What size …?”. Vad betyder ”brand”?']],
+    ['Varför frågar man om någons skor när man tycker om dem?','”Brand” har inget med eld att göra på engelska. Tänk på det som står på skorna.'],
+    '”Brand” betyder märke. En brand heter ”fire” på engelska.', { figure:TEXT(null, ['I like your shoes! What brand are they?']) }),
+  V('Välj rätt förklaring.', 'Vad är problemet?', 'Det är dyrt att bo där.',
+    [['Det är jobbigt att hålla rent där.','Så lurar det svenska ordet ”rent”. Vad betalar man för en lägenhet varje månad?'],['Det är väldigt högt i tak där.','”High” kan betyda hög. Men är det taket som är högt?']],
+    ['Vad kan vara högt när man bor i en lägenhet?','”But” visar att det kommer något negativt. ”Rent” är något man betalar.'],
+    '”Rent” betyder hyra. Hyran är hög. Ren heter ”clean” på engelska.', { figure:TEXT(null, ['Our flat is nice, but the rent is high.']) }),
+  V('Välj den mening som är rätt.', 'You are in a burger restaurant, and you want to order. What do you say?', 'Can I have a hamburger, please?',
+    [['Can I become a hamburger, please?','”Become” betyder bli, inte få. Vill du själv förvandlas till mat?'],['Can I be a hamburger, please?','”Be” betyder vara. Vill du vara en hamburgare eller äta en?']],
+    ['Vad vill du: få något eller bli något?','”Become” betyder bli. Vilket verb använder man för att få mat?'],
+    '”Can I have …?” betyder ”Kan jag få …?”. ”Become” betyder bli, som i ”I want to become a pilot”.', EN)
+];
+
+const F2 = [
+  V('Välj ordet som betyder samma sak.', '“It might rain, so Elias packed a dry jumper. That was sensible.” What does “sensible” mean here?', 'wise',
+    [['emotional','Det betyder känslosam. Handlar meningen om känslor eller om att tänka efter?'],['quick','Det betyder snabb. Står det något om hur fort Elias packade?']],
+    ['Var det bra eller dåligt att packa en torr tröja?','”Sensible” liknar ett svenskt ord om känslor, men det lurar. Vad visar Elias genom att packa så?'],
+    '”Sensible” betyder förnuftig eller klok. Känslig heter ”sensitive” på engelska.', EN),
+  V('Välj ordet som passar i luckan.', 'I’m going to make a summer dress, so I need two metres of light ___.', 'fabric',
+    [['factory','Där tillverkas saker. Kan man köpa två meter av det?'],['paper','Det kan man köpa på rulle. Men brukar man sy kläder av det?']],
+    ['Vad gör man en klänning av?','Ordet liknar det svenska ordet för en plats där saker tillverkas, men det är något mjukt.'],
+    '”Fabric” betyder tyg. En fabrik heter ”factory”.', EN),
+  T('Skriv det engelska ordet för fabrik.', 'My aunt works in a ___ where they make bikes.', 'factory', ['a factory','bike factory','plant'],
+    [[['fabric','a fabric'],'Det är en falsk vän! Ordet betyder tyg. Vad heter platsen där saker tillverkas?'],[['fabrik'],'Det är det svenska ordet. Vad heter det på engelska?'],[['factori','factry','faktory','factary'],'Du är nära! Hur stavas ändelsen? Jämför med ”history”.'],[['factories'],'Vad säger ”a” framför luckan: är det en eller flera?']],
+    ['Vad heter ett ställe där många cyklar tillverkas?','Ordet börjar på ”fac” och slutar som ”story”.'],
+    '”Factory” betyder fabrik. ”Fabric” ser mer svenskt ut men betyder tyg.'),
+  V('Välj ordet som passar i luckan.', '“Hello, I’d like to give back this jacket and get my money back.” “Of course. Do you have the ___?”', 'receipt',
+    [['recipe','Det använder man när man lagar mat. Vad får man i kassan när man har betalat?'],['present','Det betyder gåva. Vad behöver man visa för att få pengarna tillbaka?']],
+    ['Vad får man i kassan när man har betalat?','Två av orden liknar det svenska ”recept”. Det ena hör till köket. Vilket hör till affären?'],
+    '”Receipt” betyder kvitto. Ett recept till matlagning heter ”recipe”.', EN),
+  V('Hitta ordet som ska bytas ut.', 'Noah writes to a friend in England: “School is closed in July, so I’m going to Greece on my semester.” Which word should he use instead of “semester”?', 'holiday',
+    [['term','Det är det brittiska ordet för termin. Är skolan öppen eller stängd i juli?'],['lesson','Det betyder lektion. Vad har man när skolan är stängd hela juli?']],
+    ['Vad menar Noah på svenska?','På engelska är ”semester” en del av skolåret. Vad heter den lediga tiden?'],
+    'Noah menar semester, alltså ”holiday”. Det engelska ordet ”semester” betyder termin, mest i USA.', EN),
+  V('Välj rätt förklaring.', 'Vad vill personen?', 'få se att det är sant',
+    [['själv få testa att jonglera','Så lurar det svenska ordet ”prova”. Vem ska göra något här?'],['att den andra ska öva mer','Tror personen på det den andra säger? Vad behövs då?']],
+    ['Tror personen på det som den andra säger?','”Prove” är släkt med ”proof”, bevis.'],
+    '”Prove it!” betyder ”Bevisa det!”. Att prova heter ”try”.', { figure:TEXT(null, ['You can juggle five balls? Prove it!']) }),
+  V('Lyssna och svara på frågan.', 'What should the pupils do with the second page?', 'write nothing on it',
+    [['write their names on it','Var ska namnet stå? Lyssna på början en gång till.'],['colour it so that it shines','Så lurar det svenska ordet ”blank”. Vad ska sidan användas till i morgon?']],
+    ['Vad gäller för den första sidan, och vad gäller för den andra?','”Blank” har inget med glans att göra här. Varför sparar läraren sidan till i morgon?'],
+    '”Blank” betyder tom. Eleverna ska lämna den andra sidan tom. Blank som i glänsande heter ”shiny”.',
+    { ...EN, audio:'Please open your books. Write your name at the top of the first page, and then start your story. Leave the second page blank. We’re going to draw a picture there tomorrow.' }),
+  V('Hitta meningen där ett ord är fel.', 'In which sentence should “sea” be changed to “lake”?', 'Vättern is a very deep sea in Sweden.',
+    [['We took a boat across the sea to Finland.','Vad ligger mellan Sverige och Finland: en sjö eller ett hav?'],['Many big fish live in the open sea.','”The open sea” betyder öppna havet. Stämmer det?']],
+    ['Vad är skillnaden mellan en sjö och ett hav?','”Sea” ser ut som ”sjö” men betyder hav. Vilken mening handlar om en sjö?'],
+    'Vättern är en sjö: ”a very deep lake”. ”Sea” betyder hav.', EN),
+  V('Välj ordet som passar i luckan.', 'Our teacher said: “Write three ___ about your weekend. Start each one with a capital letter and end it with a full stop.”', 'sentences',
+    [['meanings','Så lurar det svenska ordet ”meningar”. Vad betyder ”the meaning of a word”?'],['letters','Det betyder bokstäver eller brev. Vad sätter man punkt efter?']],
+    ['Vad sätter man en punkt, ”a full stop”, efter?','”Meaning” betyder betydelse. Vad heter det man skriver från stor bokstav till punkt?'],
+    'En mening som man skriver heter ”sentence”. ”Meaning” betyder betydelse.', EN)
+];
+
+const F3 = [
+  V('Läs samtalet och förklara missförståndet.', 'What did Amira want to say in her first sentence?', 'My mum is a manager.',
+    [['My mum is a cook.','Så förstod Ben det. Var arbetar Amiras mamma?'],['My mum is a teacher.','Nämner någon en skola? Vad betyder det svenska ordet ”chef”?']],
+    ['Var arbetar Amiras mamma, och vad tror Ben?','Amira tänkte på ett svenskt ord. Vad betyder det på svenska?'],
+    'Amira tänkte på det svenska ordet ”chef”. Det heter ”manager” eller ”boss”. ”Chef” betyder kock, och därför frågade Ben om mat.',
+    { ...EN, figure:TEXT('At lunch', ['Amira: My mum is a chef.','Ben: Cool! Does she make nice food at home too?','Amira: What? No, she works in a bank. She has ten people in her team.']) }),
+  V('Välj orden som passar i luckorna.', 'Leo’s ears are very ___, so it was ___ of him to bring ear plugs to the concert.', 'sensitive – sensible',
+    [['sensible – sensitive','Vilket av orden betyder klok? Kan öron vara kloka?'],['sensitive – sensitive','Den första luckan stämmer. Vad säger man om att ta med öronproppar: känsligt eller klokt?']],
+    ['Vilken lucka beskriver öron, och vilken beskriver ett val?','Ett av orden betyder känslig och det andra klok. Det som ser mest svenskt ut är det som lurar.'],
+    '”Sensitive” betyder känslig och ”sensible” förnuftig. Leo har känsliga öron, så valet var klokt.', EN),
+  V('Välj den regel som stämmer.', '”Winter” betyder vinter och ”arm” betyder arm. Men ”gift” betyder present och ”novel” betyder roman. Vilken regel passar på alla fyra?', 'Lika ord kan betyda samma sak, men meningen måste visa det.',
+    [['Lika ord betyder nästan alltid olika saker, så lita aldrig på dem.','Stämmer det för ”winter” och ”arm”?'],['Korta ord betyder samma sak, men långa ord lurar dig nästan jämt.','Är ”gift” längre än ”winter”?']],
+    ['Pröva varje regel på alla fyra orden.','En regel håller bara om inget av exemplen säger emot den.'],
+    'Många ord som liknar varandra betyder faktiskt samma sak, men inte alla. Kontrollera därför att betydelsen passar i meningen.'),
+  V('Hitta ordet som är fel i texten.', 'One word in Tove’s text does not mean what she thinks. Which one?', 'novel',
+    [['barn','Vad fanns där inne? Passar det ihop med en lada?'],['factory','Vad gör man på platsen? Passar det ihop med cyklar?']],
+    ['Tre ord i texten kan lura en svensk läsare. Passar vart och ett med det som står runt omkring?','Titta på siffrorna i texten. Är något för litet eller för stort?'],
+    'En ”novel” är en roman och har fler än fyra sidor. Tove menar en novell: ”short story”.',
+    { ...EN, figure:TEXT('My week on a farm', ['We stayed on a farm for a week. The barn was full of hay, and we played there when it rained. One day we visited a factory where they make bikes. In the evening I read a whole novel. It was four pages long, and I liked the ending.']) }),
+  V('Lyssna och gissa ordet av sammanhanget.', 'What does “sympathetic” mean here?', 'She showed that she understood.',
+    [['She was popular at the school.','Så kan det svenska ordet ”sympatisk” lura dig. Vad gjorde läraren när det hade hänt något?'],['She thought it was funny.','Hur reagerade läraren? Frågade hon, hjälpte hon eller skrattade hon?']],
+    ['Vad gjorde läraren efter olyckan?','Ordet säger inte bara att någon är trevlig. Det handlar om hur man är mot någon som har det jobbigt.'],
+    '”Sympathetic” betyder förstående eller medkännande. Trevlig, som i det svenska ”sympatisk”, heter ”nice” eller ”likeable”.',
+    { ...EN, audio:'Last winter I broke my arm, and I couldn’t write for weeks. My teacher was very sympathetic. She asked me how I felt every morning, and she gave me more time for my work.' }),
+  T('Skriv ordet som saknas. Det svenska ordet för samma sak betyder något helt annat på engelska.', '“Don’t eat those berries! They contain a strong ___ that can make you very ill.”', 'poison', ['a poison'],
+    [[['gift','a gift'],'Det är en falsk vän! Vad får man på sin födelsedag på engelska?'],[['poisen','poision','posion','poisson'],'Rätt ord! Titta på stavningen. Vilka två vokaler står efter ”p”, och hur slutar ordet?'],[['poisonous'],'Det är ett adjektiv: giftig. Vilken form behövs efter ”a strong”?']],
+    ['Varför ska man inte äta bären?','Vad heter det farliga ämnet på svenska? Det ordet betyder något trevligt på engelska.'],
+    '”Poison” betyder gift. Det engelska ordet ”gift” betyder present.'),
+  V('Hitta felet och välj rätt ändring.', 'A Swedish pupil writes: “Save the picture in the map on the computer, and close the window.” Which change is needed?', 'map → folder',
+    [['picture → painting','Det gäller en bild på datorn. Behöver den vara målad?'],['window → door','Rutorna på skärmen kallas så på engelska. Vilket annat ord är hämtat från svenskan?']],
+    ['Vad menar eleven att man ska spara bilden i?','Översätt varje ord tillbaka till svenska. Vilket får en helt annan betydelse?'],
+    'Eleven menar mapp, som heter ”folder”. ”Map” betyder karta.', EN),
+  V('Välj det ord som inte lurar.', 'Ett av de här engelska orden betyder samma sak som det svenska ord det liknar. Vilket?', 'nervous',
+    [['kind','Vad betyder ”She is very kind”? Är det en del av ansiktet?'],['art','Vad betyder ”We have art on Mondays”? Handlar det om djurarter?']],
+    ['Sätt varje ord i en engelsk mening. Vad betyder det där?','Pröva med ”She is very …” och ”We have … on Mondays”.'],
+    '”Nervous” betyder nervös. ”Kind” betyder snäll och ”art” betyder konst, så de två är falska vänner.', SVEN),
+  V('Läs vad eleven skriver och välj det som eleven menar.', 'A Swedish pupil writes: “The bus was very late. I waited for two times, and my hands got cold.” What does the pupil mean?', 'I waited for two hours.',
+    [['I waited there twice.','Så kan man förstå de engelska orden. Men vad gjorde bussen, och vad tänkte eleven på svenska?'],['I waited for two buses.','Hur många bussar handlar det om?']],
+    ['Översätt ”two times” till svenska så som eleven tänkte. Vilket ord blir det?','”Time” betyder tid eller gång. Vad heter sextio minuter?'],
+    'Eleven tänkte på det svenska ordet timme. Det heter ”hour”. ”Two times” betyder två gånger.', EN)
+];
+
+omrade({
+  arskurs:'7', amne:'engelska', omrade:'ord-och-sprakregler', namn:'Ord och språkregler',
+  vadKanDu:[
+    { del:'engelska-ak7-everyday-words', spar:1, uppgift:W1[0] },
+    { del:'engelska-ak7-false-friends', spar:1, uppgift:F1[0] },
+    { del:'engelska-ak7-everyday-words', spar:2, uppgift:W2[3] },
+    { del:'engelska-ak7-false-friends', spar:2, uppgift:F2[3] },
+    { del:'engelska-ak7-everyday-words', spar:2, uppgift:W2[8] },
+    { del:'engelska-ak7-everyday-words', spar:3, uppgift:W3[8] },
+    { del:'engelska-ak7-false-friends', spar:3, uppgift:F3[3] }
+  ],
+  delar:{
+    'engelska-ak7-everyday-words':{
+      titel:'Everyday words',
+      forklaring:[
+        'Här övar du ord om skolan, maten, känslor och hemmet. Du lär dig ett ord bäst tillsammans med orden runt omkring: ”set the table”, inte bara ”table”.',
+        'När du möter ett ord som du inte kan, titta på [[sammanhanget|sammanhang]]. Vad händer? Vem gör det? Vad blir följden? Då kan du ofta gissa vad ordet betyder.',
+        'När du själv saknar ett ord kan du förklara det. Säg till exempel vad saken används till: ”You use it to open a door.”',
+        'Bra ord att kunna: [[timetable]], [[break]], [[proud]], [[bored]], [[blanket]] och [[neighbour]].'
+      ],
+      exempel:{ titel:'Exempel: Gissa ordet ”drawer”', steg:[
+        'Meningen: ”The forks are in the top drawer, next to the fridge.”',
+        'Vad ligger där? Gafflar.',
+        'Var är det? I köket, bredvid kylskåpet. Och det finns en som är överst, ”top”.',
+        'Vad brukar man ha gafflar i? En låda. ”Drawer” betyder låda.',
+        'Pröva i meningen: Gafflarna ligger i den översta lådan. Det stämmer.'] },
+      ord:{
+        'sammanhang':'Det som står runt omkring ordet och hjälper dig att förstå det.',
+        'timetable':'Schema. På amerikansk engelska säger man ofta ”schedule”.',
+        'break':'Rast eller paus. Som verb betyder det att ha sönder något.',
+        'proud':'Stolt. ”Proud of” betyder stolt över.',
+        'bored':'Uttråkad. Det beskriver hur en person känner sig. En film kan vara ”boring”, alltså tråkig.',
+        'blanket':'Filt.',
+        'neighbour':'Granne.'
+      },
+      antal:8,
+      spar:{ 1:W1, 2:W2, 3:W3 }
+    },
+    'engelska-ak7-false-friends':{
+      titel:'False friends',
+      forklaring:[
+        'Många engelska ord liknar svenska ord och betyder samma sak, till exempel ”winter” och ”arm”. Men några ser likadana ut och betyder något annat. De kallas [[falska vänner|falsk vän]].',
+        '”Gift” betyder present, ”chef” betyder kock och ”novel” betyder roman. Översätter du dem rakt av blir det fel, och ibland roligt.',
+        'Så kan du upptäcka en falsk vän: sätt in den svenska betydelsen i meningen. Blir det konstigt? Titta då på orden runt omkring och gissa på nytt.',
+        'Lär dig orden i par: ”chef” och ”[[manager]]”, ”fabric” och ”[[factory]]”, ”map” och ”[[folder]]”, ”sensible” och ”[[sensitive]]”.'
+      ],
+      exempel:{ titel:'Exempel: Vad betyder ”sky”?', steg:[
+        'Meningen: ”The sky is blue today.”',
+        'Det liknar det svenska ordet ”sky”, som är ett moln.',
+        'Pröva: Molnet är blått i dag. Det låter konstigt.',
+        'Vad kan vara blått en fin dag? Himlen.',
+        '”Sky” betyder himmel. Moln heter ”cloud”.'] },
+      ord:{
+        'falsk vän':'Ett ord som liknar ett ord på ett annat språk men betyder något annat. På engelska: false friend.',
+        'manager':'Chef på ett jobb. Man kan också säga ”boss”.',
+        'factory':'Fabrik.',
+        'folder':'Mapp, både av papper och i datorn.',
+        'sensitive':'Känslig.'
+      },
+      antal:8,
+      spar:{ 1:F1, 2:F2, 3:F3 }
+    }
+  }
+});
+})();
+/* === SLUT: ord-och-sprakregler === */

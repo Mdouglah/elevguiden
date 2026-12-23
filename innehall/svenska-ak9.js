@@ -1,6 +1,6 @@
 /* ==========================================================
    ELEVGUIDEN – SVENSKA ÅRSKURS 9
-   Områden och delar som i Lektionsguiden (se innehall/struktur.js).
+   Områden och delar som i Lektionsguiden (se innehall/struktur.js och innehall/egna-omraden.js).
    Varje del har uppgifter i tre spår (1, 2, 3). Eleven ser aldrig spåret.
    Varje område ligger i en egen funktion, så att namnen inte krockar.
    Skapas och uppdateras med: node scripts/sla-ihop.mjs
@@ -2086,3 +2086,326 @@ omrade({
 
 })();
 /* === SLUT: informationssokning-och-kallkritik === */
+
+/* === OMRÅDE: ord-och-sprakregler === */
+/* === OMRÅDE: ord-och-sprakregler (eget område, finns inte i Lektionsguiden) === */
+/* Reglerna följer Språkrådets Frågelåda (de/dem, sin/hans, var/vart, innan/före) och Snabba skrivregler (i dag/idag).
+   Före ”som” godtas ofta både ”de” och ”dem” som objekt. Därför finns ingen sådan uppgift här. */
+(function(){
+
+/* V(fråga, rätt svar, [[fel svar, förklaring]], ledtrådar, lösning, övrigt): en fast uppgift med alternativ */
+const V = (prompt, answer, fel, hints, solution, mer = {}) => {
+  const f = Object.fromEntries(fel);
+  return fast({ kind:'choice', instr:'Välj det svar som passar bäst.', prompt, options:[answer, ...fel.map(x => x[0])], answer, hints, solution,
+    diagnose: raw => f[raw] || null, ...mer });
+};
+/* T(fråga, svar, godkända varianter, ledtrådar, lösning, felförklaring, övrigt): eleven skriver ett ord */
+const T = (prompt, answer, accept, hints, solution, fel, mer = {}) =>
+  fast({ kind:'text', instr:'Skriv ett ord.', prompt, answer, accept, hints, solution, diagnose: raw => String(raw).trim() ? fel : null, ...mer });
+/* N(fråga, nummer, figur, [[fel nummer, förklaring]], ledtrådar, lösning): eleven skriver meningens nummer */
+const N = (prompt, answer, figure, wrongs, hints, solution) => () => numQ({ instr:'Skriv numret.', prompt, answer, figure, wrongs, hints, solution });
+const L = { instr:'Välj det ord som ska stå i luckan.' };
+
+/* ---------- Del 1: De, dem, sin och hans (svenska-ak9-pronomen) ---------- */
+const P1 = [
+  V('___ har redan gått hem.', 'De',
+    [['Dem','Byt till ”oss”: ”Oss har redan gått hem.” Hur låter det?'],['Deras','”Deras” visar vem som äger något. Nämns någon sak här?']],
+    ['Vilket ord skulle passa om det gällde dig och dina kompisar?','Pröva både ”vi” och ”oss” i luckan.'],
+    '”Vi har redan gått hem” fungerar. Där ”vi” passar ska det vara ”de”.', L),
+  V('Jag såg ___ på bussen i morse.', 'dem',
+    [['de','Byt till ”vi”: ”Jag såg vi på bussen.” Hur låter det?'],['deras','”Deras” visar vem som äger något. Vad skulle de äga här?']],
+    ['Vad skulle du säga om någon såg dig och din kompis: såg vi eller såg oss?','Pröva: ”Någon såg ___ på bussen.” med ”vi” och med ”oss”.'],
+    '”Någon såg oss på bussen” fungerar. Där ”oss” passar ska det vara ”dem”.', L),
+  V('Elias prövar: ”Läraren väntade på oss.” Det låter rätt. Vilket ord ska då stå i ”Läraren väntade på ___.”?', 'dem',
+    [['de','Vilket par hör ihop: vi – de eller oss – de?'],['deras','Läraren väntade på några personer. Visar ”deras” personer eller ägande?']],
+    ['Vilka ord hör ihop två och två: vi, oss, de, dem?','”Vi” och ”de” gör något. Vilka två ord är kvar?'],
+    'Oss och dem är objektsformer. Passar ”oss” ska det vara ”dem”.', L),
+  V('Elsa har en egen cykel. ”Elsa tog ___ cykel och åkte hem.”', 'sin',
+    [['hennes','Då tror läsaren att cykeln är någon annans. Vems är den?'],['sina','Hur många cyklar är det?']],
+    ['Vem äger cykeln, och vem gör något i meningen?','När det är samma person använder man ett särskilt litet ord.'],
+    'Elsa är subjekt och äger cykeln. Då heter det ”sin cykel”.', L),
+  V('”Kalle ringde hans mormor.” Vems mormor är det, om skribenten har valt rätt ord?', 'Någon annans mormor',
+    [['Kalles egen mormor','Vilket ord hade stått om mormodern var Kalles egen?'],['Det går inte att säga','Vad är skillnaden mellan ”sin” och ”hans”?']],
+    ['Vilka två ord kan man välja mellan när man visar vem som äger något?','Jämför med ”Kalle ringde sin mormor.”'],
+    'Hade det varit Kalles egen mormor skulle det stå ”sin mormor”. ”Hans” pekar på en annan person.', { instr:'Tänk på betydelsen.' }),
+  V('Omar städade ___ rum.', 'sitt',
+    [['sin','Heter det ”en rum” eller ”ett rum”?'],['sina','Hur många rum handlar det om?']],
+    ['Heter det en eller ett rum?','Jämför: min stol, mitt bord, mina böcker. Vilken form hör ihop med ”rum”?'],
+    'Det heter ett rum, alltså ”sitt rum”. ”Sin” används vid en-ord och ”sina” vid flera.', L),
+  V('Jag mötte ___ utanför bion.', 'henne',
+    [['hon','Jämför: heter det ”Du mötte jag” eller ”Du mötte mig”? Vilken form motsvarar det?'],['hennes','”Hennes” visar vem som äger något. Vad är det man möter här?']],
+    ['Vem gör något i meningen, och vem blir mött?','Tänk på paret jag och mig. Vilken av formerna hör till den som något händer?'],
+    'Den som blir mött är objekt. Då används objektsformen: henne, precis som mig och dem.', L),
+  T('Skriv ”de” eller ”dem”: Ska ___ också följa med?', 'de', ['”de”','"de"'],
+    ['Vem är det som ska följa med: subjekt eller objekt?','Pröva samma fråga med ”vi” och ”oss”.'],
+    '”Ska vi också följa med?” fungerar. Där ”vi” passar ska det vara ”de”.',
+    'Byt ut ordet mot ”vi” och sedan mot ”oss”. Vilket låter rätt?', { instr:'Skriv ordet som ska stå i luckan.' }),
+  V('”Sara mötte Amira. Hon hade en röd mössa.” Vad är otydligt?', 'Vem som hade mössan',
+    [['Vem som mötte Amira','Titta på den första meningen. Får du veta det?'],['Vilken färg mössan hade','Titta på den andra meningen. Får du veta det?']],
+    ['Vem kan ordet ”hon” peka på?','Byt ut ”hon” mot ett namn. Hur många namn går att sätta in?'],
+    '”Hon” kan vara både Sara och Amira. Skriv namnet när det finns fler än en person att välja på.')
+];
+
+const P2 = [
+  V('Varför heter det ”Ali och hans bror spelar fotboll” och inte ”Ali och sin bror”?', 'Ali är själv en del av subjektet.',
+    [['Ali är bara en enda person.','”Ali ringde sin bror.” Där är Ali också en person. Vad är skillnaden?'],['Ordet ”bror” kräver alltid ”hans”.','”Ali ringde sin bror.” Fungerar det?']],
+    ['Vem eller vilka spelar fotboll?','Ställ frågan ”Vem spelar?” och skriv ner hela svaret. Var finns Ali?'],
+    'Subjektet är hela ”Ali och hans bror”. ”Sin” pekar tillbaka på subjektet och kan inte stå inne i det.', { instr:'Välj den bästa förklaringen.' }),
+  V('Grannarna och ___ hund kom på festen.', 'deras',
+    [['sin','Vem kom på festen? Kan ”sin” stå inne i svaret på den frågan?'],['sina','Hur många hundar är det? Och kan det ordet stå inne i subjektet?']],
+    ['Vilka kom på festen? Skriv ner hela subjektet.','”Sin” pekar tillbaka på ett subjekt som redan är klart. Är det klart här?'],
+    'Subjektet är ”Grannarna och deras hund”. Ägarna är en del av subjektet, och då används ”deras”.', L),
+  V('___ som vill får gå ut på rast.', 'De',
+    [['Dem','Byt till ”oss”: ”Oss som vill får gå ut.” Hur låter det?'],['Deras','”Deras” visar vem som äger något. Vem är det som får gå ut?']],
+    ['Vem är det som får gå ut?','Pröva att byta ut ordet mot ”vi” och ”oss”.'],
+    '”Vi som vill får gå ut” fungerar. Ordet är subjekt, alltså ”De”.', L),
+  N('I en av meningarna är ”de” eller ”dem” fel. I vilken?', 4,
+    FIG.lastext('Laget från Granstad', ['(1) De kom sent till matchen.','(2) Vi hade sparat platser åt dem.','(3) Efteråt bjöd de oss på fika.','(4) Nästa gång ska vi hämta de vid tåget.']),
+    [[1,'Pröva ”Vi kom sent till matchen.” Fungerar det?'],[2,'Pröva ”Någon hade sparat platser åt oss.” Fungerar det?'],[3,'Vem bjöd? Pröva ”Efteråt bjöd vi dem på fika.” Vilken form har den som bjuder?']],
+    ['Är ordet subjekt eller objekt i varje mening?','Byt ut ordet mot ”vi” eller ”oss” i en mening i taget.'],
+    'I mening 4 är ordet objekt: någon ska hämta oss, alltså ska vi hämta dem.'),
+  V('”Elias hämtade sin cykel.” och ”Elias hämtade hans cykel.” Vad är det som skiljer?', 'Vem som äger cykeln',
+    [['Vem som hämtar cykeln','Vem är subjekt i båda meningarna?'],['Hur många cyklar det är','Står ”cykel” i ental eller flertal i meningarna?']],
+    ['Vilket ord är olika, och vad berättar det ordet?','Rita en pil från ”sin” och en från ”hans”. Vem pekar pilarna på?'],
+    '”Sin” pekar på subjektet, så cykeln är Elias egen. ”Hans” pekar på någon annan.', { instr:'Jämför meningarna.' }),
+  V('”Maja ringde Hiba när hon kom hem.” Vilken version visar tydligt att det var Hiba som kom hem?', 'När Hiba kom hem ringde Maja.',
+    [['När hon kom hem ringde Maja Hiba.','Vem kan ”hon” vara där? Har otydligheten försvunnit?'],['Maja ringde henne när hon kom hem.','Vet läsaren vilka ”henne” och ”hon” är?']],
+    ['Vilket ord i meningen kan peka på två personer?','Leta efter versionen där inget ”hon” behöver tolkas.'],
+    'När namnet står i stället för ”hon” finns det bara en tolkning.', { instr:'Välj den tydligaste versionen.' }),
+  V('Biljetterna är till dig och ___.', 'henne',
+    [['hon','Heter det ”till jag” eller ”till mig”? Vilken form motsvarar det?'],['hennes','”Hennes” visar vem som äger något. Vem är biljetterna till?']],
+    ['Ta bort ”dig och”. Hur låter meningen då?','Efter ”till” säger man ”mig”, inte ”jag”. Vilken form hör ihop med det?'],
+    'Efter en preposition som ”till” används objektsformen: till mig, till dig, till henne.', L),
+  V('Eleverna har egna väskor. ”Eleverna packade ___ väskor och gick.”', 'sina',
+    [['deras','Då tror läsaren att väskorna är några andras. Vilkas är de?'],['sin','Hur många väskor packades?']],
+    ['Vem gör något, och vem äger väskorna?','Fundera på två saker: pekar ordet på subjektet, och är det en eller flera saker?'],
+    'Eleverna är subjekt och äger väskorna, alltså en form av ”sin”. Väskorna är flera, så det blir ”sina”.', L),
+  T('Skriv ”de” eller ”dem”: Vi satt precis bakom ___ på konserten.', 'dem', ['”dem”','"dem"'],
+    ['Vilket ord skulle du använda om någon satt bakom dig och dina kompisar?','”Bakom” är en preposition. Pröva ”bakom vi” och ”bakom oss”.'],
+    '”Bakom oss” fungerar, alltså ”bakom dem”. Efter en preposition används objektsformen.',
+    'Byt ut ordet mot ”vi” och sedan mot ”oss”. Vilket låter rätt efter ”bakom”?', { instr:'Skriv ordet som ska stå i luckan.' })
+];
+
+const P3 = [
+  V('”Sara bad Amira hämta sin jacka.” Varför bör meningen skrivas om i en viktig text?', 'Jackan kan vara Saras, men också Amiras.',
+    [['Ordet ”sin” får inte användas om kläder eller andra saker.','”Amira hämtade sin jacka.” Är det något fel med den meningen?'],['Ordet ”sin” betyder att jackan tillhör en tredje person.','Vilket ord skulle peka på någon utanför meningen?']],
+    ['Vem bad, och vem skulle hämta?','Två personer gör något i meningen. Vem kan ”sin” peka tillbaka på?'],
+    'Sara ber och Amira hämtar, så ”sin” kan tolkas på två sätt. Det blir tydligare om man skriver ut namnet: ”Sara bad Amira hämta Saras jacka.”', { instr:'Välj den bästa förklaringen.' }),
+  V('Nycklarna är Omars. ”Omar sa att Elias hade glömt ___ nycklar.”', 'hans',
+    [['sina','Vem är subjekt i delen efter ”att”? Vem skulle ”sina” peka på?'],['sin','Hur många nycklar är det? Och vem skulle ordet peka på?']],
+    ['Meningen har två subjekt. Vilket av dem står i samma sats som nycklarna?','”Sin” och ”sina” pekar på subjektet i den egna satsen. Vem är det efter ”att”?'],
+    'I bisatsen är Elias subjekt. ”Sina” hade betytt Elias nycklar. Nycklarna är Omars, och Omar är subjekt i en annan sats, så det blir ”hans”.', L),
+  V('”Maja såg att Hiba letade efter sin mobil.” Vems mobil är det?', 'Hibas',
+    [['Majas','Vem är det som letar? I vilken sats står ordet ”sin”?'],['Någon annans','Vilket ord skulle peka på en person utanför satsen?']],
+    ['Vilka två satser finns i meningen?','”Sin” pekar på subjektet i den egna satsen. Vem letar?'],
+    '”Sin” står i bisatsen ”att Hiba letade efter sin mobil”. Där är Hiba subjekt, så mobilen är Hibas.', { instr:'Tänk på betydelsen.' }),
+  V('Varför fungerar det att pröva med ”vi” och ”oss” när man väljer mellan ”de” och ”dem”?', 'Paren byter form på samma sätt.',
+    [['Paren betyder ungefär samma sak.','Är ”vi” och ”de” samma personer?'],['Paren låter likadant när man talar.','Hur uttalar du ”vi” och ”oss”? Hör du någon skillnad?']],
+    ['När använder man ”vi”, och när använder man ”oss”?','Tänk på subjekt och objekt. Vad har orden i varje par för uppgift?'],
+    '”Vi” och ”de” är subjektsformer, ”oss” och ”dem” är objektsformer. I ”vi” och ”oss” hörs skillnaden, medan ”de” och ”dem” ofta uttalas likadant.', { instr:'Välj den bästa förklaringen.' }),
+  V('”Jag hjälpte de nya eleverna.” Varför står det inte ”dem”, fast någon får hjälp?', '”De” hör till ordet ”eleverna”.',
+    [['”De” är subjekt i meningen.','Vem är det som hjälper? Vad är då subjektet?'],['”De” kan alltid ersätta ”dem”.','”Jag hjälpte de.” Fungerar det i skrift?']],
+    ['Vad är objektet i meningen? Skriv ner hela delen.','Jämför: ”den nya eleven”, ”det nya bordet”, ”de nya eleverna”. Vilken uppgift har det lilla ordet?'],
+    'Här är ”de” en artikel, precis som ”den” i ”den nya eleven”. Artikeln heter alltid ”de”. Därför hjälper inte provet med ”vi” och ”oss” här.', { instr:'Välj den bästa förklaringen.' }),
+  N('I en av meningarna är ”de” eller ”dem” fel. I vilken?', 3,
+    FIG.lastext('Turneringen', ['(1) Vi träffade de andra lagen på lördagen.','(2) Domaren gav dem varsin lapp.','(3) Sedan fick dem en stund att värma upp.','(4) Vi hejade på dem hela dagen.']),
+    [[1,'Vilket ord hör ”de” ihop med där? Är det ett eget pronomen eller en artikel?'],[2,'Vem gav, och vem fick? Vilken form har den som får något?'],[4,'Vilket litet ord står före? Pröva med ”oss”.']],
+    ['Vem gör vad i varje mening?','Ett av orden är subjekt men har fått objektsform. Ställ frågan ”Vem …?” till varje predikat.'],
+    'Vem fick en stund? De. Ordet är subjekt i mening 3: Sedan fick de en stund att värma upp. I mening 1 är ”de” en artikel till ”lagen”.'),
+  V('”Omar satte lampan på hyllan, men den gick sönder.” Det var lampan som gick sönder. Vilken version är tydligast?', 'Lampan gick sönder när Omar satte den på hyllan.',
+    [['Omar satte lampan på hyllan, men det var den som gick sönder.','Vad kan ”den” vara i den versionen? Finns det fortfarande två saker att välja på?'],['Den gick sönder när Omar satte lampan på hyllan.','Vet läsaren vad ”Den” är när meningen börjar?']],
+    ['Vilka saker i meningen kan ordet ”den” peka på?','Vad gick sönder? Leta efter versionen som säger det med ett namn på saken, inte med ”den”.'],
+    'Både ”lampan” och ”hyllan” kan ersättas med ”den”. När lampan nämns vid ”gick sönder” finns bara en tolkning.', { instr:'Välj den tydligaste versionen.' }),
+  V('”Familjen tackade grannarna för deras hjälp.” Varför står det ”deras” och inte ”sin”?', 'Hjälpen kom från grannarna, som är objekt.',
+    [['Hjälpen kom från familjen, som är subjekt.','Vem brukar man tacka: den som hjälpte eller den som fick hjälp?'],['Hjälpen kom från flera, och då går bara ”deras”.','”Grannarna tackade för sin present.” Kan ”sin” peka på flera personer?']],
+    ['Vem hjälpte vem?','Ta reda på vem som är subjekt. Är det samma som hjälpte till?'],
+    '”Sin” skulle peka på subjektet, familjen. Det var grannarna som hjälpte till, och de är objekt. Då används ”deras”.', { instr:'Välj den bästa förklaringen.' }),
+  V('Varför kan man inte skriva ”Sin mobil ringde när Sara åt.”?', '”Sin” kan inte vara en del av subjektet.',
+    [['”Sin” kan inte syfta på en teknisk sak.','”Sara tappade sin mobil.” Fungerar det?'],['”Sin” kan inte syfta på en enda person.','”Sara tappade sin mobil.” Hur många personer handlar det om?']],
+    ['Vad är det som ringde?','Skriv ner subjektet i den första satsen. Vad ska ”sin” peka tillbaka på?'],
+    'Subjektet är hela ”Sin mobil”. ”Sin” behöver ett subjekt att peka tillbaka på och kan inte stå inne i det. Skriv ”Saras mobil ringde när hon åt”.', { instr:'Välj den bästa förklaringen.' })
+];
+
+/* ---------- Del 2: Ord som ofta blandas ihop (svenska-ak9-sprakfallor) ---------- */
+const F1 = [
+  V('___ ska du åka i sommar?', 'Vart',
+    [['Var','Skulle du svara ”där” eller ”dit”?'],['Vem','Handlar frågan om en person eller om ett resmål?']],
+    ['Handlar frågan om en plats där du är, eller om en plats dit du ska?','Svara på frågan med ”där” eller ”dit”. Vilket passar?'],
+    'Jag ska åka dit. Svaret är en riktning, och då heter det ”vart”.', L),
+  V('___ ligger biblioteket?', 'Var',
+    [['Vart','Är biblioteket på väg någonstans?'],['Vad','Handlar frågan om en sak eller om en plats?']],
+    ['Rör sig något i frågan, eller står det still?','Svara på frågan med ”där” eller ”dit”. Vilket passar?'],
+    'Biblioteket ligger där. Svaret är en plats, och då heter det ”var”.', L),
+  V('Svaret på frågan är ”dit”. Vilket ord började frågan med?', 'Vart',
+    [['Var','Vilket svar hör till ”Var är du?”: ”där” eller ”dit”?'],['När','Handlar ”dit” om en tid eller om en plats?']],
+    ['Gör en egen fråga där svaret kan bli ”dit”. Vad handlar den om?','”Dit” visar en riktning. Vilket frågeord gör också det?'],
+    '”Vart går du?” – ”Dit.” Ordet ”vart” frågar efter en riktning. ”Var” får svaret ”där”.'),
+  V('Omar är två år äldre ___ jag.', 'än',
+    [['en','”En” är ett räkneord eller en artikel, som i ”en bok”. Vad gör ordet i luckan?'],['ännu','”Ännu” kan betyda ”fortfarande”. Passar det här?']],
+    ['Vad gör meningen med de två personerna?','”Äldre” är en jämförelse. Vilket ord binder ihop det som jämförs?'],
+    'Två personer jämförs. Vid jämförelser som äldre, längre och bättre skriver man ”än”.', L),
+  V('Jag har ___ bror och två systrar.', 'en',
+    [['än','”Än” används till exempel när man jämför. Jämförs något här?'],['ännu','”Ännu” kan betyda ”fortfarande”. Hur många bröder är det?']],
+    ['Vad berättar ordet i luckan om brodern?','Titta på det andra antalet i meningen.'],
+    '”En” är ett antal här, precis som ”två”. ”Än” använder du när du jämför.', L),
+  V('Amira började ___ skratta.', 'att',
+    [['och','”Och” binder ihop två likadana delar. Har ”började” och ”skratta” samma form?'],['som','”Som” inleder en beskrivning. Beskrivs något här?']],
+    ['Vilken form har verbet efter luckan?','”Skratta” är grundform. Vilket litet ord brukar stå före grundformen?'],
+    'Före ett verb i grundform skriver man ”att”: att skratta, att springa.', L),
+  V('Vi gick ut ___ spelade fotboll.', 'och',
+    [['att','”Att” kan stå före grundform: att spela. Vilken form har ”spelade”?'],['som','”Som” inleder en beskrivning. Beskrivs något här?']],
+    ['Vad gjorde vi? Räkna sakerna.','Jämför formen på ”gick” och ”spelade”. Är de likadana?'],
+    'Vi gjorde två saker: gick ut och spelade. Verben har samma tidsform, och ”och” binder ihop dem.', L),
+  V('Hur skrivs ordet i luckan? ”Vi möts på ___.”', 'skolgården',
+    [['skol gården','Kan ”skol” stå som ett eget ord i en mening?'],['skol-gården','Skriver du bindestreck i vanliga ord som ”fotboll” och ”ryggsäck”?']],
+    ['Är det en sak eller två?','Säg ordet högt. Uttalas det som ett ord eller som två?'],
+    'Skola och gård bildar tillsammans namnet på en enda plats. Sammansatta ord skrivs ihop: skolgården.', { instr:'Välj det alternativ som är rätt skrivet.' }),
+  V('Vi måste duka ___ gästerna kommer.', 'innan',
+    [['före','”Före” kan stå före ett ord för tid, som ”före lunch”. Vad står efter luckan här?'],['förrän','”Förrän” hör ihop med ”inte”. Finns det ett ”inte” i meningen?']],
+    ['Vad står efter luckan: ett ord för tid eller en hel sats?','”Gästerna kommer” har både subjekt och verb. Vilket av orden kan inleda en sådan del?'],
+    '”Gästerna kommer” är en sats. ”Innan” kan inleda en sats, men det kan inte ”före” i skriftspråket.', L)
+];
+
+const F2 = [
+  T('Skriv ”var” eller ”vart”: Ingen vet ___ bussen är på väg.', 'vart', ['”vart”','"vart"'],
+    ['Handlar meningen om platsen där bussen är, eller om dess mål?','Svara med ”där” eller ”dit”: Bussen är på väg …'],
+    'Bussen är på väg dit. Det är en riktning, alltså ”vart”.',
+    'Pröva svaren: ”Bussen är på väg där” och ”Bussen är på väg dit”. Vilket passar?', { instr:'Skriv ordet som ska stå i luckan.' }),
+  V('På en skylt i en butik står det: ”Vi söker kassa personal.” Vad står det egentligen att butiken vill ha?', 'Personal som är dålig',
+    [['Personal som sitter i kassan','Det är nog det som menas. Men hur skrivs det ordet?'],['Personal som bär kassar','Nämns det några kassar på skylten? Vad kan ”kassa” betyda när det står ensamt?']],
+    ['Vad händer med betydelsen när ordet delas?','Läs ”kassa” som ett eget ord som beskriver personalen, som ”snäll personal”.'],
+    'Isärskrivet blir ”kassa” ett adjektiv som betyder dålig. Den som sitter i kassan är kassapersonal, i ett ord.', { instr:'Läs exakt det som står.' }),
+  N('I ett av meddelandena är ”var” eller ”vart” fel. I vilket?', 3,
+    FIG.lastext('Meddelanden', ['(1) Var är du? Jag väntar.','(2) På bussen. Vart ska vi gå sen?','(3) Vet du vart mina nycklar ligger?','(4) Ja, de ligger kvar där du satt.']),
+    [[1,'Svaret skulle bli ”där”. Vilket frågeord hör till ”där”?'],[2,'Svaret skulle bli ”dit”. Vilket frågeord hör till ”dit”?'],[4,'Finns ”var” eller ”vart” i det meddelandet? Vilka meddelanden återstår?']],
+    ['Vilka meddelanden handlar om en plats, och vilka om en riktning?','Svara på varje fråga med ”där” eller ”dit”.'],
+    'Nycklarna ligger där. De är på en plats, så det ska vara ”var”: Vet du var mina nycklar ligger?'),
+  V('Vilken mening behöver ändras i skriftspråk?', 'Stäng fönstret före du går.',
+    [['Stäng fönstret före kvällen.','Vad står efter ”före”: en tid eller en sats? Går det bra?'],['Stäng fönstret innan kvällen.','”Innan” före ett ord för tid är vanligt och accepterat i dag. Vilken mening har i stället en hel sats på slutet?']],
+    ['Vad står efter ”före” och ”innan” i varje mening?','Leta efter en mening där en hel sats, med subjekt och verb, följer efter ordet.'],
+    '”Du går” är en sats, och den inleds med ”innan”: Stäng fönstret innan du går. Före ett ord för tid, som ”kvällen”, går både ”före” och ”innan” bra.'),
+  V('I vilken mening ska det stå ”att” i luckan?', 'Glöm inte ___ ta med gympakläder.',
+    [['Vi sjöng ___ dansade hela kvällen.','Titta på formen: ”sjöng” och ”dansade”. Vilket ord binder ihop två likadana former?'],['Hämta bollen ___ kom hit igen.','Det är två uppmaningar. Vilket ord binder ihop dem?']],
+    ['Vilken form har verbet efter luckan?','Leta efter ett verb i grundform, som inte bara lägger till en ny handling.'],
+    '”Ta med” står i grundform och berättar vad man inte ska glömma: att ta med. I de andra meningarna läggs två saker ihop med ”och”.'),
+  V('Vilka ord ska stå i luckan? ”Jag åt mer ___ smörgås.”', 'än en',
+    [['en än','Vilket av orden hör ihop med ”mer”, och vilket hör ihop med ”smörgås”?'],['än än','Hur många smörgåsar är det? Vilket ord visar antalet?']],
+    ['Vad jämförs i meningen, och hur många smörgåsar handlar det om?','Ett ord behövs för jämförelsen och ett för antalet. Vilket kommer direkt efter ”mer”?'],
+    '”Mer än” är jämförelsen, och ”en smörgås” är antalet. Tillsammans: mer än en smörgås.', { instr:'Välj de ord som ska stå i luckan.' }),
+  V('”Bussen har inte kommit ___.” Vilka ord passar i luckan?', 'Både ”än” och ”ännu”',
+    [['”Än” men inte ”ännu”','Läs meningen högt med ”ännu” på slutet. Är det något fel med den?'],['”Ännu” men inte ”än”','Läs meningen högt med ”än” på slutet. Är det något fel med den?']],
+    ['Vad betyder luckan: en jämförelse eller ”hittills”?','Pröva orden ett i taget och lyssna.'],
+    'Här betyder orden ”hittills”, och då går båda bra. Vid en jämförelse, som ”större än”, går bara ”än”.'),
+  V('Vad gäller för skrivsätten ”i dag” och ”idag”?', 'Båda är rätt i vanlig text.',
+    [['Bara ”i dag” är rätt numera.','Har du sett ”idag” i tidningar och böcker? Är alla de texterna fel?'],['De betyder två olika saker.','Pröva båda i ”Vi ses i dag / idag”. Ändras betydelsen?']],
+    ['Vilka av skrivsätten har du sett i tidningar och böcker?','En del vanliga uttryck kan skrivas på två sätt. Tänk också på ”i går” och ”igår”.'],
+    'Båda skrivsätten är accepterade, liksom ”i går” och ”igår”. Välj ett och använd det i hela texten.'),
+  V('Varför skrivs ”fotbollsmatch” ihop?', 'Orden bildar ett enda begrepp.',
+    [['Ordet har fler än tio bokstäver.','”Bilbana” är ett kort ord. Skrivs det isär?'],['Orden kommer från samma språk.','Skrivs ”en rolig match” ihop, om orden kommer från samma språk?']],
+    ['Vad är skillnaden mellan ”en rolig match” och ”en fotbollsmatch”?','Är det en sak med ett eget namn, eller en sak och en beskrivning?'],
+    'En fotbollsmatch är en viss sorts match, ett eget begrepp. Sådana sammansättningar skrivs ihop. ”Rolig” är bara en beskrivning av matchen.', { instr:'Välj den bästa förklaringen.' })
+];
+
+const F3 = [
+  V('Både ”Var cyklade ni?” och ”Vart cyklade ni?” kan vara rätt. Vilket svar hör till ”Var cyklade ni?”', 'På den nya banan i skogen.',
+    [['Till stranden utanför stan.','Är det en plats där man håller på, eller ett mål?'],['Hem till Sara efter skolan.','Är det en plats där man håller på, eller ett mål?']],
+    ['Vad vill den som säger ”var” veta?','Kan svaret bytas ut mot ”där” eller mot ”dit”?'],
+    '”Var” frågar efter platsen där cyklandet skedde: där, på banan. ”Vart” frågar efter målet: dit, till stranden eller hem.', { instr:'Tänk på betydelsen.' }),
+  V('Varför heter det ”Vart tog boken vägen?” i skriftspråk, fast boken ligger still någonstans?', 'Uttrycket handlar om en rörelse bort.',
+    [['Uttrycket handlar om platsen där boken ligger.','Vilket ord hade man använt i ”___ ligger boken?”'],['Uttrycket handlar om en väg på en karta.','Betyder ”ta vägen” att man väljer en gata?']],
+    ['Vad betyder det att något ”tar vägen” någonstans?','Skulle du svara med ”där” eller ”dit” på frågan om vart boken försvann?'],
+    '”Ta vägen” betyder ungefär försvinna eller bege sig, alltså en rörelse. Därför används ”vart”. Jämför: Var ligger boken?', { instr:'Välj den bästa förklaringen.' }),
+  V('Vad beskriver orden ”en lång hårig hund”?', 'En hund som är lång och hårig',
+    [['En hund som har långt hår','Hur skulle det skrivas om ”lång” beskrev håret?'],['En hund som nästan saknar hår','Vad betyder ”hårig”? Vad gör ”lång” i orden?']],
+    ['Vad hör ”lång” ihop med när det står för sig självt?','Jämför med ”en stor hårig hund”. Vad är stort?'],
+    'Isärskrivet beskriver ”lång” hunden. Har den långt hår är den ”långhårig”, i ett ord.', { instr:'Läs exakt det som står.' }),
+  V('Vilken rad på menyn råkar betyda något annat än det som är tänkt?', 'Skum banan 10 kr',
+    [['Barnmeny 60 kr','Är orden ihopskrivna? Kan de läsas på ett annat sätt?'],['Kycklinggryta 85 kr','Är orden ihopskrivna? Kan de läsas på ett annat sätt?']],
+    ['Vilken rad har ett ord som har delats?','Vad betyder det delade ordets första del när den står ensam?'],
+    '”Skum” som eget ord betyder konstig eller misstänkt. Godiset heter skumbanan, i ett ord.', { instr:'Hitta felet.' }),
+  V('Varför blandar många ihop ”och” och ”att” när de skriver?', 'De uttalas ofta likadant, som ”å”.',
+    [['De betyder ungefär samma sak.','”Vi åt och drack.” Kan du byta till ”att” där?'],['De kan byta plats i de flesta meningar.','Pröva i ”Det är roligt att sjunga.” Fungerar ”och”?']],
+    ['Hur låter orden när du talar snabbt?','Säg ”Hon började att skratta” och ”Vi sjöng och dansade” i vanlig samtalston. Lyssna på de små orden.'],
+    'I tal låter båda ofta som ”å”. I skrift måste man därför titta på verbet efter i stället för att lyssna.', { instr:'Välj den bästa förklaringen.' }),
+  V('Vilken regel visar exemplen?', 'Grundform efter ”att”, samma form runt ”och”.',
+    [['Grundform efter ”och”, samma form runt ”att”.','Titta på verbet efter ”och” i exemplen. Är det grundform?'],['Grundform efter både ”att” och ”och”.','Jämför ”skriva” och ”skrev” i exemplen. Vilket av dem är grundform?']],
+    ['Vilken form har verben på varje sida om det lilla ordet?','Skriv upp verben i par: lovade – skriva, satt – skrev. Vad skiljer paren åt?'],
+    '”Skriva” och ”berätta” är grundform och står efter ”att”. Runt ”och” har verben samma form: satt – skrev, ringde – berättade.',
+    { instr:'Hitta regeln.', figure:FIG.lastext(null, ['Elias lovade att skriva.','Elias satt och skrev.','Hiba glömde att berätta.','Hiba ringde och berättade.']) }),
+  V('Noah säger: ”Man får inte skriva innan lunch, det måste vara före lunch.” Vad stämmer?', 'Båda orden går bra framför ”lunch”.',
+    [['Bara ”före” går bra framför ”lunch”.','Det är en äldre regel. Hur ser det ut i texter i dag?'],['Bara ”innan” går bra framför ”lunch”.','Pröva ”före lunch”. Är det något fel med det?']],
+    ['När finns det en verklig skillnad mellan orden?','Jämför med ”innan vi äter lunch”. Där följer en hel sats. Hur är det i Noahs exempel?'],
+    'Framför ett ord för tid är både ”före” och ”innan” accepterade i dag. Framför en hel sats, som ”vi äter”, används ”innan”.', { instr:'Pröva påståendet.' }),
+  N('I en av meningarna finns ett språkfel. I vilken?', 1,
+    FIG.lastext('Lördagen', ['(1) I dag åkte vi till en fotbolls match.','(2) Laget spelade bättre än förra gången.','(3) Innan matchen åt vi på stan.','(4) Efteråt visste ingen var bussen stod.']),
+    [[2,'Vad jämförs där? Är ”än” rätt ord vid en jämförelse?'],[3,'Vad står efter ”Innan”: ett ord för tid eller en händelse? Är det accepterat?'],[4,'Skulle svaret bli ”där” eller ”dit”? Vilket frågeord hör dit?']],
+    ['Vilka ord brukar blandas ihop eller skrivas fel?','Gå igenom en mening i taget: i dag, än, innan, var och sammansatta ord.'],
+    '”Fotbollsmatch” är ett sammansatt ord och skrivs ihop. ”I dag” får skrivas både ihop och isär.'),
+  V('”Elias gillar Omar mer än Hiba.” Varför kan meningen förstås på två sätt?', '”Hiba” kan vara subjekt eller objekt.',
+    [['”Än” kan betyda ”en” eller ”ännu”.','Vad gör ”än” efter ”mer”? Kan det betyda ”en” där?'],['”Mer” kan gälla tid eller antal.','Vad är det som jämförs: tid, antal eller hur mycket någon gillar någon?']],
+    ['Vem gillar vem? Finns det mer än ett svar?','Fortsätt meningen på två sätt: ”… än Hiba gör” och ”… än han gillar Hiba”.'],
+    'Antingen gillar både Elias och Hiba Omar, men Elias gör det mer. Eller så gillar Elias både Omar och Hiba, men Omar mest. Ett verb efter ”än” gör det tydligt: ”än Hiba gör”.', { instr:'Välj den bästa förklaringen.' })
+];
+
+omrade({ arskurs:'9', amne:'svenska', omrade:'ord-och-sprakregler', namn:'Ord och språkregler',
+  vadKanDu:[
+    { del:'svenska-ak9-pronomen', spar:1, uppgift:P1[1] },
+    { del:'svenska-ak9-sprakfallor', spar:1, uppgift:F1[1] },
+    { del:'svenska-ak9-pronomen', spar:2, uppgift:P2[1] },
+    { del:'svenska-ak9-sprakfallor', spar:2, uppgift:F2[4] },
+    { del:'svenska-ak9-pronomen', spar:3, uppgift:P3[1] },
+    { del:'svenska-ak9-sprakfallor', spar:3, uppgift:F3[0] }
+  ],
+  delar:{
+    'svenska-ak9-pronomen': {
+      titel:'De, dem, sin och hans',
+      forklaring:[
+        'Byt ut ordet mot vi eller oss när du väljer mellan de och dem. Passar vi ska det vara de ([[subjekt]]). Passar oss ska det vara dem ([[objekt]]). I uttryck som ”de nya eleverna” är ”de” en [[artikel]], och då är det alltid ”de”. Före ”som” godtas ofta båda formerna när ordet är objekt.',
+        'Sin, sitt och sina pekar på subjektet i samma [[sats]]: ”Omar tog sin jacka” betyder Omars egen. Hans, hennes och deras pekar oftast på någon annan.',
+        '”Sin” kan inte vara en del av subjektet. Därför heter det ”Omar och hans bror”.',
+        'Ett [[pronomen]] ska ha tydlig [[syftning]]. Kan ”hon” eller ”den” peka på två, skriv namnet eller saken i stället.'
+      ],
+      exempel:{ titel:'Exempel: ”Hiba sa att Maja hade tappat ___ vantar.” Vantarna är Majas.', steg:[
+        'Dela meningen: ”Hiba sa” och ”att Maja hade tappat ___ vantar”.',
+        'Vem är subjekt i satsen med vantarna? Maja.',
+        'Är vantarna subjektets egna? Ja.',
+        'Då blir det en form av ”sin”. Vantarna är flera: sina.',
+        'Vore vantarna Hibas skulle det stå ”hennes”.' ] },
+      ord:{
+        'subjekt':'Den som gör något i satsen, eller det som satsen handlar om.',
+        'objekt':'Den eller det som handlingen riktas mot.',
+        'artikel':'Ett litet ord som hör till ett substantiv, till exempel en, ett, den och de.',
+        'sats':'En del av en mening med ett eget subjekt och predikat.',
+        'pronomen':'Ord som står i stället för namn och saker, till exempel hon, de och den.',
+        'syftning':'Vem eller vad ett ord pekar på.'
+      },
+      antal:8,
+      spar:{ 1:P1, 2:P2, 3:P3 }
+    },
+    'svenska-ak9-sprakfallor': {
+      titel:'Ord som ofta blandas ihop',
+      forklaring:[
+        'Var frågar efter en [[plats]] (svar: där). Vart frågar efter en [[riktning]] (svar: dit). I tal använder många samma ord för båda, men i skrift skiljer man på dem.',
+        'Än används vid [[jämförelser|jämförelse]]: större än. En är ett antal eller en artikel: en bok. I betydelsen ”hittills” går både än och ännu bra: inte än, ännu inte.',
+        'Innan kan inleda en hel sats: innan vi går. Framför ett ord för tid går både före och innan bra: före lunch, innan lunch. Att står före verb i [[grundform]], och binder ihop likadana delar.',
+        '[[Sammansatta ord|sammansatt ord]] skrivs ihop: skolgård, kassapersonal. Några uttryck får skrivas på två sätt, till exempel i dag och idag.'
+      ],
+      exempel:{ titel:'Exempel: ”Jag undrar ___ katten har sprungit.”', steg:[
+        'Välj mellan ”var” och ”vart”.',
+        'Handlar det om en plats eller en riktning? Katten har sprungit iväg.',
+        'Pröva svaret: Katten har sprungit dit. Det fungerar.',
+        '”Dit” hör ihop med ”vart”: Jag undrar vart katten har sprungit.' ] },
+      ord:{
+        'plats':'Där något är eller händer.',
+        'riktning':'Dit någon eller något är på väg.',
+        'jämförelse':'När man visar skillnad eller likhet mellan två saker.',
+        'grundform':'Verbets form efter att, till exempel springa, äta och vara.',
+        'sammansatt ord':'Ett ord som är byggt av två eller flera ord, till exempel skolgård.'
+      },
+      antal:8,
+      spar:{ 1:F1, 2:F2, 3:F3 }
+    }
+  }
+});
+})();
+/* === SLUT: ord-och-sprakregler === */

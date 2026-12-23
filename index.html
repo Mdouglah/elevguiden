@@ -504,6 +504,7 @@ textarea:focus{border-color:var(--n-accent);outline:none}
 
 <script src="innehall/verktyg.js"></script>
 <script src="innehall/struktur.js"></script>
+<script src="innehall/egna-omraden.js"></script>
 <script src="innehall/register.js"></script>
 <script src="innehall/livsteman.js"></script>
 <script src="innehall/livsteman-ak4-6.js"></script>
@@ -818,7 +819,7 @@ function ring(done, total){
 function viewAreas(){
   const omr = STRUKTUR[S.grade][S.subject];
   return `<div class="page-head"><h1 class="n-h n-h2">${esc(amneObj(S.subject).namn)}</h1>
-    <p class="n-lead">Områdena är desamma som på lektionerna och står i samma ordning. Börja uppifrån, eller välj det du behöver.</p></div>
+    <p class="n-lead">${omr.some(o => o.egen) ? 'Områdena följer lektionerna. Sist finns ett område där du övar på ord och språkregler.' : 'Områdena är desamma som på lektionerna och står i samma ordning.'} Börja uppifrån, eller välj det du behöver.</p></div>
   <div class="list">${omr.map((o, n) => {
     const delar = o.delar.map(d => d.titel).join(' · ');
     if (!harInnehall(S.grade, S.subject, o.id) || !omradet(S.grade, S.subject, o.id))
@@ -846,7 +847,7 @@ function viewArea(){
       <span class="txt"><span class="t">${esc(d.titel)}${chip && !p.klar ? `<span class="next-chip">${chip}</span>` : ''}</span><span class="s">${esc(d.mal)}</span>${starRow(st)}</span><span class="go" aria-hidden="true">›</span></button>`;
   }).join('');
   return `<div class="page-head"><h1 class="n-h n-h2">${esc(info.namn)}</h1>
-    <p class="n-lead">Varje del hör ihop med en lektion i skolan och har samma namn.</p></div>
+    <p class="n-lead">${info.egen ? 'Här övar du på ord och regler som du har nytta av när du läser, skriver och pratar.' : 'Varje del hör ihop med en lektion i skolan och har samma namn.'}</p></div>
   ${vkd}
   <div class="area-sum"><span class="stars" aria-hidden="true">${STAR}</span><strong>${s} av ${m} stjärnor</strong></div>
   <div class="list">${rows}</div>

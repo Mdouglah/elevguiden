@@ -1,6 +1,6 @@
 /* ==========================================================
    ELEVGUIDEN – ENGELSKA ÅRSKURS 9
-   Områden och delar som i Lektionsguiden (se innehall/struktur.js).
+   Områden och delar som i Lektionsguiden (se innehall/struktur.js och innehall/egna-omraden.js).
    Varje del har uppgifter i tre spår (1, 2, 3). Eleven ser aldrig spåret.
    Varje område ligger i en egen funktion, så att namnen inte krockar.
    Skapas och uppdateras med: node scripts/sla-ihop.mjs
@@ -1150,4 +1150,343 @@ omrade({
 });
 })();
 /* === SLUT: tala-skriva-och-samtala-produktion-och-interaktion === */
-/* === SLUT: tala-skriva-och-samtala-produktion-och-interaktion === */
+
+/* === OMRÅDE: ord-och-sprakregler === */
+/* === OMRÅDE: ord-och-sprakregler (engelska åk 9) === */
+/* Eget område (se innehall/egna-omraden.js). Alla lästexter och hörtexter är egna. Personerna i dem finns inte på riktigt. */
+(function(){
+
+/* V(instruktion, fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg) */
+const V = (instr, prompt, ratt, fel, hints, solution, mer = {}) => fast({ kind:'choice', instr, prompt,
+  options:[ratt, ...fel.map(f => f[0])], answer:ratt, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0] === raw); return f ? f[1] : null; }, ...mer });
+/* T(…): eleven skriver ett ord. fel: [[[felsvar, …], förklaring], …] */
+const T = (instr, prompt, answer, accept, fel, hints, solution, mer = {}) => fast({ kind:'text', lang:'en', instr, prompt, answer, accept, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0].some(w => norm(w) === norm(raw))); return f ? f[1] : null; }, ...mer });
+const EN = { lang:'en' };                    // fråga och alternativ på engelska
+const SVEN = { optLang:'en' };               // fråga på svenska, alternativ på engelska
+const TEXT = (rubrik, stycken) => FIG.lastext(rubrik, stycken, 'en');
+
+/* ---------- Del 1: If sentences ---------- */
+const FAKTUM = 'Meningen är ett faktum som alltid gäller. Välj rätt verbform.';
+const KANSKE = 'Meningen gäller något som kan hända. Välj rätt verbform.';
+const I1 = [
+  V(FAKTUM, 'If you heat ice, it ___.', 'melts',
+    [['melt','Tiden stämmer. Men vad händer med verbet efter ”it”?'],['melted','Så skriver man om något som är över. Gäller det här bara en gång?']],
+    ['Händer det en gång eller varje gång?','Fakta har present simple i båda delarna. Vad får verbet för ändelse efter he, she och it?'],
+    'Is smälter alltid när den blir varm. Då har båda delarna present simple: ”If you heat ice, it melts.”', EN),
+  V(KANSKE, 'If it rains tomorrow, we ___ at home.', 'will stay',
+    [['stayed','Så skriver man om något som är över. När kan det här hända?'],['would stay','”Would” hör ihop med ”rained”, när något bara är tänkt. Vilken form står efter ”if” här?']],
+    ['Vilket ord visar när det kan hända?','If-delen har presens: ”rains”. Den andra delen handlar om framtiden. Vilket ord visar det?'],
+    'När något kan hända skriver man if + present simple och sedan will: ”If it rains, we will stay at home.”', EN),
+  V('Välj den del som passar ihop med början.', 'If you mix blue and yellow paint, …', '… you get green.',
+    [['… you got green.','Det handlar om färger, och det är rätt. Men gäller det bara förr i tiden?'],['… you will be late.','Verbformen kan stå i den andra delen. Men vad har färg med tid att göra?']],
+    ['Vad blir det av de två färgerna?','Det är ett faktum. Vilken tidsform har ”mix”, och vilken form behövs då i den andra delen?'],
+    'Blått och gult blir grönt varje gång. Därför är det present simple i båda delarna: mix, get.', EN),
+  T('Något kan hända i framtiden. Skriv ”will” och verbet i parentesen.', 'If we miss the last bus, we ___ (be) very late.', 'will be', ['we will be','we’ll be','’ll be'],
+    [[['will are','will is','will am'],'”Will” är rätt. Men efter ”will” står verbet i grundform. Vad är grundformen av are och is?'],[['are','be'],'Vad saknas för att visa framtid?'],[['would be'],'”Would” passar när något bara är tänkt. Vilken form har ”miss”?'],[['will'],'Du är nära! Vad är det de blir? Titta på verbet i parentesen.']],
+    ['Har de missat bussen än, eller är det något som kan hända?','Efter ”will” står verbet alltid i grundform, precis som i parentesen.'],
+    'If + present simple (miss) och sedan will + verbets grundform: ”we will be very late”. Kortform: ”we’ll be”.'),
+  V('Välj den mening som är rätt.', 'Which sentence about an umbrella is correct?', 'If it rains, I’ll take an umbrella.',
+    [['If it will rain, I’ll take an umbrella.','Hur många ”will” finns i meningen? I vilken del ska det stå?'],['If it rain, I’ll take an umbrella.','”Will” står på rätt plats. Men vad händer med verbet efter ”it”?']],
+    ['Vilket verb står i if-delen, och vilken form har det?','I if-delen används presens, även när man menar framtiden. ”Will” står i den andra delen.'],
+    '”If it rains, I’ll take an umbrella.” Det blir inget ”will” i if-delen, även om det gäller framtiden.', EN),
+  V('Välj rätt förklaring.', 'Vad beskriver meningen?', 'ett faktum som gäller varje gång',
+    [['en plan som gäller i morgon','Vilket ord skulle visa framtid? Finns det i meningen?'],['en händelse som är över','Är ”gets” och ”freezes” presens eller dåtid?']],
+    ['Vilken tidsform har de två verben?','Present simple i båda delarna. Är det något man bestämmer, eller något som alltid blir så?'],
+    'Present simple i båda delarna visar ett faktum: vatten fryser när det blir kallare än noll grader.', { figure:TEXT(null, ['If water gets colder than zero degrees, it freezes.']) }),
+  V('Lyssna och svara på frågan.', 'It is still raining at five o’clock. What will Nora and her friend do?', 'play table tennis',
+    [['play football','Vad måste hända för att det ska bli så? Har det hänt?'],['do their homework','Nämner Nora läxor? Vilka två saker föreslår Nora?']],
+    ['Vilka två möjligheter nämner Nora?','Varje möjlighet börjar med ”If”. Vilken stämmer när regnet inte har slutat?'],
+    'Det regnar fortfarande klockan fem. Då gäller den andra möjligheten: ”If it doesn’t stop, we’ll play table tennis.”',
+    { ...EN, audio:'Hi, it’s Nora. If the rain stops before four, we’ll play football in the park. If it doesn’t stop, we’ll play table tennis at my house. See you later!' }),
+  V('Personen är säker på att komma hem i kväll. Välj ordet som passar.', '___ I get home tonight, I’ll send you the photos. I’m on the bus now.', 'When',
+    [['If','Då kanske personen inte kommer hem. Är det osäkert här?'],['Unless','Det betyder ”om inte”. Ska bilderna skickas hemifrån eller inte?']],
+    ['Är personen säker eller osäker på att komma hem?','På svenska: ”när” om det säkert händer, ”om” om det kanske händer.'],
+    '”When” används när man vet att det händer. ”If” betyder att det kanske händer.', EN),
+  V('Välj meningen där kommat står rätt.', 'Where does the comma go?', 'If you are cold, we can close the window.',
+    [['If you are cold we can, close the window.','Var slutar den del som börjar med ”If”?'],['If, you are cold we can close the window.','Hör ”If” ihop med orden som kommer direkt efter?']],
+    ['Vilka två delar består meningen av?','När if-delen står först sätter man komma där den slutar.'],
+    'Kommat står mellan delarna när if-delen är först. Står den sist behövs inget komma: ”We can close the window if you are cold.”', EN)
+];
+
+const I2 = [
+  V(KANSKE, 'If Sara ___ hard next month, she’ll get into the orchestra.', 'practises',
+    [['will practise','I vilken del finns ”will” redan, efter kommat? Behövs det i båda?'],['practised','Så skriver man när något bara är tänkt, tillsammans med ”would”. Vad betyder ”she’ll”?']],
+    ['Vad är ”she’ll” en förkortning av?','Med will i den ena delen har if-delen present simple. Tänk på ändelsen efter ”Sara”.'],
+    '”If Sara practises hard, she’ll get in.” Present simple i if-delen, will i den andra. Verbet stavas ”practise” på brittisk engelska.', EN),
+  V('Välj meningen som betyder samma sak.', '“You can’t go in unless you have a ticket.” Which sentence means the same?', 'You need a ticket to go in.',
+    [['You get a ticket when you go in.','När får man biljetten enligt den meningen? Vad krävs i den första?'],['You can go in without a ticket.','”Without” betyder utan. Vad händer om man inte har någon biljett?']],
+    ['Vad betyder ”unless”?','Byt ”unless you have” mot ”if you don’t have”. Vad får man då inte göra?'],
+    '”Unless” betyder ”om inte”. Man kommer inte in om man inte har en biljett, alltså behövs den.', EN),
+  V('Välj ordet som passar i luckan.', 'The film starts in ten minutes. We’ll miss the beginning ___ we hurry!', 'unless',
+    [['if','Då skulle man missa början för att man skyndar sig. Är det rimligt?'],['when','Det betyder ”när”. Missar man början när man skyndar sig?']],
+    ['Vad händer om de skyndar sig, och vad händer annars?','Pröva på svenska: ”Vi missar början … vi skyndar oss.” Vilka två ord passar?'],
+    '”Unless we hurry” betyder ”om vi inte skyndar oss”.', EN),
+  T('Meningen är ett faktum. Skriv verbet i present simple, med nekande form.', 'Most plants die if they ___ (not get) any water.', 'don’t get', ['do not get','they don’t get','they do not get'],
+    [[['dont get'],'Rätt ord! Men ett tecken saknas i kortformen. Vilket?'],[['doesn’t get','does not get'],'”Doesn’t” hör ihop med he, she och it. Vad hör ihop med ”they”?'],[['not get','no get','get not'],'Vilket hjälpverb behövs när man nekar i present simple?'],[['won’t get','will not get'],'Kan ”will” stå i if-delen här? Meningen är ett faktum.'],[['didn’t get','did not get'],'Det är dåtid. Vilken tidsform används för fakta?'],[['get'],'Dör växter om de får vatten? Vad betyder ”not” i parentesen?']],
+    ['Är ”they” en eller flera?','I present simple nekar man med ett hjälpverb och ”not”, och sedan kommer grundformen.'],
+    '”They don’t get” är nekande present simple. Fakta har present simple i båda delarna.'),
+  V('Hitta meningen med ett fel.', 'Which sentence about machines has a mistake?', 'If you will press this button, the door opens.',
+    [['The lights go out if nobody moves.','If-delen står sist, och det går bra. Vilken tidsform har verben?'],['If the paper runs out, the printer stops.','Båda verben står i presens. Är det rätt för ett faktum?']],
+    ['Titta bara på if-delen i varje mening. Vilken form har verbet?','I if-delen används presens. Vilket litet ord hör inte hemma där?'],
+    '”Will” ska inte stå i if-delen: ”If you press this button, the door opens.”', EN),
+  V('Lyssna och svara på frågan.', 'A pupil returns the camera on Monday. What happens?', 'The pupil can’t borrow it again this term.',
+    [['The pupil has to sign a new form at school.','Vem skriver på ett papper, och när? Är det före eller efter lånet?'],['The teacher has to come and collect it.','Vad gör läraren enligt reglerna?']],
+    ['Vilken dag ska kameran vara tillbaka?','Lyssna efter ”If you keep it longer”. Vad gäller då?'],
+    'Kameran ska vara tillbaka på fredag. Den som behåller den längre får inte låna den igen den terminen.',
+    { ...EN, audio:'You can borrow the camera if your teacher signs this form. Please bring it back on Friday. If you keep it longer, you won’t be able to borrow it again this term.' }),
+  V('Välj ordet som passar i luckan.', '“What ___ you do if the shop is closed?” “I’ll try the one by the station.”', 'will',
+    [['did','Det är dåtid. Har personen redan varit vid affären?'],['would','”Would” hör ihop med ”if the shop was closed”. Vilken form har verbet här?']],
+    ['Vad är ”I’ll” i svaret en förkortning av?','Frågan och svaret använder samma hjälpverb.'],
+    'Affären kan vara stängd på riktigt. If-delen har presens (is), och då har den andra delen will: ”What will you do …?”', EN),
+  V('Välj meningen som gäller en enda gång.', 'Two sentences are about what always happens. Which one is about something that may happen this afternoon?', 'If I finish early, I’ll help you.',
+    [['If I drink coffee late, I sleep badly.','Vilken tidsform har ”sleep”? Händer det en gång eller varje gång?'],['If iron gets wet, it often rusts.','”Rusts” betyder rostar. Är det en plan eller ett faktum?']],
+    ['Titta på den andra delen i varje mening. Vilken form har verbet?','Present simple i båda delarna visar det som brukar bli så. Vad visar framtid?'],
+    '”I’ll help” har will och gäller en viss händelse. De andra har present simple i båda delarna.', EN),
+  V('Läs reglerna och svara på frågan.', 'Milo is 14 and has never climbed before. The wall isn’t full. What does he have to do first?', 'take a short course',
+    [['come with an adult','För vilka gäller den regeln? Hur gammal är Milo?'],['wait in the café','När ska man vänta där? Hur är det på väggen i dag?']],
+    ['Vilka tre saker får du veta om Milo och väggen?','Pröva varje if-regel på Milo. Vilken stämmer?'],
+    'Milo är över 12 och väggen är inte full, så de två reglerna gäller inte. Milo är ny, och då är det först en kort kurs.',
+    { ...EN, figure:TEXT('The climbing wall', ['If you are under 12, you need to climb with an adult.','If you are new here, you take a short course before you climb.','If the wall is full, please wait in the café. We’ll call your name.']) })
+];
+
+const I3 = [
+  V('Jämför de två meningarna och välj rätt slutsats.', 'Vad är skillnaden mellan A och B?', 'A låter mer säker på att det går att vinna.',
+    [['B berättar om en match som redan är spelad.','”Won” är dåtidsform. Men när är matchen enligt meningen?'],['A säger att laget har vunnit matchen.','Vilket ord i A visar att det är osäkert?']],
+    ['Båda handlar om lördag. Vilka verbformer skiljer?','Presens + will visar något som mycket väl kan hända. Vad visar dåtidsform + would?'],
+    'A har ”win” och ”will”: det är fullt möjligt. B har ”won” och ”would”: talaren ser det mest som en tanke. Dåtidsformen visar avstånd, inte dåtid.',
+    { figure:TEXT('Two players', ['A: If we win on Saturday, we’ll be in the final.','B: If we won on Saturday, we’d be in the final.']) }),
+  V('Personen räknar med att det kan bli så. Välj formerna till båda luckorna.', 'If I ___ time after dinner, I ___ you with your maths.', 'have – will help',
+    [['will have – help','Vilken av luckorna står i if-delen? Vad får inte stå där?'],['had – will help','Den andra luckan stämmer. Men vad hör ”had” ihop med: will eller would?']],
+    ['Är det något som kan hända på riktigt eller bara något tänkt?','Kontrollera varje lucka för sig: if-delen har presens, den andra delen visar framtid.'],
+    'If + present simple (have) och sedan will + grundform (will help). ”Had” skulle höra ihop med ”would help”.', EN),
+  V('Välj meningen som betyder samma sak.', '“If you don’t water the plant, it will die.” Which sentence means the same?', 'Unless you water the plant, it will die.',
+    [['Unless you don’t water the plant, it will die.','”Unless” betyder redan ”om inte”. Vad händer när det blir två nekanden?'],['If you water the plant, it won’t live for long.','Vad händer med växten när den får vatten enligt den meningen?']],
+    ['Vad måste man göra för att växten ska leva?','”Unless” innehåller redan ett ”inte”. Behövs det ett till?'],
+    '”Unless you water” betyder ”If you don’t water”. Man skriver alltså inte ”don’t” också.', EN),
+  V('Välj rätt tolkning.', 'Vad visar orden ”when” och ”if”?', 'Ali är säkrare på att vinna än Hiba.',
+    [['Hiba är säkrare på att vinna än Ali.','Vilket av orden betyder att det kanske inte händer?'],['Ali har vunnit loppet, men inte Hiba.','”I’ll buy” visar framtid. Har loppet varit än?']],
+    ['Vad är skillnaden mellan ”när jag vinner” och ”om jag vinner”?','Båda pratar om framtiden. Vem räknar med att det händer?'],
+    '”When” visar att man räknar med det, och ”if” att det är osäkert. Ett enda ord ändrar hur säker man låter.', { figure:TEXT(null, ['Ali: When I win the race, I’ll buy everyone ice cream.', 'Hiba: If I win the race, I’ll do the same.']) }),
+  T('Skriv ett enda ord som betyder ”om inte”.', 'The café closes at five ___ there are many guests. On busy days it stays open until six.', 'unless', [],
+    [[['if'],'Då skulle kaféet stänga tidigt när det är många gäster. Vad säger nästa mening?'],[['if not'],'Betydelsen är rätt, men det är två ord och passar inte före ”there are”. Vilket är ordet?'],[['when'],'Stänger kaféet klockan fem när det är många gäster?'],[['unles','onless','unlees','anless'],'Rätt ord! Titta på stavningen. Början är som i ”under” och slutet som i ”homeless”.'],[['except'],'Du är nära i betydelsen. Men vilket ord kan stå direkt före en hel sats?']],
+    ['Vad händer de dagar då det är många gäster?','Ordet börjar som ”under” och slutar på ”-less”.'],
+    '”Unless there are many guests” betyder ”om det inte är många gäster”.'),
+  V('Hitta raden med ett fel.', 'Which line in the science text has a mistake?', 'line 3',
+    [['line 1','Det är ett faktum. Vilken form har de två verben?'],['line 2','”Can” betyder ”kan”. Är det tillåtet i den andra delen?']],
+    ['Läs bara if-delen i varje rad. Vilka verbformer hittar du?','Texten beskriver fakta och råd. Var står ett ord för framtid på fel plats?'],
+    'Rad 3 ska vara ”If you leave some space”. ”Will” hör inte hemma i if-delen.',
+    { ...EN, figure:TEXT('Water in the freezer', ['1. If water freezes, it takes up more space.','2. If a glass bottle is full, it can break in the freezer.','3. If you will leave some space, the bottle won’t break as easily.']) }),
+  V('Lyssna och räkna ut svaret.', 'Eighteen pupils have signed up. What time will they leave?', 'at seven',
+    [['at eight','Vilket fordon går då? Räcker arton elever till det?'],['at nine','Ska de åka tidigare eller senare än bussen?']],
+    ['Vilken av de två möjligheterna gäller för arton elever?','Börja med bussens tid. Vad betyder ”an hour earlier”?'],
+    'Arton är färre än tjugo. Då tar de tåget, som går en timme före bussen klockan åtta: klockan sju.',
+    { ...EN, audio:'If twenty pupils or more sign up for the trip, we’ll go by coach. The coach leaves at eight. If we are fewer than that, we’ll take the train, and it leaves an hour earlier.' }),
+  V('Hitta meningen med ett fel.', 'Which sentence about a dog has a mistake?', 'If I would have a dog, I would walk it every day.',
+    [['If I had a dog, I would take it to the forest.','Det är något tänkt. Vilka former hör ihop då?'],['If we get a dog, I’ll walk it before school.','Det är något som kan hända. Vilka former hör ihop då?']],
+    ['Vilka meningar är tänkta, och vilken kan bli verklighet?','Varken ”will” eller ”would” brukar stå i if-delen. Kontrollera den delen i varje mening.'],
+    'Tänkt: ”If I had a dog, I would walk it.” Möjligt: ”If we get a dog, I’ll walk it.” ”Would” ska inte stå i if-delen här.', EN),
+  V('Läs reglerna och dra en slutsats.', 'Both rules are always true. This morning the school is open. What do you know?', 'It didn’t snow a lot last night.',
+    [['It snowed a lot, but the buses ran.','Vad säger den första regeln om bussarna när det snöar mycket?'],['The buses are not running today.','Vad skulle ha hänt med skolan då?']],
+    ['Börja bakifrån: skolan är öppen. Vad vet du då om bussarna?','Om bussarna går, vad kan då inte ha hänt i natt?'],
+    'Skolan är öppen, alltså går bussarna. Bussarna går, alltså snöade det inte mycket. Två if-satser kan bilda en kedja.',
+    { ...EN, figure:TEXT('A small village', ['Rule 1: If it snows a lot at night, the buses don’t run in the morning.','Rule 2: If the buses don’t run, the school is closed.']) })
+];
+
+/* ---------- Del 2: British and American English ---------- */
+const BRITT = 'Välj det brittiska ordet.';
+const U1 = [
+  V(BRITT, 'An American says: “Let’s take the elevator to the tenth floor.” What does a British person call it?', 'a lift',
+    [['a ladder','Det är en stege. Skulle du klättra tio våningar?'],['an escalator','Det är en rulltrappa. Vad är det man åker i som har dörrar och knappar?']],
+    ['Vad använder man för att komma tio våningar upp?','Det brittiska ordet är kort och betyder också ”lyfta”.'],
+    'Hiss heter ”lift” på brittisk engelska och ”elevator” på amerikansk.', EN),
+  V(BRITT, 'An American says: “We’re going to the beach on our summer vacation.” What is the usual British word for “vacation”?', 'holiday',
+    [['weekend','Det är bara lördag och söndag. Hur lång är en ”summer vacation”?'],['journey','Det är själva resan från en plats till en annan. Vad heter hela den lediga tiden?']],
+    ['Vad har man på sommaren när man är ledig länge?','Samma ord används också om en helgdag: ”a public …”.'],
+    'Semester eller lov heter ”holiday” på brittisk engelska och ”vacation” på amerikansk.', EN),
+  V('Välj den amerikanska stavningen.', 'Which spelling is American?', 'center',
+    [['centre','Så stavas det i Storbritannien. I vilken ordning står ”e” och ”r” i USA?'],['senter','Det liknar hur ordet låter. Men vilken bokstav börjar ordet på?']],
+    ['Vilka två bokstäver byter plats i slutet?','Amerikansk stavning ligger ofta närmare uttalet i slutet av ordet.'],
+    '”Center” är amerikansk stavning och ”centre” brittisk.', EN),
+  T('Skriv det brittiska ordet för ”mamma”.', 'Tyler from Texas says “my mom”. Ellie from Leeds says “my ___”.', 'mum', ['my mum','mam'],
+    [[['mom'],'Så säger man i USA. Vilken bokstav byts ut i Storbritannien?'],[['mother'],'Det fungerar i båda länderna. Vilket kort ord är typiskt brittiskt?'],[['mommy','mummy'],'Det säger mest små barn. Vilket är det korta ordet?'],[['mamma','mama'],'Det liknar svenskan. Vilket ord liknar ”mom”?']],
+    ['Hur många bokstäver skiljer mellan de två orden?','Bara vokalen är annorlunda.'],
+    '”Mum” är brittiskt och ”mom” amerikanskt. I delar av Storbritannien säger man också ”mam”.'),
+  V('Läs texten och tolka ordet.', 'Vad betyder ”fall” i texten?', 'höst',
+    [['vattenfall','Nämns det något vatten? När på året är det?'],['olycka','”Fall” kan betyda att ramla. Men passar det med ”every”?']],
+    ['Vad händer med träden?','”Every fall” visar att det är något som kommer varje år.'],
+    'Höst heter ”fall” på amerikansk engelska och ”autumn” på brittisk.',
+    { figure:TEXT('Kim from Vermont', ['Every fall the trees around our town turn red and orange. The air gets colder, and people come from other states to see the colors.']) }),
+  V('Lyssna på Tyler från USA och svara på frågan.', 'What would a British person call the thing Tyler has lost?', 'a mobile phone',
+    [['a pocket watch','Det sitter i fickan. Men vad är det Tyler vill göra med den?'],['a phone box','Där kunde man ringa förr, på gatan. Får den plats i en jacka?']],
+    ['Var brukar saken ligga, och vad används den till?','Tyler säger ”cell phone”. Vad säger man i Storbritannien i stället för ”cell”?'],
+    '”Cell phone” är amerikanskt. På brittisk engelska säger man ”mobile phone” eller bara ”mobile”.',
+    { ...EN, audio:'Hey, it’s Tyler. I’m calling from my dad’s number, because I can’t find my cell phone. I think it was in my jacket. Can you check your car?' }),
+  V(BRITT, 'An American child asks: “Can I buy some candy?” What would a British child ask for?', 'some sweets',
+    [['some cakes','De är bakade. Vad är det för smått och sött man köper i påse?'],['some crisps','De är salta. Smakar ”candy” salt?']],
+    ['Vad är ”candy” på svenska?','Det brittiska ordet beskriver hur godiset smakar.'],
+    'Godis heter ”sweets” på brittisk engelska och ”candy” på amerikansk.', EN),
+  V('Välj paret där det brittiska ordet står först.', 'Which pair is in the order British – American?', 'maths – math',
+    [['mom – mum','Vem säger ”mom”: Tyler i Texas eller Ellie i Leeds?'],['fall – autumn','Vilket av orden för höst används i USA?']],
+    ['Pröva ett par i taget. Vilket ord hör till USA?','Titta på det första ordet i varje par. Skulle någon i London säga så?'],
+    '”Maths” är brittiskt och ”math” amerikanskt. I de andra paren står det amerikanska ordet först.', EN),
+  T('Följ mönstret och skriv ordet med amerikansk stavning.', 'British: metre, litre, theatre. American: meter, liter, ___.', 'theater', ['a theater'],
+    [[['theatre'],'Det är den brittiska stavningen. Vad har hänt med slutet i ”meter” och ”liter”?'],[['teater'],'Det är det svenska ordet. Vilken bokstav har engelskan efter ”t”?'],[['teatre','theatr','thater','theather','theatere'],'Du är nära! Jämför bokstav för bokstav med ”theatre”. Vad är det enda som ska ändras?']],
+    ['Vad händer med de två sista bokstäverna i de andra orden?','Brittisk stavning har -re där amerikansk har -er.'],
+    'Brittisk engelska har -re och amerikansk -er: theatre och theater.')
+];
+
+const U2 = [
+  V('Välj skylten som hjälper dig.', 'You are in London, and you want to go by train under the city. Which sign do you look for?', 'Underground',
+    [['Subway','Så heter det i New York. I London leder en sådan skylt ofta till en gångtunnel. Vad heter tågen där?'],['Sidewalk','Det är amerikanska och betyder trottoar. Går det tåg där?']],
+    ['Vilken stad är du i?','Samma ord kan betyda olika saker i de två länderna. Vilket av orden används om tågen i London?'],
+    'Tunnelbanan heter ”the Underground” i London och ”the subway” i New York. På brittisk engelska är en ”subway” oftast en gångtunnel.', EN),
+  V('Välj det som Kim menar.', 'Kim from Boston says: “It’s cold. I need some warm pants for school.” What does Kim want to buy?', 'trousers',
+    [['underwear','Så skulle många britter förstå det. Men var kommer Kim ifrån?'],['gloves','De värmer händerna. Vad betyder ”pants” i USA?']],
+    ['Vilket land kommer Kim från?','I Storbritannien betyder ”pants” oftast underkläder. Vad betyder det i USA?'],
+    'I USA är ”pants” långbyxor, som heter ”trousers” på brittisk engelska. I Storbritannien betyder ”pants” oftast underkläder.', EN),
+  V('Välj orden som ändras.', '“My neighbour has a grey cat.” Which words usually have another spelling in American English?', 'neighbour and grey',
+    [['neighbour and cat','Det ena ordet stämmer. Men hur skulle ”cat” kunna stavas annorlunda?'],['only neighbour','Det ordet stämmer. Finns det en färg i meningen också?']],
+    ['Vilka ord har en vokal som kan bytas eller tas bort?','Tänk på -our i slutet av ord, och på hur färgen brukar stavas i USA.'],
+    'Amerikansk stavning: ”neighbor” och ”gray”. ”Cat” stavas likadant överallt.', EN),
+  T('Skriv verbet i rätt form, med brittisk stavning.', 'The concert was ___ (cancel) because of the storm.', 'cancelled', [],
+    [[['canceled'],'Det är amerikansk stavning. Vilken bokstav dubblas i Storbritannien?'],[['cancel','cancels'],'Efter ”was” behövs en annan form. Vilken ändelse får verbet?'],[['cancled','canceld','cancellled','canselled','cancellt'],'Du är nära! Börja med ”cancel”, dubbla den sista bokstaven och lägg till ändelsen. Hur blir det?'],[['cancelling','canceling'],'Konserten gjorde inget själv. Vilken ändelse passar efter ”was”?']],
+    ['Vilken form har verbet efter ”was” när något har blivit gjort?','Jämför med ”travel”: ”travelled” är brittiskt och ”traveled” amerikanskt.'],
+    'Brittisk engelska dubblar ofta l: cancelled, travelled. Amerikansk har oftast ett l: canceled, traveled.'),
+  V('Lyssna på Ellie från England och svara på frågan.', 'What should you bring for Ellie?', 'something that gives light',
+    [['something to wear on her feet','”Trainers” är skor. Men har hon packat dem redan?'],['something to keep her warm','”Jumper” är en tröja. Saknar hon den?']],
+    ['Vad har Ellie redan packat, och vad saknas?','Hon säger varför hon behöver saken. När på dygnet är den användbar?'],
+    'Ellie saknar en ”torch”, alltså en ficklampa. I USA heter den ”flashlight”. ”Trainers” heter ”sneakers” och ”jumper” heter ”sweater” där.',
+    { ...EN, audio:'Hi, it’s Ellie. I’m packing for the camping trip. I’ve got my trainers and a thick jumper, but I can’t find my torch anywhere. Could you bring one for me? It gets really dark in the forest.' }),
+  V('Hitta det amerikanska ordet i texten.', 'This text is in British English, but one word is American. Which one?', 'sidewalk',
+    [['car park','I USA säger man ”parking lot”. Hör ”car park” till Storbritannien då?'],['sweets','I USA säger man ”candy”. Hör ”sweets” till Storbritannien då?']],
+    ['Vad skulle vart och ett av orden heta i det andra landet?','Tänk dig att du översätter orden till amerikanska. Vilket av dem behöver du inte ändra?'],
+    'Trottoar heter ”pavement” på brittisk engelska och ”sidewalk” på amerikansk.',
+    { ...EN, figure:TEXT('Saturday in town', ['We left the car in a big car park near the river. My little brother bought some sweets. Then we walked along the sidewalk to the theatre.']) }),
+  V(BRITT, 'An American driver says: “We need to stop for gas. The tank is almost empty.” What does the car need?', 'petrol',
+    [['water','Det kan en bil också behöva. Men vad är det som finns i tanken?'],['oil','Det betyder olja. Vad fyller man på för att kunna köra vidare?']],
+    ['Vad stannar man för när tanken är nästan tom?','”Gas” är här kort för ”gasoline”. Vad har man i tanken på en bil som inte går på el?'],
+    'Bensin heter ”petrol” på brittisk engelska och ”gas” (av ”gasoline”) på amerikansk.', EN),
+  V('Välj meningen som är brittisk rakt igenom.', 'Which sentence uses only British words and spelling?', 'My favourite jumper is grey.',
+    [['My favorite jumper is grey.','Klädesplagget är brittiskt. Men titta på det långa adjektivet. Saknas en bokstav?'],['My favourite sweater is gray.','Det första ordet är brittiskt. Men hur stavas färgen i Storbritannien?']],
+    ['Kontrollera tre saker: adjektivet, plagget och färgen.','Brittisk engelska har -our, och färgen stavas med ”e”.'],
+    '”Favourite”, ”jumper” och ”grey” är alla brittiska. De andra meningarna blandar.', EN),
+  V('Välj det amerikanska ordet.', 'A British news report says: “A lorry has lost its load on the motorway.” What would Americans call the lorry?', 'a truck',
+    [['a train','Kör den på räls eller på väg?'],['a van','Det är en skåpbil, och den heter så i båda länderna. Vad kallas den stora varianten?']],
+    ['Vad är det för fordon som kör stora laster på vägen?','Det amerikanska ordet används också i ”food …”, en vagn som säljer mat.'],
+    'Lastbil heter ”lorry” på brittisk engelska och ”truck” på amerikansk. Även britter säger ”truck” ibland.', EN)
+];
+
+const U3 = [
+  V('Räkna ut var rummet ligger.', 'Maja is at a hotel in London. Her room is on the first floor. The entrance is at street level. Where is the room?', 'one floor above the entrance',
+    [['on the same floor as the entrance','Så skulle det vara i USA. Vad kallas våningen vid gatan i Storbritannien?'],['two floors above the entrance','Vilken våning kommer direkt efter ”ground floor”?']],
+    ['I vilket land ligger hotellet, och vad heter våningen vid gatan där?','I Storbritannien heter den ”ground floor”. Vilken våning kommer sedan?'],
+    'I Storbritannien är ”ground floor” vid gatan och ”first floor” en trappa upp. I USA är ”first floor” oftast vid gatan.', EN),
+  V('Läs om missförståndet och hitta orsaken.', 'Why did the British class miss the deadline?', 'They read the date as 4 May.',
+    [['They read the date as 5 April.','Det är så den amerikanska skolan menar det. Vad tänkte den brittiska klassen?'],['They got the email too late.','När kom mejlet? Hann de läsa det?']],
+    ['Vilken siffra är dagen i Storbritannien, och vilken är det i USA?','I USA skriver man månaden först. Läs datumet på båda sätten.'],
+    'I USA betyder 4/5 den 5 april, i Storbritannien den 4 maj. Skriv månaden med bokstäver så blir det tydligt: 5 April.',
+    { ...EN, figure:TEXT('A photo competition', ['In March, a school in Chicago sent an email to a class in Bristol: “Please send us your photos by 4/5.”','The class in Bristol sent their photos on 2 May. “I’m sorry,” the school answered, “but you are almost four weeks late.”']) }),
+  V('Pröva regeln och hitta undantaget.', 'British -our often becomes -or in American English. Which of these words keeps -our in both countries?', 'hour',
+    [['harbour','Hur stavas det i USA om man tar bort ett ”u”? Jämför med ”color”.'],['flavour','Hur stavas det i USA om man tar bort ett ”u”? Jämför med ”color”.']],
+    ['Pröva att ta bort ”u” i varje ord. Vad låter helt fel?','Hur många stavelser har orden? Regeln gäller slutet på längre ord.'],
+    '”Harbour” blir ”harbor” och ”flavour” blir ”flavor”. Men ”hour” och ”four” stavas likadant överallt. En regel har ofta gränser.', EN),
+  V('Välj ändringen som gör texten enhetlig.', '“My favorite place is the theatre in the town centre.” The pupil wants to use British spelling all the way. What should change?', 'favorite → favourite',
+    [['theatre → theater','Vilken av stavningarna är brittisk? Vad ville eleven ha?'],['centre → center','Brittisk stavning har -re. Behöver ordet ändras då?']],
+    ['Bestäm för varje ord: brittiskt eller amerikanskt?','Två av orden följer redan samma land. Vilket ord bryter mönstret?'],
+    '”Theatre” och ”centre” är redan brittiska. ”Favorite” är amerikanskt. Välj en variant och håll dig till den.', EN),
+  T('Skriv ordet med brittisk stavning.', 'An American writes: “Our neighbors traveled to Spain.” A British newspaper writes: “Our ___ travelled to Spain.”', 'neighbours', ['our neighbours'],
+    [[['neighbors'],'Så stavas det i USA. Vilken bokstav lägger man till i Storbritannien?'],[['neighbour'],'Stavningen är rätt. Men är det en eller flera?'],[['nieghbours','neigbours','neighbous','neighbors’','neighboures','nabours','neighburs'],'Du är nära! Börja med den amerikanska stavningen och lägg till en enda bokstav. Vilken?']],
+    ['Vilket mönster följer ”color” och ”colour”?','Behåll allt i det amerikanska ordet. Bara en vokal ska till.'],
+    'Brittisk stavning har -our: ”neighbours”. ”Travelled” har dessutom två l på brittisk engelska.'),
+  V('Lyssna och hitta bevisen.', 'Jamie probably speaks American English. Which words show that?', '“vacation” and “elevator”',
+    [['“tower” and “photos”','Finns det andra ord för de sakerna i Storbritannien?'],['“yesterday” and “top”','Säger man inte så i båda länderna?']],
+    ['Vilka ord skulle Ellie från Leeds ha bytt ut?','Leta efter ord som bara är vanliga i ett av länderna.'],
+    'En britt skulle säga ”holiday” och ”lift”. De andra orden används i båda länderna och bevisar inget.',
+    { ...EN, audio:'Hi, it’s Jamie. I’m on vacation with my family. Yesterday we went to a really high tower. We took the elevator to the top, and I got some great photos of the river.' }),
+  V('Välj det råd som är bäst.', 'En elev skriver ”colour” i en mening och ”center” i nästa. Vilket råd är bäst?', 'Välj en variant och använd den i hela texten.',
+    [['Skriv alltid brittiskt, för det är den riktiga engelskan.','Talar människor i USA oriktig engelska?'],['Blanda gärna, för då förstår alla läsare lika bra.','Hur ser texten ut för en läsare som märker blandningen?']],
+    ['Är någon av stavningarna felaktig i sig?','Båda varianterna är korrekta. Vad är det då som stör i texten?'],
+    'Brittisk och amerikansk engelska är lika korrekta. Det som stör är blandningen, så håll dig till en variant i samma text.'),
+  V('Dra en slutsats av orden på skylten.', 'A sign says: “Please don’t park trucks on the sidewalk.” Where is the sign, most likely?', 'in Chicago',
+    [['in Manchester','Vad skulle ”sidewalk” heta där?'],['in Edinburgh','Vad skulle man kalla trottoaren i Skottland?']],
+    ['Vilka två ord i texten avslöjar landet?','Vad heter ”lorry” och ”pavement” på andra sidan Atlanten?'],
+    '”Truck” och ”sidewalk” är vanliga i USA. I Storbritannien skulle det nog stå ”lorries” och ”pavement”.', EN),
+  V('Läs samtalet och förklara missförståndet.', 'What does Kyle think “trainers” means?', 'people who help you exercise',
+    [['shoes that you use for sport','Så menar Ellie. Men vad svarar Kyle?'],['clothes that you wear in PE','Kan kläder arbeta på ett gym?']],
+    ['Vad säger Kyle om sin ”trainer”?','Ellie menar en sak och Kyle en annan. Vem eller vad kan arbeta på ett gym?'],
+    'På brittisk engelska är ”trainers” gympaskor. I USA heter de ”sneakers”, och en ”trainer” är en person som tränar andra.',
+    { ...EN, figure:TEXT('A video call', ['Ellie (Leeds): I’ve got PE today. I mustn’t forget my trainers!','Kyle (Dallas): You have more than one? I only have one. He works at the gym near my house.']) })
+];
+
+omrade({
+  arskurs:'9', amne:'engelska', omrade:'ord-och-sprakregler', namn:'Ord och språkregler',
+  vadKanDu:[
+    { del:'engelska-ak9-if-sentences', spar:1, uppgift:I1[1] },
+    { del:'engelska-ak9-british-american', spar:1, uppgift:U1[1] },
+    { del:'engelska-ak9-if-sentences', spar:2, uppgift:I2[2] },
+    { del:'engelska-ak9-british-american', spar:2, uppgift:U2[5] },
+    { del:'engelska-ak9-if-sentences', spar:2, uppgift:I2[4] },
+    { del:'engelska-ak9-if-sentences', spar:3, uppgift:I3[0] },
+    { del:'engelska-ak9-british-american', spar:3, uppgift:U3[2] }
+  ],
+  delar:{
+    'engelska-ak9-if-sentences':{
+      titel:'If sentences',
+      forklaring:[
+        'En if-sats har två delar: ett [[villkor]] och det som blir följden. ”If the shop is open (villkor), I’ll buy some bread (följd).”',
+        'Fakta, sådant som alltid gäller: [[present simple]] i båda delarna. ”If you drop an egg, it breaks.” Något som kan hända: present simple i if-delen och ”will” i den andra. ”If we hurry, we’ll catch the bus.” Skriv inte ”will” i if-delen.',
+        '”When” betyder att det säkert händer, ”if” att det kanske händer. ”[[Unless]]” betyder ”om inte”: ”We’ll be late unless we leave now.”',
+        'Står if-delen först sätter du komma mellan delarna. Är något bara tänkt används dåtidsform och ”would”: ”If I had wings, I would fly.”'
+      ],
+      exempel:{ titel:'Exempel: Från tanke till if-sats', steg:[
+        'Tanken: Kanske är biblioteket stängt. Då ringer jag dig.',
+        'Är det ett faktum eller något som kan hända? Det kan hända.',
+        'If-delen har present simple: ”If the library is closed, …”',
+        'Den andra delen har will: ”… I’ll call you.”',
+        'Hela meningen, med komma: ”If the library is closed, I’ll call you.”'] },
+      ord:{
+        'villkor':'Det som måste hända för att något annat ska hända. Det står i if-delen.',
+        'present simple':'Verbets form för vanor och fakta: I play, she plays, it rains.',
+        'unless':'Om inte. Efter ”unless” behövs inget ”not”.'
+      },
+      antal:8,
+      spar:{ 1:I1, 2:I2, 3:I3 },
+      skriv:{ lang:'en',
+        uppgift:'Skriv 5–8 meningar på engelska med råd till en ny elev på en skola. Berätta vad som gäller och vad som händer om man till exempel kommer sent eller glömmer något. Du får hitta på skolan.',
+        checklista:['Har du skrivit 5–8 meningar?','Har du minst en if-sats om något som alltid gäller, med present simple i båda delarna?','Har du minst en if-sats med ”will” om något som kan hända?','Står det inget ”will” i if-delen?','Har du satt komma när if-delen står först?'],
+        exempel:'Welcome to our school! If you forget your lunch card, …',
+        modell:{
+          1:'Welcome to our school! The first lesson starts at half past eight. If you are late, you go to the office first. The lunch is good, but the queue is long. If you come early, you’ll get a seat by the window. Ask me if you need help!',
+          2:'Hi, and welcome! Here is some advice for your first week. If the door is locked, you ring the bell. If you forget your PE clothes, you can borrow some from the teacher. The library is a quiet place, and it’s open every day. If you go there on Monday, you’ll meet the book club. You won’t need any money unless you want something from the café. If you get lost, I’ll help you!',
+          3:'Dear new pupil, starting at a new school can feel strange, so here is what I wish I had known. If a classroom is empty, the lesson is often in the library, so check the screen by the entrance. Teachers don’t get angry if you ask the same question twice. When you have found your locker, take a photo of the number. You’ll forget it unless you write it down! If you join a club in your first week, you’ll get to know people from other classes. If I were new again, I would try the drama group. It’s friendly, and nobody has to be on stage.'
+        }
+      }
+    },
+    'engelska-ak9-british-american':{
+      titel:'British and American English',
+      forklaring:[
+        'Engelska talas på många sätt i världen, och alla är riktig engelska. I skolan möter du ofta brittisk engelska, och i filmer och spel ofta [[amerikansk engelska]].',
+        'En del saker har olika namn: ”holiday” och ”vacation”, ”lift” och ”elevator”, ”[[pavement]]” och ”[[sidewalk]]”. Några ord finns i båda länderna men betyder olika saker, till exempel ”pants”.',
+        'Stavningen följer mönster: brittiskt -our, -re och dubbelt l (colour, centre, travelled) blir ofta -or, -er och ett l i USA (color, center, traveled).',
+        'Båda varianterna är korrekta. Välj en och håll dig till den i samma text. Även datum skiljer sig: i USA skrivs månaden före dagen.'
+      ],
+      exempel:{ titel:'Exempel: Brittiskt eller amerikanskt?', steg:[
+        'Meningen: ”We parked in the parking lot outside the shopping center.”',
+        'Titta på orden: ”parking lot” säger man i USA. I Storbritannien heter det ”car park”.',
+        'Titta på stavningen: ”center” slutar på -er. Det är också amerikanskt.',
+        'Två ledtrådar pekar åt samma håll: meningen är amerikansk.',
+        'På brittisk engelska: ”We parked in the car park outside the shopping centre.”'] },
+      ord:{
+        'amerikansk engelska':'Den engelska som används i USA, med egna ord, egen stavning och eget uttal.',
+        'pavement':'Trottoar på brittisk engelska.',
+        'sidewalk':'Trottoar på amerikansk engelska.'
+      },
+      antal:8,
+      spar:{ 1:U1, 2:U2, 3:U3 }
+    }
+  }
+});
+})();
+/* === SLUT: ord-och-sprakregler === */

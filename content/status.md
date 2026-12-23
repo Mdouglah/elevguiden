@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-23 (omgång 14 klar – livstemana)
+**Senast uppdaterad:** 2026-12-23 (omgång 15 klar – ord och språkregler)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -45,32 +45,32 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - ~~**Omgång 8 – svenska åk 7**~~ (klar 2026-12-22): alla 5 områden och 10 delar i `innehall/svenska-ak7.js`, 27 fasta uppgifter per del. Skrivuppgift i 9 delar (inte i Sök smartare).
   - Appen: ny knapp "Lyssna på texten" under lästexter (planen C5: uppläsning på all text), och radbrytningar syns i "Visa ett exempel".
   - Flyttat från `gammalt/ak7.js`: "Sista bussen" (kortad och ändrad: Margit arbetar på ett kafé, så Noah följer inte med en okänd vuxen hem), Saras tisdag, plånboken, vändpunkt, gestaltning, blandad tidsform. Från `skrivuppgifter.js`: berattande-2 (kortad). Från `sprak7.js`: choklad, stor bokstav och komma i mejl. Från `gammalt/ak8.js` källkritik: säljaren som berömmer sin egen produkt och den gamla undersökningen om mobilvanor (använd inte dem igen i åk 8).
-  - Kvar i `gammalt/` utan plats: ordklasserna, uttryck (idiom), synonymer och motsatsord, tj- och j-ljud, kolon och repliker, flera läsfrågor och lasforstaelse-2, källardörren, grodan med mera. Se fråga 18.
+  - Kvar i `gammalt/` utan plats: ordklasserna, uttryck (idiom), synonymer och motsatsord, tj- och j-ljud, kolon och repliker, flera läsfrågor och lasforstaelse-2, källardörren, grodan med mera. Det mesta fick plats i omgång 15.
   - Andra blicken: inget fel facit, men 17 ändringar: två faktafel om lånord (omelett är från 1800-talet, köpman är inte säkert lånat), "kloster" hade två försvarbara svar, modelltexter som inte följde sin checklista, repliker som nu står på egen rad, en omtvistad uppgift om skator.
   - Förhandsvisning: alla 270 uppgifter visade i mobilstorlek och mörkt läge utan fel, uppläsningen av lästext använder en lokal svensk röst, inga fel i konsolen.
 - ~~**Omgång 9 – svenska åk 8**~~ (klar 2026-12-22): alla 5 områden och 10 delar i `innehall/svenska-ak8.js`, 27 fasta uppgifter och en skrivuppgift per del.
   - Appen: knappen Lyssna hamnade utanför kortet i mobilen när frågan hade ett långt ord. Den lägger sig nu under frågan. Radbrytningar syns i skrivuppgiftens text.
   - Flyttat från `gammalt/ak8.js`: utredande text (UT_*), källkritik (KK_*; energidryckerna blev en mobilladdare). Från `sprak8.js`: delar av TA_* (debatt, leda samtal) och bin-texten (tre korta källor). Från `gammalt/ak9.js` argumenterande: AR_GRUND tes, mening som tes, motargument, "för det första", avslutning; AR_FORD Därför-luckan, bemötande, personangrepp, rubrik; AR_UTM uppbyggnad, starkaste argument, starkaste avslutning (använd inte dem igen i åk 9). Från `sprak7.js`: två synonym- och motsatsuppgifter och tre uttryck.
-  - Kvar i `gammalt/` utan plats: satsdelar (SD_*), resten av presentationerna (TA_*: blick, tempo, nervositet, bildspel; kan passa i åk 9 Hålla ett tal), övriga synonymer och uttryck. Se fråga 18.
+  - Kvar i `gammalt/` utan plats: satsdelar (SD_*), resten av presentationerna (TA_*: blick, tempo, nervositet, bildspel; kan passa i åk 9 Hålla ett tal), övriga synonymer och uttryck. Det mesta fick plats i omgång 15.
   - Till omgång 10: "Ljuset i fönstret" i `gammalt/ak9.js` låter en ung person gå ensam hem till en okänd granne och måste skrivas om.
   - Andra blicken (två granskare): inget fel facit. 19 ändringar, bland annat två sakfel: riksdagen fattade beslutet om minoritetsspråken i december 1999 (det gäller från år 2000), och "i samarbete med" räcker inte som reklammärkning. Fakta om minoritetsspråken är kontrollerade mot språklagen, minoritetslagen och riksdagen.
   - Förhandsvisning: alla 270 uppgifter och 36 frågor i mobilstorlek och mörkt läge utan fel. Alla 2 268 uppgifter i appen kontrollerade så att inget sticker ut.
 - ~~**Omgång 10 – svenska åk 9**~~ (klar 2026-12-22): alla 5 områden och 10 delar i `innehall/svenska-ak9.js`, 27 fasta uppgifter och en skrivuppgift per del. **All svenska åk 7–9 har nu innehåll.**
   - Appen: långa ord och webbadresser i lästexter bryts, så att de inte sticker ut i mobilen.
   - Flyttat från `gammalt/ak9.js`: "Ljuset i fönstret" (AN_*, omskriven: Elin går till läsecirkeln på biblioteket, inget hembesök och inget dödsfall), logos, pathos och ethos (AR_FORD), tre språkriktighetsfrågor (SV_*). Från `sprak8.js`: TA_* (blick, tempo, bildspel, öva högt, kroppsspråk). Från `sprak9.js`: motivera, jämföra och resonera (SO_*), dialekt, sociolekt, lånord och falska vänner (NO_*). Från `skrivuppgifter.js`: 9-svenska-analys-2 och 8-svenska-presentera-2.
-  - Kvar i `gammalt/` utan plats: resten av språkriktigheten (var/vart, sin/hans, än/en), skolorden, grannspråken. Se fråga 18.
+  - Kvar i `gammalt/` utan plats: resten av språkriktigheten (var/vart, sin/hans, än/en), skolorden, grannspråken. Det mesta fick plats i omgång 15.
   - Andra blicken (två granskare): inget felmarkerat svar. 29 ändringar, bland annat fyra uppgifter där ett annat svar gick att försvara, ett svarsalternativ som stod två gånger, ett citat som var kapat så att betydelsen ändrades (just det som delen varnar för) och en uppgift som kopplade namn till hemspråk. Fakta om språkhistoria är kontrollerade med sökning.
   - Förhandsvisning: alla 270 uppgifter, 36 frågor och 10 skrivuppgifter i mobilstorlek och mörkt läge utan fel.
 - ~~**Omgång 11 – engelska åk 7**~~ (klar 2026-12-22): alla 3 områden och 6 delar i `innehall/engelska-ak7.js`, 27 fasta uppgifter per del, 5 skrivuppgifter på engelska (inte i Listen for gist and detail).
   - Appen: uppläsningen byter röst mellan svenska och engelska inom samma uppgift (fältet `optLang`, språket i lästexten och `skriv.lang`), och don't och don’t räknas som samma svar.
   - Hörövningar: bara röster som finns på enheten används. Saknas engelsk röst (som på Mustafas dator) visas texten i stället. Skolans IT kan lägga till engelsk röst i Windows språkinställningar.
   - Flyttat från `gammalt/ak7.js`: "The New Girl" (kortad), delar av verbtiderna, de falska vännerna actually och eventually. Från `sprak7.js`: hörtexterna BIKE, TRIP och AHMED, do/does, frågeord och did. Från `skrivuppgifter.js`: verbtider-2 och korta-texter-2 (eleven får hitta på). Från `sprak9.js` varlden: Kanada, Storbritannien, Indien, pyjamas, lingua franca (använd inte dem igen i åk 9).
-  - Kvar i `gammalt/` utan plats: orden om skola, mat, känslor och hem, övriga falska vänner, fragor-2, resten av verb- och frågeuppgifterna. Se fråga 18.
+  - Kvar i `gammalt/` utan plats: orden om skola, mat, känslor och hem, övriga falska vänner, fragor-2, resten av verb- och frågeuppgifterna. Det mesta fick plats i omgång 15.
   - Andra blicken: inget felaktigt svar. 11 ändringar, bland annat två verbluckor där även dåtid var rätt, en artikel som avslöjade svaret och "could" där det ska vara "opened". Fakta om engelska i världen är kontrollerade med sökning.
   - Förhandsvisning: alla 162 uppgifter i mobilstorlek och mörkt läge, både med och utan engelsk röst, utan fel.
 - ~~**Omgång 12 – engelska åk 8**~~ (klar 2026-12-22): alla 3 områden och 6 delar i `innehall/engelska-ak8.js`, 27 fasta uppgifter och en skrivuppgift på engelska per del.
   - Flyttat från `gammalt/ak8.js`: fler-verbtider (nya meningar om miljö och jobb), sömntexten (nedkortad) och beskrivande. Från `sprak8.js`: delar av hörförståelsen och de artiga fraserna. Från `skrivuppgifter.js`: faktatext-2 och beskrivande-2 (platsen får vara uppdiktad).
-  - Kvar i `gammalt/` utan plats: vardagsfraser (kafé, get well soon, congratulations), uttryck som "a piece of cake", flera korta hörövningar och några verbuppgifter (ever, for five years). Se fråga 18.
+  - Kvar i `gammalt/` utan plats: vardagsfraser (kafé, get well soon, congratulations), uttryck som "a piece of cake", flera korta hörövningar och några verbuppgifter (ever, for five years). Det mesta fick plats i omgång 15.
   - Andra blicken: inget felaktigt svar. 13 ändringar, bland annat att panten på plastflaskor kom 1994 (burkar 1984) och en nyhetstext som sa emot sig själv. Siffrorna om pant, matsvinn, återvinning och sömn är kontrollerade med sökning. Pantsiffran gäller 2025 och kan behöva uppdateras.
   - "Vad kan du redan?"-frågorna i åk 7 och 8 är genomlästa i huvudsessionen (visa.mjs skriver inte ut dem).
   - Appen: sifferuppgifter godtar nu svar med enhet, till exempel 20 kg, 5 dl och £13 (gäller alla ämnen, även matematik). Förut räknades 20 kg som fel.
@@ -78,10 +78,17 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Förhandsvisning: alla 162 uppgifter i mobilstorlek, ljust och mörkt läge, med och utan engelsk röst, utan fel.
 - ~~**Omgång 13 – engelska åk 9**~~ (klar 2026-12-23): alla 3 områden och 6 delar i `innehall/engelska-ak9.js`, 27 fasta uppgifter och en skrivuppgift på engelska per del. Därmed är alla skolämnen klara.
   - Flyttat från `gammalt/ak9.js`: argumentera, if-satser med would, jämförelser, passiv form och berättelsen om cykeln (omskriven: Omar söker inte upp en okänd person på egen hand). Från `sprak9.js`: delar av hörförståelsen, brittisk och amerikansk engelska, högtider. Från `skrivuppgifter.js`: de fyra skrivuppgifterna för åk 9.
-  - Kvar i `gammalt/` utan plats: if-satser med will och med fakta (cond1, cond0), fler brittiska och amerikanska ordpar, några hörövningar och detaljfrågor. Se fråga 18.
+  - Kvar i `gammalt/` utan plats: if-satser med will och med fakta (cond1, cond0), fler brittiska och amerikanska ordpar, några hörövningar och detaljfrågor. Det mesta fick plats i omgång 15.
   - Andra blicken (två granskare): 16 ändringar, bland annat en fråga där det rätta svaret inte svarade på frågan, en lucka med två möjliga svar och ett felaktigt godkänt svar. Fakta om barnkonventionen, skolår, uniform och högtider är kontrollerade med sökning. Uniform i de flesta skolor i Irland och Skottland är bara delvis bekräftat.
   - Granskningsutskriften visa.mjs tar nu med "Vad kan du redan?"-frågorna.
   - Förhandsvisning: alla 162 uppgifter i mobilstorlek, ljust och mörkt läge, med och utan engelsk röst, utan fel.
+- ~~**Omgång 15 – Ord och språkregler**~~ (klar 2026-12-23, Mustafas svar på fråga 18: "Egen plats i appen"): ett eget område sist i svenska och engelska åk 7, 8 och 9, 13 delar och 354 övningar.
+  - Svenska: Ordklasser, Synonymer och uttryck, Stavning med sj, tj och j (åk 7); Satsdelar, Komma, kolon och repliker (åk 8); De, dem, sin och hans, Ord som ofta blandas ihop (åk 9). Engelska: Everyday words, False friends (åk 7); Everyday phrases, English expressions (åk 8); If sentences, British and American English (åk 9).
+  - Områdena finns inte i Lektionsguiden. De står i `innehall/egna-omraden.js`, som ändras för hand och laddas efter `struktur.js`. Kontrollskriptet stoppar om en ny lektion i Lektionsguiden får samma id.
+  - Ämnessidan och områdessidan har en egen mening för det här området, eftersom det inte hör till en lektion.
+  - Andra blicken: inget fel facit, 9 ändringar i svenskan och 23 i engelskan. Alla övningar provade i mobilstorlek i ljust läge, samma övningar före rättningarna i mörkt läge, utan fel.
+  - Slås upp igen vid behov: SAOL/SO gick inte att läsa maskinellt, så uttryckens betydelser är inte kontrollerade direkt mot ordboken.
+  - Kvar i `gammalt/` och inte med i appen: stor och liten bokstav (delvis i åk 7 Formellt och informellt), grannspråken, enstaka ord och hörövningar som liknar sådana som redan finns.
 - ~~**Omgång 14 – livstemana**~~ (klar 2026-12-23): sex teman i två versioner, `innehall/livsteman-ak4-6.js` och `innehall/livsteman-ak7-9.js`. Gemensamt (hjälprutan, pluggplanen) i `innehall/livsteman.js`. Den gamla versionen ligger i `gammalt/livsteman.js`.
   - Eleven väljer först årskurs 4–6 eller 7–9. Valet sparas inte. Framsteg för åk 7–9 ligger kvar under samma nycklar i `progress.life`, åk 4–6 har `m-` framför.
   - Minst 6 frågor (ledande fråga vid fel svar) och 5 situationer per tema, ordförklaringar, mer uppläsning.
@@ -123,7 +130,6 @@ Svar 2026-12-20 på fråga 1–10 (genomförda):
 23. **Lektionsguiden, engelska-ak9-cultures-compared:** engelska blev officiellt språk i Nya Zeeland i augusti 2026 (enligt sökning, inte läst i själva lagen). Kortet, facit till mening 7 och faktakällorna nämner bara maori och teckenspråk. Ska lektionen uppdateras?
 20. **Enhet utan engelsk röst:** då står det "Lyssna på intervjun" fast eleven bara ser texten. Förslag på en kort rad: "Den här enheten har ingen engelsk röst. Läs texten i stället." Går det bra?
 21. **Novellen The Note i Lektionsguiden (engelska-ak7-short-story):** en elev går ensam till ett möte efter en anonym lapp, och det slutar bra. Elevguiden använder den inte. Ska novellen ändras i Lektionsguiden, till exempel så att eleven berättar för en vuxen först?
-18. **Gammalt innehåll utan plats (svenska, och vardagsorden i engelska åk 7):** Ordklasser, satsdelar (åk 8), språkriktighet som var/vart och sin/hans (åk 9), uttryck, synonymer, tj- och j-ljud med mera finns i dagens Elevguide i åk 7, men Lektionsguiden har ingen lektion om det i åk 7–9. Då försvinner det för eleverna vid bytet. Ska det ligga kvar i `gammalt/` tills Lektionsguiden får lektioner om det, eller ska det få en egen plats i appen?
 19. **Lånordslektionen i Lektionsguiden (svenska-ak7-lanord-nya-ord):** granskaren hittade tre tveksamma exempel. SAOB:s äldsta belägg för "omelett" är från 1822, inte 1700-talet. "Köpman" härleds från svenskans köpa och man, inte från lågtyskan. "Lunch" finns belagt redan 1852, inte först på 1900-talet. Elevguiden använder fåtölj, betala och bowling i stället. Ska lektionen också rättas?
 16. **Ränta och lån åk 9:** Lektionen tar upp en skuld med 18 % ränta och snabblån. Elevguiden har bara neutrala exempel (sparkonto, moped, mobil, räntor 1–12 %) och en jämförelse mellan butikens delbetalning och ett banklån. Vill du att snabblån och hög ränta också ska vara med (som varning, utan att peka på familjens ekonomi)?
 17. **Avrundning i cirkeluppgifter (åk 7–9):** uppgifterna säger "avrunda inte", men lektionerna avrundar till en decimal. En elev som svarar 81,1 när svaret är 81,12 får "inte riktigt". Vill du att appen ska godkänna svar avrundade till en decimal i sådana uppgifter? (Kräver en liten ändring i appen.)

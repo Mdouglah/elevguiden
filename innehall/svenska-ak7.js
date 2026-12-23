@@ -1,6 +1,6 @@
 /* ==========================================================
    ELEVGUIDEN – SVENSKA ÅRSKURS 7
-   Områden och delar som i Lektionsguiden (se innehall/struktur.js).
+   Områden och delar som i Lektionsguiden (se innehall/struktur.js och innehall/egna-omraden.js).
    Varje del har uppgifter i tre spår (1, 2, 3). Eleven ser aldrig spåret.
    Varje område ligger i en egen funktion, så att namnen inte krockar.
    Skapas och uppdateras med: node scripts/sla-ihop.mjs
@@ -2137,3 +2137,475 @@ omrade({
 
 })();
 /* === SLUT: informationssokning-och-kallkritik === */
+
+/* === OMRÅDE: ord-och-sprakregler === */
+/* === OMRÅDE: ord-och-sprakregler === */
+/* Eget område (finns inte i Lektionsguiden, se innehall/egna-omraden.js).
+   Bygger på gammalt/ak7.js (ordklasser) och gammalt/sprak7.js (synonymer, motsatser, uttryck, stavning).
+   Subjunktioner och adverb på -t (”springer snabbt”) finns inte med som svar, eftersom de klassas olika i olika grammatikböcker. */
+(function(){
+
+/* V(fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg) */
+const V = (prompt, ratt, fel, hints, solution, mer = {}) => fast({ kind:'choice', instr:'Välj det svar som passar bäst.', prompt,
+  options:[ratt, ...fel.map(f => f[0])], answer:ratt, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0] === raw); return f ? f[1] : null; }, ...mer });
+/* T(fråga, svar, godkända varianter, [ledtrådar], lösning, felförklaring, tillägg): eleven skriver ett ord */
+const T = (prompt, answer, accept, hints, solution, fel, mer = {}) => fast({ kind:'text', instr:'Skriv ett ord.', prompt, answer, accept, hints, solution,
+  diagnose: raw => String(raw).trim() ? fel : null, ...mer });
+const LUCKA = { instr:'Välj det ord som passar i luckan.' };
+const STAVA = { instr:'Välj rätt stavning.' };
+const ruta = (...stycken) => ({ figure: FIG.lastext(null, stycken) });
+
+/* ---------- Del 1: Ordklasser (svenska-ak7-ordklasser) ---------- */
+const O1 = [
+  V('Vilket ord är ett verb? ”Katten sover på soffan.”', 'sover',
+    [['katten','Det är ett djur, alltså vem det handlar om. Vad gör djuret?'],['soffan','Det är en sak. Vilket ord berättar vad som händer?']],
+    ['Vilket ord berättar vad någon gör?','Pröva att sätta ”jag” framför orden. Vilket går att säga?'],
+    '”Sover” är ett verb. Det berättar vad katten gör, och det går att ändra tiden: sover, sov.'),
+  V('Vilken ordklass är ”cykel”? ”Min syster köpte en ny cykel.”', 'Substantiv',
+    [['Verb','Ett verb berättar vad någon gör. Är en cykel något man gör, eller en sak?'],['Adjektiv','Ett adjektiv beskriver hur något är. Vilket ord beskriver cykeln i meningen?']],
+    ['Är ordet en sak, något man gör eller hur något är?','Pröva att sätta ”en” och ”flera” framför ordet. Vilken ordklass fungerar det med?'],
+    '”Cykel” är ett substantiv, namnet på en sak. Man kan säga en cykel och flera cyklar.'),
+  V('Vilket ord är ett adjektiv? ”Nora har en varm jacka.”', 'varm',
+    [['har','Det ordet säger att Nora äger något. Vilket ord beskriver?'],['jacka','Det är själva saken. Vilket ord säger hur den är?']],
+    ['Hurdan är jackan?','Ett adjektiv går ofta att jämföra, som glad, gladare, gladast. Vilket ord i meningen fungerar så?'],
+    '”Varm” beskriver jackan och går att jämföra: varm, varmare, varmast. Det är ett adjektiv.'),
+  V('Vilket ord är en preposition? ”Pennan ligger i väskan.”', 'i',
+    [['ligger','Det ordet säger vad pennan gör. Vilket ord visar läget?'],['väskan','Det är en sak. Vilket ord visar var pennan är i förhållande till den?']],
+    ['Vilket ord visar var pennan är?','Byt läge: pennan ligger på väskan eller under väskan. Vilket ord byttes ut?'],
+    '”I” är en preposition. Den visar läget, precis som på, under och bakom.'),
+  V('”Amira och Liam missade bussen. ___ fick gå hem.” Vilket pronomen passar i luckan?', 'De',
+    [['Den','Det ordet passar om en sak eller ett djur. Vilka handlar meningen om?'],['Deras','Det ordet visar vem som äger något. Nämns någon sak här?']],
+    ['Vilka fick gå hem?','Ett pronomen står i stället för ett namn. Här ska det ersätta två namn. Vad säger du om flera personer?'],
+    '”De” står i stället för Amira och Liam. Då slipper man upprepa namnen.', LUCKA),
+  T('Vilket ord är ett räkneord? ”Biljetten kostar fyrtio kronor i kassan.”', 'fyrtio', [],
+    ['Vilket ord svarar på frågan ”hur många”?','Ett räkneord är ett tal eller en ordning, som tre eller andra. Leta efter ett tal.'],
+    '”Fyrtio” är ett räkneord. Det säger hur många kronor biljetten kostar.','Titta efter ett tal som är skrivet med bokstäver. Vilket ord säger hur många?'),
+  V('Vilken konjunktion passar? ”Jag ville spela, ___ bollen var borta.”', 'men',
+    [['och','Då låter det som att allt gick bra. Fick personen spela?'],['eller','Det ordet visar att man kan välja. Finns det något val här?']],
+    ['Hur hänger de två delarna ihop?','Först kommer en önskan, sedan ett hinder. Vilket ord visar att något går emot?'],
+    '”Men” är en konjunktion. Den binder ihop två delar och visar en motsättning.', LUCKA),
+  V('Vilket ord är ett adverb som svarar på frågan ”när”? ”Elias kommer snart till träningen.”', 'snart',
+    [['kommer','Det ordet säger vad Elias gör. Vilket ord säger när?'],['träningen','Dit är Elias på väg. Vilket ord handlar om tid?']],
+    ['När är Elias där?','Byt ut ord mot ”senare” eller ”alltid”. Vilket ord går att byta?'],
+    '”Snart” är ett adverb. Det säger när något händer, precis som alltid, nu och igår.'),
+  V('I vilken rad är alla ord substantiv?', 'stol, hund, glädje',
+    [['stol, hund, sitta','Kan man säga ”en sitta” och ”flera sitta”? Vilken ordklass är det ordet?'],['stol, mjuk, hund','Är ”mjuk” en sak, eller säger det hur något är?']],
+    ['Vilka ord är namn på saker, djur eller känslor?','Pröva ett ord i taget med ”en” eller ”ett” framför.'],
+    'Stol är en sak, hund ett djur och glädje en känsla. Alla tre är substantiv: en stol, en hund, en glädje.'),
+  V('Vilket ord kan stå i luckan? ”Jag ___ ett mejl.”', 'skriver',
+    [['skriftlig','Det ordet beskriver något, som en skriftlig uppgift. Vad gör personen?'],['skrivbord','Det är en möbel. Vad gör personen?']],
+    ['Vilken ordklass brukar komma efter ”jag”?','Luckan ska visa vad personen gör. Vilket ord går att ändra till dåtid?'],
+    '”Skriver” är ett verb: skriver, skrev. Skrivbord är ett substantiv och skriftlig är ett adjektiv.', LUCKA)
+];
+
+const O2 = [
+  V('Vilken ordklass är ”gärna”? ”Ni får gärna komma.”', 'Adverb',
+    [['Verb','Det finns två verb i meningen, ”får” och ”komma”. Går det att säga ”jag gärnar”?'],['Adjektiv','Går det att säga ”en gärna person”? Vad hör ordet ihop med i meningen?'],['Pronomen','Står ordet i stället för ett namn? Vilket ord i meningen gör det?']],
+    ['Hör ordet ihop med en person eller med det som händer?','Pröva att byta ut ordet mot ”aldrig” eller ”snart”. Vilken ordklass har de?'],
+    '”Gärna” är ett adverb. Det hör ihop med verben och visar att man är välkommen att komma.'),
+  V('Vilken ordklass är ”under”? ”Katten gömde sig under sängen.”', 'Preposition',
+    [['Verb','Vad gör katten? Är det ”under” eller ett annat ord?'],['Adjektiv','Beskriver ordet hur sängen ser ut, eller var katten är?'],['Konjunktion','En konjunktion binder ihop lika delar, som ”och”. Vad visar ”under” här?']],
+    ['Vad får du veta om katten och sängen?','Ordet går att byta mot ”bakom” eller ”bredvid”. Vad visar alla tre orden?'],
+    '”Under” är en preposition. Den står före ”sängen” och visar var katten är.'),
+  V('Vilken ordklass är ”vår”? ”Det här är vår lägenhet.”', 'Pronomen',
+    [['Substantiv','Ordet kan betyda en årstid. Gör det det här?'],['Adjektiv','Går det att jämföra, vår – vårare – vårast? Vad säger ordet om lägenheten?'],['Räkneord','Säger ordet hur många lägenheter det är? Vad säger det i stället?']],
+    ['Vad säger ordet: hur lägenheten är eller vems den är?','Byt ordet mot ”min” eller ”din”. Vilken ordklass hör de till?'],
+    '”Vår” är ett pronomen. Det visar vem som äger något, precis som min, din och deras.'),
+  V('Vilka ord är verb? ”Sara öppnade fönstret och ropade på Omar.”', 'öppnade och ropade',
+    [['bara öppnade','Det ordet är ett verb. Men Sara gör en sak till. Vilken?'],['fönstret och ropade','Kan man säga ”jag fönstret”? Vad gör Sara med det?']],
+    ['Hur många saker gör Sara?','Gör om meningen till presens. Vilka ord ändras?'],
+    'Sara gör två saker: öppnade och ropade. I presens blir det öppnar och ropar. Båda är verb.'),
+  V('Vilken rad har ordningen pronomen – verb – substantiv?', 'hon – bakar – bröd',
+    [['bröd – bakar – hon','Vilket ord är ett pronomen, och var står det?'],['hon – bröd – bakar','Första ordet stämmer. Vilket av de andra orden berättar vad någon gör?']],
+    ['Vilket av de tre orden kan stå i stället för ett namn?','Bestäm ordklass på ett ord i taget och jämför sedan ordningen.'],
+    '”Hon” är ett pronomen, ”bakar” ett verb och ”bröd” ett substantiv.'),
+  V('I vilken mening finns en konjunktion?', 'Vi packade bröd och frukt.',
+    [['Vi packade bröd till alla.','Ordet ”till” visar vem brödet är för. Binder det ihop två lika delar?'],['Vi packade redan igår kväll.','Orden ”redan” och ”igår” säger när. Finns det något ord som binder ihop två delar?']],
+    ['Vad gör en konjunktion i en mening?','Leta efter ett litet ord som står mellan två saker av samma slag.'],
+    '”Och” är en konjunktion. Den binder ihop bröd med frukt.'),
+  V('Vilket ord har en annan ordklass än de andra?', 'eller',
+    [['mellan','Pröva med ”stolarna” efter ordet. Går det? Fungerar det med alla fyra orden?'],['under','Pröva med ”bordet” efter ordet. Visar det ett läge?'],['bakom','Pröva med ”dörren” efter ordet. Visar det ett läge?']],
+    ['Vilka ord kan visa var en sak är?','Sätt in orden i ”Bollen ligger ___ stolarna.” Vilket passar inte?'],
+    'Mellan, under och bakom är prepositioner och visar läge. ”Eller” är en konjunktion och binder ihop ord eller satser.'),
+  V('Vilken ordklass är ”tredje”? ”Noah kom på tredje plats.”', 'Räkneord',
+    [['Substantiv','Vilket ord är namnet på det Noah kom på? Vad säger ordet framför?'],['Pronomen','Står ordet i stället för ett namn? Vad säger det om platsen?'],['Preposition','Det finns en preposition i meningen, men den står före ”tredje”. Vad säger ”tredje”?']],
+    ['Vad får du veta om platsen?','Ordet hör ihop med första, andra och fjärde. Vad har de gemensamt?'],
+    '”Tredje” är ett räkneord. Räkneord kan vara tal, som tre, eller visa en ordning, som tredje.'),
+  V('Vilken ordklass behövs i luckan? ”Den ___ hunden skällde på en gren.”', 'Adjektiv',
+    [['Verb','Det finns redan ett ord som säger vad hunden gjorde. Vad kan stå mellan ”den” och ”hunden”?'],['Preposition','Pröva med ”på” eller ”under” i luckan. Hur låter det?'],['Konjunktion','Pröva med ”och” eller ”men” i luckan. Hur låter det?']],
+    ['Vad vill man veta om hunden där?','Hitta på ett ord som passar i luckan. Vad säger ditt ord om hunden?'],
+    'Mellan ”den” och ”hunden” passar ett ord som beskriver, till exempel nyfikna eller gamla. Det är adjektiv.'),
+  T('Vilket ord är verbet? ”Läraren förklarar uppgiften en gång till.”', 'förklarar', [],
+    ['Vad gör läraren?','Gör om meningen så att den handlar om igår. Vilket ord måste ändras?'],
+    '”Förklarar” är verbet. I dåtid blir det ”förklarade”, och de andra orden är oförändrade.','Titta på vad som ändras om meningen handlar om igår. Vilket ord är det?')
+];
+
+const O3 = [
+  V('I vilken mening är ”fiskar” ett verb?', 'Omar fiskar i sjön varje lördag.',
+    [['Omar såg tre fiskar i sjön.','Där står ”tre” framför. Vad är det som man kan räkna?'],['Nästan alla fiskar i sjön är små.','Vilket ord är verbet i den meningen? Vad är ”fiskar” då?']],
+    ['I vilken mening är ”fiskar” något som någon gör?','Byt till dåtid. I vilken mening blir ordet ”fiskade”?'],
+    'I den meningen gör Omar något, och i dåtid blir det ”fiskade”. I de andra är fiskar djur, alltså substantiv. Samma ord kan höra till olika ordklasser.'),
+  V('Vilken ordklass har ”ljus” i de två meningarna?', 'Substantiv i 1, adjektiv i 2',
+    [['Adjektiv i 1, substantiv i 2','I vilken mening är ”ljus” en sak man kan ta på?'],['Substantiv i både 1 och 2','Vad är det Omar har? Vad säger ”ljus” om den saken?'],['Adjektiv i både 1 och 2','Går det att säga ”flera” om ordet i någon av meningarna?']],
+    ['Är ordet en sak eller en beskrivning? Pröva en mening i taget.','Försök byta ”ljus” mot ”mörk” i båda meningarna. Var fungerar det?'],
+    'Ett ljus som man tänder är en sak, alltså ett substantiv. En ljus jacka är motsatsen till en mörk jacka, så där är ordet ett adjektiv.',
+    ruta('(1) Sara tände ett ljus.','(2) Omar har en ljus jacka.')),
+  V('löpa – löpning, träna – träning, öva – övning. Vad gör ändelsen -ning?', 'Gör verb till substantiv',
+    [['Gör substantiv till verb','Vilket ord kommer först i paren? Kan man säga ”jag löpa” eller ”en löpa”?'],['Gör adjektiv till substantiv','Är löpa, träna och öva beskrivningar eller något man gör?']],
+    ['Vilken ordklass har det första ordet i varje par?','Pröva ”att” framför det första ordet och ”en” framför det andra. Vad visar det?'],
+    'Löpa, träna och öva är verb. Med -ning blir de substantiv: en löpning, en träning, en övning. Ändelsen kan alltså avslöja ordklassen.'),
+  V('”Trygghet” är bildat av ett adjektiv. Vilket ord är bildat på samma sätt?', 'frihet',
+    [['tävling','Vilket ord finns inuti: något man gör eller något man är?'],['vänskap','Vilket ord finns inuti: en person eller en beskrivning?']],
+    ['Vilket ord finns inuti ”trygghet”, och vilken ordklass har det?','Ta bort ändelsen på varje alternativ. Vilket ord som blir kvar beskriver hur någon eller något är?'],
+    'Trygg + het och fri + het: ett adjektiv har blivit ett substantiv. Tävling kommer av verbet tävla, och vänskap av substantivet vän.'),
+  V('Elias säger: ”I ’Att simma är roligt’ är ’simma’ ett substantiv, för det är en aktivitet.” Vad är bästa svaret?', 'Nej, för det kan ändra tid: simmar, simmade.',
+    [['Ja, för alla aktiviteter är substantiv.','Springa och läsa är också aktiviteter. Vilken ordklass har de?'],['Nej, för det beskriver hur något är.','Vilket ord i meningen beskriver hur det är? Vad är ”simma” då?']],
+    ['Vad avgör ordklassen: vad ordet handlar om eller hur det fungerar?','Jämför med ”simning”. Vilket av orden kan ha ”en” framför, och vilket kan ha ”att” framför?'],
+    '”Simma” är ett verb i grundform: att simma, simmar, simmade. Substantivet heter ”simning”. Att något är en aktivitet räcker inte för att avgöra ordklassen.'),
+  V('Vad har skribenten lagt till i mening 2, och vilken effekt får det?', 'Adjektiv, som ger en tydligare bild',
+    [['Verb, som ger mer handling','Händer det fler saker i mening 2? Vad vet du nu om hunden?'],['Adverb, som visar när det händer','Får du veta något om tiden? Vad vet du nu om grinden?']],
+    ['Vad vet du efter mening 2 som du inte visste förut?','Jämför meningarna ord för ord. Vilka ord är nya, och vilket ord hör de ihop med?'],
+    'Stora, leriga och rostiga är adjektiv. Händelsen är densamma, men läsaren ser hunden och grinden framför sig.',
+    ruta('(1) Hunden sprang mot grinden.','(2) Den stora, leriga hunden sprang mot den rostiga grinden.')),
+  V('”Amira ringde Hiba när hon kom hem.” Vad kan göra läsaren osäker?', 'Pronomenet kan syfta på två personer.',
+    [['Verben står i två olika tider.','Titta på ”ringde” och ”kom”. Är det nu eller då?'],['Substantiven är för många i meningen.','Räkna personerna. Är det antalet som är problemet, eller vem som gör vad?']],
+    ['Vem kom hem?','Leta efter ordet som står i stället för ett namn. Kan du säga säkert vilket namn det ersätter?'],
+    '”Hon” kan vara Amira eller Hiba. Pronomen gör att man slipper upprepa namn, men läsaren måste förstå vem som menas.'),
+  V('”Vi gjorde en städning av klassrummet.” Vilken version säger samma sak med ett enda verb i stället för verb och substantiv?', 'Vi städade klassrummet.',
+    [['Klassrummets städning gjordes av oss.','Vilket verb står i meningen, och vad säger det om handlingen?'],['Vi höll på med städningen av klassrummet.','Står ”städning” kvar som substantiv? Vilket ord kan visa handlingen direkt?']],
+    ['Vilket substantiv i meningen är bildat av ett verb?','Gör om det substantivet till ett verb och låt ”vi” utföra det.'],
+    '”Gjorde en städning” blir ”städade”. När handlingen ligger i verbet blir meningen kortare och tydligare.'),
+  V('I vilken mening är ”för” en konjunktion?', 'Hiba tog cykeln, för bussen var inställd.',
+    [['Hiba köpte en biljett för trettio kronor.','Vad kommer efter ”för”: en hel sats eller bara ett pris?'],['Hiba höll upp dörren för sin lillebror.','Vad kommer efter ”för”: en hel sats eller bara en person?']],
+    ['I vilken mening binder ordet ihop två satser?','Stryk allt före ”för”. I vilken mening finns det då kvar någon eller något som gör eller är något?'],
+    'Där binder ”för” ihop två satser och visar orsaken. I de andra meningarna står ”för” före ett pris och en person, och då är det en preposition.'),
+  V('Orden i meningen finns inte: ”Den blimiga spaffen knorvade i hallen.” Hur kan man ändå veta att ”knorvade” är ett verb?', 'Det har en ändelse som visar dåtid.',
+    [['Det är det längsta ordet i meningen.','Kan ett kort ord vara ett verb? Titta på slutet av ordet i stället.'],['Det står bredvid ett substantiv.','Det gör ”blimiga” också. Vad skiljer de två orden åt?']],
+    ['Vilka riktiga ord slutar på samma sätt?','Jämför med ”hoppade” och ”ropade”. Vad berättar slutet av orden?'],
+    'Ändelsen -ade finns i verb i dåtid: hoppade, ropade, knorvade. Ordets form och plats visar ordklassen, även när man inte vet vad ordet betyder.')
+];
+
+/* ---------- Del 2: Synonymer och uttryck (svenska-ak7-ord-och-uttryck) ---------- */
+const U1 = [
+  V('”Filmen börjar klockan sju.” Vilket ord kan du byta till utan att betydelsen ändras?', 'startar',
+    [['slutar','Är man i början eller på slutet av filmen då?'],['fortsätter','Då har filmen redan hållit på. Vad händer klockan sju?']],
+    ['Vad händer med filmen klockan sju?','Sätt in orden i meningen. När vet publiken fortfarande att de ska vara på plats till sju?'],
+    '”Börjar” och ”startar” är synonymer. De betyder ungefär samma sak.'),
+  V('”Efter loppet var Noah utmattad.” Vad betyder ”utmattad”?', 'mycket trött',
+    [['mycket nöjd','Det kan man vara efter ett lopp, men vad händer med krafterna?'],['mycket snabb','Det handlar om farten under loppet. Hur känns kroppen efteråt?']],
+    ['Hur känns kroppen när man har sprungit långt?','Tänk på krafterna. Finns det några kvar?'],
+    'Den som är utmattad har slut på krafterna. Ordet är starkare än ”trött”.'),
+  V('”Vi samtalade om boken.” Vilket ord betyder nästan samma sak som ”samtalade”?', 'pratade',
+    [['läste','Då är det boken man håller på med. Vad gör man i ett samtal?'],['skrev','Hörs något när man skriver? Vad gör man i ett samtal?']],
+    ['Vilket kortare ord finns inuti ”samtalade”?','Tänk dig två personer som samtalar. Vad ser och hör du?'],
+    '”Pratade” och ”samtalade” är synonymer. ”Samtalade” låter lite mer formellt.'),
+  V('”Den ena riddaren var modig, men den andra var ___.” Vilket motsatsord passar?', 'feg',
+    [['tapper','Betyder det motsatsen till modig, eller nästan samma sak?'],['stark','Kan man vara både modig och stark? Vad är då det omvända till modig?']],
+    ['Vad gör den som inte vågar något?','Ordet ”men” visar att riddarna är olika. Hur är den som alltid springer från faran?'],
+    '”Feg” är motsatsen till ”modig”. ”Tapper” är däremot en synonym till ”modig”.', LUCKA),
+  V('”Jackan var inte dyr. Den var faktiskt ganska ___.” Vilket motsatsord passar?', 'billig',
+    [['kostsam','Betyder det motsatsen till dyr, eller nästan samma sak?'],['gammal','En gammal jacka kan också vara dyr. Vad handlar ”dyr” om?']],
+    ['Vad handlar ordet ”dyr” om: utseendet, åldern eller priset?','Tänk dig prislappen. Vad står det på den om jackan är motsatsen till dyr?'],
+    '”Billig” är motsatsen till ”dyr”. Båda orden handlar om priset.', LUCKA),
+  T('”Vårt lag vann matchen.” Skriv motsatsen till ordet ”vann”, i samma tid.', 'förlorade', [],
+    ['Vad gjorde det andra laget?','Meningen handlar om något som redan har hänt. Vilken ändelse har ditt ord då?'],
+    'Motsatsen till ”vann” är ”förlorade”. Båda orden står i dåtid.','Titta på både betydelsen och tiden. Vad hände med laget som inte vann?'),
+  V('Vad menar Maja med sin replik?', 'Maja önskar Omar lycka till.',
+    [['Maja fryser om händerna.','Handlar uttrycket om händerna på riktigt? Vad ska Omar göra snart?'],['Maja vill hålla Omar i handen.','Vem gäller önskan, och vad ska Omar göra snart?']],
+    ['Vad händer för Omar om en stund?','Vad brukar man säga till en kompis före något viktigt?'],
+    'Att hålla tummarna för någon är att hoppas att det går bra. Man behöver inte göra något med tummarna.',
+    ruta('Om fem minuter ska Omar spela upp på konserten.','– Jag håller tummarna för dig! säger Maja.')),
+  V('Vad menar Liam med uttrycket?', 'Det är ingen fara.',
+    [['Det är halt på vägen.','Finns det någon is i samtalet? Hur mycket tid har de?'],['Det är tomt på bussen.','Vet Liam något om bussen? Vad svarar Liam egentligen på?']],
+    ['Är Liam orolig eller lugn?','Hiba är rädd att de blir sena, men de har tjugo minuter på sig. Vad vill Liam säga till Hiba?'],
+    '”Det är ingen ko på isen” betyder att det inte är någon fara. De hinner med bussen.',
+    ruta('– Skynda dig, vi missar bussen! säger Hiba.','– Den går om tjugo minuter. Det är ingen ko på isen, svarar Liam.')),
+  V('Vad betyder det att Nora ”slår två flugor i en smäll”?', 'Nora får två saker gjorda på en gång.',
+    [['Nora blir av med insekterna i köket.','Finns det några insekter i texten? Hur många saker hinner Nora med på turen?'],['Nora skyndar sig så att det smäller.','Handlar det om farten, eller om vad Nora får ut av turen?']],
+    ['Vad får Nora ut av cykelturen?','Räkna vad Nora hinner med på samma tur.'],
+    'Nora tränar och lämnar boken på samma tur. Uttrycket betyder att man når två mål med en enda handling.',
+    ruta('Nora vill träna och måste lämna tillbaka en biblioteksbok. Därför cyklar Nora till biblioteket och slår två flugor i en smäll.'))
+];
+
+const U2 = [
+  V('Orden betyder ungefär samma sak. Vilket är starkast?', 'enorm',
+    [['stor','Det är det vanliga ordet. Vilket ord skulle du använda om ett berg?'],['rejäl','En rejäl smörgås är stor. Finns det ett ord som säger ännu mer?']],
+    ['Synonymer kan vara olika starka. Vilket ord passar om något är nästan ofattbart?','Pröva orden i ”Raketen var ___”. Vilket får läsaren att häpna mest?'],
+    'En rejäl sak är ordentligt stor, men en enorm sak är väldigt stor. Synonymer betyder ungefär, inte exakt, samma sak.'),
+  V('”Omar ___ på tavlan i en minut utan att blinka.” Vilket ord passar bäst?', 'stirrade',
+    [['kikade','Det gör man snabbt eller lite i smyg. Hur länge såg Omar på tavlan?'],['sneglade','Då ser man åt sidan, ofta i smyg. Hur såg Omar på tavlan?']],
+    ['Hur länge såg Omar på tavlan, och på vilket sätt?','Alla orden betyder att se på något. Vilket passar när blicken inte flyttas?'],
+    'Den som stirrar ser länge och utan att vika undan med blicken. Att kika eller snegla går fort.', LUCKA),
+  V('Vilken rad går från lite rädd till mycket rädd?', 'orolig – rädd – skräckslagen',
+    [['skräckslagen – rädd – orolig','Orden hör ihop, men åt vilket håll går känslan?'],['rädd – orolig – skräckslagen','Vilket av ”rädd” och ”orolig” är svagast?']],
+    ['Vilket ord skulle du använda om du undrar hur ett prov ska gå?','Hitta det starkaste ordet först. Var i raden ska det stå?'],
+    'Den som är orolig känner en svag rädsla. Den som är skräckslagen är så rädd att det nästan inte går att vara räddare.'),
+  V('Vad är motsatsen till ”gammal” i ”en gammal cykel”?', 'ny',
+    [['ung','Det ordet passar om människor och djur. Kan en cykel vara det?'],['sliten','En gammal cykel är ofta sliten. Är det då en motsats?']],
+    ['Vad säger man om en cykel som precis har köpts i en butik?','Sätt in varje ord före ”cykel”. Vilket låter naturligt och betyder tvärtom?'],
+    'Om saker är motsatsen ”ny”, men om människor är den ”ung”. Motsatsordet beror på vad man beskriver.'),
+  T('”Butiken öppnar klockan tio.” Skriv motsatsen till ordet ”öppnar”, i samma tid.', 'stänger', [],
+    ['Vad gör butiken på kvällen?','Ordet ”öppnar” står i presens. Vilken form ska ditt ord ha?'],
+    'Motsatsen till ”öppnar” är ”stänger”. Båda orden står i presens.','Titta på både betydelsen och tiden. Vad gör butiken när dagen är slut?'),
+  V('Två av paren är synonymer. Vilket par är motsatsord?', 'tidig – sen',
+    [['krånglig – knepig','Om en uppgift är krånglig, är den då också knepig?'],['tyst – ljudlös','Om en bil är tyst, är den då också ljudlös?']],
+    ['I vilket par kan båda orden inte stämma på samma gång?','Pröva orden i samma mening, till exempel ”Bussen var ___”. När betyder den tvärtom?'],
+    'En buss kan inte vara både tidig och sen. De andra paren betyder ungefär samma sak.'),
+  V('Vad hände med Elias?', 'Elias tvekade i sista stund.',
+    [['Elias frös när repetitionen började.','Står det något om temperaturen? Varför gick Elias till läraren?'],['Elias hann inte öva på låten.','Står det att något var oövat? Vad ville Elias plötsligt?']],
+    ['Vad ville Elias först, och vad ville Elias sedan?','Uttrycket handlar om en känsla, inte om fötter. Vad fick Elias att gå till läraren?'],
+    'Att få kalla fötter är att plötsligt tveka och vilja dra sig ur, ofta precis innan något ska hända.',
+    ruta('Elias hade anmält sig till sångtävlingen och övat i flera veckor. Men dagen före fick Elias kalla fötter och gick till läraren för att stryka sitt namn.')),
+  V('Vem är ”på hugget”?', 'Hiba, som är redo och svarar direkt.',
+    [['Sara, som gäspar och glömmer sin bok.','Verkar Sara ha mycket energi? Vad betyder det att vara på hugget?'],['Noah, som är sur och vill gå därifrån.','Man kan tro att uttrycket betyder arg. Men det är något bra. Vad?']],
+    ['Är det något bra eller dåligt att vara på hugget?','Tränaren säger: ”Ni är på hugget i dag, vilken fart!” Hur är spelarna då?'],
+    'Den som är på hugget är pigg, energisk och redo. Uttrycket betyder inte att man är arg.'),
+  V('”Backen var brant och benen värkte, men Sara ___ och fortsatte.” Vilket uttryck passar?', 'bet ihop',
+    [['fick kalla fötter','Då skulle Sara vilja avbryta. Vad gjorde Sara i stället?'],['höll tummarna','Det gör man när man önskar någon lycka till. Vad behövde Sara göra i backen?']],
+    ['Gav Sara upp?','Ordet ”men” visar att Sara gjorde något trots att det var jobbigt. Vilket uttryck handlar om att kämpa vidare?'],
+    'Att bita ihop är att kämpa vidare fast det är jobbigt.', { instr:'Välj det uttryck som passar i luckan.' })
+];
+
+const U3 = [
+  V('Vad tycker Omar om ryktet?', 'Man ska inte tro på allt i det.',
+    [['Man ska inte berätta det för någon.','Säger Omar något om att hålla tyst? Vad gör en liten mängd salt med maten?'],['Man kan lita på att det stämmer.','Hur säker låter Omar? Vem har sagt det från början?']],
+    ['Litar Omar helt på det som Liam har hört?','Omar frågar vem som har sagt det. Vad säger det om hur Omar ser på ryktet?'],
+    'Att ta något med en nypa salt är att vara lite skeptisk. Det kan ligga något i ryktet, men det kan också vara överdrivet.',
+    ruta('– Jag har hört att skolan ska få en simhall på taket! säger Liam.','– Vem har sagt det? Jag tar det med en nypa salt, svarar Omar.')),
+  V('Noah lägger undan pengar varje månad, och du tycker att det är klokt. Vilket ord väljer du?', 'sparsam',
+    [['snål','Skulle Noah bli glad över det ordet? Vad säger det om vad du tycker?'],['girig','Den som är girig vill alltid ha mer. Är det beröm?']],
+    ['Alla tre orden handlar om pengar. Vilket kan vara beröm?','Tänk dig att du säger ordet till Noah. När skulle Noah tacka?'],
+    'Orden ligger nära varandra, men bara ”sparsam” är positivt. Ordvalet visar vad skribenten tycker.'),
+  V('Jämför rubrikerna. Vad är skillnaden?', 'Rubrik 1 får eleverna att låta gnälliga.',
+    [['Rubrik 2 får eleverna att låta argare.','Vilket ord är mest irriterat: ”klagar” eller ”synpunkter”?'],['Rubrikerna ger samma bild av eleverna.','Handlingen är kanske densamma. Men hur tänker du dig eleverna i varje rubrik?']],
+    ['Vilka ord skiljer rubrikerna åt?','Tänk dig att du är en av eleverna. Vilken rubrik vill du helst stå under, och varför?'],
+    '”Klagar” och ”har synpunkter” kan beskriva samma sak, men ”klagar” låter mer negativt. En skribent kan påverka läsaren med sitt val av synonym.',
+    ruta('(1) Eleverna klagar på schemat','(2) Eleverna har synpunkter på schemat')),
+  V('I vilken mening är uttrycket ”hålla tummarna” fel använt?', 'Vi höll tummarna för att inte tappa bollen.',
+    [['Vi höll tummarna för att det skulle bli sol.','Hoppas de på något där? Stämmer det med vad uttrycket betyder?'],['Vi höll tummarna för Sara under hela finalen.','Vill de att det ska gå bra för Sara? Stämmer det med vad uttrycket betyder?']],
+    ['Vad betyder uttrycket?','I vilken mening handlar det om vad händerna gör på riktigt?'],
+    'Uttrycket handlar om att hoppas. När man försöker hålla fast en boll är det ett grepp, inte en förhoppning.'),
+  V('Motsatsen till ”frisk” är ofta ”sjuk”. Varför fungerar det inte i ”frisk luft”?', '”Frisk” betyder något annat där.',
+    [['”Luft” är ett ord utan motsats.','Är det motsatsen till ”luft” man letar efter?'],['”Sjuk” är inte ett adjektiv.','Kan man säga sjuk, sjukare, sjukast? Vad är då problemet?']],
+    ['Vad menar man med att luften är frisk?','Jämför ”en frisk person” med ”frisk luft”. Kan du förklara ordet med samma synonym i båda?'],
+    'En frisk person mår bra, men frisk luft är ren och sval. När ett ord har flera betydelser kan det också ha flera motsatser.'),
+  T('Öppna hör ihop med stänga på samma sätt som minnas hör ihop med …', 'glömma', ['glömma bort'],
+    ['Hur hör öppna och stänga ihop: som synonymer eller motsatser?','Använd samma samband. Vad gör den som inte minns?'],
+    'Öppna och stänga är motsatser. Motsatsen till ”minnas” är ”glömma”.','Titta på sambandet i det första paret. Betyder orden samma sak eller tvärtom?'),
+  V('Vilket uttryck passar bäst som sista mening?', 'Liam tog tjuren vid hornen.',
+    [['Liam fick kalla fötter.','Då skulle Liam ha låtit bli. Vad gjorde Liam?'],['Liam slog två flugor i en smäll.','Hur många saker löste Liam med samtalet? Vad var det viktiga?']],
+    ['Drog sig Liam undan, eller gjorde Liam det som kändes jobbigt?','Tänk dig ett stort djur som man helst vill gå runt. Vad gör Liam med sitt problem?'],
+    'Att ta tjuren vid hornen är att ta itu med något jobbigt som man helst hade sluppit.',
+    ruta('Liam hade råkat ha sönder Omars hörlurar. I tre dagar undvek Liam att prata om det. Till slut ringde Liam upp och berättade precis vad som hade hänt.')),
+  V('Elias byter ”Det var en stor dag” till ”Det var en enorm dag”. Varför blir det konstigt?', '”Stor” betyder viktig i den meningen.',
+    [['”Enorm” är motsatsen till ”stor”.','Vad betyder ”en enorm hund”? Är det motsatsen till en stor hund?'],['”Enorm” används bara om djur.','Kan ett hus vara enormt? Vad är det med dagen?']],
+    ['Är dagen längre än andra dagar, eller menas något annat?','Förklara ”en stor dag” med egna ord. Handlar din förklaring om storlek?'],
+    '”En stor dag” är en viktig dag. ”Enorm” handlar mest om storlek. En synonym måste passa just den betydelse som ordet har i meningen.'),
+  V('Vad menas med att det var ”droppen”?', 'Det var en sak för mycket efter flera andra.',
+    [['Det var det enda som gick fel den dagen.','Vad hade hänt tidigare samma dag?'],['Det var det allra värsta som kunde hända.','Är en tom vattenflaska det värsta i texten? Varför reagerade Sara just då?']],
+    ['Varför reagerade Sara på något så litet?','Tänk dig en bägare som är full ända upp till kanten. Vad händer om du tillsätter en enda droppe?'],
+    'Uttrycket kommer från ”droppen som fick bägaren att rinna över”. Den sista händelsen kan vara liten, men tillsammans med allt annat blir det för mycket.',
+    ruta('Först missade Sara bussen. Sedan gick dragkedjan i jackan sönder. När vattenflaskan dessutom var tom var det droppen. Sara satte sig på en bänk och suckade högt.'))
+];
+
+/* ---------- Del 3: Stavning med sj, tj och j (svenska-ak7-stavning) ---------- */
+const S1 = [
+  V('”Vi ska ___ mjölk och bröd.”', 'köpa',
+    [['tjöpa','Ljudet stämmer. Men vad händer med k när det står före ö?'],['kjöpa','Behövs det ett j, eller räcker det med en bokstav före ö?']],
+    ['Vilken vokal kommer efter tj-ljudet?','Tänk på köket och kött. Hur börjar de orden?'],
+    'Köpa stavas med k. Före e, i, y, ä och ö låter k oftast som tj.', STAVA),
+  V('”Jag stannade hemma från träningen, för jag var ___.”', 'sjuk',
+    [['skjuk','Så börjar skjuta och skjorta. Det här ordet börjar som sjal och sjunga. Vad är skillnaden?'],['schuk','Så börjar schema. Det här ordet börjar som sjal och sjunga. Vad är skillnaden?']],
+    ['Var har du sett ordet skrivet?','Ordet börjar på samma sätt som sjal och sjunga. Vilka bokstäver kommer först?'],
+    'Sjuk stavas med sj, precis som sjal och sjunga.', STAVA),
+  V('”Kan du ___ mig med läxan?”', 'hjälpa',
+    [['jälpa','Så låter det. Men det finns en stum bokstav först. Vilken?'],['gjälpa','Det är rätt att det finns en stum bokstav först. Men är det g?']],
+    ['Ordet börjar med en bokstav som inte hörs. Vilken kan det vara?','Hjul, hjälm och hjärna har samma början. Vad skrivs före j?'],
+    'Hjälpa stavas med hj. H hörs inte, så ordet får man lära sig: hjälpa, hjul, hjälm.', STAVA),
+  V('I vilket ord låter k som tj?', 'källare',
+    [['kaka','Säg ordet högt. Hur låter den första bokstaven, och vilken vokal kommer sedan?'],['kudde','Säg ordet högt. Vilken vokal kommer efter k?']],
+    ['Vilken vokal kommer efter k i varje ord?','K låter oftast som tj före e, i, y, ä och ö. Leta efter en av de vokalerna.'],
+    'I källare står k före ä, och då låter det som tj. Före a och u är k hårt: kaka, kudde.'),
+  V('I vilket ord låter g hårt, som i ”gul”?', 'gata',
+    [['göra','Säg ordet högt. Låter det som g eller som j i början?'],['gissa','Säg ordet högt. Låter det som g eller som j i början?']],
+    ['Vilken vokal kommer efter g i varje ord?','G låter oftast som j före e, i, y, ä och ö. I vilket ord finns en annan vokal?'],
+    'Före a, o, u och å är g hårt: gata, gul. I göra och gissa låter g som j.'),
+  T('Skriv talet 20 med bokstäver.', 'tjugo', [],
+    ['Vilket ljud börjar ordet med?','Efter ljudet kommer u. Då kan man inte skriva bara k, för k är hårt före u. Vilka två bokstäver behövs?'],
+    'Tjugo stavas med tj. Före u behövs tj för att det ska bli rätt ljud, som i tjuv.','Säg ordet långsamt. Vilka bokstäver kan ge det första ljudet före u?', { instr:'Skriv talet som ett ord.' }),
+  V('Vilket ord är felstavat? ”Omar tog på sig en ren sjorta och en varm jacka.”', 'sjorta',
+    [['jacka','Ordet börjar med ett j-ljud. Är det något konstigt med hur det skrivs?'],['varm','Säg ordet högt. Hör du alla bokstäver?']],
+    ['Vilka ord i meningen kan stavas på flera sätt om man bara lyssnar?','Leta efter ett ord med sj-ljud. Hur brukar det stå i en klädbutik?'],
+    'Skjorta stavas med skj. Sj-ljudet kan skrivas på flera sätt, så ordet får man lära sig.', { instr:'Hitta det felstavade ordet.' }),
+  V('”En klar ___ lyste på himlen.”', 'stjärna',
+    [['sjärna','Så låter det. Men en bokstav saknas. Tänk på engelskans ”star”. Vad finns där?'],['skjärna','Skj finns i skjuta. Tänk på engelskans ”star”. Vilken bokstav kommer efter s?']],
+    ['Vad heter ordet på engelska, och vad börjar det med?','Tre konsonanter ger ljudet. Den första är s och den sista är j. Vilken står mellan dem?'],
+    'Stjärna stavas med stj. T hörs inte på svenska, men det finns också i engelskans ”star”.', STAVA),
+  V('Före vilka vokaler låter k, g och sk oftast mjukt, som i köra, göra och sköta?', 'e, i, y, ä, ö',
+    [['a, o, u, å','Pröva med kaka, gata och ska. Låter det mjukt eller hårt?'],['a, e, i, o, u','Pröva med kaka och gul. Låter det mjukt i båda orden?']],
+    ['Vilken vokal finns i alla tre orden i frågan?','Säg kaka, kula och gata högt. Vilka vokaler kan du då stryka?'],
+    'E, i, y, ä och ö kallas mjuka vokaler. Före dem låter k oftast som tj, g som j och sk som sj.')
+];
+
+const S2 = [
+  T('Boken har 900 sidor. Den är inte tunn. Den är …', 'tjock', [],
+    ['Vad är motsatsen till tunn?','Ordet börjar med tj-ljud och har o som vokal. Räcker det med k före o?'],
+    'Tjock stavas med tj. Före o är k hårt, så där behövs tj för att ljudet ska bli rätt.','Tänk på motsatsen till tunn. Vilket ljud börjar ordet med, och vilken vokal kommer sedan?'),
+  V('Vilket ord är felstavat?', 'jorde',
+    [['köket','K före ö. Vilket ljud blir det?'],['familjen','J-ljudet kommer efter l, precis som i olja. Är det rätt?'],['helgen','Efter l kan j-ljudet skrivas med g. Vilka andra ord gör så?']],
+    ['Vilka ord i texten har ett j-ljud, och hur skrivs det i vart och ett?','Hitta verben i texten. Vad heter vart och ett i grundform, och syns det på stavningen?'],
+    'Det heter göra – gjorde. G finns kvar från göra, även om det inte hörs i gjorde.',
+    { instr:'Hitta det felstavade ordet.', ...ruta('I helgen jorde Maja pannkakor till hela familjen. Hela köket luktade gott, och alla ville ha mer.') }),
+  V('”Vi måste ___ oss om vi ska hinna med tåget.”', 'skynda',
+    [['sjynda','Ljudet stämmer. Men vilken vokal kommer efter, och vad brukar sk göra då?'],['skjynda','Behövs j när vokalen är y? Jämför med ”skylt”.']],
+    ['Vilken vokal kommer efter sj-ljudet?','Tänk på skylt, skydda och skyffel. Hur börjar de?'],
+    'Skynda stavas med sk. Före mjuka vokaler, som y, låter sk oftast som sj. Då behövs inget j.', STAVA),
+  V('I vilken rad börjar alla ord med tj-ljud?', 'kyla, tjuv, kär',
+    [['kyla, kall, kär','Säg orden högt. Vilket av dem har en hård vokal efter k?'],['kol, tjuv, kär','Säg orden högt. Vilket av dem börjar med ett hårt k?']],
+    ['Vilken vokal kommer efter k i varje ord?','Stryk varje rad som har ett ord med k före a, o, u eller å.'],
+    'K före y och ä låter som tj, och det gör också tj i tjuv. I kall och kol står k före hårda vokaler.'),
+  V('”Långt bort i skogen ylade en ___.”', 'varg',
+    [['varj','Så låter det. Men hur skrivs j-ljudet i arg och torg?'],['varjg','Räcker det med en bokstav efter r? Jämför med arg och torg.']],
+    ['Vilka andra ord slutar på samma sätt?','Tänk på arg, torg, berg och färg. Vilken bokstav ger j-ljudet sist?'],
+    'Varg stavas med g. Efter r och l skrivs j-ljudet sist i ordet ofta med g: varg, torg, älg.', STAVA),
+  V('”Grannen ___ sin gamla cykel på loppisen.”', 'säljer',
+    [['sälger','Älg och helg skrivs så. Men vad heter det här verbet i grundform?'],['säller','Säg ordet långsamt. Vilket ljud hörs mellan l och e?']],
+    ['Vad heter verbet i grundform?','Ordet hör ihop med ”försäljning”. Vilken bokstav står efter l där?'],
+    'Säljer kommer av sälja och stavas med lj, precis som väljer, följer och försäljning.', STAVA),
+  V('Varför låter g olika i ”gömma” och ”gata”?', 'Vokalen efter g styr ljudet.',
+    [['Dubbelt m ändrar ljudet på g.','Pröva med ”gummi”. Hur låter g där?'],['Verb har alltid ett mjukt g.','Pröva med verben ”gå” och ”gapa”. Hur låter g där?']],
+    ['Vad står direkt efter g i de två orden?','Jämför med göra och gäst, och sedan med gul och gård. Vad är mönstret?'],
+    'Ö är en mjuk vokal, och då låter g som j. A är en hård vokal, och då låter g hårt.'),
+  T('Det slår i bröstet och pumpar runt blodet i kroppen. Vad är det?', 'hjärta', ['hjärtat','ett hjärta'],
+    ['Vilket organ är det?','Ordet börjar med j-ljud, men först skrivs en stum bokstav. Det är samma bokstav som i hjälp och hjul.'],
+    'Hjärta stavas med hj. H hörs inte, precis som i hjälp, hjul och hjärna.','Vilket organ pumpar blodet? Titta också på början: vilken stum bokstav finns före j?'),
+  V('”Efter träningen tog alla en varm ___.”', 'dusch',
+    [['dush','Så skrivs ljudet på engelska, som i ”fish”. Hur skrivs det i slutet av svenska ord som ”affisch”?'],['dusj','Så skrivs ordet på norska. Hur skrivs ljudet i slutet av ”affisch”?']],
+    ['Hur skrivs sj-ljudet när det står sist i ett ord?','Tänk på affisch, marsch och krasch. Vad slutar de på?'],
+    'Dusch stavas med sch. Sist i ord skrivs sj-ljudet ofta så: dusch, affisch, marsch.', STAVA)
+];
+
+const S3 = [
+  V('Skina stavas med sk, men skjorta med skj. Varför behövs ett j i skjorta?', 'Utan j skulle sk låta hårt före o.',
+    [['Med j syns det att ordet är lånat.','Handlar det om var ordet kommer ifrån? Vad händer med ljudet om du tar bort j?'],['Utan j skulle ordet bli ett verb.','Säg ”skorta” högt. Vad är det som ändras i början?']],
+    ['Hur skulle ”skorta” låta?','Jämför med sko och skola. Vilken vokal kommer efter sk där, och hur låter det?'],
+    'Före o, som i sko, är sk hårt. Därför behövs j för att det ska bli sj-ljud. Samma sak gäller i skjuta, men inte i sköt, för ö är en mjuk vokal.'),
+  V('”Gäst” och ”jäst” låter likadant. Vad hjälper dig att välja rätt stavning?', 'Vad ordet betyder i meningen',
+    [['Vilken vokal som kommer efter','Vilken vokal har de två orden? Skiljer den sig åt?'],['Hur många bokstäver ordet har','Räkna bokstäverna i båda orden. Hjälper det?']],
+    ['Vad är det som skiljer orden åt, om det inte är ljudet?','Pröva två meningar: en om bullar och en om ett kalas. Hur vet du vilket ord du ska skriva?'],
+    'En gäst kommer på besök, och jäst får degen att växa. Både g och j kan ge j-ljud före ä, så regeln räcker inte. Då avgör betydelsen.'),
+  V('”Elias hade ett bra ___ till att byta plats.”', 'skäl',
+    [['själ','Det ordet hör ihop med det innersta hos en människa. Vad hade Elias för att byta plats?'],['stjäl','Det är ett verb: någon tar något som inte är ens eget. Vad behövs efter ”ett bra”?']],
+    ['Vad betyder ordet i luckan? Vilket annat ord kan stå där?','Byt ordet mot ”anledning”. Vilken av stavningarna har den betydelsen?'],
+    'Ett skäl är en anledning. Själ och stjäl låter likadant men betyder något annat. Därför måste man tänka på betydelsen när man stavar.', STAVA),
+  V('K före e, i, y, ä och ö brukar låta som tj. Vilket ord är ett undantag?', 'kebab',
+    [['kemi','Säg ordet som man gör i skolan. Vilket ljud hörs först?'],['kyrka','Säg ordet högt. Vilket ljud hörs först?']],
+    ['Vilket av orden har ett hårt k fast vokalen är mjuk?','Säg orden högt ett i taget. Fundera också på vilket ord som är ett senare lån från ett annat språk.'],
+    'Kebab är ett lånord och uttalas med hårt k, trots att e är en mjuk vokal. Lånord följer inte alltid mönstret.'),
+  V('I ”människa” står sk före a, men det hörs ett sj-ljud. Vad visar det?', 'Att regeln har undantag',
+    [['Att a är en mjuk vokal','Pröva med ska och skata. Hur låter sk före a där?'],['Att ordet är fel stavat','Slå upp ordet i en ordlista. Hur skrivs det?']],
+    ['Hur brukar sk låta före a, till exempel i skata?','Jämför vad regeln säger med hur ordet faktiskt låter. Vad kan man säga om regeln då?'],
+    'Sk brukar vara hårt före a, som i skata. Människa är ett undantag som man får lära sig. Reglerna hjälper ofta, men inte alltid.'),
+  V('Vilket ord är släkt med ”kyla” och visar att det ska stavas med k?', 'kall',
+    [['tjäle','Det handlar om frusen mark och börjar med samma ljud. Men vilken bokstav börjar det med?'],['frost','Det hör ihop med kyla i verkligheten. Men är orden lika?']],
+    ['Vilket ord liknar ”kyla” både i betydelse och i bokstäver?','Leta efter ett ord där den första bokstaven hörs tydligt, eftersom vokalen är hård.'],
+    'Kall och kyla hör ihop. I kall hörs k tydligt, och det finns kvar i kyla fast ljudet blir mjukt. Släktord kan alltså avslöja stavningen.'),
+  V('Ett ord är felstavat. Vilken förklaring stämmer?', '”Jömma” ska ha g före ö.',
+    [['”Källaren” ska ha tj före ä.','Vilket ljud ger k före ä? Behövs det något annat då?'],['”Skidor” ska ha skj före i.','Är i en hård eller en mjuk vokal? Hur låter sk då?']],
+    ['Vilka tre ord ska du undersöka, och vilken vokal kommer efter i vart och ett?','Pröva varje ord mot regeln om mjuka vokaler. Finns det släktord som du vet hur man stavar?'],
+    'Gömma stavas med g, precis som gömställe. G låter som j före ö. Källaren och skidor följer regeln och är rätt.',
+    ruta('Liam ville jömma presenten i källaren. Där stod redan en kartong med gamla skidor.')),
+  V('”Olyckan ___ tidigt på morgonen, men ingen blev skadad.”', 'skedde',
+    [['skede','Hur låter e: långt eller kort? Hur visar man det i skrift?'],['sjedde','Dubbelteckningen stämmer. Men vad brukar sk göra före en mjuk vokal?']],
+    ['Två saker ska stämma: början av ordet och vokalens längd. Vilka regler gäller?','Verbet heter ”ske”. Lyssna sedan på e i dåtid. Är det långt eller kort?'],
+    'Ske – skedde. Sk låter som sj före e, och dubbelt d visar att e är kort. ”Skede” finns också, men det är ett substantiv med långt e.', STAVA),
+  V('I vilken rad är alla ord rätt stavade?', 'tjäna, känsla, kjol',
+    [['käna, känsla, tjol','Vilka två ord ser ovana ut? Tänk på ”tjänst” och på hur ett klädesplagg skrivs.'],['tjäna, tjänsla, kjol','Vilket ord hör ihop med verbet ”känna”? Hur börjar det?']],
+    ['Vilka släktord kan hjälpa dig?','Tänk på tjänst och känna. Fundera sedan på varför k inte räcker före o.'],
+    'Tjäna hör ihop med tjänst, och känsla med känna. Kjol behöver kj, eftersom k är hårt före o. Tj-ljudet kan alltså skrivas på flera sätt.', { instr:'Välj den rad där allt är rätt.' })
+];
+
+omrade({
+  arskurs:7, amne:'svenska', omrade:'ord-och-sprakregler', namn:'Ord och språkregler',
+  vadKanDu:[
+    { del:'svenska-ak7-ordklasser', spar:1, uppgift:O1[2] },
+    { del:'svenska-ak7-ord-och-uttryck', spar:1, uppgift:U1[3] },
+    { del:'svenska-ak7-stavning', spar:1, uppgift:S1[0] },
+    { del:'svenska-ak7-ordklasser', spar:2, uppgift:O2[0] },
+    { del:'svenska-ak7-ord-och-uttryck', spar:2, uppgift:U2[6] },
+    { del:'svenska-ak7-stavning', spar:2, uppgift:S2[2] },
+    { del:'svenska-ak7-ordklasser', spar:3, uppgift:O3[1] },
+    { del:'svenska-ak7-stavning', spar:3, uppgift:S3[0] }
+  ],
+  delar:{
+    'svenska-ak7-ordklasser': {
+      titel:'Ordklasser',
+      forklaring:[
+        'Alla ord hör till en ordklass. [[Substantiv|substantiv]] är namn på saker, djur, personer, platser och känslor. [[Verb|verb]] berättar vad någon gör eller vad som händer. [[Adjektiv|adjektiv]] beskriver hur någon eller något är.',
+        '[[Pronomen|pronomen]] står i stället för namn: hon, de, vår. [[Adverb|adverb]] säger ofta när, var eller hur: snart, hemma, gärna. [[Prepositioner|preposition]] visar ofta läge eller tid: i, under, efter. [[Konjunktioner|konjunktion]] binder ihop: och, men, eller. [[Räkneord|räkneord]] är tal eller ordning: tre, tredje.',
+        'Titta alltid på hela meningen. Samma ord kan ha olika ordklass: ”Jag har en plan” och ”Marken är plan”.'
+      ],
+      exempel:{ titel:'Exempel: Vilken ordklass är ”regnar”?', steg:[
+        'Meningen är: ”Det regnar på taket.”',
+        'Pröva substantiv: Kan man säga ”en regnar” eller ”flera regnar”? Nej.',
+        'Pröva verb: Går det att ändra tiden? Ja, ”Det regnade på taket.”',
+        'Svar: ”Regnar” är ett verb. Det berättar vad som händer.' ] },
+      ord:{
+        'substantiv':'Namn på saker, djur, personer, platser och känslor. Ofta går det att sätta en, ett eller flera framför.',
+        'verb':'Ord för vad någon gör eller vad som händer. De kan ändra tid: hoppar, hoppade.',
+        'adjektiv':'Ord som beskriver hur någon eller något är. De går ofta att jämföra: glad, gladare, gladast.',
+        'pronomen':'Ord som står i stället för ett namn eller ett substantiv, till exempel jag, hon, den och min.',
+        'adverb':'Ord som ofta säger när, var eller hur något händer, till exempel nu, där och gärna.',
+        'preposition':'Ett litet ord som ofta visar läge, riktning eller tid, till exempel på, till och efter.',
+        'konjunktion':'Ett ord som binder ihop ord eller satser, till exempel och, men och eller.',
+        'räkneord':'Ord för tal eller ordning, till exempel fem och femte.'
+      },
+      antal:8,
+      spar:{ 1:O1, 2:O2, 3:O3 }
+    },
+    'svenska-ak7-ord-och-uttryck': {
+      titel:'Synonymer och uttryck',
+      forklaring:[
+        '[[Synonymer|synonym]] är ord som betyder ungefär samma sak, som hus och byggnad. De är sällan helt lika. Det kan finnas en [[nyans]] som skiljer dem åt: ett ord kan vara starkare, vänligare eller mer formellt än ett annat.',
+        '[[Motsatsord|motsatsord]] betyder det omvända, som varm och kall.',
+        'Ett [[uttryck]] betyder ofta något annat än orden var för sig. Titta på texten runt omkring, så går det ofta att lista ut vad som menas.'
+      ],
+      exempel:{ titel:'Exempel: Lista ut ett uttryck', steg:[
+        'Texten är: ”Ingen förstod varför affischen såg rörig ut. ’Den har för många färger’, sa Sara. ’Där slog du huvudet på spiken!’ sa läraren.”',
+        'Tänk: Finns det någon riktig spik? Nej, de pratar om en affisch.',
+        'Leta i texten: Ingen annan förstod felet, men Sara hittade det. Vad tycker läraren om Saras svar?',
+        'Svar: Att slå huvudet på spiken är att säga precis det som stämmer.' ] },
+      ord:{
+        'synonym':'Ett ord som betyder ungefär samma sak som ett annat.',
+        'nyans':'En liten skillnad i betydelse eller känsla.',
+        'motsatsord':'Ett ord som betyder det omvända mot ett annat.',
+        'uttryck':'Flera ord som tillsammans har en egen betydelse.'
+      },
+      antal:8,
+      spar:{ 1:U1, 2:U2, 3:U3 }
+    },
+    'svenska-ak7-stavning': {
+      titel:'Stavning med sj, tj och j',
+      forklaring:[
+        'Före de [[mjuka vokalerna|mjuk vokal]] e, i, y, ä och ö låter k oftast som tj (kyla), g som j (gäst) och sk som sj (sked).',
+        'Före de [[hårda vokalerna|hård vokal]] a, o, u och å låter de hårt: ko, gås, skata. Då behövs andra bokstäver för det mjuka ljudet, som i tjata, kjol, gjort, sjal och skjuts.',
+        'Några ord har en [[stum]] bokstav: hjul, ljud, djup. Och alla regler har undantag. Tänk på ett släktord, eller slå upp ordet i en ordlista.'
+      ],
+      exempel:{ titel:'Exempel: Hur stavas ordet?', steg:[
+        'Ordet låter ”tjedja”. Det är något som sitter på en cykel.',
+        'Vilken vokal kommer efter det första ljudet? E, en mjuk vokal. Då kan det vara ett k.',
+        'Säg ordet långsamt. Efter e kommer d och j, som i ”tredje”.',
+        'Slå upp ordet för att vara säker. Svar: kedja.' ] },
+      ord:{
+        'mjuk vokal':'Vokalerna e, i, y, ä och ö.',
+        'hård vokal':'Vokalerna a, o, u och å.',
+        'stum':'En stum bokstav skrivs men hörs inte.'
+      },
+      antal:8,
+      spar:{ 1:S1, 2:S2, 3:S3 }
+    }
+  }
+});
+})();
+/* === SLUT: ord-och-sprakregler === */

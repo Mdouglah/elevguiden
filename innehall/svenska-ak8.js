@@ -1,6 +1,6 @@
 /* ==========================================================
    ELEVGUIDEN – SVENSKA ÅRSKURS 8
-   Områden och delar som i Lektionsguiden (se innehall/struktur.js).
+   Områden och delar som i Lektionsguiden (se innehall/struktur.js och innehall/egna-omraden.js).
    Varje del har uppgifter i tre spår (1, 2, 3). Eleven ser aldrig spåret.
    Varje område ligger i en egen funktion, så att namnen inte krockar.
    Skapas och uppdateras med: node scripts/sla-ihop.mjs
@@ -2029,3 +2029,342 @@ omrade({
 
 })();
 /* === SLUT: informationssokning-och-kallkritik === */
+
+/* === OMRÅDE: ord-och-sprakregler === */
+/* === OMRÅDE: ord-och-sprakregler (eget område, finns inte i Lektionsguiden) === */
+/* Kommareglerna följer Språkrådets Snabba skrivregler: komma sätts för tydlighet och är ibland valfritt.
+   Uppgifterna använder bara fall där regeln är säker, eller frågar vad kommat gör med betydelsen. */
+(function(){
+
+/* V(fråga, rätt svar, [[fel svar, förklaring]], ledtrådar, lösning, övrigt): en fast uppgift med alternativ */
+const V = (prompt, answer, fel, hints, solution, mer = {}) => {
+  const f = Object.fromEntries(fel);
+  return fast({ kind:'choice', instr:'Välj det svar som passar bäst.', prompt, options:[answer, ...fel.map(x => x[0])], answer, hints, solution,
+    diagnose: raw => f[raw] || null, ...mer });
+};
+/* T(fråga, svar, godkända varianter, ledtrådar, lösning, felförklaring, övrigt): eleven skriver ett ord */
+const T = (prompt, answer, accept, hints, solution, fel, mer = {}) =>
+  fast({ kind:'text', instr:'Skriv ett ord.', prompt, answer, accept, hints, solution, diagnose: raw => String(raw).trim() ? fel : null, ...mer });
+/* N(fråga, nummer, figur, [[fel nummer, förklaring]], ledtrådar, lösning): eleven skriver meningens nummer */
+const N = (prompt, answer, figure, wrongs, hints, solution) => () => numQ({ instr:'Skriv numret.', prompt, answer, figure, wrongs, hints, solution });
+
+/* ---------- Del 1: Satsdelar (svenska-ak8-satsdelar) ---------- */
+const SD = { instr:'Läs meningen och välj satsdel.' };
+
+const S1 = [
+  V('Vilken satsdel är ”Lisa” i meningen ”Lisa åt en macka.”?', 'Subjekt',
+    [['Predikat','Predikatet är verbet. Är ”Lisa” ett verb?'],['Objekt','Objektet är det som handlingen riktas mot. Vad är det som blir uppätet?']],
+    ['Vad händer i meningen, och vem gör det?','Ställ frågan vem eller vad + predikatet: Vem åt?'],
+    'Vem åt? Lisa. Den som gör något i meningen är subjektet.', SD),
+  T('Vilket ord är predikatet? ”Eleverna skrev ett prov.”', 'skrev', ['”skrev”','"skrev"'],
+    ['Vilket ord visar vad som händer?','Predikatet är ett verb. Pröva att byta tid i meningen, från då till nu. Vilket ord ändras?'],
+    'Predikatet är verbet, det som visar vad som händer. I dag skriver eleverna, i går skrev de.',
+    'Predikatet är verbet i meningen. Vilket ord berättar vad eleverna gjorde?'),
+  V('Vilken del är objektet? ”Hunden jagade katten.”', 'katten',
+    [['Hunden','Hunden är den som gör något. Vem eller vad riktas jakten mot?'],['jagade','Det är verbet i meningen. Vem eller vad riktas handlingen mot?']],
+    ['Vem gör något, och vem är med om det?','Ställ frågan: Vem eller vad jagade hunden?'],
+    'Vad jagade hunden? Katten. Det som handlingen riktas mot är objektet.', { instr:'Välj rätt del av meningen.' }),
+  V('Vilken satsdel är ”i parken” i meningen ”Vi spelade fotboll i parken.”?', 'Adverbial',
+    [['Objekt','Vad var det de spelade? Berättar ”i parken” samma sak eller något annat?'],['Subjekt','Vem var det som spelade? Vad berättar ”i parken”?']],
+    ['Vad får du veta av orden ”i parken”?','Pröva frågorna vem, vad och var. Vilken av dem får svaret ”i parken”?'],
+    'Var spelade vi? I parken. Ett adverbial berättar till exempel hur, när, var eller varför.', SD),
+  V('Vilken fråga hjälper dig att hitta subjektet i ”Min bror spelar gitarr.”?', 'Vem spelar?',
+    [['Vad spelar min bror?','Vad blir svaret på den frågan? Är det den som gör något?'],['När spelar min bror?','Finns det något svar på den frågan i meningen? Vad vill du veta om subjektet?']],
+    ['Vad är det subjektet brukar göra i en mening?','Frågan ska innehålla predikatet, men inte avslöja vem det gäller.'],
+    'Vem spelar? Min bror. Subjektet hittar du med frågan vem eller vad + predikatet.'),
+  T('Vilket ord är subjektet? ”Läraren öppnade fönstret.”', 'läraren', ['”läraren”','"läraren"'],
+    ['Vem eller vad handlar meningen om?','Hitta först verbet. Fråga sedan: Vem gjorde det?'],
+    'Vem öppnade? Läraren. Därför är ”Läraren” subjekt. Fönstret är det som blev öppnat, alltså objektet.',
+    'Subjektet är den som gör något. Vem var det som öppnade?'),
+  V('Vilken satsdel är ”min syster” i ”Jag gav min syster en present.”?', 'Indirekt objekt',
+    [['Subjekt','Vem är det som ger? Är det systern?'],['Adverbial','Ett adverbial berättar hur, när, var eller varför. Vad berättar ”min syster”?']],
+    ['Vilken roll har systern när presenten byter ägare?','Vem får något? Ställ frågan: Till vem gav jag en present?'],
+    'Systern är mottagaren, den som får presenten. Mottagaren kallas indirekt objekt.', SD),
+  V('Jämför ”Hunden jagade katten.” och ”Katten jagade hunden.” Vad har ändrats?', 'Vem som gör vad',
+    [['Vilken sorts handling det är','Titta på verbet i båda meningarna. Är det olika?'],['När handlingen sker','Titta på verbets form i båda meningarna. Är tiden olika?']],
+    ['Vilka ord är desamma, och vilka har bytt plats?','Ställ frågan ”Vem jagade?” till båda meningarna.'],
+    'Subjekt och objekt har bytt plats. I den ena meningen jagar hunden, i den andra jagar katten. Handlingen är densamma.'),
+  V('”Barnen byggde en koja.” I vilken mening har det kommit till ett adverbial som berättar när?', 'Barnen byggde en koja i lördags.',
+    [['Barnen byggde en koja i skogen.','Vad berättar ”i skogen”: när, var eller hur?'],['Barnen byggde en väldigt stor koja.','Orden ”väldigt stor” beskriver kojan. Får du veta när den byggdes?']],
+    ['Vilka ord är nya i varje mening?','Ställ frågan ”När byggde barnen en koja?” till varje mening.'],
+    'När byggde de? I lördags. ”I skogen” är också ett adverbial, men det berättar var.')
+];
+
+const S2 = [
+  T('Vilket ord är subjektet? ”På lördag åker de till Göteborg.”', 'de', ['”de”','"de"'],
+    ['Står subjektet alltid först?','Hitta predikatet och ställ frågan ”Vem åker?”'],
+    'Vem åker? De. Meningen börjar med ett adverbial, ”På lördag”, och då hamnar subjektet efter predikatet.',
+    'Börja med verbet. Vilka är det som åker?'),
+  V('Vilken satsdel är ”middag” i ”Pappa lagade middag i köket.”?', 'Objekt',
+    [['Adverbial','Ordet ”middag” kan ju handla om en tid på dagen. Gör det det här, eller är det något som lagas?'],['Subjekt','Vem är det som lagar? Är det middagen?'],['Predikat','Predikatet är verbet. Vilket ord visar vad pappa gör?']],
+    ['Vad gör pappa, och vad blir resultatet?','Ställ frågan: Vad lagade pappa?'],
+    'Vad lagade pappa? Middag. Det som handlingen riktas mot är objektet. ”I köket” är ett adverbial.', SD),
+  V('Hur många adverbial finns det i ”Katten sover ofta i fönstret.”?', 'Två',
+    [['Ett','Du har hittat något. Ställ både frågan ”var” och frågan ”hur ofta”. Vad får du för svar?'],['Inget','Får du veta något om var eller hur ofta katten sover?']],
+    ['Vad får du veta mer än att katten sover?','Ta bort delar av meningen, en i taget. Vilka går att stryka utan att den slutar vara en mening?'],
+    '”Ofta” svarar på hur ofta, och ”i fönstret” svarar på var. En mening kan alltså ha flera adverbial.'),
+  V('Vilken del är det indirekta objektet? ”Läraren visade klassen en film.”', 'klassen',
+    [['Läraren','Läraren är den som visar. Vem är mottagaren?'],['en film','Det är vad läraren visade. Vem fick se det?']],
+    ['Här finns två objekt. Vilket är saken, och vilket är mottagaren?','Ställ frågan: För vem visade läraren en film?'],
+    'Vad visade läraren? En film, det är objektet. Klassen är mottagaren och är det indirekta objektet.', { instr:'Välj rätt del av meningen.' }),
+  V('Noah har analyserat en mening. Vilken del har fått fel satsdel?', '”vi”',
+    [['”Efter skolan”','Svarar ”Efter skolan” på frågan när? Vad kallas en sådan del?'],['”åt”','Är ”åt” ett verb? Vad kallas verbet i en mening?'],['”glass”','Vad var det som blev uppätet? Vad kallas den delen?']],
+    ['Vilken fråga hör till varje satsdel?','Börja med predikatet. Ställ sedan frågorna vem, vad och när.'],
+    'Vem åt? Vi. Därför är ”vi” subjekt, inte objekt. Subjektet står efter predikatet eftersom meningen börjar med ett adverbial.',
+    { instr:'Hitta felet i analysen.', figure:FIG.lastext('”Efter skolan åt vi glass.”', ['Efter skolan: adverbial','åt: predikat','vi: objekt','glass: objekt']) }),
+  V('Vad är predikatet i ”Omar har glömt nycklarna.”?', '”har glömt”',
+    [['”glömt”','Pröva att säga ”Omar glömt nycklarna”. Saknas något av verben?'],['”glömt nycklarna”','Vad är det Omar har glömt? Är den delen ett verb?']],
+    ['Kan ett predikat bestå av mer än ett ord?','Leta upp alla verb i meningen. Vilka hör ihop?'],
+    'Båda verben hör till predikatet: ”har glömt”. Nycklarna är objektet.'),
+  V('Vilken mening saknar objekt?', 'Barnen sprang snabbt hem.',
+    [['Barnen hittade en nyckel.','Ställ frågan ”Vad hittade barnen?” Får du ett svar?'],['Barnen ritade kartan snabbt.','Ställ frågan ”Vad ritade barnen?” Får du ett svar?']],
+    ['Vilken handling riktas inte mot någon eller något?','Ställ frågan ”Vad + predikatet + barnen?” till varje mening.'],
+    '”Vad sprang barnen?” får inget svar. ”Snabbt” och ”hem” berättar hur och vart, så de är adverbial.'),
+  V('Vilken del är subjektet i frågan ”Såg du filmen i går?”', 'du',
+    [['filmen','Filmen är det som någon såg. Vem såg den?'],['i går','Den delen svarar på när. Vem gjorde något?']],
+    ['Vad händer med ordföljden i en fråga?','Gör om frågan till ett påstående. Vem är det som ser?'],
+    'Som påstående blir det ”Du såg filmen i går”. Vem såg? Du. I en ja- eller nej-fråga står predikatet först och subjektet efter.', { instr:'Välj rätt del av meningen.' }),
+  V('Varför är ”hela natten” ett adverbial i ”Det snöade hela natten.”?', 'Det säger hur länge det snöade.',
+    [['Det är delen som står sist i meningen.','Kan ett objekt också stå sist? Räcker platsen för att avgöra satsdelen?'],['Det är det som snön faller på.','Vad betyder ”hela natten”: en sak eller en tid?']],
+    ['Vilken fråga svarar ”hela natten” på?','Adverbial kan berätta om tid. Pröva några frågor som börjar med ”hur” eller ”när”.'],
+    'Hur länge snöade det? Hela natten. Det är frågan som avgör satsdelen, inte platsen i meningen. ”Det” är subjekt här.', { instr:'Välj den bästa förklaringen.' })
+];
+
+const S3 = [
+  V('”Boken lånade Hiba på biblioteket.” Varför är ”Boken” objekt, fast den står först?', 'Det är boken som blir lånad.',
+    [['Boken är en sak och inte en person.','”Boken låg på bordet.” Är boken objekt där också?'],['Det är alltid det första ordet i en mening.','”Hiba lånade boken.” Stämmer regeln då?']],
+    ['Vem gör något i meningen?','Skriv om meningen så att den börjar med ”Hiba”. Vilken uppgift har boken då?'],
+    'Vem lånade? Hiba. Vad lånade Hiba? Boken. Objektet kan stå först när man vill lyfta fram det, men uppgiften är densamma.', { instr:'Välj den bästa förklaringen.' }),
+  V('”I söndags gav Ali sin hund ett ben.” Vilka satsdelar är ”Ali”, ”sin hund” och ”ett ben”, i den ordningen?', 'Subjekt – indirekt objekt – objekt',
+    [['Indirekt objekt – subjekt – objekt','Vem ger, och vem får?'],['Subjekt – objekt – indirekt objekt','Vad är det Ali ger, och vem är mottagaren?'],['Objekt – subjekt – indirekt objekt','Vem är det som gör något här?']],
+    ['Vem ger, vem får och vad byter ägare?','Börja med frågan ”Vem gav?”. Ta sedan reda på vad som ges, och sist vem som får det.'],
+    'Vem gav? Ali, subjektet. Vad gav Ali? Ett ben, objektet. Åt vem? Sin hund, det indirekta objektet.', { instr:'Välj rätt ordning.' }),
+  V('”Elias målade staketet.” blir ”Staketet målades av Elias.” Vad har hänt med ”staketet”?', 'Det har gått från objekt till subjekt.',
+    [['Det har gått från subjekt till objekt.','Vem var det som målade i den ursprungliga meningen? Vad var staketet då?'],['Det är objekt i båda meningarna.','Vad handlar den nya meningen om? Ställ frågan ”Vad målades?”']],
+    ['Vilken satsdel är ”staketet” i varje mening?','Ställ frågan vem eller vad + predikatet till båda meningarna: ”Vem målade?” och ”Vad målades?”'],
+    'I ”Elias målade staketet” är staketet objekt. I ”Staketet målades” svarar det på frågan ”Vad målades?” och är subjekt. Formen ”målades” kallas passiv.', { instr:'Jämför meningarna.' }),
+  V('En elev skriver ”Rutan krossades.” i stället för ”Jag krossade rutan.” Vad blir skillnaden för läsaren?', 'Läsaren får inte veta vem som gjorde det.',
+    [['Läsaren får veta mer om när det hände.','Finns det något ord om tid i någon av meningarna?'],['Läsaren får en mening som saknar subjekt.','Ställ frågan ”Vad krossades?” Får du ett svar?']],
+    ['Vilken upplysning finns bara i den ena meningen?','Leta efter den som handlar i varje mening.'],
+    'I passiv form kan man utelämna den som handlar. Det kan vara praktiskt, men det kan också dölja vem som har ansvaret.', { instr:'Jämför meningarna.' }),
+  V('”Henne känner jag inte.” Hur vet du att ”Henne” inte är subjektet?', 'Ordet har objektsform. Subjektet vore ”hon”.',
+    [['Ordet står först, och där står alltid objektet.','”Jag känner henne inte.” Vad står först där?'],['Ordet syftar på en person som inte är med.','Kan en frånvarande person vara subjekt? Pröva: ”Hon är bortrest.”']],
+    ['Vad skulle hända om du bytte till ”hon”?','Jämför formerna jag och mig, hon och henne. Vilka av dem kan göra något i en mening?'],
+    '”Hon” är subjektsform och ”henne” objektsform. Därför kan objektet stå först utan att det blir otydligt vem som gör vad.', { instr:'Välj den bästa förklaringen.' }),
+  V('”Elias såg en turist med kikare.” Meningen kan förstås på två sätt. Vad betyder den om ”med kikare” är ett adverbial som hör till ”såg”?', 'Elias använde en kikare.',
+    [['Turisten bar på en kikare.','Så blir det om ”med kikare” beskriver turisten. Vad ändras om orden i stället berättar hur någon såg?'],['Båda två hade varsin kikare.','Hur många kikare nämns? Vem hör den ihop med om orden berättar hur någon såg?']],
+    ['Vilken fråga svarar ett adverbial på?','Ställ frågan ”Hur såg Elias turisten?”'],
+    'Som adverbial berättar ”med kikare” hur Elias såg. Om orden i stället beskriver turisten, är det turisten som har kikaren.', { instr:'Tänk på betydelsen.' }),
+  V('”Vi såg en film i går kväll.” Flytta ”i går kväll” så att det står först. Vad händer med resten av meningen?', 'Subjektet hamnar efter predikatet.',
+    [['Subjektet försvinner ur meningen.','Säg den nya meningen högt. Får du fortfarande veta vem som såg filmen?'],['Objektet hamnar före predikatet.','Säg den nya meningen högt. Var står ”en film”?']],
+    ['Hur låter meningen när den börjar med tiden?','Skriv ner den nya meningen och märk ut subjekt, predikat och objekt.'],
+    'I går kväll såg vi en film. I svenska påståenden står predikatet på andra plats. Därför hamnar ”vi” efter ”såg” när adverbialet flyttas fram.', { instr:'Pröva och jämför.' }),
+  V('”Subjektet är alltid den som gör något”, säger Liam. Vilken mening visar att det inte stämmer?', 'Paketet skickades i måndags.',
+    [['I måndags skickade Sara ett paket.','Vem är subjekt där? Gör den personen något?'],['Ett paket skickade Sara i måndags.','Vem skickade? Är det den personen som är subjekt?']],
+    ['Hitta subjektet i varje mening. Vad gör det?','Leta efter ett subjekt som bara är med om något.'],
+    'Vad skickades? Paketet, så det är subjekt. Men paketet gör ingenting självt. Subjektet kan också vara det som meningen handlar om.', { instr:'Pröva påståendet.' }),
+  V('Vilken mening har ordningen adverbial – predikat – subjekt – objekt?', 'Efter lunch sålde Noah biljetter.',
+    [['Noah sålde biljetter efter lunch.','Vilken satsdel börjar den meningen med?'],['Biljetter sålde Noah efter lunch.','Vad är det Noah säljer? Vilken satsdel börjar meningen med?']],
+    ['Vilken sorts upplysning ska komma först?','Alla tre har samma delar. Märk ut vem, vad och när i varje mening.'],
+    '”Efter lunch” (adverbial), ”sålde” (predikat), ”Noah” (subjekt), ”biljetter” (objekt). De andra börjar med subjektet eller objektet.')
+];
+
+/* ---------- Del 2: Komma, kolon och repliker (svenska-ak8-skiljetecken) ---------- */
+const TK = { instr:'Välj rätt skiljetecken.' };
+const RM = { instr:'Välj den mening som har rätt skiljetecken.' };
+
+const K1 = [
+  V('I vilken mening är uppräkningen rätt skriven?', 'Vi köpte mjölk, bröd, ost och ägg.',
+    [['Vi köpte, mjölk bröd ost och ägg.','Var börjar uppräkningen? Vilka ord behöver skiljas åt?'],['Vi köpte mjölk bröd, ost och, ägg.','Vad står mellan mjölk och bröd? Hör ”och” ihop med ägg?']],
+    ['Vilka saker räknas upp?','Komma skiljer sakerna åt. Mellan de två sista står ett litet ord i stället.'],
+    'I en uppräkning står det komma mellan sakerna, men inte före ”och”.', RM),
+  V('Vilket tecken ska stå i luckan? ”Hej Amira__ hur mår du?”', 'Komma',
+    [['Kolon','Kolon visar att en uppräkning eller förklaring kommer. Vad kommer här?'],['Punkt','Efter en punkt börjar en ny mening. Med vilken bokstav börjar ”hur”?']],
+    ['Vad är hälsning, och vad är fråga?','Meningen är inte slut efter namnet. Vilket tecken visar en kort paus?'],
+    'Komma skiljer hälsningen från resten av meningen: Hej Amira, hur mår du?', TK),
+  V('Vilken replik är rätt skriven?', '– Kom hit! ropade läraren.',
+    [['Kom hit – ropade läraren!','Var ska läsaren se att någon börjar prata? Vad är det som ropas?'],['– Kom hit ropade! läraren.','Vilka ord sägs högt? Var slutar de?']],
+    ['Vilka ord är det läraren säger?','Strecket visar var repliken börjar. Utropstecknet hör till det som ropas.'],
+    'Repliken börjar med talstreck. Utropstecknet står direkt efter det som sägs. Sedan kommer ”ropade läraren”.', RM),
+  V('Vad visar strecket i början av raden? ”– Har du sett min mobil? frågade Omar.”', 'Att någon säger något',
+    [['Att något räknas upp','Hur många saker nämns på raden? Vad gör Omar?'],['Att ett ord har delats','Finns det ett halvt ord på raden? Vad gör Omar?']],
+    ['Vad är det som händer på raden?','Titta på ordet ”frågade”. Vad berättar det om orden före?'],
+    'Strecket kallas talstreck. Det visar att en replik börjar, alltså att någon talar.'),
+  V('I vilken mening står kommat rätt?', 'Vi är trötta, för vi sov dåligt.',
+    [['Vi är, trötta för vi sov dåligt.','Hör ”är” och ”trötta” ihop? Var börjar förklaringen?'],['Vi är trötta för, vi sov dåligt.','Hör ”för” till det som står före eller till förklaringen efter?']],
+    ['Meningen har två delar. Var börjar den andra?','Läs högt och hör efter var du gör en paus.'],
+    '”Vi är trötta” och ”vi sov dåligt” kan stå själva. ”För” binder ihop dem, och kommat står före ”för”.', RM),
+  V('Vilken mening har rätt skiljetecken?', 'Jag har tre syskon: Ali, Sara och Noor.',
+    [['Jag har tre syskon, Ali: Sara och Noor.','Hur många syskon räknas upp efter kolonet där?'],['Jag har: tre syskon Ali Sara och Noor.','Var börjar listan med namn? Vad skiljer namnen åt?']],
+    ['Vad kommer efter ”tre syskon”?','Ett av tecknen säger ”här kommer listan”. Ett annat skiljer namnen åt.'],
+    'Kolon visar att uppräkningen kommer. Komma skiljer namnen åt.', RM),
+  V('Var kan man sätta ett komma i ”När vi kom hem var middagen klar.”?', 'Efter ”hem”',
+    [['Efter ”vi”','Vad gjorde vi? Kan man dela på orden där?'],['Efter ”var”','Vad var klart? Hör ”var” ihop med orden före eller efter?']],
+    ['Meningen har två delar. Vad berättar den första?','Läs högt. Var låter det naturligt att göra en paus?'],
+    '”När vi kom hem” är en del för sig, en bisats. Man kan sätta komma efter den för att visa var den slutar.'),
+  V('Vilket tecken ska stå i luckan? ”– Vill du följa med__ undrade Sara.”', 'Frågetecken',
+    [['Komma','Vad är det för sorts mening Sara säger? Vilket tecken visar det?'],['Punkt','Berättar Sara något, eller vill Sara ha ett svar?']],
+    ['Vad vill Sara ha av den andra personen?','Tecknet hör till Saras egna ord. Skriv dem för sig själva. Hur slutar de?'],
+    'Sara ställer en fråga, så repliken slutar med frågetecken. Efter frågetecknet behövs inget komma.', TK),
+  N('I en av meningarna står ett komma på fel plats. I vilken?', 4,
+    FIG.lastext('Vid sjön', ['(1) Vi cyklade till sjön.','(2) Noah tog med bollen, filten och frukten.','(3) – Nu badar vi! ropade Sara.','(4) Vattnet var, kallt men skönt.']),
+    [[1,'Finns det något komma i den meningen? Leta efter ett komma som skiljer åt ord som hör ihop.'],[2,'Vad skiljer kommat åt där? Är det en uppräkning?'],[3,'Den har inget komma, och utropstecknet hör till repliken. Var finns ett komma som stör?']],
+    ['Vad skiljer varje komma åt?','Läs meningarna högt och gör en paus vid varje komma. När låter pausen konstig?'],
+    'I mening 4 skiljer kommat ”var” från ”kallt”, men orden hör ihop: Vattnet var kallt men skönt.')
+];
+
+const K2 = [
+  V('Det är Omars ord som ska citeras. Vilken mening har citattecknen på rätt plats?', 'Omar sa: ”Jag kommer snart.”',
+    [['”Omar sa: Jag kommer snart.”','Vilka av orden kom ur Omars mun?'],['Omar sa ”: Jag kommer snart.”','Hör kolonet till det Omar säger, eller till orden före?']],
+    ['Vilka ord är Omars egna?','Citattecken står runt det som någon har sagt, och inget annat.'],
+    'Kolon visar att citatet kommer. Citattecknen står runt Omars ord och meningens punkt.', RM),
+  V('Vilket tecken ska stå i luckan? ”– Vi ses i morgon__ sa Hiba.”', 'Komma',
+    [['Punkt','Är meningen slut där? Titta på bokstaven i ”sa”.'],['Kolon','Kolon kan stå före en replik. Står repliken före eller efter ”sa Hiba”?']],
+    ['Hur skiljer man repliken från ”sa Hiba”?','Repliken är varken en fråga eller ett utrop, och meningen fortsätter.'],
+    'När repliken är ett påstående sätter man komma före ”sa Hiba”. Efter frågetecken och utropstecken behövs inget komma.', TK),
+  V('I vilken mening står det en hel sats med eget subjekt på båda sidor om ”och”?', 'Bussen var sen och regnet öste ner.',
+    [['Elias cyklade hem och lagade mat.','Vem är det som lagar mat? Nämns personen en gång till efter ”och”?'],['Vi köpte bröd och ost till frukosten.','Vad står på båda sidor om ”och”: satser eller saker?']],
+    ['Vad binder ”och” ihop i varje mening?','Täck över allt till och med ”och”. Kan resten stå ensamt?'],
+    '”Bussen var sen” och ”regnet öste ner” kan stå själva. Mellan två sådana satser brukar man sätta komma före ”och”: Bussen var sen, och regnet öste ner. När satserna är mycket korta kan man utelämna kommat.'),
+  V('Vad visar kolonet? ”Till slut förstod Amira varför det var så tyst: alla hade gått hem.”', 'Att en förklaring kommer',
+    [['Att en replik kommer','Säger någon något efter kolonet, eller får du veta något?'],['Att en uppräkning kommer','Hur många saker nämns efter kolonet?']],
+    ['Vad undrar du när du har läst fram till kolonet?','Byt ut kolonet mot ”nämligen att”. Vad gör delen efter?'],
+    'Efter kolonet får du veta varför det var tyst. Kolon kan stå före en förklaring, en uppräkning eller ett citat.'),
+  V('”Vår målvakt” är ett tillägg som berättar vem Maja är. Vilken mening är rätt skriven?', 'Maja, vår målvakt, räddade straffen.',
+    [['Maja, vår målvakt räddade straffen.','Var börjar tillägget, och var slutar det?'],['Maja vår, målvakt räddade straffen.','Hör ”vår” ihop med ”Maja” eller med ”målvakt”?']],
+    ['Vilka ord kan du ta bort utan att meningen går sönder?','Ett inskjutet tillägg markeras på båda sidor.'],
+    '”Maja räddade straffen” fungerar för sig. Tillägget ”vår målvakt” har komma både före och efter.', RM),
+  N('I en av replikerna saknas ett komma. I vilken?', 3,
+    FIG.lastext('På väg', ['(1) – Har du packat? frågade Sara.','(2) – Nästan, svarade Liam.','(3) – Då hinner vi bussen sa Sara.','(4) – Spring! ropade Liam.']),
+    [[1,'Repliken är en fråga. Vilket tecken har den fått, och räcker det?'],[2,'Titta mellan repliken och ”svarade Liam”. Finns det ett tecken där?'],[4,'Repliken är ett utrop. Vilket tecken har den fått, och räcker det?']],
+    ['Vad står mellan det som sägs och orden om vem som säger det?','Dela varje rad i två delar: repliken och resten. Finns det alltid ett tecken där delarna möts?'],
+    'I rad 3 är repliken ett påstående. Då behövs ett komma före ”sa Sara”: – Då hinner vi bussen, sa Sara.'),
+  V('I vilken mening talar någon till Omar?', 'Nu hjälper vi, Omar!',
+    [['Nu hjälper vi Omar!','Vem är det som får hjälp i den meningen?'],['Nu hjälper Omar oss!','Vem är det som hjälper? Talar någon till den personen?']],
+    ['Vem får höra meningen, och vem handlar den om?','Komma kan skilja ett tilltal från resten av meningen.'],
+    'Kommat visar att ”Omar” är ett tilltal. Utan komma är Omar den som får hjälp.', { instr:'Tänk på vad kommat gör med betydelsen.' }),
+  V('Vad gör kommat i meningen? ”När vi äntligen kom fram till den lilla stugan vid sjön, hade det börjat snöa.”', 'Visar var bisatsen slutar',
+    [['Visar var en uppräkning börjar','Vilka saker räknas upp efter kommat?'],['Visar var en replik slutar','Är det någon som säger något i meningen?']],
+    ['Vilka två delar har meningen?','Vilken av delarna kan inte stå ensam? Var tar den slut?'],
+    'Meningen börjar med en lång bisats. Kommat hjälper läsaren att se var den slutar och huvudsatsen tar vid.'),
+  V('Vad visar citattecknen runt ”hjälpte”?', 'Att ordet är ironiskt menat',
+    [['Att ordet är stavat på fel sätt','Titta på bokstäverna i ”hjälpte”. Är något fel?'],['Att ordet är sagt av en annan person','Nämns det någon annan som talar? Vad gjorde Liam egentligen?']],
+    ['Var det Liam gjorde till hjälp?','Jämför ordets vanliga betydelse med det som hände.'],
+    'Citattecknen visar att ordet inte ska tas på allvar. Liam hjälpte egentligen inte till. Använd greppet sparsamt, annars tappar det sin effekt.',
+    { figure:FIG.lastext(null, ['Liam ”hjälpte” till med fikat genom att äta upp bullarna.']) })
+];
+
+const K3 = [
+  V('Jämför meningarna. Hur många följde med enligt mening 2?', 'Två, för Elias är kusinen',
+    [['Tre, för tre personer räknas upp','Så är det i mening 1. Vad händer när det står komma även efter ”kusin”?'],['Tre, för kommat ändrar ingenting','Läs mening 2 utan orden mellan kommatecknen. Vilka är kvar?']],
+    ['Vilket tecken skiljer meningarna åt?','Ett inskjutet tillägg har komma på båda sidor. I vilken mening är det så?'],
+    'I mening 2 står ”min kusin” mellan två kommatecken. Det är ett tillägg som berättar vem Elias är, så det var Elias och Hiba som följde med. I mening 1 är det en uppräkning av tre personer.',
+    { instr:'Tänk på vad kommat gör med betydelsen.', figure:FIG.lastext(null, ['(1) Med på resan var Elias, min kusin och Hiba.','(2) Med på resan var Elias, min kusin, och Hiba.']) }),
+  V('”– Omar, sa Maja, är alltid först.” Vem är alltid först?', 'Omar',
+    [['Maja','Vad gör Maja i meningen? Vad händer om du stryker det som står mellan kommatecknen?'],['Det går inte att veta','Vad är replik, och vad är berättarens ord?']],
+    ['Vilka av orden säger någon högt?','Stryk ”sa Maja” och läs resten.'],
+    'Maja säger: Omar är alltid först. ”Sa Maja” är inskjutet mitt i repliken. Utan kommatecken, ”Omar sa Maja är alltid först”, vet läsaren inte vem som talar om vem.', { instr:'Tänk på vad kommat gör med betydelsen.' }),
+  V('Någon ropar ”Vänta, inte springa!” och en annan ropar ”Vänta inte, spring!” Vad vill den som ropar ”Vänta, inte springa!”?', 'Att du ska stanna kvar',
+    [['Att du ska skynda dig','Vilket ord hör ”inte” ihop med i det ropet?'],['Att du ska vänta och sedan springa','Vad säger ropet om att springa?']],
+    ['Vilket ord hör ”inte” ihop med på varje sida om kommat?','Läs ropen högt och gör en tydlig paus vid kommat.'],
+    'I ”Vänta, inte springa!” hör ”inte” ihop med ”springa”. Du ska stanna. I ”Vänta inte, spring!” hör ”inte” ihop med ”vänta”, och du ska iväg.', { instr:'Jämför betydelserna.' }),
+  V('Liam har skrivit: ”Om det regnar stannar vi inne.” En kompis säger att något är fel. Vad stämmer?', 'Kommat är valfritt här, för meningen är kort och tydlig.',
+    [['Kommat måste finnas, för bisatsen står först i meningen.','Behöver läsaren kommat för att förstå just den här korta meningen?'],['Kommat är förbjudet, för en bisats får aldrig skiljas av.','Kan ett komma hjälpa läsaren när bisatsen är lång?']],
+    ['Vad är kommat till för?','Läs meningen högt. Kan man missförstå den?'],
+    'Man kan sätta komma efter en bisats som står först, särskilt om den är lång. I en kort och tydlig mening går det bra utan.', { instr:'Vem har rätt? Välj det bästa svaret.' }),
+  V('Tre elever skriver om det rektorn sa. I vilken mening är citattecknen fel använda?', 'Rektorn sa att ”det blir en skog på gården”.',
+    [['Rektorn sa att ”skolgården ska få fler träd”.','Jämför ord för ord med rektorns replik. Är orden desamma?'],['Rektorn sa att skolgården ska få fler träd.','Den har inga citattecken. Behövs de när man återger något med egna ord?']],
+    ['Vad lovar citattecken till läsaren?','Jämför orden mellan citattecknen med det rektorn faktiskt sa.'],
+    'Citattecken betyder att orden är exakt återgivna. Rektorn nämnde ingen skog. Utan citattecken är det ett referat, och då går det bra med egna ord.',
+    { instr:'Jämför med källan.', figure:FIG.lastext('Från mötet', ['Rektorn: ”Skolgården ska få fler träd.”']) }),
+  V('”Vi köpte en mindre, ljus lampa.” Vad betyder meningen med komma?', 'Lampan är ganska liten och ljus.',
+    [['Lampan är inte särskilt ljus.','Så kan man förstå orden utan komma. Vad händer när ”mindre” och ”ljus” skiljs åt?'],['Lampan är liten men ganska mörk.','Vad säger ordet ”ljus” om lampan när det står för sig självt?']],
+    ['Vad beskriver ”mindre”: lampan eller ordet ”ljus”?','Byt ut kommat mot ”och”. Vad betyder det då?'],
+    'Kommat står i stället för ”och”: lampan är både mindre och ljus. Utan komma, ”en mindre ljus lampa”, kan det betyda att den inte är så ljus.', { instr:'Tänk på vad kommat gör med betydelsen.' }),
+  V('Sara talar både före och efter ”ropade Sara”. Vilken replik är rätt skriven?', '– Skynda er! ropade Sara. Bussen kommer!',
+    [['– Skynda er ropade Sara! Bussen kommer!','Vilka ord är det Sara ropar? Var hör utropstecknet hemma?'],['– Skynda er! Ropade Sara, bussen kommer!','Börjar en ny mening med ”ropade”? Vem gör vad?']],
+    ['Vilka ord ropar Sara, och vilka är berättarens?','Skriv först Saras ord för sig, som två meningar. Skjut sedan in ”ropade Sara” mellan dem.'],
+    'Saras ord är ”Skynda er!” och ”Bussen kommer!”. ”Ropade Sara” hör till den första repliken, har liten bokstav och avslutas med punkt.', RM),
+  V('I vilket par kan punkten i mitten bytas mot kolon?', 'Det fanns ett problem. Nyckeln låg inne.',
+    [['Vi åt lunch vid sjön. Sedan gick vi hem.','Förklarar den andra meningen den första, eller kommer den bara efter i tid?'],['Klockan ringde. Hiba packade ner boken.','Får du veta mer om klockan i den andra meningen?']],
+    ['Vad gör den andra meningen i varje par?','Pröva att läsa ”nämligen” mellan meningarna. När passar det?'],
+    '”Nyckeln låg inne” förklarar vilket problemet var. Då passar kolon. I de andra paren händer två saker efter varandra.'),
+  V('Vilken regel stämmer med alla tre exemplen?', 'Komma skiljer tilltalet från resten av meningen.',
+    [['Komma står alltid direkt efter ett namn i en mening.','Titta på det andra exemplet. Var står kommat där? Och hur blir det med ”Sara sover”?'],['Komma står alltid direkt före ett namn i en mening.','Titta på det första exemplet. Var står kommat där?']],
+    ['Vad är det gemensamma med namnen i exemplen?','Vem får höra varje mening? Pröva varje regel mot alla tre.'],
+    'I alla exemplen talar någon direkt till en person. Tilltalet skiljs av med komma, oavsett om det står först, sist eller i mitten.',
+    { instr:'Hitta regeln.', figure:FIG.lastext(null, ['”Sara, kom hit!”','”Kan du hjälpa mig, Noah?”','”Tack, Liam, för hjälpen.”']) })
+];
+
+omrade({ arskurs:'8', amne:'svenska', omrade:'ord-och-sprakregler', namn:'Ord och språkregler',
+  vadKanDu:[
+    { del:'svenska-ak8-satsdelar', spar:1, uppgift:S1[0] },
+    { del:'svenska-ak8-skiljetecken', spar:1, uppgift:K1[0] },
+    { del:'svenska-ak8-satsdelar', spar:2, uppgift:S2[3] },
+    { del:'svenska-ak8-skiljetecken', spar:2, uppgift:K2[1] },
+    { del:'svenska-ak8-satsdelar', spar:3, uppgift:S3[2] },
+    { del:'svenska-ak8-skiljetecken', spar:3, uppgift:K3[1] }
+  ],
+  delar:{
+    'svenska-ak8-satsdelar': {
+      titel:'Satsdelar',
+      forklaring:[
+        'Orden i en mening har olika uppgifter. De kallas satsdelar. Börja alltid med [[predikatet|predikat]], alltså verbet. Ställ sedan frågor för att hitta resten.',
+        '[[Subjektet|subjekt]]: vem eller vad + predikatet? [[Objektet|objekt]]: vem eller vad + predikatet + subjektet? [[Det indirekta objektet|indirekt objekt]] är mottagaren: till eller åt vem?',
+        'Ett [[adverbial]] berättar till exempel hur, när, var eller varför. En mening kan ha flera adverbial, eller inget alls.',
+        'Platsen avgör inte satsdelen. ”I går åt vi glass” börjar med ett adverbial, och subjektet ”vi” står efter predikatet.'
+      ],
+      exempel:{ titel:'Exempel: ”I fredags skickade Amira sin farfar ett brev.”', steg:[
+        'Hitta verbet: skickade. Det är predikatet.',
+        'Vem skickade? Amira. Det är subjektet.',
+        'Vad skickade Amira? Ett brev. Det är objektet.',
+        'Till vem? Sin farfar. Det är det indirekta objektet.',
+        'När? I fredags. Det är ett adverbial.' ] },
+      ord:{
+        'predikat':'Verbet i meningen, det som visar vad som händer. Det kan vara flera ord: har glömt.',
+        'subjekt':'Den som gör något, eller det som meningen handlar om.',
+        'objekt':'Den eller det som handlingen riktas mot.',
+        'indirekt objekt':'Mottagaren, den som får något.',
+        'adverbial':'En del som berättar till exempel hur, när, var eller varför.'
+      },
+      antal:8,
+      spar:{ 1:S1, 2:S2, 3:S3 }
+    },
+    'svenska-ak8-skiljetecken': {
+      titel:'Komma, kolon och repliker',
+      forklaring:[
+        '[[Komma]] skiljer åt saker i en uppräkning, ett tilltal från resten av meningen och två satser som kan stå själva men binds ihop med ord som och, men eller för. Efter en [[bisats]] som står först kan du sätta komma när det blir tydligare. I korta meningar går det ofta bra utan.',
+        '[[Kolon]] visar att något kommer: en uppräkning, en förklaring eller ett citat.',
+        'En replik kan börja med [[talstreck]]: – Vi ses, sa Omar. Sätt komma före ”sa Omar”, men inte om repliken slutar med frågetecken eller utropstecken.',
+        '[[Citattecken]] står runt någons exakta ord. De kan också visa att ett ord är ironiskt menat.'
+      ],
+      exempel:{ titel:'Exempel: Sätt ut tecknen i en replik', steg:[
+        'Utan tecken: vilken tur att du kom sa Sara',
+        'Vilka ord säger Sara? Vilken tur att du kom.',
+        'Visa var repliken börjar med ett talstreck.',
+        'Är repliken en fråga, ett utrop eller ett påstående? Här är den ett utrop.',
+        'Färdigt: – Vilken tur att du kom! sa Sara.' ] },
+      ord:{
+        'komma':'Tecknet , som skiljer delar åt inuti en mening.',
+        'kolon':'Tecknet : som visar att en uppräkning, en förklaring eller ett citat kommer.',
+        'bisats':'En sats som inte kan stå ensam, till exempel: när vi kom hem.',
+        'talstreck':'Strecket som visar att en replik börjar. Det kallas också replikstreck eller pratminus.',
+        'citattecken':'Tecknen ” ” som står runt någons exakta ord.'
+      },
+      antal:8,
+      spar:{ 1:K1, 2:K2, 3:K3 },
+      skriv:{
+        uppgift:'Skriv en kort dialog mellan två personer som ska packa inför en utflykt. Skriv 5–8 rader. Tänk på skiljetecknen.',
+        checklista:['Varje replik börjar på en ny rad med talstreck.','Minst en replik slutar med frågetecken eller utropstecken.','Minst en replik är ett påstående med komma före till exempel ”sa” eller ”svarade”.','Det finns en uppräkning med komma mellan sakerna.','Det går att förstå vem som talar.'],
+        exempel:'– Vad ska vi ta med oss? frågade Hiba.\n– Något att äta, svarade Elias.',
+        modell:{
+          1:'– Vad ska vi ta med oss? frågade Hiba.\n– Vi behöver smörgåsar, frukt och vatten, svarade Elias.\n– Jag har en filt, sa Hiba.\n– Bra! sa Elias.\n– Nu går vi, sa Hiba.',
+          2:'– Hiba, har du sett kartan? ropade Elias från hallen.\n– Den ligger i ryggsäcken, svarade Hiba.\n– Vad har du mer packat?\n– Tre saker: en filt, en termos och en ficklampa.\n– Ficklampa? Klockan är ju nio på morgonen!\n– Man vet aldrig hur lång en utflykt blir, sa Hiba.',
+          3:'– Du har glömt det viktigaste, sa Hiba och tittade ner i ryggsäcken.\n– Smörgåsar, frukt, vatten och karta, räknade Elias upp. Vad saknas?\n– Tänk efter.\n– Tändstickor? Regnkläder?\n– Nej, sa Hiba, något mycket viktigare.\nElias suckade. Hiba höll upp en påse med kanelbullar.\n– När vi sitter där uppe på berget, sa Hiba, kommer du att tacka mig.\n– Jag tackar dig redan nu!'
+        }
+      }
+    }
+  }
+});
+})();
+/* === SLUT: ord-och-sprakregler === */

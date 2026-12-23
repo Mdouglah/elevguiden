@@ -38,14 +38,21 @@ const lasa = (f) => readFileSync(join(rot, f), "utf8");
 // ---------- 1. Ladda appens filer som i webbläsaren ----------
 const ctx = { console };
 vm.createContext(ctx);
-for (const f of ["innehall/verktyg.js", "innehall/struktur.js", "innehall/register.js", "innehall/livsteman.js", "innehall/livsteman-ak4-6.js", "innehall/livsteman-ak7-9.js"]) if (f.includes("livsteman-") && !existsSync(join(rot, f))) stopp(`${f} saknas`); else vm.runInContext(lasa(f), ctx, { filename: f });
+for (const f of ["innehall/verktyg.js", "innehall/struktur.js", "innehall/egna-omraden.js", "innehall/register.js", "innehall/livsteman.js", "innehall/livsteman-ak4-6.js", "innehall/livsteman-ak7-9.js"]) if (f.includes("livsteman-") && !existsSync(join(rot, f))) stopp(`${f} saknas`); else vm.runInContext(lasa(f), ctx, { filename: f });
 const get = (namn) => vm.runInContext(namn, ctx);
 const AMNEN = get("AMNEN"), STRUKTUR = get("STRUKTUR"), INNEHALLSFILER = get("INNEHALLSFILER"), INNEHALL = get("INNEHALL");
 
 // ---------- 2. Ramen stämmer med Lektionsguiden ----------
+// Egna områden (innehall/egna-omraden.js) finns inte i Lektionsguiden och räknas bort här.
+const utanEgna = Object.fromEntries(Object.entries(STRUKTUR).map(([ak, a]) => [ak, Object.fromEntries(Object.entries(a).map(([m, omr]) => [m, omr.filter((o) => !o.egen)]))]));
+for (const [ak, a] of Object.entries(STRUKTUR)) for (const [m, omr] of Object.entries(a)) {
+  const oIds = omr.map((o) => o.id), dIds = omr.flatMap((o) => o.delar.map((d) => d.id));
+  for (const id of [...oIds, ...dIds].filter((x, i, l) => l.indexOf(x) !== i)) stopp(`åk ${ak} ${m}: id ${id} finns två gånger. Krockar innehall/egna-omraden.js med en ny lektion i Lektionsguiden?`);
+  for (const o of omr.filter((o) => o.egen)) for (const t of [o.namn, ...o.delar.flatMap((d) => [d.titel, d.mal])]) nivaord(t, `åk ${ak} ${m}, eget område`);
+}
 if (existsSync(join(lg, "content", "lektioner"))) {
   const { amnen, struktur } = lasLektionsguiden(lg);
-  if (JSON.stringify(amnen) !== JSON.stringify(AMNEN) || JSON.stringify(struktur) !== JSON.stringify(STRUKTUR))
+  if (JSON.stringify(amnen) !== JSON.stringify(AMNEN) || JSON.stringify(struktur) !== JSON.stringify(utanEgna))
     stopp("innehall/struktur.js stämmer inte med Lektionsguiden. Kör: node scripts/bygg-struktur.mjs");
 } else varna(`Lektionsguiden hittades inte i ${lg}. Ramen jämfördes bara med innehall/struktur.js.`);
 

@@ -13,7 +13,7 @@ import vm from "node:vm";
 const rot = fileURLToPath(new URL("..", import.meta.url));
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(readFileSync(join(rot, "innehall/struktur.js"), "utf8") + ";this.S=STRUKTUR;this.A=AMNEN;", ctx);
+vm.runInContext(readFileSync(join(rot, "innehall/struktur.js"), "utf8") + "\n" + readFileSync(join(rot, "innehall/egna-omraden.js"), "utf8") + ";this.S=STRUKTUR;this.A=AMNEN;", ctx);
 const STRUKTUR = ctx.S, AMNEN = ctx.A;
 const AMNESNAMN = Object.fromEntries(AMNEN.map((a) => [a.id, a.namn]));
 
@@ -46,7 +46,7 @@ for (const nyckel of [...filer].sort()) {
   if (!ordning.length) continue;
   const huvud = `/* ==========================================================
    ELEVGUIDEN – ${AMNESNAMN[amne].toUpperCase()} ÅRSKURS ${ak}
-   Områden och delar som i Lektionsguiden (se innehall/struktur.js).
+   Områden och delar som i Lektionsguiden (se innehall/struktur.js och innehall/egna-omraden.js).
    Varje del har uppgifter i tre spår (1, 2, 3). Eleven ser aldrig spåret.
    Varje område ligger i en egen funktion, så att namnen inte krockar.
    Skapas och uppdateras med: node scripts/sla-ihop.mjs

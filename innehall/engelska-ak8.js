@@ -1,6 +1,6 @@
 /* ==========================================================
    ELEVGUIDEN – ENGELSKA ÅRSKURS 8
-   Områden och delar som i Lektionsguiden (se innehall/struktur.js).
+   Områden och delar som i Lektionsguiden (se innehall/struktur.js och innehall/egna-omraden.js).
    Varje del har uppgifter i tre spår (1, 2, 3). Eleven ser aldrig spåret.
    Varje område ligger i en egen funktion, så att namnen inte krockar.
    Skapas och uppdateras med: node scripts/sla-ihop.mjs
@@ -1134,3 +1134,330 @@ omrade({
 });
 })();
 /* === SLUT: tala-skriva-och-samtala-produktion-och-interaktion === */
+
+/* === OMRÅDE: ord-och-sprakregler === */
+/* === OMRÅDE: ord-och-sprakregler (engelska åk 8) === */
+/* Eget område (se innehall/egna-omraden.js). Alla lästexter och hörtexter är egna. Personerna i dem finns inte på riktigt. */
+(function(){
+
+/* V(instruktion, fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg) */
+const V = (instr, prompt, ratt, fel, hints, solution, mer = {}) => fast({ kind:'choice', instr, prompt,
+  options:[ratt, ...fel.map(f => f[0])], answer:ratt, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0] === raw); return f ? f[1] : null; }, ...mer });
+/* T(…): eleven skriver ett ord. fel: [[[felsvar, …], förklaring], …] */
+const T = (instr, prompt, answer, accept, fel, hints, solution, mer = {}) => fast({ kind:'text', lang:'en', instr, prompt, answer, accept, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0].some(w => norm(w) === norm(raw))); return f ? f[1] : null; }, ...mer });
+const EN = { lang:'en' };                    // fråga och alternativ på engelska
+const SVEN = { optLang:'en' };               // fråga på svenska, alternativ på engelska
+const TEXT = (rubrik, stycken) => FIG.lastext(rubrik, stycken, 'en');
+
+/* ---------- Del 1: Everyday phrases ---------- */
+const P1 = [
+  V('Välj det som passar att säga.', 'Your friend sends you a message: “I can’t come today. I’ve got a cold.” What do you answer?', 'Oh no! Get well soon!',
+    [['Oh, congratulations!','Det säger man när något bra har hänt. Hur mår din vän?'],['Oh, have a nice trip!','Det säger man till någon som ska resa. Varför stannar din vän hemma?']],
+    ['Vad har hänt med din vän?','”A cold” är en förkylning. Vad önskar man någon som är sjuk?'],
+    '”Get well soon!” betyder ”Krya på dig!”. ”Congratulations!” betyder ”Grattis!”.', EN),
+  V('Välj det som passar att säga.', 'Hiba says: “Guess what! I won the chess competition!” What do you answer?', 'Congratulations!',
+    [['Good luck!','Det säger man före tävlingen. Är tävlingen redan klar?'],['Never mind!','Det betyder ”Det gör inget!”. Har det gått bra eller dåligt för Hiba?']],
+    ['Är tävlingen klar, och hur gick den?','”I won” betyder ”jag vann”. Vad säger man till den som har lyckats?'],
+    '”Congratulations!” betyder ”Grattis!”. ”Good luck!” (lycka till) säger man innan.', EN),
+  V('Välj det som passar att säga.', 'You step on someone’s foot in the bus queue. What do you say?', 'I’m so sorry!',
+    [['Here you are!','Det säger man när man ger någon något. Vad har hänt här?'],['You’re welcome!','Det svarar man när någon tackar. Har någon tackat dig?']],
+    ['Vad säger man på svenska i samma situation?','Du har gjort något av misstag. Vilken fras är en ursäkt?'],
+    '”I’m so sorry!” betyder ”Förlåt så mycket!”. ”Here you are” är ”varsågod” när du ger någon något.', EN),
+  T('Skriv det artiga ord som saknas.', '“Hi! Can I have a hot chocolate, ___?” “Of course. Here you are.”', 'please', [],
+    [[['thanks','thank you'],'Det säger man oftast när man får något. Vilket ord hör till en artig fråga?'],[['pleas','plese','plise','pleace','pleese'],'Rätt ord! Titta på stavningen. Vokalljudet stavas som i ”tea”. Hur slutar ordet?'],[['now'],'Det låter som en order. Vilket ord gör frågan vänlig?']],
+    ['Vilket ord gör en engelsk beställning vänlig?','Svenskan har inget exakt ord för det. Vi säger ibland ”tack” eller ”är du snäll”.'],
+    '”Please” gör frågan artig. På engelska säger man det nästan alltid när man ber om något.'),
+  V('Lyssna och svara på frågan.', 'You are at a café. What can you not buy today?', 'a sandwich',
+    [['a piece of cake','Vad säger rösten är nybakat? Finns det kvar?'],['a cup of tea','Rösten nämner te. Är det något man kan få?']],
+    ['Vad erbjuder personen, och vad är slut?','”I’m sorry” visar att det kommer något tråkigt. Vad nämns då? ”All gone” betyder slut.'],
+    '”The sandwiches are all gone” betyder att smörgåsarna är slut. Kakan och teet finns.',
+    { ...EN, audio:'Hello there! What can I get you? We’ve got fresh apple cake, and there’s hot tea too. I’m sorry, but the sandwiches are all gone today.' }),
+  V('Lyssna och välj ett svar som passar.', 'What do you say to Tove?', 'Nice to meet you!',
+    [['Long time no see!','Det säger man till någon man inte har sett på länge. Har ni träffats förut?'],['See you tomorrow!','Det säger man när man går. Är ni i början eller slutet av samtalet?']],
+    ['Känner ni varandra?','”We haven’t met” betyder att ni inte har träffats. Vad säger man första gången?'],
+    '”Nice to meet you!” betyder ”Trevligt att träffas!” och passar när man ses för första gången.',
+    { ...EN, audio:'Hi! I don’t think we’ve met before. I’m Tove, and I’ve just started in your class.' }),
+  V('Välj det svar som passar.', '“Thank you for carrying my bags!” What do you answer?', 'You’re welcome!',
+    [['Welcome!','Det säger man när någon kommer på besök. Vad svarar man på ett tack?'],['Yes, please!','Det säger man när man vill ha något. Erbjuder personen dig något?']],
+    ['Vad svarar man på svenska när någon tackar?','Frasen har två ord och ser ut som ”välkommen”, men den betyder något annat här.'],
+    '”You’re welcome!” betyder ”Varsågod!” eller ”Ingen orsak!”. Bara ”Welcome!” betyder ”Välkommen!”.', EN),
+  V('Välj det mest artiga sättet att fråga.', 'You want to ask a stranger what time it is. What do you say?', 'Excuse me, do you know what time it is?',
+    [['Hello, I want to know what time it is now!','Är det en fråga eller ett krav?'],['Hey you, what does your watch say?','Hur låter ”Hey you” till någon man inte känner?']],
+    ['Hur börjar man när man vill få en främlings uppmärksamhet?','På svenska säger man ”Ursäkta” först. Vad heter det på engelska?'],
+    '”Excuse me” betyder ”Ursäkta” och används när man vill fråga någon något. ”Sorry” säger man mest när man ber om förlåtelse.', EN),
+  V('Välj rätt ordning.', 'Put this café conversation in order.', 'B – C – A',
+    [['C – B – A','Slutet stämmer. Men vem brukar tala först när man kommer fram till disken?'],['B – A – C','Början stämmer. Kan man säga priset innan man vet vad kunden vill ha?']],
+    ['Vem säger varje rad: den som arbetar där eller kunden?','Frågan kommer före beställningen. Vad kommer allra sist?'],
+    'B är frågan, C är beställningen och A är priset. ”That’s three pounds” betyder ”Det blir tre pund”.',
+    { ...EN, figure:TEXT('At the café', ['A: That’s three pounds, please.','B: Hello! What would you like?','C: A cup of tea, please.']) })
+];
+
+const P2 = [
+  V('Välj det svar som passar.', 'A shop assistant asks: “Can I help you?” You only want to see what they have. What do you say?', 'I’m just looking, thanks.',
+    [['I’m looking for a jacket, please.','Då vill man ha hjälp att hitta något. Vad vill du göra?'],['I’m just leaving now, thanks.','Då är du på väg ut. Vad vill du göra i affären?']],
+    ['Vill du ha hjälp eller klara dig själv?','På svenska säger man ”Jag tittar bara”. Vilket litet ord betyder ”bara”?'],
+    '”I’m just looking, thanks” betyder ”Jag tittar bara, tack”.', EN),
+  V('Välj det som passar att säga.', 'You try on a jumper in a shop, but it’s too small. What do you ask?', 'Do you have this in a larger size?',
+    [['Do you have this in another colour?','Vad är problemet med tröjan: färgen eller något annat?'],['Do you have any smaller ones?','Tröjan är ”too small”. Åt vilket håll behöver du gå?']],
+    ['Vad är fel med tröjan?','”Too small” betyder för liten. Vad ber du om då?'],
+    '”Do you have this in a larger size?” betyder ”Har ni den här i en större storlek?”.', EN),
+  V('Lyssna på telefonmeddelandet och svara på frågan.', 'What should you do now?', 'Stay on the phone.',
+    [['Call back in five minutes.','Vad händer om fem minuter? Är det du eller kliniken som gör något?'],['Leave a message.','Ber rösten dig att tala in något?']],
+    ['Vad betyder ”please hold” i telefonen?','”Lines” är telefonlinjer. Är de lediga eller upptagna, och vad händer sedan?'],
+    '”Please hold” betyder ”Var god vänta kvar”. Någon svarar om ungefär fem minuter.',
+    { ...EN, audio:'Hello, and thank you for calling Green Street Dental Clinic. All our lines are busy at the moment. Please hold, and someone will answer in about five minutes.' }),
+  V('Välj det svar som passar.', 'You answer the phone at home: “Hello, can I speak to Ella, please?” What do you say?', 'Hold on, I’ll get her.',
+    [['Yes, you can speak now.','Personen kan redan tala. Vem är det personen vill nå?'],['No, I’m not speaking.','Vad vill personen egentligen veta? Är Ella hemma?']],
+    ['Vem vill personen prata med?','Det är ingen fråga om att kunna tala. Du ska hämta någon. Vad säger man medan den andra väntar?'],
+    '”Hold on” betyder ”Vänta lite”, och ”I’ll get her” betyder ”Jag hämtar henne”.', EN),
+  V('Välj det svar som är ett vänligt nej.', '“Do you want to come to the cinema tonight?” You can’t. What is a friendly answer?', 'I’d love to, but I have training.',
+    [['No, I don’t want to go there.','Det är ett nej. Men hur känns det för den som frågade?'],['Great, what time does it start?','Det är vänligt. Men är det ett ja eller ett nej?']],
+    ['Vilka två saker ska svaret visa?','Visa först att du gärna hade velat. Ge sedan ett skäl efter ”but”.'],
+    '”I’d love to, but …” betyder ”Jag skulle gärna vilja, men …”. Med ett skäl blir ett nej vänligare.', EN),
+  T('Skriv det lilla ord som saknas.', '“Can I help you?” “Yes, please. I’m looking ___ a birthday present, but I can’t find anything nice.”', 'for', [],
+    [[['after'],'”Look after” betyder ta hand om. Vad gör personen med presenten?'],[['at'],'”Look at” betyder titta på. Har personen hittat presenten än?'],[['efter'],'Det är det svenska ordet. Vilket ord används på engelska?'],[['to'],'”Look to” passar inte här. Vilket litet ord hör ihop med ”look” när man letar?']],
+    ['Har personen hittat presenten, eller är den kvar att hitta?','På svenska letar man ”efter” något. Men ”look after” betyder något helt annat på engelska.'],
+    '”Look for” betyder leta efter. ”Look after” betyder ta hand om och ”look at” titta på.'),
+  V('Välj det bästa sättet att avbryta.', 'Two teachers are talking. You need to tell them that a pupil has hurt his knee. How do you begin?', 'Sorry to interrupt, but …',
+    [['Be quiet for a moment, …','Det får dem att lyssna. Men hur låter det?'],['When you have finished, …','Det är artigt. Men kan saken vänta?']],
+    ['Kan det du ska säga vänta?','Du behöver bryta in direkt men ändå låta vänlig. ”Interrupt” betyder avbryta.'],
+    '”Sorry to interrupt, but …” betyder ”Förlåt att jag avbryter, men …”. Det är artigt och fungerar direkt.', EN),
+  V('Lyssna och svara på frågan.', 'You are on a train. What does the person want?', 'to sit next to you',
+    [['to know who you are with','Vad pekar ordet ”here” på: en person eller en plats?'],['to get off the train','Frågar personen om en station? Vad gäller frågan?']],
+    ['Vad är ”this seat”?','”Is it taken?” betyder ”Är den upptagen?”. Varför frågar man det?'],
+    'Personen undrar om platsen är ledig. Du kan svara ”No, go ahead!” om den är det.',
+    { ...EN, audio:'Excuse me, is this seat taken? The rest of the train is full, I’m afraid.' }),
+  V('Välj det svar som visar att du bryr dig.', 'Omar says: “My bike was stolen yesterday.” What do you answer?', 'I’m sorry to hear that.',
+    [['I’m sorry I’m late.','Vad ber man om ursäkt för då? Vad har hänt Omar?'],['I’m glad to hear that.','”Glad” betyder glad. Är det en bra nyhet?']],
+    ['Är det en bra eller en dålig nyhet?','”Sorry” kan betyda både ”förlåt” och ”ledsen”. Vad passar här?'],
+    '”I’m sorry to hear that” betyder ”Vad tråkigt att höra”. Man tar inte på sig skulden när man säger så.', EN)
+];
+
+const P3 = [
+  V('Läs samtalet och förklara missförståndet.', 'What has Lina not understood?', 'Sam wants her to do something.',
+    [['Sam thinks that she is weak.','Handlar frågan om hur stark Lina är?'],['Sam wants to know her opinion.','Vad skulle Sam ha nytta av: en åsikt eller saltet?']],
+    ['Vad händer efter Linas svar?','”Can you …?” kan vara en fråga om vad någon klarar, men också något annat. Vad behöver Sam?'],
+    '”Can you pass the salt?” är en artig uppmaning, inte en fråga om vad Lina kan. Man svarar med ”Sure, here you are” och skickar saltet.',
+    { ...EN, figure:TEXT('At dinner', ['Sam: Can you pass the salt?','Lina: Yes, I can.','(Lina goes on eating. Sam waits.)','Sam: So … can I have it?']) }),
+  V('Välj rätt förklaring.', 'Vad betyder svaret ”Not at all”?', 'Det går bra att öppna fönstret.',
+    [['Fönstret måste vara stängt.','”Not” låter som ett nej. Men nej till vad?'],['Personen har inte bestämt sig än.','”At all” gör svaret starkare. Är personen säker eller osäker?']],
+    ['Översätt frågan ordagrant: ”Skulle du ha något emot …?”','Om man inte har något emot det, vad får den andra då göra?'],
+    '”Would you mind …?” betyder ”Har du något emot …?”. ”Not at all” betyder ”Inte alls”, alltså går det bra.', { figure:TEXT(null, ['“Would you mind if I opened the window?”', '“Not at all.”']) }),
+  V('Välj det som är både vänligt och tydligt.', 'Your new neighbour plays loud music late in the evening. What do you say?', 'Sorry to bother you, but could you turn it down a little?',
+    [['Turn it down right now, or I’ll never speak to you again!','Det är tydligt. Men hur börjar det er kontakt som grannar?'],['Hi! What a nice song. You really have a lot of music at home!','Det är vänligt. Men förstår grannen vad du vill?']],
+    ['Vilka två krav ställer uppgiften på svaret?','Grannen ska förstå precis vad du vill och ändå känna sig vänligt bemött.'],
+    '”Sorry to bother you” betyder ”Förlåt att jag stör”. ”Could you …?” säger tydligt vad du vill, utan att låta som en order.', EN),
+  V('Lyssna och dra en slutsats.', 'You have lost the receipt. What can you do?', 'Choose something else in the shop.',
+    [['Get your money back.','Vad krävs för det? Har du det kvar?'],['Get the jumper repaired.','Säger rösten något om att laga? Vilka två möjligheter nämns?']],
+    ['Vilka två möjligheter nämns, och vad krävs för var och en?','”Receipt” betyder kvitto. Vad gäller ”without it”?'],
+    'Med kvitto får man pengarna tillbaka. Utan kvitto kan man byta till en annan vara: ”swap it for something else”.',
+    { ...EN, audio:'Of course you can return the jumper. If you’ve got the receipt, I can give you your money back. Without it, I’m afraid you can only swap it for something else.' }),
+  V('Hitta raden som inte passar.', 'One line in this phone call is wrong. Which one?', 'line 4',
+    [['line 2','Maja är inte hemma. Är det konstigt att erbjuda sig att ta emot ett meddelande?'],['line 5','Vad svarar man på i den raden? Passar det efter en fråga om telefonnummer?']],
+    ['Vad gör varje rad: frågar, ber om något, svarar eller tackar?','Läs varje rad ihop med raden före. Vilken rad svarar inte på det som just sades?'],
+    'På rad 3 ber Omar om något. Då svarar man ”Of course” eller ”Sure”. ”You’re welcome” säger man när någon har tackat.',
+    { ...EN, figure:TEXT('A phone call', ['1. Hello, this is Omar. Is Maja there?','2. Sorry, she’s out. Can I take a message?','3. Yes, please. Could you ask her to call me?','4. You’re welcome. Does she have your number?','5. Yes, she does. Thanks for your help!']) }),
+  T('Skriv det lilla ord som saknas.', '“I made you some soup because you were ill.” “Thank you! That’s very kind ___ you.”', 'of', [],
+    [[['from','av'],'Så tänker man ofta på svenska. Vilket ord med två bokstäver används på engelska?'],[['to'],'”Kind to you” betyder snäll mot dig. Vem är det som är snäll här?'],[['by'],'Det ordet passar inte ihop med ”kind”. Vilket annat ord kan betyda ”av”?'],[['off'],'Du är nära! Hur många ”f” har ordet?']],
+    ['Vad säger man på svenska: ”Vad snällt … dig”?','Samma ord finns i ”a cup … tea”.'],
+    '”That’s very kind of you” betyder ”Vad snällt av dig”. ”Kind to” betyder snäll mot någon.'),
+  V('Välj det som passar i samtalet.', '“Oh no, I forgot to bring your book!” “___ I don’t need it this week.”', 'Never mind.',
+    [['Not at all.','Det passar som svar på ett tack eller på ”Would you mind …?”. Vad säger man om någon har glömt något?'],['My pleasure.','Det svarar man när någon tackar. Tackar personen här?']],
+    ['Är den andra arg över boken?','Titta på nästa mening. Vad betyder den för hur viktigt det är?'],
+    '”Never mind” betyder ”Det gör inget”. ”My pleasure” är ett artigt svar på ett tack.', EN),
+  V('Lyssna och tolka svaret.', 'You have invited a friend to a party on Saturday. What is the answer?', 'a friendly no',
+    [['a happy yes','Början låter glad. Men vad händer efter ”The thing is”?'],['a clear maybe','”Maybe” hörs i slutet. Gäller det lördagen eller ett annat tillfälle?']],
+    ['Kan personen komma på lördag?','Ordet ”no” sägs aldrig. Lyssna efter skälet och efter vad som gäller ”another time”.'],
+    'Personen tackar, ger ett skäl och föreslår ett annat tillfälle. Så säger många nej på engelska utan att använda ordet ”no”.',
+    { ...EN, audio:'Thanks so much for asking me! It sounds like great fun. The thing is, my cousins are visiting us all weekend. Maybe another time?' }),
+  V('Välj rätt tolkning.', 'There is a plate of sandwiches on the table. Your friend’s dad says: “Help yourself!” What does he mean?', 'You can take one.',
+    [['You should make your own.','Finns det redan smörgåsar? Vad får du göra med dem?'],['You must help him.','Vem ska få hjälp enligt orden: han eller du?']],
+    ['Låter det som ett erbjudande eller en uppgift?','Översätter man ord för ord blir det konstigt. Vad säger man på svenska när man bjuder på något?'],
+    '”Help yourself!” betyder ”Ta för dig!” eller ”Varsågod och ta!”. Många fraser måste man lära sig som en helhet.', EN)
+];
+
+/* ---------- Del 2: English expressions ---------- */
+const X1 = [
+  V('Välj det som uttrycket betyder.', '“The quiz was a piece of cake! I knew all the answers.” What was the quiz like?', 'It was very simple.',
+    [['It was about food.','Så blir det om man översätter ord för ord. Hur gick det på provet?'],['It was very boring.','Klagar personen, eller låter personen nöjd?']],
+    ['Hur gick det för personen?','Personen kunde alla svar. Vad säger det om frågorna?'],
+    '”A piece of cake” betyder att något är mycket enkelt. På svenska kan man säga ”en barnlek”.', EN),
+  V('Välj det som uttrycket betyder.', '“My sister has her driving test at ten. Fingers crossed!” What does the speaker hope?', 'That the test goes well.',
+    [['That the test will be moved.','Säger personen något om en annan tid? Vad vill man för sin syster?'],['That she drives very slowly.','Vad är viktigast för den som ska köra upp?']],
+    ['Vad önskar man någon som ska göra ett prov?','På svenska håller man tummarna. På engelska gör man något annat med fingrarna.'],
+    '”Fingers crossed!” betyder ”Håll tummarna!”.', EN),
+  V('Välj det som personen ska göra.', '“Don’t give up! You’re nearly at the top of the hill!” What should the person do?', 'Keep climbing.',
+    [['Turn back now.','”Don’t” betyder ”gör inte”. Vill den andra att personen vänder?'],['Wait for help.','Hur långt är det kvar? Vad vill den andra att personen gör?']],
+    ['Är personen långt från toppen eller nära?','”Give up” betyder ge upp. Vad händer med betydelsen när ”don’t” står före?'],
+    '”Don’t give up!” betyder ”Ge inte upp!”. Personen ska alltså fortsätta.', EN),
+  V('Välj rätt betydelse.', 'Hur är det med personen?', 'Personen känner sig lite sjuk.',
+    [['Personen är trött på regnet.','”Weather” betyder väder. Men varför stannar personen i sängen?'],['Personen har blivit blöt ute.','Har personen varit ute i dag?']],
+    ['Varför stannar man i sängen en hel dag?','Uttrycket har inget med vädret att göra. Det beskriver hur man mår.'],
+    '”Under the weather” betyder att man känner sig lite sjuk eller hängig.', { figure:TEXT(null, ['I’m feeling a bit under the weather, so I’m staying in bed today.']) }),
+  T('Skriv ordet som saknas i uttrycket.', '“Sorry, here is your birthday card. It’s a week late!” “Thanks! Better late than ___!”', 'never', [],
+    [[['ever'],'Du är nära! Det betyder någonsin. Vilken bokstav gör ordet till sin motsats?'],[['aldrig'],'Det är det svenska ordet. Vad heter det på engelska?'],[['early'],'Det är motsatsen till ”late”. Men vad säger man på svenska: ”Bättre sent än …”?'],[['nothing'],'Du tänker åt rätt håll. Vad säger man på svenska: ”Bättre sent än …”?']],
+    ['Finns samma uttryck på svenska?','”Better late than …” betyder ”Bättre sent än …”. Vilket tidsord kommer sist?'],
+    '”Better late than never!” är samma uttryck som ”Bättre sent än aldrig!”.'),
+  V('Lyssna och svara på frågan.', 'What does the speaker want you to do?', 'watch the bag',
+    [['carry the bag','Ska du följa med eller stanna kvar?'],['open the bag','”Eye” betyder öga. Ska du titta i väskan eller på den?']],
+    ['Vart ska personen gå, och vad lämnas kvar?','”Keep an eye on” handlar om att titta. Varför behövs det när personen är borta?'],
+    '”Keep an eye on something” betyder hålla ett öga på något, alltså passa det.',
+    { ...EN, audio:'Excuse me, I need to buy a ticket over there. Could you keep an eye on my bag? I’ll be back in two minutes.' }),
+  V('Välj rätt betydelse.', 'Hur kan Noah dikten?', 'utantill',
+    [['med känsla','”Heart” betyder hjärta. Men varför behövs inte boken?'],['bara lite grann','Hur mycket av dikten kan Noah? Titta på ”the whole poem”.']],
+    ['Varför behöver Noah inte boken?','Uttrycket handlar om minnet, inte om känslor.'],
+    '”Know something by heart” betyder kunna något utantill.', { figure:TEXT(null, ['Noah knows the whole poem by heart, so he doesn’t need the book.']) }),
+  V('Välj det som uttrycket betyder.', '“Let’s find out when the museum opens.” What are they going to do?', 'Check the opening time.',
+    [['Go outside and wait.','”Out” betyder ut, men inte här. Vad är det de vill veta?'],['Look for the museum.','”Find” betyder hitta. Men gäller det platsen eller en tid?']],
+    ['Vad vet de inte än?','”Find out” hör ihop som ett uttryck. Vilket ord i meningen visar att det gäller en tid?'],
+    '”Find out” betyder ta reda på. De ska ta reda på när museet öppnar.', EN),
+  V('Välj det som uttrycket betyder.', '“I left my gym clothes at home.” “Me too! We’re in the same boat.” What does the second person mean?', 'We have the same problem.',
+    [['We can share my clothes.','Har den andra några kläder med sig?'],['We came here together.','Handlar svaret om resan eller om kläderna?']],
+    ['Vad har båda glömt?','Det finns ingen båt på riktigt. Tänk på två personer som sitter i samma båt: vad delar de?'],
+    '”In the same boat” betyder att man är i samma situation. På svenska säger vi också ”sitta i samma båt”.', EN)
+];
+
+const X2 = [
+  V('Välj uttrycket som passar i luckan.', '“The red one or the blue one? I’ve been standing here for ten minutes, and I still can’t ___!”', 'make up my mind',
+    [['change my mind','Det betyder ändra sig. Har personen redan valt?'],['read your mind','Det betyder läsa dina tankar. Vems beslut är det?']],
+    ['Vad är problemet efter tio minuter?','Alla uttrycken har ordet ”mind”. Vilket verb behövs när man ska bestämma sig?'],
+    '”Make up your mind” betyder bestämma sig. ”Change your mind” betyder ändra sig.', EN),
+  V('Välj uttrycket som passar i luckan.', '“Do you want to join our band?” “It’s a big decision. Let me ___, and I’ll tell you tomorrow.”', 'sleep on it',
+    [['sleep over','Det betyder sova över hos någon. Handlar svaret om var personen ska sova?'],['sleep in','Det betyder sova länge på morgonen. Vad behöver personen tid till?']],
+    ['Varför kommer svaret först i morgon?','På svenska säger man ”sova på saken”. Vilket uttryck har samma lilla ord?'],
+    '”Sleep on it” betyder sova på saken, alltså vänta till nästa dag med att bestämma sig.', EN),
+  V('Välj uttrycket som passar i luckan.', 'We’ve painted for six hours, and everyone is tired. Let’s ___ and go home.', 'call it a day',
+    [['save the day','Det betyder rädda situationen. Är det något som måste räddas?'],['start the day','Har gruppen just börjat, eller har de hållit på länge?']],
+    ['Vad vill gruppen göra efter sex timmar?','Uttrycket säger att det man har gjort räcker för i dag.'],
+    '”Call it a day” betyder sluta för dagen.', EN),
+  T('Skriv ordet som saknas. Det betyder ”tjänst”.', '“Could you do me a ___? I need someone to feed my cat this weekend.” “Sure!”', 'favour', ['favor','a favour','a favor','big favour','big favor'],
+    [[['service'],'Så blir det om man översätter rakt av. Vilket annat ord hör ihop med ”do me a”?'],[['favourite','favorite'],'Du är nära! Det betyder favorit. Vilken del av ordet behövs här?'],[['fever'],'Det betyder feber. Vilket liknande ord betyder tjänst?'],[['favur','faver','favuor','favoure'],'Rätt ord! Titta på stavningen. Det slutar på samma sätt som ”colour”.']],
+    ['Vad ber personen om?','Ordet finns inuti ”favourite”.'],
+    '”Do someone a favour” betyder göra någon en tjänst. På amerikansk engelska stavas det ”favor”.'),
+  V('Välj det som uttrycket betyder.', '“We hadn’t heard from Alex for five years. Then, out of the blue, we got a postcard.” When did the postcard come?', 'when they didn’t expect it',
+    [['when they needed it most','Står det att de behövde hjälp? Vad visar ”for five years”?'],['when they had written first','Hade de haft kontakt med Alex nyligen?']],
+    ['Trodde familjen att Alex skulle höra av sig?','Tänk på blixten från en klarblå himmel. Vet man att den kommer?'],
+    '”Out of the blue” betyder helt oväntat, som en blixt från klar himmel.', EN),
+  V('Lyssna och svara på frågan.', 'How did the speaker feel?', 'extremely happy',
+    [['rather disappointed','Hur gick det i tävlingen? Skulle man bli besviken då?'],['a little lonely','Månen är långt borta. Men var personen ensam på riktigt?']],
+    ['Vad hände i tävlingen?','”Over the moon” hörs sist. Passar en stark eller en svag känsla efter en sådan nyhet?'],
+    '”Over the moon” betyder överlycklig. Personen hade vunnit första pris.',
+    { ...EN, audio:'I sent in one photo, just for fun. Last Friday they called and said that I’d won first prize! My picture will be on a poster. I was over the moon.' }),
+  V('Välj det som uttrycket betyder.', 'Ella is standing behind the stage. The show starts in two minutes. “Break a leg!” says her friend. What does the friend mean?', 'Good luck!',
+    [['Be careful!','Uttrycket nämner ett ben. Men är det en varning?'],['Hurry up!','Är Ella sen? Var står Ella redan?']],
+    ['Vad säger man till någon som snart ska upp på scenen?','Uttrycket används just före ett uppträdande. Översätt det inte ord för ord.'],
+    '”Break a leg!” betyder ”Lycka till!” och sägs till den som ska uppträda.', EN),
+  V('Välj det som uttrycket betyder.', '“What’s the name of that actor? Wait … it’s on the tip of my tongue!” What does the speaker mean?', 'I almost remember it.',
+    [['I have never heard it.','Varför säger personen ”Wait”, om namnet är helt okänt?'],['I can’t pronounce it.','”Tongue” betyder tunga. Men är problemet ljudet eller minnet?']],
+    ['Vet personen namnet eller inte?','På svenska säger man att man har något ”på tungan”. När gör man det?'],
+    '”On the tip of my tongue” betyder ”på tungan”: man vet det men kommer inte på det just nu.', EN),
+  V('Hitta meningen där uttrycket används fel.', 'In which sentence is the expression used in the wrong way?', 'The test was a piece of cake, so nobody passed it.',
+    [['I was under the weather, so I missed the football match.','”Under the weather” betyder lite sjuk. Passar det med att missa en match?'],['The guitar costs an arm and a leg, so I’m still saving up for it.','Uttrycket betyder ”väldigt dyr”. Passar det med att spara länge?']],
+    ['Kontrollera varje ”so”. Är följden rimlig?','Byt ut uttrycket mot dess betydelse i varje mening. Vilken mening säger emot sig själv?'],
+    'Om provet var ”a piece of cake” var det enkelt, och då borde många ha klarat det.', EN)
+];
+
+const X3 = [
+  V('Jämför meningarna. I vilken är orden ett uttryck?', 'In which sentence does “cold feet” not mean that someone’s feet are cold?', 'He got cold feet and cancelled his speech.',
+    [['She got cold feet when we walked in the snow.','Vad är det som gör fötterna kalla här?'],['I always get cold feet in these thin socks.','Vad har strumporna med fötterna att göra?']],
+    ['I vilken mening finns det inget som kan göra fötterna kalla?','Ett uttryck betyder något annat än orden var för sig. Vad händer med talet?'],
+    '”Get cold feet” betyder bli nervös och ångra sig. I de andra meningarna är fötterna kalla på riktigt.', EN),
+  V('Dra en slutsats av uttrycket.', '“We’ve painted two of the four walls. So far, so good!” What do we know?', 'It is going well, but they aren’t finished.',
+    [['They have finished, and it looks really good.','Hur många väggar är kvar?'],['It started well, but now there is a problem.','Nämns något problem? Vad säger ”good” om läget nu?']],
+    ['Hur många väggar är klara?','”So far” betyder ”hittills”. Vad säger det om resten?'],
+    '”So far, so good” betyder ”Hittills går det bra”. Arbetet pågår fortfarande.', EN),
+  V('Välj det som eleven borde skriva.', 'En svensk elev vill säga ”Det är ingen ko på isen” och skriver ”There is no cow on the ice”. Den engelska kompisen förstår inte. Vad säger man i stället?', 'There’s no need to worry.',
+    [['There’s nobody at the lake.','Handlar det svenska uttrycket om en riktig is?'],['There’s no time to lose.','Betyder det svenska uttrycket att det är bråttom eller tvärtom?']],
+    ['Vad menar man på svenska när man säger så?','Kon och isen finns bara på svenska. Leta efter betydelsen, inte orden.'],
+    '”Det är ingen ko på isen” betyder att det inte är någon fara. Uttryck går sällan att översätta ord för ord. Säg vad du menar i stället.', SVEN),
+  V('Välj den situation där uttrycket passar sämst.', 'Where would “It was a piece of cake!” sound wrong?', 'in a formal report',
+    [['in a chat with a friend','Är tonen vardaglig eller formell i en chatt?'],['at lunch with classmates','Hur pratar man med varandra på lunchen?']],
+    ['Låter uttrycket vardagligt eller formellt?','Jämför med ”The task was not difficult”. Var passar den bättre?'],
+    'Uttrycket är vardagligt och passar när man pratar eller chattar. I en formell text skriver man vad man menar rakt ut.', EN),
+  V('Lyssna och dra en slutsats.', 'Why didn’t the speaker buy the jacket?', 'It was too expensive.',
+    [['It was the wrong size.','Hur satt jackan enligt rösten?'],['It wasn’t nice enough.','Vad tyckte rösten om jackan?']],
+    ['Vad var bra med jackan, och vad var problemet?','Uttrycket med ”an arm and a leg” säger vad jackan skulle kosta. Vill man betala så mycket?'],
+    '”Cost an arm and a leg” betyder vara väldigt dyrt. Jackan var fin och satt bra, men den kostade för mycket.',
+    { ...EN, audio:'I found the perfect jacket yesterday. It was dark green, and it fitted me really well. Then I looked at the label. It cost an arm and a leg! So I put it back and went home in my old one.' }),
+  T('Skriv verbet i dåtid. Uttrycket betyder avslöja en hemlighet.', 'It isn’t a surprise party any more, because Leo ___ (spill) the beans yesterday.', 'spilled', ['spilt','spilled the beans','spilt the beans'],
+    [[['spill','spills'],'Vad säger ”yesterday” om tiden? Vilken form behövs då?'],[['spillt','spilld','spiled'],'Du är nära! Skriv hela ordet ”spill” och lägg till ändelsen för dåtid. Vilken är det?'],[['has spilled','has spilt'],'Med en bestämd tid, ”yesterday”, behövs inte ”has”. Hur blir det då?'],[['told'],'Betydelsen är rätt. Men vilket verb står i parentesen?']],
+    ['När hände det?','”Spill” är regelbundet. Vilken ändelse får det i dåtid?'],
+    '”Spill the beans” betyder avslöja en hemlighet. I dåtid heter det ”spilled”, och på brittisk engelska också ”spilt”.'),
+  V('Välj uttrycket som passar i båda meningarna.', '“___! I’m nearly ready.” – “___ tight, the bus is turning!”', 'Hold on',
+    [['Hurry up','Det passar när någon är sen. Men vem väntar på vem i den första meningen?'],['Give up','Det betyder ge upp. Vad ska man göra när bussen svänger?']],
+    ['Vad ska man göra när bussen svänger?','Samma uttryck kan betyda två saker: något man gör med handen och något man säger när någon ska vänta.'],
+    '”Hold on” kan betyda både ”vänta lite” och ”håll i dig”. Sammanhanget visar vilket.', EN),
+  V('Läs samtalet och förklara missförståndet.', 'What has Ali not understood?', 'Zoe is wishing him luck.',
+    [['Zoe is worried about his leg.','Har Ali ont i benet? Vad ska Ali snart göra?'],['Zoe wants to play the piano too.','Säger Zoe något om att spela själv? Vad reagerar Ali på?']],
+    ['Vad betyder orden var för sig, och vad menar Zoe?','Titta på vad Zoe säger alldeles före uttrycket. Låter det vänligt eller ovänligt?'],
+    'Ali översätter ”break a leg” ord för ord. Zoe menar ”Lycka till!”. Om ett uttryck låter konstigt kan du fråga ”What do you mean?”',
+    { ...EN, figure:TEXT('Before the concert', ['Ali: I’m so nervous. I’m going to play the piano in front of the whole school.','Zoe: You’ll be great. Break a leg!','Ali: What? Why would you want me to get hurt?']) }),
+  V('Dra en slutsats av uttrycket.', '“All my friends love that series. I’ve watched three episodes, but it’s not my cup of tea.” What do we know about the speaker?', 'The series isn’t to their taste.',
+    [['They haven’t had time to see it.','Hur många avsnitt har personen sett?'],['They think their friends are wrong.','Säger personen att serien är dålig, eller bara att den inte passar?']],
+    ['Vad har personen gjort, och vad visar ordet ”but”?','Uttrycket handlar om vad man själv gillar, inte om vad som är rätt eller fel.'],
+    '”Not my cup of tea” betyder ”inte min grej”. Det är ett vänligt sätt att säga att man inte gillar något.', EN)
+];
+
+omrade({
+  arskurs:'8', amne:'engelska', omrade:'ord-och-sprakregler', namn:'Ord och språkregler',
+  vadKanDu:[
+    { del:'engelska-ak8-everyday-phrases', spar:1, uppgift:P1[6] },
+    { del:'engelska-ak8-expressions', spar:1, uppgift:X1[1] },
+    { del:'engelska-ak8-everyday-phrases', spar:2, uppgift:P2[0] },
+    { del:'engelska-ak8-expressions', spar:2, uppgift:X2[0] },
+    { del:'engelska-ak8-expressions', spar:2, uppgift:X2[7] },
+    { del:'engelska-ak8-everyday-phrases', spar:3, uppgift:P3[6] },
+    { del:'engelska-ak8-expressions', spar:3, uppgift:X3[1] }
+  ],
+  delar:{
+    'engelska-ak8-everyday-phrases':{
+      titel:'Everyday phrases',
+      forklaring:[
+        'I vanliga situationer använder man ofta färdiga fraser: på kaféet, i affären, i telefonen och när man tackar eller gratulerar. Lär dig dem som en helhet, för ord för ord blir det ofta fel.',
+        'På engelska är små artiga ord viktiga. Säg [[please]] när du ber om något och ”thank you” när du får det. [[Excuse me]] säger du innan du frågar en främling, och ”sorry” när du ber om förlåtelse.',
+        'Svenskans ”varsågod” har två översättningar: [[here you are]] när du ger något och [[you’re welcome]] när någon har tackat dig.',
+        'Ett vänligt nej har ofta ett skäl: ”I’d love to, but …” Och en fråga kan vara en vänlig uppmaning: ”Can you pass the salt?”'
+      ],
+      exempel:{ titel:'Exempel: Handla i en affär', steg:[
+        'Expediten: ”Can I help you?”',
+        'Du vill ha hjälp: ”Yes, please. I’m looking for a cap.”',
+        'Expediten räcker dig en: ”Here you are.”',
+        'Du provar den: ”It’s a bit small. Do you have a larger size?”',
+        'Du tackar: ”Thank you!” Expediten svarar: ”You’re welcome.”'] },
+      ord:{
+        'please':'Ordet som gör en fråga eller en beställning artig.',
+        'excuse me':'Ursäkta. Man säger det för att få någons uppmärksamhet.',
+        'here you are':'Varsågod, när du räcker någon något.',
+        'you’re welcome':'Varsågod eller ingen orsak, när någon har tackat dig.'
+      },
+      antal:8,
+      spar:{ 1:P1, 2:P2, 3:P3 }
+    },
+    'engelska-ak8-expressions':{
+      titel:'English expressions',
+      forklaring:[
+        'Ett [[uttryck]] är några ord som tillsammans betyder något annat än orden var för sig. ”It was a piece of cake” handlar inte om tårta. Det betyder att något var mycket enkelt.',
+        'Titta på [[sammanhanget|sammanhang]] för att förstå. Vad händer före och efter? Är personen glad, sjuk eller nervös?',
+        'En del uttryck finns på båda språken: ”in the same boat” är ”i samma båt”. Andra har en annan bild: på svenska håller vi tummarna, på engelska säger man ”[[fingers crossed]]”.',
+        'De flesta uttryck är vardagliga. Använd dem när du pratar eller chattar, men inte i en formell text.'
+      ],
+      exempel:{ titel:'Exempel: Vad betyder ”I’m all ears”?', steg:[
+        'Samtalet: ”Do you want to hear my idea?” ”Yes, I’m all ears!”',
+        'Ord för ord: Jag är bara öron. Det kan inte stämma.',
+        'Sammanhanget: Någon vill berätta något, och svaret är ja.',
+        'Vad gör man med öronen? Man lyssnar.',
+        '”I’m all ears” betyder att man lyssnar noga. På svenska säger vi ”Jag är idel öra”.'] },
+      ord:{
+        'uttryck':'Några ord som hör ihop och har en egen betydelse. På engelska: expression eller idiom.',
+        'sammanhang':'Det som händer och sägs runt omkring orden och hjälper dig att förstå dem.',
+        'fingers crossed':'Håll tummarna, alltså hoppas att det går bra.'
+      },
+      antal:8,
+      spar:{ 1:X1, 2:X2, 3:X3 }
+    }
+  }
+});
+})();
+/* === SLUT: ord-och-sprakregler === */
