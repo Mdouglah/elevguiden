@@ -165,3 +165,13 @@ Du skriver innehåll för ett eller flera **områden** i nya Elevguiden. Det är
 - **Repliker i engelska modelltexter** står på egen rad (`\n`).
 - **Ledtråden får inte citera meningen där svaret står** så att bara sista ordet återstår.
 - **Lösningen ska säga samma sak som ljudet eller texten,** också i tempus.
+
+### Vanliga fel från granskningen av engelska åk 8
+- **Frågan ska passa det rätta svaret ordagrant** (”feeling of the busy market” när slutet beskriver en tom marknad).
+- **Nyhetstexter får inte säga emot sig själva** om tid: ”after a test” när testet pågår.
+- **Årtal gäller ofta bara en del av en sak** (pant på burkar 1984, plastflaskor 1994). Slå upp vad årtalet gäller.
+- **Yrken och räknebara substantiv i alternativ** får artikel: ”an airline pilot”.
+- **Repliken avslutas också med radbrytning** när texten fortsätter efter den.
+- **Felförklaringen utgår från vad uppgiften säger,** inte från något som inte står där.
+- **Exempel i mejlform** har samma tomrader som modelltexterna.
+- **Whether** i stället för ”If …” i fristående alternativ, med förklaring på svenska i ledtråden.

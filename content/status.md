@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-22 (omgång 12 klar – engelska åk 8)
+**Senast uppdaterad:** 2026-12-23 (omgång 13 klar – engelska åk 9, alla skolämnen finns)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -76,7 +76,12 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Appen: sifferuppgifter godtar nu svar med enhet, till exempel 20 kg, 5 dl och £13 (gäller alla ämnen, även matematik). Förut räknades 20 kg som fel.
   - Appen: långa områdesnamn i sökvägen överst är vänsterställda i mobilen.
   - Förhandsvisning: alla 162 uppgifter i mobilstorlek, ljust och mörkt läge, med och utan engelsk röst, utan fel.
-- **Omgång 13:** engelska åk 9. Inte påbörjad.
+- ~~**Omgång 13 – engelska åk 9**~~ (klar 2026-12-23): alla 3 områden och 6 delar i `innehall/engelska-ak9.js`, 27 fasta uppgifter och en skrivuppgift på engelska per del. Därmed är alla skolämnen klara.
+  - Flyttat från `gammalt/ak9.js`: argumentera, if-satser med would, jämförelser, passiv form och berättelsen om cykeln (omskriven: Omar söker inte upp en okänd person på egen hand). Från `sprak9.js`: delar av hörförståelsen, brittisk och amerikansk engelska, högtider. Från `skrivuppgifter.js`: de fyra skrivuppgifterna för åk 9.
+  - Kvar i `gammalt/` utan plats: if-satser med will och med fakta (cond1, cond0), fler brittiska och amerikanska ordpar, några hörövningar och detaljfrågor. Se fråga 18.
+  - Andra blicken (två granskare): 16 ändringar, bland annat en fråga där det rätta svaret inte svarade på frågan, en lucka med två möjliga svar och ett felaktigt godkänt svar. Fakta om barnkonventionen, skolår, uniform och högtider är kontrollerade med sökning. Uniform i de flesta skolor i Irland och Skottland är bara delvis bekräftat.
+  - Granskningsutskriften visa.mjs tar nu med "Vad kan du redan?"-frågorna.
+  - Förhandsvisning: alla 162 uppgifter i mobilstorlek, ljust och mörkt läge, med och utan engelsk röst, utan fel.
 - **Omgång 14:** livstemana. Inte påbörjad.
 
 ## Så är appen byggd (för nästa arbetspass)
@@ -105,6 +110,8 @@ Svar 2026-12-20 på fråga 1–10 (genomförda):
 10. Lejonet är borttaget ur återkopplingen. Texten är nu "Rätt på försök N! Bra att du inte gav upp." Lejonet finns kvar i temat Våga göra fel.
 
 Öppna frågor:
+22. **Thanksgiving (engelska åk 9, cultures compared):** en kort mening säger att dagen för en del av USA:s urfolk handlar om sorg över förlorad mark. Granskaren bedömer den som saklig. Får den stå kvar?
+23. **Lektionsguiden, engelska-ak9-cultures-compared:** engelska blev officiellt språk i Nya Zeeland i augusti 2026 (enligt sökning, inte läst i själva lagen). Kortet, facit till mening 7 och faktakällorna nämner bara maori och teckenspråk. Ska lektionen uppdateras?
 20. **Enhet utan engelsk röst:** då står det "Lyssna på intervjun" fast eleven bara ser texten. Förslag på en kort rad: "Den här enheten har ingen engelsk röst. Läs texten i stället." Går det bra?
 21. **Novellen The Note i Lektionsguiden (engelska-ak7-short-story):** en elev går ensam till ett möte efter en anonym lapp, och det slutar bra. Elevguiden använder den inte. Ska novellen ändras i Lektionsguiden, till exempel så att eleven berättar för en vuxen först?
 18. **Gammalt innehåll utan plats (svenska, och vardagsorden i engelska åk 7):** Ordklasser, satsdelar (åk 8), språkriktighet som var/vart och sin/hans (åk 9), uttryck, synonymer, tj- och j-ljud med mera finns i dagens Elevguide i åk 7, men Lektionsguiden har ingen lektion om det i åk 7–9. Då försvinner det för eleverna vid bytet. Ska det ligga kvar i `gammalt/` tills Lektionsguiden får lektioner om det, eller ska det få en egen plats i appen?
