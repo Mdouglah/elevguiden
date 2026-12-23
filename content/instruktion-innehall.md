@@ -175,3 +175,29 @@ Du skriver innehåll för ett eller flera **områden** i nya Elevguiden. Det är
 - **Felförklaringen utgår från vad uppgiften säger,** inte från något som inte står där.
 - **Exempel i mejlform** har samma tomrader som modelltexterna.
 - **Whether** i stället för ”If …” i fristående alternativ, med förklaring på svenska i ledtråden.
+
+# Livstemana (Livet i skolan, omgång 14)
+
+Sex teman i två versioner: `innehall/livsteman-ak4-6.js` (`LIVSTEMAN['4-6'] = [ … ];`) och
+`innehall/livsteman-ak7-9.js` (`LIVSTEMAN['7-9'] = [ … ];`). Formen står överst i `innehall/livsteman.js`.
+Ordning och id: hjalp, vanskap, grupptryck, natet, studieteknik, vagafel. `badge`: Hj, Vä, Ne, Nä, St, Vå.
+Titlarna: Att be om hjälp, Vänskap och konflikter, Grupptryck och att säga nej, Livet på nätet, Studieteknik, Våga göra fel.
+
+**Per tema:** 3–5 faktarutor, 6 frågor (`quiz`), 5 situationer med 3 val, ett uppdrag (`exercise`). Kontrollskriptet kräver minst detta.
+- `quiz`: första alternativet är rätt (appen blandar). `fel` har en ledande fråga för varje fel alternativ, `why` förklarar. Rätt svar får inte vara tydligt längst eller det enda rimliga. Felalternativ ska vara sådant elever faktiskt tror, inte skämt.
+- `scenarios`: minst ett, gärna två val som fungerar. `good:false` är något vanligt och begripligt, inte något dumt. Svaret bekräftar känslan först och visar sedan vad som kan hända. Aldrig skam, aldrig "du borde ha". Blanda var de fungerande valen står.
+- `exercise`: `reflect` { title, questions:[3] }, `message` { title, task, template, check:[4] } (hjalp), `plan` { title, min:'10–15' } (studieteknik; åk 7–9 '20–30').
+- `ord`: 2–5 ordförklaringar per tema, markerade med [[ord]] i faktarutorna (bara där).
+
+**Trygghet (viktigast av allt):**
+- Vid allvarliga saker (hot, våld, övergrepp, mobbning, bilder, att må mycket dåligt) finns alltid en vuxen med i det som fungerar. Eleven ska aldrig behöva lösa det själv eller konfrontera någon farlig.
+- Skulden ligger aldrig på den som är utsatt. Skriv det rakt ut där det passar.
+- Lova inte för mycket: kuratorn och skolsköterskan har tystnadsplikt, men måste göra en orosanmälan om ett barn kan fara illa. Lärare har inte samma tystnadsplikt; säg det bara om det behövs. BRIS är stöd, inte larmnummer. 112 är för akut fara, 114 14 för polisen när det inte är akut.
+- Utgå inte från att hemmet är tryggt eller att eleven har två föräldrar: "en vuxen som du litar på". Var försiktig med råd som "skyll på dina föräldrar".
+- Inga detaljer som kan läsas som instruktioner (droger, självskada, att dölja saker). Inga skrämselbilder.
+- Eleven uppmanas aldrig att skriva något privat i appen.
+- Lagar och regler (skollagen om kränkande behandling, åldersgränser, brott på nätet) slås upp och skrivs enkelt och försiktigt.
+
+**Språk:** neutrala namn, "hen" eller "din kompis" om personer utan namn. Inga nivåord (samma lista som i skolämnena: även lätt, lättare, svår, extra, grund). Typografiska citattecken ”…”.
+- **Åk 4–6 (10–12 år):** korta meningar, konkreta exempel från rasten, fritids, träningen, spel och klasschatten. Lärare i stället för mentor. Inget om sex, nakenbilder eller droger i detalj: skriv "bilder på din kropp" och "något som är farligt eller förbjudet, till exempel att röka eller vejpa". Appar har ofta 13-årsgräns; påpeka inte att eleven gör fel.
+- **Åk 7–9 (13–16 år):** respektfull ton utan att försöka låta ung. Får ta upp nakenbilder, snus, vejp, alkohol, skolk, svartsjuka och stress, sakligt och kort.

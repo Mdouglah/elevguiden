@@ -373,6 +373,10 @@ textarea:focus{border-color:var(--n-accent);outline:none}
 .listen{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:4px 0 18px;padding:14px 16px;border-radius:var(--n-radius-sm);background:var(--n-surface);border:1.5px dashed var(--n-line);max-width:520px}
 .listen svg{width:20px;height:20px}
 /* Livet i skolan som spel */
+.grades.stader{grid-template-columns:repeat(2,minmax(0,1fr));max-width:480px}
+.stader .num{white-space:nowrap}
+.scen .story-head{flex-wrap:wrap}
+.scen .situation{flex:1 1 240px}
 .goal{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:20px 24px;margin:0 0 20px}
 .goal .bar{flex:1 1 180px;margin:0;background:var(--n-surface)}
 .goal .bar span{background:var(--n-terracotta)}
@@ -502,6 +506,8 @@ textarea:focus{border-color:var(--n-accent);outline:none}
 <script src="innehall/struktur.js"></script>
 <script src="innehall/register.js"></script>
 <script src="innehall/livsteman.js"></script>
+<script src="innehall/livsteman-ak4-6.js"></script>
+<script src="innehall/livsteman-ak7-9.js"></script>
 <script>
 /* ==========================================================
    ELEVGUIDEN – APPEN
@@ -641,7 +647,7 @@ function rik(text, ord){
 /* ==========================================================
    TILLSTÅND OCH NAVIGERING
    ========================================================== */
-const S = { view:'home', grade:null, subject:null, area:null, del:null, R:null, theme:null, picks:{}, planDays:7, planSubject:'', tstep:0, tq:null, justFinished:false, drafts:{}, ordOpen:null, efterVkd:null };
+const S = { view:'home', grade:null, subject:null, area:null, del:null, R:null, stad:null, theme:null, picks:{}, planDays:7, planSubject:'', tstep:0, tq:null, justFinished:false, drafts:{}, ordOpen:null, efterVkd:null };
 const $app = document.getElementById('app');
 /* Färgtoner från Norvays palett */
 const TONE_GROUP = { sprak:'sand', matte:'sage', no:'dimma', so:'lila', teknik:'blush', ovrigt:'sage' };
@@ -673,7 +679,7 @@ function starRow(n){ return `<span class="stars" role="img" aria-label="${n} av 
 /* Webbläsarens tillbaka-knapp: varje sida sparas som ett steg i historiken (bara i minnet) */
 const HIST = [];
 let hIdx = 0;
-const snap = () => ({ view:S.view, grade:S.grade, subject:S.subject, area:S.area, del:S.del, theme:S.theme, picks:S.picks, R:S.R, tstep:S.tstep, tq:S.tq, efterVkd:S.efterVkd });
+const snap = () => ({ view:S.view, grade:S.grade, subject:S.subject, area:S.area, del:S.del, stad:S.stad, theme:S.theme, picks:S.picks, R:S.R, tstep:S.tstep, tq:S.tq, efterVkd:S.efterVkd });
 let enterTimer = null;
 function show(){ $app.classList.add('enter'); render(); window.scrollTo(0,0); clearTimeout(enterTimer); enterTimer = setTimeout(() => $app.classList.remove('enter'), 900); }
 function go(view, patch={}, replace=false){
@@ -701,6 +707,7 @@ function parentView(){
     case 'quiz': case 'result': return S.R && S.R.mode === 'daily' ? ['home', {}] : S.R && S.R.mode === 'vkd' ? ['area', {}] : ['del', {}];
     case 'write': return ['del', {}];
     case 'theme': return ['life', {}];
+    case 'life': return S.stad ? ['life', {stad:null}] : ['home', {}];
     default: return ['home', {grade:null, subject:null, area:null, del:null}];
   }
 }
@@ -714,8 +721,8 @@ function crumbs(){
   const parts = [`<button data-act="home">Elevguiden</button>`];
   if (S.view === 'progress') parts.push('<span class="here">Mina framsteg</span>');
   else if (S.view === 'school') parts.push('<span class="here">Skolämnen</span>');
-  else if (S.view === 'life') parts.push('<span class="here">Livet i skolan</span>');
-  else if (S.view === 'theme') { parts.push('<button data-act="life">Livet i skolan</button>'); parts.push(`<span class="here">${esc(themeObj().title)}</span>`); }
+  else if (S.view === 'life') { if (S.stad) { parts.push('<button data-act="lifeStart">Livet i skolan</button>'); parts.push(`<span class="here">${stadNamn()}</span>`); } else parts.push('<span class="here">Livet i skolan</span>'); }
+  else if (S.view === 'theme') { parts.push('<button data-act="lifeStart">Livet i skolan</button>'); parts.push(`<button data-act="life">${stadNamn()}</button>`); parts.push(`<span class="here">${esc(themeObj().title)}</span>`); }
   else if (S.R && S.R.mode === 'daily' && ['quiz','result'].includes(S.view)) parts.push('<span class="here">Dagens fem</span>');
   else {
     parts.push('<button data-act="school">Skolämnen</button>');
@@ -772,11 +779,11 @@ function viewHome(){
       <span class="mode-desc">Öva i skolämnena i din egen takt. Du får ledtrådar när du fastnar.</span>
       <span class="mode-go">Välj årskurs <span aria-hidden="true">→</span></span>
     </button>
-    <button class="mode" data-tone="blush" data-act="life">
+    <button class="mode" data-tone="blush" data-act="lifeStart">
       <span class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M14.5 14.4c.6-.3 1.3-.4 2-.4 2.3 0 4 1.5 4.5 4"/></svg></span>
       <span class="mode-title">Livet i skolan</span>
       <span class="mode-desc">Ett spel om vänskap, att be om hjälp, att säga nej, livet på nätet, hur man pluggar smart och att våga göra fel. Samla stjärnor och gå i mål.</span>
-      <span class="mode-go">Börja spela <span aria-hidden="true">→</span></span>
+      <span class="mode-go">Välj årskurs <span aria-hidden="true">→</span></span>
     </button>
   </div>
   ${cards.length ? `<div class="home-cards">${cards.join('')}</div>` : ''}
@@ -998,59 +1005,67 @@ function viewProgress(){
     const chips = delarMedInnehall(+ak, amne, om).map(d => { const st = delStars(d.id, k); return st ? `<span class="n-chip">${esc(d.titel)}: ${st} av 3 stjärnor</span>` : `<span class="chip-off">${esc(d.titel)}</span>`; }).join('');
     rows.push(`<div class="prog-row"><div><strong>${esc(info.namn)}</strong><div class="n-small">Åk ${ak}, ${esc(amneObj(amne).namn)}</div></div><div class="chips">${chips}</div></div>`);
   }
-  const life = THEMES.map(t => lifeP(t.id).done ? `<span class="n-chip">${esc(t.title)}: ${lifeStars(t.id)} av 3 stjärnor</span>` : `<span class="chip-off">${esc(t.title)}</span>`).join('');
+  const life = STADER.filter(([st]) => LIVSTEMAN[st].some(t => lifeStars(t.id, st))).map(([st, namn]) => `<div class="prog-row"><div><strong>Livet i skolan</strong><div class="n-small">${namn}</div></div><div class="chips">${LIVSTEMAN[st].map(t => { const n = lifeStars(t.id, st); return n ? `<span class="n-chip">${esc(t.title)}: ${n} av 3 stjärnor</span>` : `<span class="chip-off">${esc(t.title)}</span>`; }).join('')}</div></div>`).join('');
   return `<div class="page-head"><h1 class="n-h n-h2">Mina framsteg</h1>
     <p class="n-lead">Det här syns bara i den här webbläsaren.</p></div>
     ${rows.length ? `<section class="n-card">${rows.join('')}</section>` : ''}
-    <section class="n-card" style="margin-top:14px"><div class="prog-row"><div><strong>Livet i skolan</strong><div class="n-small">Teman i mål</div></div><div class="chips">${life}</div></div></section>`;
+    ${life ? `<section class="n-card" style="margin-top:14px">${life}</section>` : ''}
+    ${rows.length || life ? '' : '<p>Här syns dina stjärnor när du har börjat öva.</p>'}`;
 }
 
 /* ---------- Livet i skolan som spel: fyra steg per tema (innehållet i innehall/livsteman.js) ---------- */
-function lifeP(id){ if (!progress.life) progress.life = {}; return progress.life[id] || (progress.life[id] = {}); }
-function lifeStars(id){ const p = lifeP(id); if (!p.done) return 0; const pts = (p.quiz || 0) + (p.scen || 0); return pts >= 7 ? 3 : pts >= 5 ? 2 : 1; }
-function newTq(id){ return { qs: LIFE_QUIZ[id].map(([p, opts, why]) => ({ p, opts: shuffle(opts), ans: opts[0], why })), i:0, score:0, tries:0, wrong:[], done:false, finished:false, msg:null }; }
-function scenScore(t){ return t.scenarios.reduce((s, sc, i) => { const a = S.picks[`${t.id}-${i}`]; return s + (a && a.length && sc.c[a[0]][1] ? 1 : 0); }, 0); }
+/* Åk 7–9 behåller de gamla nycklarna i progress.life. Åk 4–6 har m- framför. */
+const teman = () => LIVSTEMAN[S.stad] || [];
+const stadNamn = () => (STADER.find(x => x[0] === S.stad) || ['', ''])[1];
+function lifeP(id, stad=S.stad){ if (!progress.life) progress.life = {}; const k = (stad === '4-6' ? 'm-' : '') + id; return progress.life[k] || {}; }
+function lifeSet(id, patch){ const k = (S.stad === '4-6' ? 'm-' : '') + id; if (!progress.life) progress.life = {}; progress.life[k] = Object.assign(progress.life[k] || {}, patch); saveProgress(); }
+/* En stjärna för frågorna, en för situationerna och en för målet. Hur eleven svarar spelar ingen roll. */
+function lifeStars(id, stad=S.stad){ const p = lifeP(id, stad); return (p.quiz != null ? 1 : 0) + (p.scen != null ? 1 : 0) + (p.done ? 1 : 0); }
+function newTq(id){ const t = teman().find(x => x.id === id); return { id, qs: t.quiz.map(q => ({ p:q.p, opts:shuffle(q.opts), ans:q.opts[0], fel:q.fel, why:q.why })), i:0, wrong:[], done:false, finished:false, msg:null }; }
 function viewLife(){
-  const doneN = THEMES.filter(t => lifeP(t.id).done).length, all = doneN === THEMES.length;
-  const stars = THEMES.reduce((s, t) => s + lifeStars(t.id), 0);
+  if (!S.stad) return `<div class="page-head"><h1 class="n-h n-h2">Livet i skolan</h1>
+    <p class="n-lead">Vilken årskurs går du i?</p></div>
+  <div class="grades stader">${STADER.map(([st, namn], i) => `<button class="grade" data-tone="${['sand','lila'][i]}" data-act="stad" data-v="${st}"><span class="num">${st.replace('-', '–')}</span><span class="lbl">årskurs</span></button>`).join('')}</div>`;
+  const T = teman(), doneN = T.filter(t => lifeP(t.id).done).length, all = doneN === T.length;
+  const stars = T.reduce((s, t) => s + lifeStars(t.id), 0);
   return `<div class="page-head"><h1 class="n-h n-h2">Livet i skolan</h1>
     <p class="n-lead">Ett spel i sex teman. I varje tema lär du dig först lite, sedan testar du dig och väljer vad du skulle göra i olika situationer. Samla stjärnor och gå i mål!</p></div>
   <div class="n-card n-card--tint goal" role="group" aria-label="Hur långt du har kommit">
-    <div><strong>${all ? 'Du har gått i mål med alla teman!' : `${doneN} av ${THEMES.length} teman i mål`}</strong><div class="n-small">${stars} av ${THEMES.length * 3} stjärnor</div></div>
-    <div class="bar" aria-hidden="true"><span style="width:${doneN / THEMES.length * 100}%"></span></div>
+    <div><strong>${all ? 'Du har gått i mål med alla teman!' : `${doneN} av ${T.length} teman i mål`}</strong><div class="n-small">${stars} av ${T.length * 3} stjärnor</div></div>
+    <div class="bar" aria-hidden="true"><span style="width:${doneN / T.length * 100}%"></span></div>
     <span class="trophy" aria-hidden="true">${TROPHY}</span>
   </div>
-  <div class="list">${THEMES.map(t => { const p = lifeP(t.id);
+  <div class="list">${T.map(t => { const p = lifeP(t.id), st = lifeStars(t.id);
     return `<button class="row" data-tone="${TONE_THEME[t.id]}" data-act="theme" data-v="${t.id}">
       <span class="badge" aria-hidden="true">${p.done ? '✓' : t.badge}</span>
-      <span class="txt"><span class="t">${esc(t.title)}</span><span class="s">${esc(t.lead)}</span>${p.done ? starRow(lifeStars(t.id)) : ''}</span>
+      <span class="txt"><span class="t">${esc(t.title)}</span><span class="s">${esc(t.lead)}</span>${st ? starRow(st) : ''}</span>
       <span class="go" aria-hidden="true">›</span></button>`; }).join('')}</div>
   <p class="n-small" style="margin-top:24px;max-width:62ch">Bara hur långt du har kommit och dina stjärnor sparas, i den här webbläsaren. Det du väljer i situationerna och det du skriver sparas aldrig.</p>`;
 }
-function themeObj(){ return THEMES.find(t => t.id === S.theme); }
+function themeObj(){ return teman().find(t => t.id === S.theme); }
 function helpBox(t){
-  const rows = HELP.map(([h, p]) => `<li><strong>${h}:</strong> ${esc(p)}</li>`);
+  const rows = HELP[S.stad].map(([h, p]) => `<li><strong>${h}:</strong> ${esc(p)}</li>`);
   if (t && t.extraHelp) rows.push(`<li>${esc(t.extraHelp)}</li>`);
   return `<section class="n-card help" id="hjalp"><h2 class="n-h n-h3">Behöver du prata med någon?</h2>
     <p style="margin:0 0 8px">Om något känns tungt eller är allvarligt ska du inte vara ensam med det. Vuxna finns till för att hjälpa dig.</p>
     <ul class="help-list">${rows.join('')}</ul></section>`;
 }
-function factBlock(f){
+function factBlock(f, ord){
   let body = '';
-  if (f.p) body = `<p>${esc(f.p)}</p>`;
-  if (f.steps) body = `<ol class="steps">${f.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
-  if (f.list) body = `<dl class="roles">${f.list.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
-  return `<article class="n-card fact ${f.list ? 'wide' : ''}"><h3 class="n-h n-h3">${esc(f.h)}</h3>${body}</article>`;
+  if (f.p) body = `<p>${rik(f.p, ord)}</p>`;
+  if (f.steps) body = `<ol class="steps">${f.steps.map(s => `<li>${rik(s, ord)}</li>`).join('')}</ol>`;
+  if (f.list) body = `<dl class="roles">${f.list.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${rik(b, ord)}</dd></div>`).join('')}</dl>`;
+  return `<article class="n-card fact ${f.list ? 'wide' : ''}"><div class="box-head"><h3 class="n-h n-h3">${esc(f.h)}</h3>${speakBtn([f.h + '.', f.p || (f.steps || f.list.map(x => x.join(': '))).join(' ')].join(' '), 'sv', 'Lyssna', 'liten')}</div>${body}</article>`;
 }
 function scenBlock(t, si){
   const sc = t.scenarios[si], key = `${t.id}-${si}`, chosen = S.picks[key] || [];
   return `<article class="n-card scen">
     <div class="story-head"><p class="situation">${esc(sc.s)}</p>${speakBtn(`${sc.s} Vad gör du? ${sc.c.map((c, i) => `Val ${i + 1}: ${c[0]}`).join(' ')}`)}</div>
-    <p class="n-small" style="margin:0 0 10px">Vad gör du? Välj det som ligger närmast. Du kan sedan titta på de andra valen också.</p>
+    <p class="n-small" style="margin:0 0 10px">Vad gör du? Du kan titta på de andra valen också.</p>
     <div class="choices">${sc.c.map(([txt, good, resp], ci) => {
       const open = chosen.includes(ci);
       return `<div class="choice-wrap"><button class="choice ${open ? (good ? 'is-good' : 'is-think') : ''}" data-act="choose" data-v="${si}-${ci}" aria-expanded="${open}">${esc(txt)}</button>
-        ${open ? `<div class="resp ${good ? 'good' : 'think'}" role="status"><strong>${good ? 'Det här brukar fungera bra.' : 'Tänk ett varv till.'}</strong> ${esc(resp)}</div>` : ''}</div>`;
+        ${open ? `<div class="resp ${good ? 'good' : 'think'}" role="status"><strong>${good ? 'Det här brukar fungera bra.' : 'Tänk ett varv till.'}</strong> ${esc(resp)} ${speakBtn(resp, 'sv', 'Lyssna', 'liten')}</div>` : ''}</div>`;
     }).join('')}</div></article>`;
 }
 function exerciseBlock(t){
@@ -1061,7 +1076,7 @@ function exerciseBlock(t){
       <p class="n-small" style="margin:10px 0 0">Dina tankar stannar hos dig. Prata gärna om dem med en vän eller en vuxen du litar på.</p></section>`;
   }
   if (ex.type === 'message') {
-    const dk = 'msg-' + t.id, draft = S.drafts[dk] ?? ex.template;
+    const dk = 'msg-' + S.stad + t.id, draft = S.drafts[dk] ?? ex.template;
     return `<section class="n-card exercise"><h2 class="n-h n-h3">${esc(ex.title)}</h2>
       <p style="margin:0 0 12px;max-width:60ch">${esc(ex.task)}</p>
       <strong>Checklista</strong><ul class="check">${ex.check.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -1073,7 +1088,7 @@ function exerciseBlock(t){
   if (ex.type === 'plan') {
     const days = makePlan(S.planDays);
     return `<section class="n-card exercise"><h2 class="n-h n-h3">${esc(ex.title)}</h2>
-      <p style="margin:0 0 14px;max-width:60ch">Välj hur många dagar det är kvar till provet, så får du en plan med ett kort pass per dag, 20–30 minuter.</p>
+      <p style="margin:0 0 14px;max-width:60ch">Välj hur många dagar det är kvar till provet, så får du en plan med ett kort pass per dag, ${esc(ex.min)} minuter.</p>
       <div class="plan-form">
         <label class="lbl-field" for="planSubject">Ämne eller prov <span class="n-small">(valfritt)</span></label>
         <input id="planSubject" class="answer" value="${escRaw(S.planSubject)}" placeholder="Till exempel: NO-prov om cellen">
@@ -1090,12 +1105,12 @@ function exerciseBlock(t){
 function lifeQuizBlock(t){
   const Q = S.tq, n = Q.qs.length;
   if (Q.finished) return `<section class="n-card exercise"><h2 class="n-h n-h3">Bra jobbat!</h2>
-    <p style="margin:0 0 6px">Du fick ${Q.score} av ${n} rätt på första försöket.</p>
-    <div class="actions"><button class="n-btn" data-act="tstep" data-v="2">Vidare: Vad gör du?</button><button class="textlink" data-act="tqagain">Gör testet igen</button></div></section>`;
+    <p style="margin:0 0 6px">Du har svarat på alla frågor. Nu är det dags för situationerna.</p>
+    <div class="actions"><button class="n-btn" data-act="tstep" data-v="2">Vidare: Vad gör du?</button><button class="textlink" data-act="tqagain">Gör frågorna igen</button></div></section>`;
   const q = Q.qs[Q.i];
-  return `<section class="q-panel q-anim" data-q="${Q.i}"><div class="qhead" style="padding-top:0"><span>Testa dig · <span class="pts" aria-label="${Q.score} poäng">${STAR}${Q.score}</span></span><span>Fråga ${Q.i + 1} av ${n}</span></div>
+  return `<section class="q-panel q-anim" data-q="${Q.i}"><div class="qhead" style="padding-top:0"><span>Testa dig</span><span>Fråga ${Q.i + 1} av ${n}</span></div>
     <div class="bar" aria-hidden="true"><span style="width:${Q.i / n * 100}%"></span></div>
-    <div class="prompt-row"><p class="prompt">${esc(q.p)}</p>${speakBtn(q.p)}</div>
+    <div class="prompt-row"><p class="prompt">${esc(q.p)}</p>${speakBtn(`${q.p} ${q.opts.map((o, i) => `${i + 1}: ${o}.`).join(' ')}`)}</div>
     <div class="opts" role="group" aria-label="Svarsalternativ">${q.opts.map((o, idx) => {
       let cls = '', dis = '';
       if (Q.done && o === q.ans) cls = 'right';
@@ -1107,32 +1122,32 @@ function lifeQuizBlock(t){
 }
 function finishBlock(t){
   const p = lifeP(t.id);
-  if (!p.done) return `<section class="n-card"><p style="margin:0">Gör testet och situationerna först, så går du i mål.</p>
+  if (!p.done) return `<section class="n-card"><p style="margin:0">Svara på frågorna och gå igenom situationerna först, så går du i mål.</p>
     <div class="actions"><button class="n-btn" data-act="tstep" data-v="${p.quiz == null ? 1 : 2}">Fortsätt spelet</button></div></section>`;
   const st = lifeStars(t.id);
   return `<section class="n-card n-card--tint finish"><span class="trophy" aria-hidden="true">${TROPHY}</span>
     <h2 class="n-h n-h2" style="margin-bottom:4px">Du gick i mål!</h2>
     <div class="big-stars">${starRow(st)}</div>
-    <p style="margin:0 auto;max-width:48ch">Du fick ${p.quiz || 0} av ${LIFE_QUIZ[t.id].length} rätt i testet och ${p.scen || 0} av ${t.scenarios.length} bra val i situationerna.${st < 3 ? ' Spela temat igen om du vill samla alla tre stjärnorna.' : ' Alla tre stjärnorna. Snyggt!'}</p>
+    <p style="margin:0 auto;max-width:48ch">${st < 3 ? 'Svara också på frågorna i Testa dig, så får du den sista stjärnan.' : 'Alla tre stjärnorna. Snyggt!'}</p>
     <div class="actions"><button class="n-btn" data-act="life">Till nästa tema</button><button class="textlink" data-act="treplay">Spela temat igen</button></div></section>
   <h2 class="n-h n-h3 section-title">Sista uppdraget</h2>`;
 }
 function viewTheme(){
   const t = themeObj(), p = lifeP(t.id), st = S.tstep || 0;
-  if (!S.tq || !S.tq.qs || S.tq.qs.length !== LIFE_QUIZ[t.id].length) S.tq = newTq(t.id);
+  if (!S.tq || S.tq.id !== t.id) S.tq = newTq(t.id);
   const names = ['Lär dig','Testa dig','Vad gör du?','Mål'];
   const ok = [!!p.learn, p.quiz != null, p.scen != null, !!p.done];
   const tabs = `<div class="game-steps" role="group" aria-label="Stegen i temat">${names.map((nm, i) =>
     `<button class="gstep ${i === st ? 'on' : ''} ${ok[i] ? 'ok' : ''}" data-act="tstep" data-v="${i}" ${i === st ? 'aria-current="step"' : ''}><b>${ok[i] ? '✓' : i + 1}</b>${nm}</button>`).join('')}</div>`;
   let body = '';
   if (st === 0) body = `<h2 class="n-h n-h3 section-title">Bra att veta</h2>
-    <div class="facts">${t.facts.map(factBlock).join('')}</div>
+    <div class="facts">${t.facts.map(f => factBlock(f, t.ord)).join('')}</div>
     <div class="actions"><button class="n-btn" data-act="tstep" data-v="1">Jag har läst. Testa mig!</button></div>`;
   else if (st === 1) body = `<div style="margin-top:24px">${lifeQuizBlock(t)}</div>`;
   else if (st === 2) {
     const all = t.scenarios.every((_, i) => (S.picks[`${t.id}-${i}`] || []).length);
     body = `<h2 class="n-h n-h3 section-title">Vad gör du?</h2>
-    <p class="n-small" style="margin:0 0 12px;max-width:62ch">Ditt första val i varje situation ger poäng. Sedan kan du titta på de andra valen också. <span class="pts">${STAR}${scenScore(t)} av ${t.scenarios.length}</span></p>
+    <p class="n-small" style="margin:0 0 12px;max-width:62ch">Situationerna är påhittade. Det finns inga poäng här. Välj det du tror att du skulle göra och läs vad som kan hända.</p>
     <div class="scens">${t.scenarios.map((_, i) => scenBlock(t, i)).join('')}</div>
     ${all ? '<div class="actions"><button class="n-btn" data-act="tfinish">Gå i mål</button></div>' : '<p class="n-small" style="margin:14px 0 0">Välj i alla situationer, så kan du gå i mål.</p>'}`;
   }
@@ -1400,20 +1415,22 @@ $app.addEventListener('click', e => {
     case 'visaex': { const s = dprog().skriv; s.ex = !s.ex; saveProgress(); render(); break; }
     case 'bock': { const s = dprog().skriv; s.bock[+v] = b.checked; saveProgress(); break; }
     case 'theme': go('theme', {theme:v, picks:{}, tstep:0, tq:newTq(v)}); break;
-    case 'tstep': { if (+v >= 1) { lifeP(S.theme).learn = true; saveProgress(); } go('theme', {tstep:+v}, true); break; }
+    case 'tstep': { if (+v >= 1) lifeSet(S.theme, {learn:true}); go('theme', {tstep:+v}, true); break; }
     case 'tqpick': { const Q = S.tq, q = Q.qs[Q.i], idx = +v;
-      if (q.opts[idx] === q.ans) { if (Q.tries === 0) Q.score++; Q.done = true; Q.msg = {type:'ok', text:`${Q.tries === 0 ? 'Rätt!' : 'Rätt! Bra att du inte gav upp.'} ${q.why}`}; }
-      else { Q.tries++; Q.wrong.push(idx); Q.msg = {type:'bad', text:'Inte riktigt. Försök igen.'}; }
+      if (q.opts[idx] === q.ans) { Q.done = true; Q.msg = {type:'ok', text:`${!Q.wrong.length ? 'Rätt!' : 'Rätt! Bra att du inte gav upp.'} ${q.why}`}; }
+      else { Q.wrong.push(idx); const f = q.fel.find(x => x[0] === q.opts[idx]); Q.msg = {type:'bad', text:`Inte riktigt. ${f ? f[1] : 'Försök igen.'}`}; }
       render(); if (Q.done) { const m = $app.querySelector('.msg.ok'); if (m) confetti(m, 16); } break; }
     case 'tqnext': { const Q = S.tq;
-      if (Q.i < Q.qs.length - 1) Object.assign(Q, { i:Q.i + 1, tries:0, wrong:[], done:false, msg:null });
-      else { Q.finished = true; const p = lifeP(S.theme); p.quiz = Math.max(p.quiz || 0, Q.score); markPracticed(); saveProgress(); }
+      if (Q.i < Q.qs.length - 1) Object.assign(Q, { i:Q.i + 1, wrong:[], done:false, msg:null });
+      else { Q.finished = true; markPracticed(); lifeSet(S.theme, {quiz:1}); }
       render(); break; }
     case 'tqagain': S.tq = newTq(S.theme); render(); break;
-    case 'tfinish': { const t = themeObj(), p = lifeP(t.id); p.scen = Math.max(p.scen || 0, scenScore(t)); p.done = true; markPracticed(); saveProgress();
+    case 'tfinish': { markPracticed(); lifeSet(S.theme, {scen:1, done:true});
       S.justFinished = true; go('theme', {tstep:3}, true); break; }
     case 'treplay': go('theme', {theme:S.theme, picks:{}, tstep:0, tq:newTq(S.theme)}, true); break;
     case 'life': go('life'); break;
+    case 'lifeStart': go('life', {stad:null, theme:null}); break;
+    case 'stad': go('life', {stad:v}); break;
     case 'choose': { const [si, ci] = v.split('-').map(Number); const key = `${S.theme}-${si}`; const arr = S.picks[key] || (S.picks[key] = []); if (!arr.includes(ci)) arr.push(ci); render(); const el = $app.querySelector(`[data-v="${v}"]`); if (el) el.focus({preventScroll:true}); break; }
     case 'tohelp': e.preventDefault(); document.getElementById('hjalp').scrollIntoView({behavior:'smooth'}); break;
     case 'copy': { const ta = document.getElementById('draft'); const done = () => { b.textContent = 'Kopierat!'; setTimeout(() => { b.textContent = 'Kopiera texten'; }, 2000); };

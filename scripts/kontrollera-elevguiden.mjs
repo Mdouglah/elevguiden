@@ -7,7 +7,7 @@
 // - ett område eller en del inte finns i Lektionsguiden (namn, ordning, id)
 // - koden gör nätverksanrop (fetch, XMLHttpRequest, externa skript) eller nämner API-nycklar
 // - en skrivuppgift saknar modelltext eller checklista
-// Livstemana (innehall/livsteman.js) görs om i omgång 14. Till dess ger nivåord där bara en varning.
+// Livstemana (innehall/livsteman*.js) kontrolleras i avsnitt 6.
 //
 // Kontrollera en lös fil (till exempel ett område som ännu inte är ihopslaget med ämnets fil):
 //   node scripts/kontrollera-elevguiden.mjs --fil <sökväg till filen> [--fil <fler>]
@@ -38,7 +38,7 @@ const lasa = (f) => readFileSync(join(rot, f), "utf8");
 // ---------- 1. Ladda appens filer som i webbläsaren ----------
 const ctx = { console };
 vm.createContext(ctx);
-for (const f of ["innehall/verktyg.js", "innehall/struktur.js", "innehall/register.js", "innehall/livsteman.js"]) vm.runInContext(lasa(f), ctx, { filename: f });
+for (const f of ["innehall/verktyg.js", "innehall/struktur.js", "innehall/register.js", "innehall/livsteman.js", "innehall/livsteman-ak4-6.js", "innehall/livsteman-ak7-9.js"]) if (f.includes("livsteman-") && !existsSync(join(rot, f))) stopp(`${f} saknas`); else vm.runInContext(lasa(f), ctx, { filename: f });
 const get = (namn) => vm.runInContext(namn, ctx);
 const AMNEN = get("AMNEN"), STRUKTUR = get("STRUKTUR"), INNEHALLSFILER = get("INNEHALLSFILER"), INNEHALL = get("INNEHALL");
 
@@ -184,16 +184,46 @@ for (const f of [...kodfiler, ...losa]) {
 }
 if (existsSync(join(rot, "api")) && readdirSync(join(rot, "api")).length) stopp("Mappen api/ finns kvar. Elevguiden ska inte ha någon serverfunktion.");
 
-// ---------- 5. Nivåord i appens egen text (index.html utan kommentarer) och i livstemana ----------
+// ---------- 5. Nivåord i appens egen text (index.html utan kommentarer) ----------
 const utanKommentarer = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/<!--[\s\S]*?-->/g, "");
 utanKommentarer(lasa("index.html")).split(/\r?\n/).forEach((rad, i) => { const m = rad.match(NIVAORD); if (m) stopp(`Nivåord "${m[1]}" i index.html rad ${i + 1}: ${rad.trim().slice(0, 100)}`); });
-utanKommentarer(lasa("innehall/livsteman.js")).split(/\r?\n/).forEach((rad, i) => { const m = rad.match(NIVAORD); if (m) varna(`Livstemana (görs om i omgång 14): nivåord "${m[1]}" på rad ${i + 1}`); });
+utanKommentarer(lasa("innehall/livsteman.js")).split(/\r?\n/).forEach((rad, i) => nivaord(rad, `innehall/livsteman.js rad ${i + 1}`));
+
+// ---------- 6. Livstemana: sex teman i två versioner ----------
+const TEMAN = ["hjalp", "vanskap", "grupptryck", "natet", "studieteknik", "vagafel"];
+const LIV = get("LIVSTEMAN");
+let antalTeman = 0;
+for (const st of ["4-6", "7-9"]) {
+  const T = LIV[st];
+  if (!T) { stopp(`Livstemana för åk ${st} saknas`); continue; }
+  if (T.map((t) => t.id).join() !== TEMAN.join()) stopp(`Livstemana åk ${st}: fel teman eller ordning (${T.map((t) => t.id).join()})`);
+  for (const t of T) {
+    antalTeman++;
+    const v = `Livstema ${st} ${t.id}`, finns = (x) => typeof x === "string" && x.trim();
+    for (const f of ["title", "badge", "lead"]) if (!finns(t[f])) stopp(`${v}: saknar ${f}`);
+    const alla = (x, var_) => typeof x === "string" ? (nivaord(x, var_), /undefined|NaN|\bnull\b/.test(x) && stopp(`${var_}: trasig text`)) : x && typeof x === "object" && Object.values(x).forEach((y) => alla(y, var_));
+    alla(t, v);
+    if (!Array.isArray(t.facts) || t.facts.length < 3) stopp(`${v}: färre än 3 faktarutor`);
+    const text = JSON.stringify(t.facts || []);
+    for (const f of t.facts || []) if (!finns(f.h) || [f.p, f.steps, f.list].filter(Boolean).length !== 1) stopp(`${v}: faktaruta "${f.h}" ska ha en av p, steps, list`);
+    for (const m of text.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)) if (!(t.ord || {})[(m[2] || m[1]).toLowerCase()]) stopp(`${v}: ordet "${m[2] || m[1]}" saknar förklaring`);
+    if (!Array.isArray(t.quiz) || t.quiz.length < 6) stopp(`${v}: färre än 6 frågor`);
+    for (const q of t.quiz || []) {
+      if (!finns(q.p) || !finns(q.why) || !Array.isArray(q.opts) || q.opts.length < 3 || new Set(q.opts).size !== q.opts.length) stopp(`${v}: ofullständig fråga "${q.p}"`);
+      else for (const o of q.opts.slice(1)) if (!(q.fel || []).some((x) => x[0] === o && finns(x[1]))) stopp(`${v}: "${o}" saknar ledande fråga`);
+    }
+    if (!Array.isArray(t.scenarios) || t.scenarios.length < 5) stopp(`${v}: färre än 5 situationer`);
+    for (const s of t.scenarios || []) if (!finns(s.s) || s.c.length < 3 || s.c.some((c) => !finns(c[0]) || typeof c[1] !== "boolean" || !finns(c[2])) || !s.c.some((c) => c[1])) stopp(`${v}: ofullständig situation "${s.s}"`);
+    const e = t.exercise || {};
+    if (!finns(e.title) || !["reflect", "message", "plan"].includes(e.type) || (e.type === "reflect" && !(e.questions || []).length) || (e.type === "message" && !(finns(e.task) && finns(e.template) && (e.check || []).length)) || (e.type === "plan" && !finns(e.min))) stopp(`${v}: ofullständigt uppdrag`);
+  }
+}
 
 // ---------- Resultat ----------
 let ramO = 0, ramD = 0;
 for (const ak of Object.keys(STRUKTUR)) for (const a of Object.keys(STRUKTUR[ak])) for (const o of STRUKTUR[ak][a]) { ramO++; ramD += o.delar.length; }
 console.log(`Ramen: ${AMNEN.length} ämnen, ${ramO} områden, ${ramD} delar (åk 4–9).`);
-console.log(`Med innehåll: ${antalOmraden} områden, ${antalDelar} delar, ${antalUppgifter} uppgiftsfunktioner, ${antalProv} prövade uppgifter.`);
+console.log(`Med innehåll: ${antalOmraden} områden, ${antalDelar} delar, ${antalUppgifter} uppgiftsfunktioner, ${antalProv} prövade uppgifter. ${antalTeman} livsteman.`);
 if (varningar.length) { console.log(`\nVarningar (${varningar.length}):`); for (const v of [...new Set(varningar)]) console.log("  - " + v); }
 if (fel.length) { console.log(`\nSTOPP – ${fel.length} fel:`); for (const f of [...new Set(fel)].slice(0, 200)) console.log("  ✗ " + f); process.exit(1); }
 console.log("\nAllt godkänt.");

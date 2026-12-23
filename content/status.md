@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-23 (omgång 13 klar – engelska åk 9, alla skolämnen finns)
+**Senast uppdaterad:** 2026-12-23 (omgång 14 klar – livstemana)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -82,7 +82,15 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Andra blicken (två granskare): 16 ändringar, bland annat en fråga där det rätta svaret inte svarade på frågan, en lucka med två möjliga svar och ett felaktigt godkänt svar. Fakta om barnkonventionen, skolår, uniform och högtider är kontrollerade med sökning. Uniform i de flesta skolor i Irland och Skottland är bara delvis bekräftat.
   - Granskningsutskriften visa.mjs tar nu med "Vad kan du redan?"-frågorna.
   - Förhandsvisning: alla 162 uppgifter i mobilstorlek, ljust och mörkt läge, med och utan engelsk röst, utan fel.
-- **Omgång 14:** livstemana. Inte påbörjad.
+- ~~**Omgång 14 – livstemana**~~ (klar 2026-12-23): sex teman i två versioner, `innehall/livsteman-ak4-6.js` och `innehall/livsteman-ak7-9.js`. Gemensamt (hjälprutan, pluggplanen) i `innehall/livsteman.js`. Den gamla versionen ligger i `gammalt/livsteman.js`.
+  - Eleven väljer först årskurs 4–6 eller 7–9. Valet sparas inte. Framsteg för åk 7–9 ligger kvar under samma nycklar i `progress.life`, åk 4–6 har `m-` framför.
+  - Minst 6 frågor (ledande fråga vid fel svar) och 5 situationer per tema, ordförklaringar, mer uppläsning.
+  - Stjärnorna: en för frågorna, en för situationerna, en för målet. Hur eleven svarar i situationerna ger inga poäng längre (beslut 5 i planen).
+  - Livstemana har inga dolda spår och inget "Vad kan du redan?": personliga situationer ska inte nivåbedömas. De två åldersversionerna är anpassningen.
+  - Kontrollskriptet kontrollerar nu livstemana (avsnitt 6): alla teman, svar, ordförklaringar, nivåord.
+  - Andra blicken: inget farligt råd, 15 ändringar, främst att 112 och en vuxen nämns på fler ställen. Skollagen 6 kap. 10 och 10 a §§ i ny lydelse (SFS 2026:1096, från 1 augusti 2026) är läst.
+  - Fakta som kan ändras och bör kontrolleras varje år: BRIS 116 111, Självmordslinjen 90101, Ditt Ecpat 020-112 100 (stängt nätter och helger), Ungarelationer.se (kvällar), 114 14, skollagens regler om kränkningar.
+  - Förhandsvisning: alla 12 teman genomspelade från början till mål i mobilstorlek, utan fel.
 
 ## Så är appen byggd (för nästa arbetspass)
 - `index.html` – appen. `innehall/verktyg.js` – frågebyggare (numQ, choiceQ, textQ, fracQ, fast), figurer (FIG, även `FIG.tallinje`) och registret `omrade({...})`.
@@ -110,6 +118,11 @@ Svar 2026-12-20 på fråga 1–10 (genomförda):
 10. Lejonet är borttaget ur återkopplingen. Texten är nu "Rätt på försök N! Bra att du inte gav upp." Lejonet finns kvar i temat Våga göra fel.
 
 Öppna frågor:
+24. **Livstemana, stödlinjer:** Självmordslinjen, Ungarelationer.se och Ditt Ecpat är nya i åk 7–9. Är de rätt? Ska Ditt Ecpat också stå i åk 4–6?
+25. **Livstemana, vad får föräldrarna veta?** Ingen version svarar på det. Förslag i "Vad händer när jag berättar?": "Vad dina föräldrar får veta beror bland annat på hur gammal du är och vad det gäller. Fråga innan du berättar."
+26. **Livstemana åk 4–6, att inte vilja leva** nämns inte. Förslag i svaret till eleven som är ledsen nästan varje dag: "Om du ibland tänker att du inte vill leva: berätta för en vuxen i dag, eller ring BRIS på 116 111."
+27. **Livstemana åk 7–9, kontroll från familj eller släkt (heder)** nämns inte, bara kompisar och partner. Ska det med?
+28. **Livstemana, kriminella som värvar barn** ("uppdrag" mot pengar i en chatt) nämns inte. Ska det med, i så fall i Grupptryck eller Livet på nätet?
 22. **Thanksgiving (engelska åk 9, cultures compared):** en kort mening säger att dagen för en del av USA:s urfolk handlar om sorg över förlorad mark. Granskaren bedömer den som saklig. Får den stå kvar?
 23. **Lektionsguiden, engelska-ak9-cultures-compared:** engelska blev officiellt språk i Nya Zeeland i augusti 2026 (enligt sökning, inte läst i själva lagen). Kortet, facit till mening 7 och faktakällorna nämner bara maori och teckenspråk. Ska lektionen uppdateras?
 20. **Enhet utan engelsk röst:** då står det "Lyssna på intervjun" fast eleven bara ser texten. Förslag på en kort rad: "Den här enheten har ingen engelsk röst. Läs texten i stället." Går det bra?
