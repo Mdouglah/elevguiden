@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-23 (svenska åk 5 publicerad)
+**Senast uppdaterad:** 2026-12-23 (svenska åk 6 publicerad)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -140,6 +140,16 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - Förhandsvisning: alla 306 uppgifter i mobilstorlek, ljust och mörkt läge, utan fel.
 - Nytt avsnitt i `instruktion-innehall.md`: vanliga fel från granskningen av åk 4.
 - Nästa: omgång 18, svenska åk 6.
+
+### Omgång 18 – svenska åk 6 (klar 2026-12-23)
+- Alla 5 områden och 10 delar i `innehall/svenska-ak6.js`, 27 fasta uppgifter per del, 36 frågor i "Vad kan du redan?". Skrivuppgift i alla 10 delar.
+- Andra blicken (två granskare): 46 punkter genomgångna och rättade. Inget facit pekade på fel svar, men några uppgifter hade fler försvarbara svar. "Klumpig" om mat är ändrat till "klimpig". Några exempel låg för nära lektionen, åk 4 eller åk 9 och är utbytta.
+- Radbrytningar i frågor syntes inte i appen (158 uppgifter i svenska åk 4–6, 4 i engelska). Rättat i `index.html` (`white-space:pre-line` på frågan och i listan efter övningen).
+- Inte bekräftat med källa: att inget kommatecken skrivs efter ? eller ! före anföringsverbet (samma regel som i lektionen), lövgrodans läte, att bara mygghonor sticks, att en gåva räknas som betalning i reklam.
+- Tveksamt i Lektionsguiden (inte ändrat): Som en bild säger att "som" alltid är en liknelse. Samma sak – olika känsla använder smal/mager/slank om kroppar.
+- Förhandsvisning: alla 306 uppgifter i mobilstorlek, ljust och mörkt läge, utan fel.
+- Nytt avsnitt i `instruktion-innehall.md`: vanliga fel från granskningen av åk 5.
+- Nästa: omgång 19, Ord och språkregler för åk 4–6 (6 delar).
 
 ## Så är appen byggd (för nästa arbetspass)
 - `index.html` – appen. `innehall/verktyg.js` – frågebyggare (numQ, choiceQ, textQ, fracQ, fast), figurer (FIG, även `FIG.tallinje`) och registret `omrade({...})`.

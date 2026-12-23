@@ -228,7 +228,7 @@ a{color:inherit}
 .bar{height:6px;background:var(--n-tint);border-radius:999px;overflow:hidden;margin:8px 0 24px}
 .bar span{display:block;height:100%;background:var(--n-accent);border-radius:999px;transition:width .3s}
 .instr{color:var(--n-ink-soft);margin:0}
-.prompt{font-family:var(--n-font-display);font-size:clamp(1.5rem,4vw,1.9rem);line-height:1.25;margin:6px 0 20px;max-width:34ch}
+.prompt{font-family:var(--n-font-display);font-size:clamp(1.5rem,4vw,1.9rem);line-height:1.25;margin:6px 0 20px;max-width:34ch;white-space:pre-line}
 .figure{max-width:280px;margin:-6px 0 18px;color:var(--n-accent)}
 .figure svg{display:block;width:100%;height:auto}
 .figure text{fill:var(--n-ink);font-family:var(--n-font-body);font-size:14px}
@@ -930,7 +930,7 @@ function reviewBlock(){
   const missed = S.R.log.filter(x => !x.ok);
   if (!missed.length) return '';
   return `<details class="n-card review"><summary>Uppgifter att titta på igen (${missed.length})</summary>
-    ${missed.map(x => `<div class="review-item"><p class="p" ${x.q.lang && x.q.lang !== 'sv' ? `lang="${x.q.lang}"` : ''}>${esc(x.q.prompt)}</p><p class="n-small" style="margin:4px 0 0">Lösning: ${esc(x.q.solution)}</p></div>`).join('')}
+    ${missed.map(x => `<div class="review-item"><p class="p" style="white-space:pre-line" ${x.q.lang && x.q.lang !== 'sv' ? `lang="${x.q.lang}"` : ''}>${esc(x.q.prompt)}</p><p class="n-small" style="margin:4px 0 0">Lösning: ${esc(x.q.solution)}</p></div>`).join('')}
   </details>`;
 }
 function persistLine(){

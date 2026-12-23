@@ -196,6 +196,17 @@ Går före reglerna för åk 7–9 när de säger olika.
 - **Samma ämne i två delar:** varje lästext har ett eget ämne i hela årskursen.
 - **Lektionens inledningar och exempelmeningar** får inte återkomma, inte ens lätt ändrade.
 
+### Vanliga fel från granskningen av svenska åk 5
+- **Skriv ett ord:** leta själv efter fler ord som passar. Finns det ett till riktigt ord ska uppgiften bytas eller ordet godkännas.
+- **Vad saknas?** Bara en sak får saknas. Läs källan mening för mening och pröva varje alternativ.
+- **Ledtråd som ber eleven bygga ord:** pröva vad som händer med varje ord i listan. Det får inte bli något grovt.
+- **Rätt svar i egna ord** måste stämma exakt med källan, inte bara nästan.
+- **Ämnesord som används i en fråga** ska finnas i förklaringen (till exempel "modellen").
+- **Syftning:** "nu", "talet", "en annan sida" och "de" får inte kunna betyda två saker.
+- **Spår 3 är inte spår 1 en gång till.** Det ska kräva tolkning, jämförelse eller motivering.
+- **Lektionens Start- och Fortsätt-blad** räknas också som lektionens exempel. Läs dem och undvik deras ord och upplägg.
+- **Checklistans krav** ska ha nämnts i förklaringen eller uppgiften.
+
 # Livstemana (Livet i skolan, omgång 14)
 
 Sex teman i två versioner: `innehall/livsteman-ak4-6.js` (`LIVSTEMAN['4-6'] = [ … ];`) och
