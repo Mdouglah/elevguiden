@@ -241,6 +241,80 @@ Går före reglerna för åk 7–9 när de säger olika.
 - **Lektionens Start- och Fortsätt-blad** räknas också som lektionens exempel. Läs dem och undvik deras ord och upplägg.
 - **Checklistans krav** ska ha nämnts i förklaringen eller uppgiften.
 
+## Gemensamt för NO, SO, teknik och moderna språk (från omgång 23)
+Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler när de säger olika. Alla listor "Vanliga fel" gäller också här.
+- **Varje del:** kort förklaring, ett exempel, ordförklaringar och exakt 27 fasta uppgifter (9 per spår), alla med minst två ledtrådar (den första en ledande fråga) och en lösning. `antal: 8`.
+- **"Vad kan du redan?":** 6–8 frågor per område, ordnade från spår 1 till spår 3. Alla delar och alla spår är med. Har området bara en del: 6 frågor (två per spår).
+- **Samma mål och ämnesord som lektionen,** men nya texter, exempel, föremål och siffror. Läs lektionens snabbvy, nyckelord, alla tre bladen och facit.
+- **Spåren skiljer sig i tänkande, inte i ämne:** 1 = känna igen och använda begreppet i en konkret situation, ett steg i taget. 2 = förklara samband och använda begreppet i en ny situation. 3 = jämföra, värdera, hitta felet, dra slutsatser av flera uppgifter.
+- **Högst en tredjedel rena faktafrågor** (årtal, namn, ord). Högst tre uppgifter med samma mall per spår.
+- **Uppgiftstyper:** flerval, kort text, tal och ordna rader (bokstäver i rätt ordning). Rätt svar är längst i högst 40 % av flervalen i varje del. Varje felalternativ är en rimlig tanke eller en vanlig missuppfattning och får en egen felförklaring som slutar med en ledande fråga.
+- **Skrivuppgift** bara där eleven ska förklara, jämföra eller resonera, högst en per del. Åk 4: 3–5 meningar. Åk 5: 4–7. Åk 6: 6–10. Åk 7–9: som i svenska åk 7–9.
+- **Lästexter:** åk 4 60–100 ord (spår 1: 25–60), åk 5 90–130, åk 6 120–170, åk 7–9 högst 180.
+- **Fakta** kontrolleras mot säker källa (Skolverket, SMHI, Livsmedelsverket, 1177, Riksdagen, SCB, Naturvårdsverket, FN, NE och liknande). Skriv källa och datum i rapporten. Osäkra fakta byts ut. Siffror som ändras får årtal i texten och skrivs i rapporten under "Kontrolleras varje år".
+- **Fel i Lektionsguiden:** ändra inte, skriv upp det i rapporten.
+- **Nivåorden är spärrade även i ämnesspråk:** skriv "väger lite" (inte lätt), "märken i snön" eller "tassavtryck" (inte spår), "därför att" (inte på grund av), "höjd" eller "hur högt vattnet står" (inte nivå).
+- **Figurer:** egna enkla SVG med `viewBox`, `role="img"` och en `aria-label` som ger samma upplysningar som figuren utan att säga svaret. Bara `currentColor`, `fill="none"` och `var(--n-terracotta-soft)`. Text i figuren minst 13 i en viewBox som är 300 bred. Går figuren inte att göra tydlig och riktig används text eller tabell.
+- **Tabeller** görs som HTML-tabell i `figure` med `<caption>` och `<th scope>`, högst fyra kolumner så att den får plats i mobilen (375 px).
+
+## Särskilt för NO
+- **Variera:** förutsäga vad som händer, läsa tabell och diagram, ordna steg, para ihop orsak och verkan, tolka en figur, hitta felet i en slutsats, välja rättvist försök.
+- **Vanliga missuppfattningar** ligger i felalternativen (växten får sin massa från jorden, årstider beror på avståndet till solen, strömmen förbrukas i lampan, tyngre saker faller alltid fortare) och bemöts med en ledande fråga.
+- **Systematiska undersökningar:** eleven planerar, tolkar resultat och drar slutsatser i appen. Appen ber aldrig eleven göra ett försök på egen hand. Skriv "Försöket gör ni i klassrummet med läraren" där det behövs.
+- **Säkerhet:** inga instruktioner som går att härma farligt med eld, el, starka ämnen eller blandning av hushållskemikalier. Delarna om brand, farosymboler, elsäkerhet och labb handlar om att förebygga och om vad man gör om något händer (hämta en vuxen, ring 112). Ät aldrig svamp, bär eller växter som en vuxen inte har godkänt; smaka aldrig på okända ämnen.
+- **Räkning i fysik och kemi:** enkla tal, enheten skrivs i frågan. Svar godtas med och utan enhet. Formler skrivs som i lektionen.
+- **Känsliga delar:**
+  - Kroppen förändras (åk 6): fakta och trygghet. Alla utvecklas i egen takt. Inga frågor om elevens egen kropp.
+  - Relationer, sexualitet och samtycke (åk 9): fakta, lag och respekt. Olika sexuella läggningar och könsidentiteter är med som en självklar del. Inga frågor om egna erfarenheter, ingen skrivuppgift om det egna livet. Lagen kontrolleras. Avsluta med vem man kan prata med: elevhälsan på skolan, ungdomsmottagningen, BRIS.
+  - Mat och matspjälkning: inga kalorier, ingen vikt, ingen bantning, inget "nyttigt/onyttigt".
+  - Kroppens organ: utgå inte från att alla kroppar fungerar likadant. Inga exempel med sjukdom eller död.
+  - Gener och arv: inga uppgifter om elevens egen familj eller släktlikhet.
+  - Klimat: korrekt och tydligt, med vad samhället och människor gör. Inte skrämmande.
+
+### Vanliga fel från granskningen av NO åk 4
+- **För nära lektionen:** byt både siffror, saker och frågor. Samma mätning, blandning eller exit ticket med ett ord utbytt räcker inte.
+- **Samma uppgift i flera ämnen:** "gissningen stämde inte", "ett ___ test" och "då är det inte metall" fanns i två eller tre ämnen. Läs de andra ämnenas delar innan du skriver undersökningsuppgifter.
+- **Exemplet får inte vara svaret** på en uppgift i samma del, och en uppgifts figur får inte visa svaret på nästa.
+- **Oförklarade ord:** rättvist, slutsats, samband, art, magnetisk, avdunsta. Förklara i delen eller skriv om. "Vad visar tabellen?" räcker ofta.
+- **"Alla … inte"** kan betyda "ingen". Skriv "bara en del".
+- **Verkligheten:** ett barn som vet mer får inte få fel (stålbåtar flyter, luft väger inte på en vanlig våg om den inte är hoppressad).
+- **Spår 3 ska kräva mer än att läsa av en rad.** Låt eleven jämföra, förklara eller välja bort uppgifter som inte behövs.
+- **"Inte riktigt."** skrivs av appen före varje felförklaring. Börja inte förklaringen med det.
+
+## Särskilt för SO
+- **Geografi:** egna enkla kartskisser, klimatdiagram och tabeller. En karta som inte går att rita riktigt ersätts med text. Rita inga omtvistade gränser.
+- **Historia:** orsaker, följder, förändring och källor går före årtal. Skriv egna korta källtexter och märk dem som skrivna för övningen. Hitta aldrig på citat av verkliga personer.
+- **Religionskunskap:** skriv "många kristna …", "en del muslimer …", aldrig "de tror". Visa variation inom varje religion. Samma ton och samma sorts frågor för alla religioner och för sekulära livsåskådningar. Ingen tro beskrivs som konstig, strängare eller bättre.
+- **Etik och livsfrågor:** frågan har inget rätt svar när den gäller åsikter. Fråga vilket argument som passar, vad som är konsekvens eller plikt, eller vad som saknas i resonemanget.
+- **Samhällskunskap:** partipolitiskt neutral. Politiska idéer beskrivs så att deras egna anhängare skulle känna igen sig. Inga nuvarande politiker eller partier.
+- **Eleven får aldrig frågor** om egen tro, politisk åsikt, familjens pengar, ursprung eller varför familjen har flyttat.
+- **Känsliga delar:**
+  - Samerna och staten, Samisk religion förr och nu, Sveriges nationella minoriteter: säkra källor (Sametinget, Isof, minoritet.se). Levande kulturer i nutid, inte bara historia.
+  - Andra världskriget och Förintelsen: sakligt och värdigt, källa Forum för levande historia. Inga spel- eller tävlingsinslag, inga uppgifter där eleven ska vara förövare eller offer, inga detaljer om våld. Inga raster, streck eller beröm som låter glatt i den delen. Kräver det en ändring i appen: fråga Mustafa.
+  - Imperialismen, Migration och urbanisering: respektfullt språk. Människor på flykt är personer, inte problem eller siffror.
+  - Livet och döden (åk 9): filosofiska och religiösa synsätt. Inget om självmord som exempel. Avsluta med vem man kan prata med om frågorna blir jobbiga.
+  - Från brott till dom: hur rättssystemet fungerar. Inga våldsbrott som exempel.
+  - Budget och sparande, Skatt och välfärd: påhittade personer, ingen skam kring att ha lite pengar.
+  - Desinformation och påverkan: påhittade sidor och konton. Lär inte ut hur man gör desinformation.
+
+## Särskilt för teknik
+- **Variera:** förstå ett system, hitta felet, välja material och motivera, läsa ritning, ordna steg i ett program, förutsäga vad programmet gör.
+- **Program** visas som text eller enkla block i figuren. Eleven kör ingen kod i appen.
+- **Ritning och skala:** figurerna har rätt proportioner.
+- **Säker och privat på nätet, AI, data och övervakning:** kontrollera lagar och åldersgränser. Inga namn på riktiga appar som exempel på bra eller dåligt.
+- **Vem passar för teknik?** Utmana stereotyper utan att upprepa dem som svar.
+
+## Särskilt för spanska, tyska och franska
+- **Språk:** förklaringar, frågor, ledtrådar och lösningar på svenska. Det eleven läser, hör, väljer och skriver är på språket. I åk 9 får korta frågor vara på språket.
+- **Nivå** kontrolleras mot kursplanen i moderna språk. Åk 6 utgår från noll.
+- **Samma upplägg i de tre språken men egna exempel,** inte översättningar av varandra.
+- **Uppläsning** med enhetens egen röst på rätt språk. Saknas rösten visas texten med samma sorts meddelande som i engelskan ("Den här enheten har ingen spansk röst. Läs texten i stället.").
+- **Tecken:** svar utan accent, tilde, ç eller omljud godkänns när ordet i övrigt är rätt, och rätt stavning visas. ae/oe/ue/ss godkänns för ä/ö/ü/ß. Undantag: när tecknet är det uppgiften övar används flerval.
+- **Tyska substantiv** med liten bokstav godkänns, och rätt form visas.
+- **Artikeln** skrivs ut när ett nytt substantiv lärs ut.
+- **Länderna:** visa att språken talas i många länder. Kontrollera fakta, inga stereotyper.
+- **Språkgranskning** av en agent som bara letar språkfel. Skriv i status.md att ingen språklärare har läst, tills Mustafa har låtit någon göra det. Fråga Mustafa före publicering om han vill vänta på den läsningen.
+
 # Livstemana (Livet i skolan, omgång 14)
 
 Sex teman i två versioner: `innehall/livsteman-ak4-6.js` (`LIVSTEMAN['4-6'] = [ … ];`) och

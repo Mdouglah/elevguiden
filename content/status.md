@@ -1,8 +1,8 @@
 # Status: nya Elevguiden
 
-Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
+Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-24 (engelska åk 4, 5 och 6 publicerade)
+**Senast uppdaterad:** 2026-12-24 (engelska åk 4, 5 och 6 publicerade; NO åk 4 publicerad)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -176,8 +176,22 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 ### Omgång 22 – engelska åk 6 (klar 2026-12-24)
 - 4 områden och 8 delar i `innehall/engelska-ak6.js`, 27 fasta uppgifter per del, 32 frågor i "Vad kan du redan?", skrivuppgift i alla 8 delar. Det egna området Ord och språkregler (Yesterday och Do, does, did) ligger i `innehall/egna-omraden.js`.
 - Oberoende granskning (av en granskare som inte skrivit innehållet): inget fel facit, 21 mindre punkter, alla rättade.
-- Förhandsvisning: alla 216 uppgifter i mobilstorlek, ljust läge med röst och mörkt läge utan röst (rösten efterliknad), utan fel. Uppläsningen är inte avlyssnad.
+- Förhandsvisning: alla 216 uppgifter i mobilstorlek, ljust läge med röst och mörkt läge utan röst (rösten efterliknad), utan fel. Uppläsningen är avlyssnad av Mustafa 2026-12-24.
 - Därmed är planen för engelska åk 4–6 (omgång 20–22) skriven.
+
+### Omgång 23 – NO åk 4 (klar och publicerad 2026-12-24)
+- 7 områden och 12 delar i `innehall/biologi-ak4.js`, `fysik-ak4.js` och `kemi-ak4.js`: 27 fasta uppgifter per del (324), 48 frågor i "Vad kan du redan?", skrivuppgift i alla delar.
+- Två granskare som inte skrivit innehållet: inget fel facit. 14 faktapunkter och 50 språkpunkter rättade. Undantag: några uppgifter som liknade varandra i flera ämnen byttes bara i kemin, och glaset i vatten är kvar som uppgift i Luften.
+- Förhandsvisning: alla 372 uppgifter (även startfrågorna) i mobilstorlek, ljust och mörkt läge, utan fel. Uppläsningen är inte avlyssnad.
+- **Källor (lästa 2026-12-24):** luftens sammansättning (snl.no, Wikipedia, UCAR), organen (1177), svalda magneter (Giftinformationscentralen, Läkartidningen), solen och ögonen (ARPANSA, NEI), rönn och skogssork (Woodland Trust), djur (Skansen, Jordbruksverket, Jägareförbundet). Mätvärden i tabeller och diagram är skrivna för övningen.
+- **Osäkert:** nedbrytningstakt för olika löv och några trädkännetecken bygger på allmän kunskap och är inte uppslagna.
+- **Fel i Lektionsguiden (inte ändrade, väntar på Mustafa):** "löser sig" förklaras som att ämnet försvinner i vattnet (kemi åk 4, två lektioner). "Flik" förklaras som hacket i bladets kant, men är delen som sticker ut (Känn igen träd och växter).
+- **Egna delar i NO:** förslagen finns i `content/kursplan-no.md`. Byggs bara om Mustafa säger ja.
+- **Så görs nästa omgång:** `arbete/no/huvud.txt` har hjälpfunktionerna för tabeller och staplar. **Nästa: omgång 24, NO åk 5.**
+
+### Kontrolleras varje år
+- Kemi åk 4, Luften: koldioxid "ungefär 4 delar av 10 000".
+- Fysik åk 4, Magneter: rådet om svald magnet (hämta en vuxen, den vuxna ringer 1177 eller 112).
 
 ## Så är appen byggd (för nästa arbetspass)
 - `index.html` – appen. `innehall/verktyg.js` – frågebyggare (numQ, choiceQ, textQ, fracQ, fast), figurer (FIG, även `FIG.tallinje`) och registret `omrade({...})`.

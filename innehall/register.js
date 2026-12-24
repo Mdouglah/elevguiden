@@ -6,7 +6,10 @@
    stämmer med filerna. Skrivs av: node scripts/sla-ihop.mjs
    ========================================================== */
 const INNEHALLSFILER = {
+  '4-biologi': ['natur-och-miljo', 'kropp-och-halsa', 'systematiska-undersokningar-och-granskning-av-information'],
   '4-engelska': ['kommunikationens-innehall', 'lyssna-och-lasa-reception', 'tala-skriva-och-samtala-produktion-och-interaktion', 'ord-och-sprakregler'],
+  '4-fysik': ['fysiken-i-naturen-och-samhallet', 'systematiska-undersokningar-och-granskning-av-information'],
+  '4-kemi': ['kemin-i-naturen-i-samhallet-och-i-manniskokroppen', 'systematiska-undersokningar-och-granskning-av-information'],
   '4-matematik': ['taluppfattning-och-tals-anvandning', 'algebra', 'geometri', 'sannolikhet-och-statistik', 'samband-och-forandring', 'problemlosning'],
   '4-svenska': ['lasa-och-skriva', 'tala-lyssna-och-samtala', 'texter', 'sprakbruk', 'informationssokning-och-kallkritik', 'ord-och-sprakregler'],
   '5-engelska': ['kommunikationens-innehall', 'lyssna-och-lasa-reception', 'tala-skriva-och-samtala-produktion-och-interaktion', 'ord-och-sprakregler'],
