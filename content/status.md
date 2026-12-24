@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-24 (engelska åk 4, 5 och 6 publicerade; NO åk 4, 5 och 6 publicerade)
+**Senast uppdaterad:** 2026-12-24 (engelska åk 4, 5 och 6 publicerade; NO åk 4, 5, 6 och 7 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -208,7 +208,19 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Lektionsguiden (inte ändrad):** ordlistan i Kemiska reaktioner åk 6 förklarar gas som "bubblor, som luft". Det kan stärka tanken att bubblor alltid är en kemisk reaktion.
 - **Så görs nästa omgång:** `arbete/no/uppdrag-ak6.md` är mallen för skribenterna. **Nästa: omgång 26, NO åk 7.**
 
+### Omgång 26 – NO åk 7 (klar och publicerad 2026-12-24)
+- 7 områden och 12 delar i `innehall/biologi-ak7.js`, `fysik-ak7.js` och `kemi-ak7.js`: 27 fasta uppgifter per del (324), 48 frågor i "Vad kan du redan?", skrivuppgift i 11 delar (inte i Periodiska systemet).
+- Två granskare som inte skrivit innehållet: inget fel facit. Fakta- och språkpunkterna är rättade, och sju uppgifter är utbytta. Säkerhet: uppgiften om klorin säger inte längre vilka medel som ger giftig gas, rådet om frätande ämne i ögat följer 1177, och en obekräftad uppgift om räddning på is är borttagen.
+- Lämnat: Säker i labbet 1.2 och 2.1 ligger nära lektionens etikettuppgift (ämne och siffror är bytta).
+- Förhandsvisning: alla 372 uppgifter (även startfrågorna) i mobilstorlek, ljust och mörkt läge, utan fel. Uppläsningen är inte avlyssnad.
+- **Källor (2026-12-24):** 1177 (ämne i ögat, brännskada), Giftinformationscentralen, Kemikalieinspektionen (märkning), Naturvårdsverket (blomsterlupin, mårdhund), Havs- och vattenmyndigheten och SLU (ålgräs, smörbult, bäver), Casini m.fl. 2008 (torsk), IUPAC (atommassor), RSC (kokpunkter).
+- **Osäkert:** djurens farter, trycken för skogsmaskin, fyrhjuling och bandtraktor, några näringskedjor (skrivna med "kan") och pH för tvättsoda och saltsyra bygger på allmän kunskap.
+- **Lektionsguiden (inte ändrad):** Syror och baser åk 7 säger att man ringer 112 vid ättika i ögat "om det inte går över"; 1177 säger att man ringer 112 så snart man kan när ämnet är frätande. Atomer och molekyler säger "när atomer sitter ihop bildar de molekyler", vilket inte gäller metaller och salt. Cellen säger att mitokondrier "gör energi" (de omvandlar energi) och nämner inte att till exempel rotceller saknar kloroplaster.
+- **Så görs nästa omgång:** `arbete/no/uppdrag-ak7.md` är mallen, `arbete/granska/upp.mjs` visar källtexten för en uppgift. **Nästa: omgång 27, NO åk 8.**
+
 ### Kontrolleras varje år
+- Kemi åk 7: 112, 010-456 67 00 och 1177:s råd om ögonsköljning (Säker i labbet), antalet grundämnen (118).
+- Biologi åk 7: regler för blomsterlupin (förbud sedan 15 maj 2026), mårdhunden i Sverige ("mycket få").
 - Kemi åk 6, Kol i naturen: koldioxid i luften (430, år 2025) och Sveriges utsläpp (47 miljoner ton, år 2025).
 - Biologi åk 6: BRIS nummer och åldersgräns, UMO:s åldrar (13–25), utterns läge i rödlistan.
 - Kemi åk 5: numren 112, 010-456 67 00 (Giftinformation), 114 14 och 1177, råden om brand och reglerna om eldningsförbud.

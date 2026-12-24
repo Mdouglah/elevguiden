@@ -300,6 +300,16 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **Tabeller med tre kolumner:** högst cirka tio tecken per ruta i kolumn två och tre, annars går de utanför mobilskärmen.
 - **Ord i frågor och lästexter** (halm, dyngbagge, ekosystem) förklaras direkt i meningen eller byts.
 
+### Vanliga fel från granskningen av NO åk 7
+- **Rätt svar av fel anledning:** pröva om en vanlig felräkning ger samma tal som facit (kubens yta 24 och skillnaden 24).
+- **Uppgifter som löser varandra:** en uppgifts text får inte vara svaret på en annan i samma del.
+- **Säkerhet:** skriv aldrig vilka hushållsmedel som tillsammans ger giftig gas. Vid frätande ämne i ögat: skölj direkt, ring 112 så snart det går medan sköljningen fortsätter.
+- **Obekräftade yrkesmetoder** (räddning på is) byts mot en vardagssituation.
+- **Miljöregler ändras:** kontrollera om en art får säljas, odlas eller transporteras innan du skriver vad människor kan göra.
+- **"Alla … inte"** kan betyda ingen. Skriv "bara en del".
+- **Samma figur som lektionen** räknas som upprepning, även när frågan är omskriven.
+- **Felförklaringen** får inte syfta på en annan uppgift eller något som inte står i frågan ("paret").
+
 ## Särskilt för SO
 - **Geografi:** egna enkla kartskisser, klimatdiagram och tabeller. En karta som inte går att rita riktigt ersätts med text. Rita inga omtvistade gränser.
 - **Historia:** orsaker, följder, förändring och källor går före årtal. Skriv egna korta källtexter och märk dem som skrivna för övningen. Hitta aldrig på citat av verkliga personer.
