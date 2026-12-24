@@ -199,6 +199,11 @@ Går före reglerna för engelska åk 7–9 när de säger olika. Reglerna i "S�
 - **Färger i texten** ska stämma med färgen på bilden.
 - **"Innan du lyssnar"** får bara stå där det finns ett ljud.
 
+### Vanliga fel från granskningen av engelska åk 5
+- **Ledtråden beskriver inte svaret** så att det bara går att gissa rätt ("Där köper man bröd" när svaret är bageri). Peka på ordet i ljudet eller texten i stället.
+- **Felförklaringar för ord ur texten:** ta med ordet precis som det står där (feeds, inte bara feed).
+- **Sista repliken** i en modelltext står på egen rad, och meningarna i repliken räknas med.
+
 ## Särskilt för svenska åk 4–6 (från omgång 16)
 Går före reglerna för åk 7–9 när de säger olika.
 - **Språk:** korta meningar, vardagsord, en tanke i taget. Fråga och svarsalternativ ska gå snabbt att läsa. I åk 4: helst högst 12 ord per mening och högst 10 ord per alternativ. Ett nytt ämnesord åt gången, förklarat i `ord`.

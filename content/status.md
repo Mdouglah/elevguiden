@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-23 (engelska åk 4 publicerad)
+**Senast uppdaterad:** 2026-12-24 (engelska åk 4 och 5 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -166,6 +166,12 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - Andra blicken (två granskare): inget fel facit, 35 punkter rättade, bland annat några frågor där två svar gick att försvara (I like carrot, eight a.m., gåtan om kusinen).
 - Förhandsvisning: alla 216 uppgifter i mobilstorlek, ljust läge med röst och mörkt läge utan röst (rösten efterliknad), utan fel. Engelska åk 7 provad igen efter ändringen av ljudet, utan fel. Uppläsningen är inte avlyssnad.
 - Lektionsguiden, My day åk 4: lärartexten om "half eight" kan behöva förtydligas (i brittiskt vardagstal betyder det 7.30). Inte ändrat.
+
+### Omgång 21 – engelska åk 5 (klar 2026-12-24)
+- 4 områden och 8 delar i `innehall/engelska-ak5.js`, 27 fasta uppgifter per del, 32 frågor i "Vad kan du redan?", skrivuppgift i 5 delar (inte What does it mean?, Listen for details och One cat, two cats).
+- Andra blicken (gjord i ett nytt arbetspass): inget fel facit, 6 små rättningar: två ledtrådar som avslöjade svaret, en felförklaring och tre ställen i modelltexterna.
+- Förhandsvisning: alla 216 uppgifter i mobilstorlek, ljust läge med röst och mörkt läge utan röst (rösten efterliknad), utan fel. Uppläsningen är inte avlyssnad.
+- Nästa: omgång 22, engelska åk 6 (8 delar).
 
 ## Så är appen byggd (för nästa arbetspass)
 - `index.html` – appen. `innehall/verktyg.js` – frågebyggare (numQ, choiceQ, textQ, fracQ, fast), figurer (FIG, även `FIG.tallinje`) och registret `omrade({...})`.

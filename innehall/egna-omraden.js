@@ -18,6 +18,10 @@ const EGNA_OMRADEN = {
     ]}
   },
   '5': {
+    engelska: { id:'ord-och-sprakregler', namn:'Ord och språkregler', delar:[
+      { id:'engelska-ak5-one-many', titel:'One cat, two cats', mal:'Skriva ord i plural och välja mellan a och an.' },
+      { id:'engelska-ak5-he-plays', titel:'He plays, she plays', mal:'Veta när verbet ska ha -s i presens.' }
+    ]},
     svenska: { id:'ord-och-sprakregler', namn:'Ord och språkregler', delar:[
       { id:'svenska-ak5-huvudsats-bisats', titel:'Huvudsats och bisats', mal:'Känna igen huvudsatser och bisatser och binda ihop dem till tydliga meningar.' },
       { id:'svenska-ak5-ord-som-andrar-form', titel:'Ord som ändrar form', mal:'Böja substantiv, verb och adjektiv så att de passar i meningen.' }
