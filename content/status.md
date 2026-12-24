@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-24 (engelska åk 4, 5 och 6 publicerade; NO åk 4 och 5 publicerade)
+**Senast uppdaterad:** 2026-12-24 (engelska åk 4, 5 och 6 publicerade; NO åk 4, 5 och 6 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -198,7 +198,19 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Lektionsguiden (inte ändrad):** farosymboler åk 5 har propplösare som exempel hemma. Enligt Kemikalieinspektionen behöver privatpersoner tillstånd för frätande propplösare sedan 2025. Dag, natt och årstider skriver att dagen i Stockholm vid midsommar är "ungefär 18" timmar, närmare 18,5.
 - **Så görs nästa omgång:** `arbete/no/uppdrag-ak5.md` är mallen för skribenterna, `arbete/granska/byt.mjs` har `byt` och `ersatt` för rättningar. **Nästa: omgång 25, NO åk 6.** Obs: "Kroppen förändras" är en känslig del.
 
+### Omgång 25 – NO åk 6 (klar och publicerad 2026-12-24)
+- 7 områden och 12 delar i `innehall/biologi-ak6.js`, `fysik-ak6.js` och `kemi-ak6.js`: 27 fasta uppgifter per del (324), 48 frågor i "Vad kan du redan?", skrivuppgift i alla delar.
+- Två granskare som inte skrivit innehållet: inget fel facit. Två diagram som inte gick att läsa av exakt fick nya tal, och "järnoxid" godtas som svar. Fakta- och språkpunkterna är rättade.
+- **"Kroppen förändras" är känslig:** Mustafa fick en läsbar version med sex punkter att ta ställning till och sa ja till publicering utan ändringar.
+- Förhandsvisning: alla 372 uppgifter (även startfrågorna) i mobilstorlek, ljust och mörkt läge, utan fel. Uppläsningen är inte avlyssnad.
+- **Källor (2026-12-24):** 1177 (pubertet, mens, förkylning), UMO, Naturvårdsverket (utter, återvätning, utsläpp), Jordbruksverket (ängar), SLU (ask, rödlistan), Havs- och vattenmyndigheten (signalkräfta), SMHI (väder, åska, koldioxid), Livsmedelsverkets livsmedelsdatabas, NASA (planeterna). Övriga mätvärden är skrivna för övningen.
+- **Osäkert:** kons energi (60/35/5, märkt förenklat), dyngbaggarna, svagt ljus och rödkålens exakta nyanser bygger på allmän kunskap. BRIS egen sida är inte öppnad (uppgifterna kommer från andra sidor).
+- **Lektionsguiden (inte ändrad):** ordlistan i Kemiska reaktioner åk 6 förklarar gas som "bubblor, som luft". Det kan stärka tanken att bubblor alltid är en kemisk reaktion.
+- **Så görs nästa omgång:** `arbete/no/uppdrag-ak6.md` är mallen för skribenterna. **Nästa: omgång 26, NO åk 7.**
+
 ### Kontrolleras varje år
+- Kemi åk 6, Kol i naturen: koldioxid i luften (430, år 2025) och Sveriges utsläpp (47 miljoner ton, år 2025).
+- Biologi åk 6: BRIS nummer och åldersgräns, UMO:s åldrar (13–25), utterns läge i rödlistan.
 - Kemi åk 5: numren 112, 010-456 67 00 (Giftinformation), 114 14 och 1177, råden om brand och reglerna om eldningsförbud.
 - Kemi åk 4, Luften: koldioxid "ungefär 4 delar av 10 000".
 - Fysik åk 4, Magneter: rådet om svald magnet (hämta en vuxen, den vuxna ringer 1177 eller 112).

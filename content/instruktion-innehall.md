@@ -291,6 +291,15 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **"Gånger längre"** är tvetydigt. Skriv "gånger så lång".
 - **Felalternativ som är skämt** (glas, apelsinsaft) byts mot en tanke som en elev verkligen kan ha.
 
+### Vanliga fel från granskningen av NO åk 6
+- **Staplar måste gå att läsa av:** frågar uppgiften efter ett tal ska stapeln sluta på ett streck på axeln.
+- **"Lika mycket" luft** kan betyda lika många kilo. Skriv "en liter varm luft väger mindre än en liter kall luft".
+- **En regel med villkor** (1 grad per 100 meter) ska ha villkoret i varje uppgift, inte bara i en.
+- **Godta det riktiga ämnesordet** också när vardagsordet är svaret (rost och järnoxid).
+- **Kroppen:** skriv så att även den som är tidig, sen, har oregelbunden mens eller en kropp som inte passar in i två grupper får ett lugnt svar. Skriv i varje sådan uppgift vem man kan prata med.
+- **Tabeller med tre kolumner:** högst cirka tio tecken per ruta i kolumn två och tre, annars går de utanför mobilskärmen.
+- **Ord i frågor och lästexter** (halm, dyngbagge, ekosystem) förklaras direkt i meningen eller byts.
+
 ## Särskilt för SO
 - **Geografi:** egna enkla kartskisser, klimatdiagram och tabeller. En karta som inte går att rita riktigt ersätts med text. Rita inga omtvistade gränser.
 - **Historia:** orsaker, följder, förändring och källor går före årtal. Skriv egna korta källtexter och märk dem som skrivna för övningen. Hitta aldrig på citat av verkliga personer.
