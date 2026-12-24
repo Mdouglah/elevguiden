@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-24 (engelska åk 4, 5 och 6 publicerade; NO åk 4 publicerad)
+**Senast uppdaterad:** 2026-12-24 (engelska åk 4, 5 och 6 publicerade; NO åk 4 och 5 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -189,7 +189,17 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Egna delar i NO:** förslagen finns i `content/kursplan-no.md`. Byggs bara om Mustafa säger ja.
 - **Så görs nästa omgång:** `arbete/no/huvud.txt` har hjälpfunktionerna för tabeller och staplar. **Nästa: omgång 24, NO åk 5.**
 
+### Omgång 24 – NO åk 5 (klar och publicerad 2026-12-24)
+- 7 områden och 12 delar i `innehall/biologi-ak5.js`, `fysik-ak5.js` och `kemi-ak5.js`: 27 fasta uppgifter per del (324), 48 frågor i "Vad kan du redan?", skrivuppgift i alla delar.
+- Två granskare som inte skrivit innehållet: inget fel facit. 10 faktapunkter och 27 språkpunkter rättade. Två lämnade efter granskarens råd: "slutsatsen säger mer än försöket visar" finns i tre ämnen, och Matens väg 2.9 ligger nära åk 4.
+- Förhandsvisning: alla 372 uppgifter (även startfrågorna) i mobilstorlek, ljust och mörkt läge, utan fel. Uppläsningen är inte avlyssnad.
+- **Källor (2026-12-24):** 1177 (matsmältning, 112 och Giftinformation), Kemikalieinspektionen (farosymboler), Brandskyddsföreningen och Storstockholms brandförsvar (brandråd), Länsstyrelsen Stockholm (eldningsförbud), Livsmedelsverket (dricksvattenprover), SMHI (dagslängd, åska, moln), timeanddate.com (dagslängd Malmö och Umeå), Oregon State University (rädisors groningstid), Lunds universitet (tornseglaren), Smithsonian (ökenräv). Pendeltiderna är räknade med T = 2π√(L/g). Övriga mätvärden är skrivna för övningen.
+- **Osäkert:** ljudfarten i helium (1 000 m/s), några djurfakta och vattenverkets steg bygger på allmän kunskap.
+- **Lektionsguiden (inte ändrad):** farosymboler åk 5 har propplösare som exempel hemma. Enligt Kemikalieinspektionen behöver privatpersoner tillstånd för frätande propplösare sedan 2025. Dag, natt och årstider skriver att dagen i Stockholm vid midsommar är "ungefär 18" timmar, närmare 18,5.
+- **Så görs nästa omgång:** `arbete/no/uppdrag-ak5.md` är mallen för skribenterna, `arbete/granska/byt.mjs` har `byt` och `ersatt` för rättningar. **Nästa: omgång 25, NO åk 6.** Obs: "Kroppen förändras" är en känslig del.
+
 ### Kontrolleras varje år
+- Kemi åk 5: numren 112, 010-456 67 00 (Giftinformation), 114 14 och 1177, råden om brand och reglerna om eldningsförbud.
 - Kemi åk 4, Luften: koldioxid "ungefär 4 delar av 10 000".
 - Fysik åk 4, Magneter: rådet om svald magnet (hämta en vuxen, den vuxna ringer 1177 eller 112).
 

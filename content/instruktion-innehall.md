@@ -281,6 +281,16 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **Spår 3 ska kräva mer än att läsa av en rad.** Låt eleven jämföra, förklara eller välja bort uppgifter som inte behövs.
 - **"Inte riktigt."** skrivs av appen före varje felförklaring. Börja inte förklaringen med det.
 
+### Vanliga fel från granskningen av NO åk 5
+- **Ledtråd 2 var svaret** i fyra uppgifter ("Man mäter från fästet till viktens mitt"). Skriv en ledtråd som visar var eller hur man letar.
+- **En uppgift får inte bygga på en annan** ("Klassen ville bara ändra …"). Skriv om hela situationen.
+- **Säkerhetsråd ska vara fullständiga på alla ställen:** undantaget (rök i trapphuset) stod bara i en uppgift. Skriv också när rådet gäller.
+- **Regler som barn kan ha hört:** skilj på eldningsförbud och skärpt eldningsförbud. Kontrollera ordet hos myndigheten.
+- **Vardagsföremål nära en fara** (gaffel i ett glapp) byts mot något annat.
+- **"X säger: … Vad är fel?"** högst tre gånger per spår, räknat över hela delen.
+- **"Gånger längre"** är tvetydigt. Skriv "gånger så lång".
+- **Felalternativ som är skämt** (glas, apelsinsaft) byts mot en tanke som en elev verkligen kan ha.
+
 ## Särskilt för SO
 - **Geografi:** egna enkla kartskisser, klimatdiagram och tabeller. En karta som inte går att rita riktigt ersätts med text. Rita inga omtvistade gränser.
 - **Historia:** orsaker, följder, förändring och källor går före årtal. Skriv egna korta källtexter och märk dem som skrivna för övningen. Hitta aldrig på citat av verkliga personer.
