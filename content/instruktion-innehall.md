@@ -310,6 +310,15 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **Samma figur som lektionen** räknas som upprepning, även när frågan är omskriven.
 - **Felförklaringen** får inte syfta på en annan uppgift eller något som inte står i frågan ("paret").
 
+### Vanliga fel från granskningen av NO åk 8
+- **Text på färgad yta i figurer:** en yta med `var(--n-terracotta-soft)` som har text ovanpå ska ha `fill-opacity:.35`. Annars är kontrasten för låg i båda lägena.
+- **Facit i frågan:** svaret på en räkneuppgift får inte vara ett tal som redan står i frågan.
+- **Tumregeln ger svaret:** när uppgiften ska räknas på ett sätt får tumregeln (10 procent) inte ge samma tal.
+- **Formler och namn i samma del:** en jon eller formel som är svaret i en uppgift får inte stå i en annan uppgifts tabell eller alternativ.
+- **"Minst":** skriv om så att det inte går att läsa på två sätt ("de minsta sakerna", "det lägsta antalet").
+- **Källa i ett råd:** nämn bara en myndighet om den verkligen ger just det rådet.
+- **Ord som förklaras i en uppgift** måste förklaras i varje uppgift där de behövs, för uppgifterna visas blandade.
+
 ## Särskilt för SO
 - **Geografi:** egna enkla kartskisser, klimatdiagram och tabeller. En karta som inte går att rita riktigt ersätts med text. Rita inga omtvistade gränser.
 - **Historia:** orsaker, följder, förändring och källor går före årtal. Skriv egna korta källtexter och märk dem som skrivna för övningen. Hitta aldrig på citat av verkliga personer.

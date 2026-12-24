@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-24 (engelska åk 4, 5 och 6 publicerade; NO åk 4, 5, 6 och 7 publicerade)
+**Senast uppdaterad:** 2026-12-24 (engelska åk 4, 5 och 6 publicerade; NO åk 4, 5, 6, 7 och 8 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -218,7 +218,21 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Lektionsguiden (inte ändrad):** Syror och baser åk 7 säger att man ringer 112 vid ättika i ögat "om det inte går över"; 1177 säger att man ringer 112 så snart man kan när ämnet är frätande. Atomer och molekyler säger "när atomer sitter ihop bildar de molekyler", vilket inte gäller metaller och salt. Cellen säger att mitokondrier "gör energi" (de omvandlar energi) och nämner inte att till exempel rotceller saknar kloroplaster.
 - **Så görs nästa omgång:** `arbete/no/uppdrag-ak7.md` är mallen, `arbete/granska/upp.mjs` visar källtexten för en uppgift. **Nästa: omgång 27, NO åk 8.**
 
+### Omgång 27 – NO åk 8 (klar och publicerad 2026-12-24)
+- 7 områden och 12 delar i `innehall/biologi-ak8.js`, `fysik-ak8.js` och `kemi-ak8.js`: 27 fasta uppgifter per del (324), 48 frågor i "Vad kan du redan?", skrivuppgift i 11 delar (inte i Joner och salter).
+- Två granskare som inte skrivit innehållet. Ett facit stod redan i frågan (Evolution 3.3, nya tal). Rådet vid elolycka hänvisar nu till rätt myndighet. Två uppgifter är utbytta och fyra svar avslöjas inte längre i en annan uppgift.
+- Förhandsvisning: alla 372 uppgifter i mobilstorlek, ljust och mörkt läge, utan fel. Uppläsningen är inte avlyssnad.
+- **Kontrast i figurer:** text ovanpå orange yta hade kontrast 2,2 (mörkt) och 3,5 (ljust). Rättat i åk 8 NO med `fill-opacity:.35` (nu minst 6,1). **Samma fel finns i 54 publicerade figurer i åk 4–7 och 2 i matematik åk 8–9. Inte ändrat, Mustafa avgör.**
+- **Talsvar med enhet:** rutan godtar 54 g och 75 %, men inte till exempel 3 V, 12 Ω eller 500 Hz (då visas "Skriv svaret som ett tal"). Inte ändrat, Mustafa avgör.
+- **Källor (öppnade 2026-12-24):** Elsäkerhetsverket, 1177 (elolyckor, inandning av farlig gas, antibiotika, immunförsvar, feber, vacciner), Trafikverket, Myndigheten för civilt försvar, Brandskyddsföreningen, Giftinformationscentralen (pressmeddelande), Naturvårdsverket (utsläpp från uppvärmning), Open University (finkarnas näbbar).
+- **Osäkert:** exakt råd när en kolmonoxidvarnare piper (appen säger gå ut och ring 112, det försiktigaste), utsläpp per kWh för stenkol, kokpunkter, densiteter och löslighet, guppyernas färger, ko och häst i släktträdet, finkarnas näbbar efter regnåret och Daphne Majors storlek bygger på allmän kunskap.
+- **Lektionsguiden (inte ändrad):** inga sakfel hittade. Massan försvinner inte använder både "slutet system" och "stängt system".
+- **Så görs nästa omgång:** `arbete/no/uppdrag-ak8.md` är mallen. **Nästa: omgång 28, NO åk 9.**
+
 ### Kontrolleras varje år
+- Fysik åk 8: råden vid elolycka (Elsäkerhetsverket, 1177), test av jordfelsbrytare minst två gånger per år, vad en privatperson får göra själv med el.
+- Kemi åk 8: råden om kolmonoxid och grillning, utsläppen från husens uppvärmning (0,6 miljoner ton 2024).
+- Biologi åk 8: 1177:s råd om antibiotika och vaccin.
 - Kemi åk 7: 112, 010-456 67 00 och 1177:s råd om ögonsköljning (Säker i labbet), antalet grundämnen (118).
 - Biologi åk 7: regler för blomsterlupin (förbud sedan 15 maj 2026), mårdhunden i Sverige ("mycket få").
 - Kemi åk 6, Kol i naturen: koldioxid i luften (430, år 2025) och Sveriges utsläpp (47 miljoner ton, år 2025).
