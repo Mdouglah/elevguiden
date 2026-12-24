@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-24 (engelska åk 4 och 5 publicerade)
+**Senast uppdaterad:** 2026-12-24 (engelska åk 4, 5 och 6 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -172,6 +172,12 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - Andra blicken (gjord i ett nytt arbetspass): inget fel facit, 6 små rättningar: två ledtrådar som avslöjade svaret, en felförklaring och tre ställen i modelltexterna.
 - Förhandsvisning: alla 216 uppgifter i mobilstorlek, ljust läge med röst och mörkt läge utan röst (rösten efterliknad), utan fel. Uppläsningen är inte avlyssnad.
 - Nästa: omgång 22, engelska åk 6 (8 delar).
+
+### Omgång 22 – engelska åk 6 (klar 2026-12-24)
+- 4 områden och 8 delar i `innehall/engelska-ak6.js`, 27 fasta uppgifter per del, 32 frågor i "Vad kan du redan?", skrivuppgift i alla 8 delar. Det egna området Ord och språkregler (Yesterday och Do, does, did) ligger i `innehall/egna-omraden.js`.
+- Oberoende granskning (av en granskare som inte skrivit innehållet): inget fel facit, 21 mindre punkter, alla rättade.
+- Förhandsvisning: alla 216 uppgifter i mobilstorlek, ljust läge med röst och mörkt läge utan röst (rösten efterliknad), utan fel. Uppläsningen är inte avlyssnad.
+- Därmed är planen för engelska åk 4–6 (omgång 20–22) skriven.
 
 ## Så är appen byggd (för nästa arbetspass)
 - `index.html` – appen. `innehall/verktyg.js` – frågebyggare (numQ, choiceQ, textQ, fracQ, fast), figurer (FIG, även `FIG.tallinje`) och registret `omrade({...})`.

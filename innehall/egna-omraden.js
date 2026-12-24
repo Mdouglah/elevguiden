@@ -28,6 +28,10 @@ const EGNA_OMRADEN = {
     ]}
   },
   '6': {
+    engelska: { id:'ord-och-sprakregler', namn:'Ord och språkregler', delar:[
+      { id:'engelska-ak6-yesterday', titel:'Yesterday', mal:'Skriva verb i dåtid, både med -ed och med egen form.' },
+      { id:'engelska-ak6-do-does-did', titel:'Do, does, did', mal:'Ställa frågor och säga att något inte är så, i nutid och dåtid.' }
+    ]},
     svenska: { id:'ord-och-sprakregler', namn:'Ord och språkregler', delar:[
       { id:'svenska-ak6-sla-upp-stava-ratt', titel:'Slå upp och stava rätt', mal:'Använda en ordbok för att ta reda på hur ord stavas, böjs och används.' },
       { id:'svenska-ak6-sprak-sverige-norden', titel:'Språk i Sverige och Norden', mal:'Känna till språken i Norden, de nationella minoritetsspråken och några svenska dialekter.' }

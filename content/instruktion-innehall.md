@@ -204,6 +204,12 @@ Går före reglerna för engelska åk 7–9 när de säger olika. Reglerna i "S�
 - **Felförklaringar för ord ur texten:** ta med ordet precis som det står där (feeds, inte bara feed).
 - **Sista repliken** i en modelltext står på egen rad, och meningarna i repliken räknas med.
 
+### Vanliga fel från granskningen av engelska åk 6
+- **Hänvisa aldrig till en annan uppgift** eller en text som inte syns ("Tänk på stycket om bin"). Eleven får 8 av 9 uppgifter i blandad ordning.
+- **Citera inte meningen runt svaret i ledtråden** ("A cloud of dark …"). Då återstår bara svaret.
+- **Luckor med ett kort ord:** skriv vad ordet betyder redan i frågan om flera ord passar (own, old, new).
+- **"Du" i frågan ska stämma för alla:** låt en påhittad elev ha börjat skolan vid sex år, inte läsaren.
+
 ## Särskilt för svenska åk 4–6 (från omgång 16)
 Går före reglerna för åk 7–9 när de säger olika.
 - **Språk:** korta meningar, vardagsord, en tanke i taget. Fråga och svarsalternativ ska gå snabbt att läsa. I åk 4: helst högst 12 ord per mening och högst 10 ord per alternativ. Ett nytt ämnesord åt gången, förklarat i `ord`.
