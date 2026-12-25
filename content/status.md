@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9 och SO åk 4–5 publicerade)
+**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9 och SO åk 4–6 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -260,7 +260,20 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Lektionsguiden (inte ändrad):** kommunlektionen i åk 5 säger att vatten, avlopp och sophämtning betalas med kommunalskatt. Sophämtning betalas med avgifter och vatten mest med avgifter.
 - **Så görs nästa omgång:** `arbete/so/uppdrag-ak5.md` är mallen. `sla-ihop.mjs` tar bort två kommentarsrader i `fysik-ak9.js`, återställ den filen efteråt. **Nästa: omgång 31, SO åk 6.**
 
+### Omgång 31 – SO åk 6 (klar och publicerad 2026-12-25)
+- 11 områden och 12 delar i `innehall/geografi-ak6.js`, `historia-ak6.js`, `religionskunskap-ak6.js` och `samhallskunskap-ak6.js`: 27 fasta uppgifter per del (324), 68 frågor i "Vad kan du redan?", skrivuppgift i alla 12 delar.
+- Två granskare som inte skrivit innehållet. Inget facit var fel. Rättade sakfel: vad jiddisch är släkt med och var Hamburg och Antwerpen ligger. En räkneuppgift om mobiler gav rätt svar även vid en vanlig felräkning och har fått nya tal. Ett felsvar i Stora frågor om livet som kunde missförstås är utbytt.
+- **Samisk religion:** inga faktafel hittade. Ingen person med samisk sakkunskap har läst den. Skribenten rekommenderar det, Mustafa avgör. Debatten om jojk i kyrkan 2022 finns med (3.5).
+- Förhandsvisning: alla 392 uppgifter i mobilstorlek, ljust och mörkt läge, utan fel. Klimatdiagrammens staplar är genomskinliga så att linjen syns i mörkt läge. Uppläsningen är inte avlyssnad.
+- **Källor (öppnade 2026-12-25):** samer.se, SNL, Svenska kyrkan (ursäkten, vitboken), SVT (jojk 2014 och 2022), lagen.nu (kulturmiljölagen), SO-rummet, minoritet.se, Riksdagen (lag 2009:724, val), regeringen.se, Malmö stad (rösträtt), Skatteverket (moms), Vasamuseet, SCB, Populär Historia, hhogman.se, mnhs.org, SMHI, EU:s faktasida, ICCO, USDA, Swedwatch, UNICEF/ILO, Wikipedia (Eurostats folkmängd, klimatvärden i utlandet).
+- **Osäkert:** månadsvärden för Umeå, Borås och Málaga, folkmängd i Nederländerna, Irland, Kroatien och Ungern, hälften av emigranterna på förbetalda biljetter, fabrikernas arbetstid, folkinitiativ med tio procent, mobilens råvaror. Antal döda på Vasa är osäkert, och det står i delen.
+- **Lektionsguiden (inte ändrad):** Så fattas beslut säger att alla som fyllt 18 röstar till alla tre delarna. Till riksdagen måste man vara svensk medborgare. Nationella minoriteter anger Länsstyrelsen för minoritet.se, uppdraget har flyttats 1 januari 2026 (Sametinget och MUCF).
+- **Så görs nästa omgång:** `arbete/so/uppdrag-ak6.md` är mallen. `sla-ihop.mjs` tar bort två kommentarsrader i `fysik-ak9.js`, återställ den filen efteråt. **Nästa: omgång 32, SO åk 7.**
+
 ### Kontrolleras varje år
+- Geografi åk 6: folkmängd (2025), EU:s 27 länder och 24 språk, Elfenbenskustens kakao.
+- Religionskunskap åk 6: datum för ramadan och id al-fitr (2026 och 2027).
+- Samhällskunskap åk 6: momssatser (maten 6 procent till och med 2027), bokmoms, rösträttsregler, 85 kommuner i förvaltningsområden (2026).
 - Geografi åk 5: allemansrättens regler och hundtiden 1 mars–20 augusti (Naturvårdsverket), invånare per km² (2024).
 - Historia åk 5: vad som händer efter Sanningskommissionens rapport (september 2026), antal ledamöter i Sametinget (31).
 - Religionskunskap åk 5: tabellen för rosh hashana (till 2027) och tabellen "Bibliotekets pynt 2026".

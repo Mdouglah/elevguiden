@@ -363,6 +363,15 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **Axelsiffror** med fyra siffror behöver högst fyra steg på axeln, annars krockar de i mobilen.
 - **Två uppgifter med samma slutsats** i en del räknas som en upprepning även om föremålen är olika.
 
+### Vanliga fel från granskningen av SO åk 6
+- **Läs varje felsvar i livsfrågor för sig:** kan det förstås som något om att inte leva? Byt då ut det.
+- **Halvvägs ger rätt svar:** i en uppgift i två steg får svaret i steg ett inte vara samma tal som facit.
+- **Svaret står i nästa uppgift:** ett ord som är facit i en uppgift får inte stå i en annan uppgift i samma spår.
+- **Samma berättelse med nya namn:** "barn vill ha något och kommunen röstar" räknas som en upprepning från åk 5.
+- **Felsvar om stöd, språk eller religion** får inte vara fördomar (högre bidrag än lön, hemligheter, sämre människor).
+- **"Saknar"** om en livsåskådning låter som en brist. Skriv "finns i de två första men inte i det sista".
+- **Linje ovanpå staplar:** staplarna ska ha fill-opacity:.35, annars syns linjen dåligt i mörkt läge.
+
 ## Särskilt för teknik
 - **Variera:** förstå ett system, hitta felet, välja material och motivera, läsa ritning, ordna steg i ett program, förutsäga vad programmet gör.
 - **Program** visas som text eller enkla block i figuren. Eleven kör ingen kod i appen.
