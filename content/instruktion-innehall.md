@@ -344,6 +344,16 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
   - Budget och sparande, Skatt och välfärd: påhittade personer, ingen skam kring att ha lite pengar.
   - Desinformation och påverkan: påhittade sidor och konton. Lär inte ut hur man gör desinformation.
 
+### Vanliga fel från granskningen av SO åk 4
+- **Ledtråden pekar på fel svar:** pröva varje ledtråd mot alla alternativ, inte bara mot det rätta.
+- **Två källor om samma dag:** mallen "olika roller" får bara finnas i en del per årskurs.
+- **Rätt svar är kortast:** när felalternativen är långa syns svaret på formen. Gör dem ungefär lika långa.
+- **Skäl i en berättelse:** fråga efter "det troligaste skälet" när texten inte säger det rakt ut.
+- **"Alla … inte"** ska vara "många … inte" också i rätt svar.
+- **Mått och ord från förr** (tunna, socken, latin) förklaras i varje uppgift där de används.
+- **Fakta som bara står i felförklaringen** måste stå i frågan, annars kan eleven inte utesluta svaret.
+- **Lektionens siffror** (8 mm, 6 månader) får inte komma tillbaka i en ny berättelse.
+
 ## Särskilt för teknik
 - **Variera:** förstå ett system, hitta felet, välja material och motivera, läsa ritning, ordna steg i ett program, förutsäga vad programmet gör.
 - **Program** visas som text eller enkla block i figuren. Eleven kör ingen kod i appen.

@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9 publicerade)
+**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9 och SO åk 4 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -239,7 +239,20 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Lektionsguiden (inte ändrad):** elsiffrorna för 2025 i Energikällor är preliminära (41/26 procent, SCB har ungefär 40/27). I samtyckeslektionen bör källraden kontrolleras (6 kap. ändrades 2026), och den räknar asexualitet som läggning, vilket lagen inte gör.
 - **Så görs nästa omgång:** en session i taget, två skrev i samma mapp samtidigt den här gången. **Nästa: omgång 29, SO åk 4.** NO är då klart för alla årskurser.
 
+### Omgång 29 – SO åk 4 (klar och publicerad 2026-12-25)
+- 10 områden och 12 delar i `innehall/geografi-ak4.js`, `historia-ak4.js`, `religionskunskap-ak4.js` och `samhallskunskap-ak4.js`: 27 fasta uppgifter per del (324), 62 frågor i "Vad kan du redan?", skrivuppgift i alla 12 delar.
+- Strukturen stämmer med Lektionsguiden för hela SO åk 4–9. Jämförelsen med kursplanerna och förslag på egna delar finns i `content/kursplan-so.md`. Byggs bara om Mustafa säger ja.
+- Två granskare som inte skrivit innehållet. Inget facit var fel. Ett faktafel rättat (hur tiondet delades). En ledtråd som ledde till fel svar är rättad. Uppgifter som låg för nära lektionen eller en annan del är bytta eller har fått nya tal.
+- Förhandsvisning: alla 386 uppgifter i mobilstorlek, ljust och mörkt läge, utan fel. All text i de 11 ritade figurerna har kontrast minst 4,5. Uppläsningen är inte avlyssnad.
+- **Källor (öppnade 2026-12-25):** SMHI, SCB (Marken i Sverige 2020), SGU, Länsstyrelsen (Kuröds skalbankar), Svenskt Vatten, Historiska museet, danska Nationalmuseet, SNL, lex.dk, tidskriften Scandia (tionde), vastsverige.com (Varnhem), Svenska kyrkan (medlemmar, kyrkböcker, kyrkoåret), Skatteverket, Umeå universitet (husförhör), Riksdagen (marknadsföringslagen 9 §), Konsumentverkets pressmeddelande, Wikipedia.
+- **Osäkert:** bara sökträffar för medlemmar i Svenska kyrkan 2025 (50,7 procent), brunnsprov vart tredje år, vad som får spolas ner och kvinnor på runstenar. Allmän kunskap för stadsmurar, frälse, tabellen om kyrkorum, ränta och sparkonto. "Annat 33 liter" i vattentabellen är uträknat.
+- **Lektionsguiden (inte ändrad):** Sveriges naturlandskap skriver att landhöjningen är störst i Höga kusten, men i dag är den störst vid Norra Kvarken (SMHI). Vattnet vi använder bygger på 140 liter per dygn, Svenskt Vatten anger nu 132. Kyrkan förr och nu kopplar husförhören till lagen 1686 (husförhören blev vanligare efter 1726) och bör kontrolleras.
+- **Så görs nästa omgång:** `arbete/so/uppdrag-ak4.md` är mallen. `sla-ihop.mjs` tar bort två kommentarsrader i `fysik-ak9.js`, återställ den filen efteråt. **Nästa: omgång 30, SO åk 5.** Obs: Samerna och staten är en känslig del.
+
 ### Kontrolleras varje år
+- Religionskunskap åk 4: andelen medlemmar i Svenska kyrkan (51 av 100, slutet av 2025).
+- Geografi åk 4: vattenanvändning per person (132 liter, 2026) och fördelningen, markanvändning (SCB 2020), rådet om brunnsvatten.
+- Samhällskunskap åk 4: reglerna om märkning av reklam (Konsumentverket).
 - Biologi åk 9: brottsbalken 4, 6 och 16 kap., BRIS 116 111 och åldersgräns, Brottsofferjouren 116 006, 114 14, 1177 om test och skydd, läget för fjällräv och havsörn.
 - Fysik åk 9: Sveriges elproduktion (SCB), råden om sol, solarium, radon och mobil (Strålsäkerhetsmyndigheten).
 - Kemi åk 9: kolsiffrorna (Global Carbon Project), återvinning 98/92/34 procent (2025), regler för textil och batterier, myndigheternas ansvar, 010-456 67 00.
