@@ -399,6 +399,19 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **Förklara inte ett svårt ord i frågan om ordet bara står i rätt svar.** Skriv svaret enklare och ta ordet i lösningen.
 - **Text under diagram:** högst cirka 30 tecken, annars klipps den av.
 
+### Vanliga fel från granskningen av SO åk 9
+- **Förintelsen:** ett felsvar får inte göra förföljelsen mildare, säga att "ingen märkte något" eller låta förövarna vara hjälpsamma. Bara fel om ordning, källa eller orsak.
+- **Pengar som felsvar om judar** är en stereotyp, också när frågan gäller en källa.
+- **Förövarnas ord** ("programmet") byts mot vad de gjorde: "nazisterna mördade".
+- **Död och sorg:** läs felsvaren som den som nyss har mist någon ("bortglömd", "ingen behöver komma").
+- **Arbetslöshet och funktionsnedsättning:** felsvaret får inte lägga felet på personen.
+- **Skämt som felsvar** ("planen blir en badplats") lär inget. Välj ett misstag som en elev faktiskt gör.
+- **Ledtråd med både början och slutet** av ordet ("en- … -kät") är svaret.
+- **"Sina" och "då":** kontrollera vad orden syftar på, särskilt i meningar om övergrepp.
+- **"Gånger fler"** är tvetydigt. Skriv "gånger så många".
+- **Modelltexter och ordlista räknas också:** modellen får inte upprepa slutsatsen i en uppgift, och ordlistans exempel får inte vara en uppgifts uträkning.
+- **Lugn ton:** en del om död, förföljelse eller sorg läggs i `LUGNA` i `index.html`. Fråga Mustafa först.
+
 ## Särskilt för teknik
 - **Variera:** förstå ett system, hitta felet, välja material och motivera, läsa ritning, ordna steg i ett program, förutsäga vad programmet gör.
 - **Program** visas som text eller enkla block i figuren. Eleven kör ingen kod i appen.

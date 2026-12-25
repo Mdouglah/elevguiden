@@ -575,7 +575,10 @@ function starsFor(i, n){ return !n ? 0 : i >= n ? 3 : i * 3 >= n * 2 ? 2 : i * 3
 function delStars(id, k=okey()){ const p = (progress.omraden[k] || {delar:{}}).delar[id]; if (!p) return 0; const c = INNEHALL[k]; const n = c && c.delar[id] ? c.delar[id].antal : 8; return Math.max(p.basta || 0, starsFor(p.i || 0, n)); }
 /* Delar som finns i Lektionsguiden men ännu inte har innehåll räknas inte */
 function delarMedInnehall(ak, amne, om){ const info = omradeInfo(ak, amne, om), c = INNEHALL[okey(ak, amne, om)]; return info ? info.delar.filter(d => !c || c.delar[d.id]) : []; }
-function areaStars(ak, amne, om){ const k = okey(ak, amne, om), delar = delarMedInnehall(ak, amne, om); return [delar.reduce((s, d) => s + delStars(d.id, k), 0), delar.length * 3]; }
+/* Delar med lugn ton: inget beröm, inga stjärnor och ingen konfetti. De kommer inte med i Dagens fem. */
+const LUGNA = ['historia-ak9-andra-varldskriget-forintelsen', 'religion-ak9-livet-och-doden'];
+function lugn(){ return !!(S.R && S.R.mode === 'del' && LUGNA.includes(S.del)); }
+function areaStars(ak, amne, om){ const k = okey(ak, amne, om), delar = delarMedInnehall(ak, amne, om).filter(d => !LUGNA.includes(d.id)); return [delar.reduce((s, d) => s + delStars(d.id, k), 0), delar.length * 3]; }
 
 /* ---------- Uppläsning: bara röster som finns på enheten ----------
    Bara röster med localService === true används, så att ingen text skickas
@@ -742,7 +745,7 @@ function crumbs(){
 function dailyPool(){
   const pool = [];
   for (const k in progress.omraden) { const c = INNEHALL[k]; if (!c) continue;
-    for (const id in progress.omraden[k].delar) if (progress.omraden[k].delar[id].klar && c.delar[id]) pool.push([k, id]); }
+    for (const id in progress.omraden[k].delar) if (progress.omraden[k].delar[id].klar && c.delar[id] && !LUGNA.includes(id)) pool.push([k, id]); }
   return pool;
 }
 function labelFor(k, id){ const [ak, amne, om] = k.split('|'); const info = omradeInfo(+ak, amne, om); const d = info && info.delar.find(x => x.id === id); return `Åk ${ak}, ${amneObj(amne).namn}: ${d ? d.titel : ''}`; }
@@ -824,10 +827,11 @@ function viewAreas(){
     const delar = o.delar.map(d => d.titel).join(' · ');
     if (!harInnehall(S.grade, S.subject, o.id) || !omradet(S.grade, S.subject, o.id))
       return `<button class="row" disabled><span class="stop" aria-hidden="true">${n + 1}</span><span class="txt"><span class="t">${esc(o.namn)}</span><span class="s">Kommer snart</span><span class="s delar">${esc(delar)}</span></span></button>`;
-    const [s, m] = areaStars(S.grade, S.subject, o.id), all = s === m;
+    const [s, m] = areaStars(S.grade, S.subject, o.id), pd = (progress.omraden[okey(S.grade, S.subject, o.id)] || {delar:{}}).delar;
+    const all = m ? s === m : o.delar.every(d => pd[d.id] && pd[d.id].klar);
     return `<button class="row" data-act="area" data-v="${o.id}"><span class="stop ${all ? 'done' : ''}" aria-hidden="true">${all ? '✓' : n + 1}</span>
       <span class="txt"><span class="t">${esc(o.namn)}</span><span class="s">${o.delar.length === 1 ? '1 del' : `${o.delar.length} delar`}: ${esc(delar)}</span></span>
-      <span class="ring-wrap" aria-label="${s} av ${m} stjärnor">${ring(s, m)}</span></button>`;
+      ${m ? `<span class="ring-wrap" aria-label="${s} av ${m} stjärnor">${ring(s, m)}</span>` : '<span class="go" aria-hidden="true">›</span>'}</button>`;
   }).join('')}</div>`;
 }
 
@@ -844,17 +848,17 @@ function viewArea(){
     const p = (progress.omraden[k] || {delar:{}}).delar[d.id] || {}, st = delStars(d.id), antal = c.delar[d.id].antal;
     const chip = p.klar ? 'Klar' : p.i ? `Fortsätt, ${p.i} av ${antal} gjorda` : (vkdKlar && d.id === next ? 'Börja här' : '');
     return `<button class="row" data-act="del" data-v="${d.id}"><span class="stop ${p.klar ? 'done' : ''}" aria-hidden="true">${p.klar ? '✓' : n + 1}</span>
-      <span class="txt"><span class="t">${esc(d.titel)}${chip && !p.klar ? `<span class="next-chip">${chip}</span>` : ''}</span><span class="s">${esc(d.mal)}</span>${starRow(st)}</span><span class="go" aria-hidden="true">›</span></button>`;
+      <span class="txt"><span class="t">${esc(d.titel)}${chip && !p.klar ? `<span class="next-chip">${chip}</span>` : ''}</span><span class="s">${esc(d.mal)}</span>${LUGNA.includes(d.id) ? (p.klar ? '<span class="s">Klar</span>' : '') : starRow(st)}</span><span class="go" aria-hidden="true">›</span></button>`;
   }).join('');
   return `<div class="page-head"><h1 class="n-h n-h2">${esc(info.namn)}</h1>
     <p class="n-lead">${info.egen ? 'Här övar du på ord och regler som du har nytta av när du läser, skriver och pratar.' : 'Varje del hör ihop med en lektion i skolan och har samma namn.'}</p></div>
   ${vkd}
-  <div class="area-sum"><span class="stars" aria-hidden="true">${STAR}</span><strong>${s} av ${m} stjärnor</strong></div>
+  ${m ? `<div class="area-sum"><span class="stars" aria-hidden="true">${STAR}</span><strong>${s} av ${m} stjärnor</strong></div>` : ''}
   <div class="list">${rows}</div>
   <details class="n-card intro how"><summary>Så fungerar det</summary>
     <p>Varje del börjar med en kort förklaring. Sedan gör du uppgifter i din egen takt. Det finns ingen tid.</p>
     <p>Om du svarar fel får du en ledtråd. Ett fel svar visar vad du kan titta närmare på. Försök igen så många gånger du vill.</p>
-    <p>Du får en stjärna när du har gjort en tredjedel av uppgifterna i en del, två stjärnor vid två tredjedelar och tre stjärnor när delen är klar.</p>
+    ${m ? '<p>Du får en stjärna när du har gjort en tredjedel av uppgifterna i en del, två stjärnor vid två tredjedelar och tre stjärnor när delen är klar.</p>' : ''}
   </details>`;
 }
 
@@ -902,7 +906,7 @@ function viewQuiz(){
     if (R.hints < q.hints.length) actions.push(`<button class="n-btn n-btn--ghost" data-act="hint">Visa ledtråd ${R.hints + 1} av ${q.hints.length}</button>`);
     if (R.hints >= q.hints.length || R.tries >= 2) actions.push(`<button class="textlink" data-act="reveal">Visa lösningen</button>`);
   } else {
-    actions.push(`<button class="n-btn" data-act="next" id="nextBtn">${R.i < n - 1 ? 'Nästa uppgift' : 'Klart!'}</button>`);
+    actions.push(`<button class="n-btn" data-act="next" id="nextBtn">${R.i < n - 1 ? 'Nästa uppgift' : lugn() ? 'Klar' : 'Klart!'}</button>`);
   }
   const tryInfo = !vkd && R.tries && !R.done ? ` · Försök ${R.tries + 1}` : '';
   const sayQ = [[q.instr || '', 'sv'], [q.prompt, lang], [q.kind === 'choice' ? q.options.map((o, i) => `${i + 1}: ${o}.`).join(' ') : '', optLang]].filter(d => d[0]);
@@ -949,17 +953,17 @@ function viewResult(){
       <div class="actions"><button class="n-btn" data-act="daily">Fem uppgifter till</button><button class="textlink" data-act="home">Till startsidan</button></div>
       ${reviewBlock()}</div>`;
   }
-  const delar = delarMedInnehall(S.grade, S.subject, S.area), idx = delar.findIndex(d => d.id === S.del), next = delar[idx + 1], D = omradet().delar[S.del];
+  const delar = delarMedInnehall(S.grade, S.subject, S.area), idx = delar.findIndex(d => d.id === S.del), next = delar[idx + 1], D = omradet().delar[S.del], tyst = lugn();
   const actions = [];
   if (D.skriv) actions.push(`<button class="n-btn" data-act="write">Gör skrivuppgiften</button>`);
   if (next) actions.push(`<button class="n-btn ${D.skriv ? 'n-btn--ghost' : ''}" data-act="del" data-v="${next.id}">Nästa del: ${esc(next.titel)}</button>`);
   actions.push(`<button class="n-btn n-btn--ghost" data-act="start">Gör uppgifterna igen</button>`);
   actions.push(`<button class="textlink" data-act="toArea">Tillbaka till området</button>`);
   return `<div class="page-head"><span class="n-chip">${esc(delInfo().titel)}</span>
-    <h1 class="n-h n-h2" style="margin-top:14px">Delen är klar!</h1>
-    <div class="big-stars">${starRow(3)}</div>
-    <p style="max-width:56ch;margin:0">Du har gjort alla ${R.n} uppgifterna. Bra jobbat!</p>
-    ${persistLine()}
+    <h1 class="n-h n-h2" style="margin-top:14px">Delen är klar${tyst ? '' : '!'}</h1>
+    ${tyst ? '' : `<div class="big-stars">${starRow(3)}</div>`}
+    <p style="max-width:56ch;margin:0">Du har gjort alla ${R.n} uppgifterna.${tyst ? ' Om något känns tungt kan du prata med en vuxen, till exempel på elevhälsan.' : ' Bra jobbat!'}</p>
+    ${tyst ? '' : persistLine()}
     <div class="actions">${actions.join('')}</div>
     ${reviewBlock()}</div>`;
 }
@@ -1004,7 +1008,7 @@ function viewProgress(){
   for (const k of Object.keys(progress.omraden)) {
     const [ak, amne, om] = k.split('|'), info = omradeInfo(+ak, amne, om);
     if (!info) continue;
-    const chips = delarMedInnehall(+ak, amne, om).map(d => { const st = delStars(d.id, k); return st ? `<span class="n-chip">${esc(d.titel)}: ${st} av 3 stjärnor</span>` : `<span class="chip-off">${esc(d.titel)}</span>`; }).join('');
+    const chips = delarMedInnehall(+ak, amne, om).map(d => { const st = delStars(d.id, k); return st && LUGNA.includes(d.id) ? `<span class="n-chip">${esc(d.titel)}${st === 3 ? ': klar' : ''}</span>` : st ? `<span class="n-chip">${esc(d.titel)}: ${st} av 3 stjärnor</span>` : `<span class="chip-off">${esc(d.titel)}</span>`; }).join('');
     rows.push(`<div class="prog-row"><div><strong>${esc(info.namn)}</strong><div class="n-small">Åk ${ak}, ${esc(amneObj(amne).namn)}</div></div><div class="chips">${chips}</div></div>`);
   }
   const life = STADER.filter(([st]) => LIVSTEMAN[st].some(t => lifeStars(t.id, st))).map(([st, namn]) => `<div class="prog-row"><div><strong>Livet i skolan</strong><div class="n-small">${namn}</div></div><div class="chips">${LIVSTEMAN[st].map(t => { const n = lifeStars(t.id, st); return n ? `<span class="n-chip">${esc(t.title)}: ${n} av 3 stjärnor</span>` : `<span class="chip-off">${esc(t.title)}</span>`; }).join('')}</div></div>`).join('');
@@ -1174,10 +1178,10 @@ function render(){
     if (inp && !S.R.done) inp.focus({preventScroll:true});
     else if (nb) nb.focus({preventScroll:true});
     const fx = S.R.fx; S.R.fx = null;
-    if (fx === 'small' || fx === 'big') { const m = $app.querySelector('.msg.ok'); if (m) confetti(m, fx === 'big' ? 40 : 16); }
+    if ((fx === 'small' || fx === 'big') && !lugn()) { const m = $app.querySelector('.msg.ok'); if (m) confetti(m, fx === 'big' ? 40 : 16); }
   }
   if (S.view === 'home') startRotator();
-  if (S.view === 'result' && S.R && S.R.mode === 'del') { const b = $app.querySelector('.big-stars'); if (b) setTimeout(() => confetti(b, 70), 250); }
+  if (S.view === 'result' && S.R && S.R.mode === 'del' && !lugn()) { const b = $app.querySelector('.big-stars'); if (b) setTimeout(() => confetti(b, 70), 250); }
   if (S.view === 'theme' && S.justFinished) { S.justFinished = false; const tr = $app.querySelector('.finish .trophy'); if (tr) setTimeout(() => confetti(tr, 70), 250); }
   if (S.view === 'theme' && S.tq && S.tstep === 1) { const nb = document.getElementById('nextBtn'); if (nb) nb.focus({preventScroll:true}); }
 }
@@ -1333,7 +1337,8 @@ function check(){
     if (R.tries === 0) { R.firstOk = true; R.streak++; }
     else { R.streak = 0; R.persist++; }
     let text;
-    if (R.tries === 0) text = pick(['Rätt på första försöket!','Rätt! Snyggt tänkt.','Precis rätt!','Snyggt!','Där satt den!']);
+    if (lugn()) text = 'Det stämmer.';
+    else if (R.tries === 0) text = pick(['Rätt på första försöket!','Rätt! Snyggt tänkt.','Precis rätt!','Snyggt!','Där satt den!']);
     else { const n = R.tries + 1; text = `Rätt på försök ${n}! Bra att du inte gav upp.`; }
     R.feedback = {type:'ok', text};
     R.done = true;
@@ -1342,7 +1347,7 @@ function check(){
     if (p && R.streak >= 3) { if (p.spar < 3) p.spar++; R.streak = 0; saveProgress(); }
   } else {
     if (R.hints > 0) R.felEfterLedtrad++;
-    R.tries++; R.streak = 0; R.fx = 'shake';
+    R.tries++; R.streak = 0; R.fx = lugn() ? null : 'shake';
     if (q.kind === 'choice') { R.shakeIdx = R.picked; R.wrong.push(R.picked); R.picked = null; }
     /* Två fel i rad efter ledtråd: nästa uppgift från spåret under */
     if (p && R.felEfterLedtrad === 2) { if (p.spar > 1) p.spar--; saveProgress(); }

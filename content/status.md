@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9 och SO åk 4–8 publicerade)
+**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9 och SO åk 4–9 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -291,7 +291,18 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Lektionsguiden (inte ändrad):** *Från brott till dom* åk 8 kan lägga till att 14-årsregeln är tidsbegränsad och också gäller försök, förberedelse och stämpling.
 - **Så görs nästa omgång:** `arbete/so/uppdrag-ak8.md` är mallen. **Nästa: omgång 34, SO åk 9.**
 
+### Omgång 34 – SO åk 9 (klar och publicerad 2026-12-25)
+- 11 områden och 12 delar i `innehall/geografi-ak9.js`, `historia-ak9.js`, `religionskunskap-ak9.js` och `samhallskunskap-ak9.js`: 27 fasta uppgifter per del (324), 68 frågor i "Vad kan du redan?", skrivuppgift (6–8 meningar) i alla 12 delar.
+- **Lugn ton i två delar** (Mustafas ja 2026-12-25): *Andra världskriget och Förintelsen* och *Livet och döden*. Listan `LUGNA` i `index.html`: bara "Det stämmer.", ingen konfetti, inga stjärnor, ingen skakning, "Klar" i listorna och en rad om att prata med en vuxen på resultatsidan. Delarna kommer inte med i Dagens fem (eget val av Claude, berättat för Mustafa).
+- Två granskare som inte skrivit innehållet. Inget facit var fel. Ett faktafel rättat: Ringelblums arkiv grävdes ner i tre omgångar, inte på tre platser. I *Förintelsen* är tolv felsvar utbytta, de flesta för att de mildrade, ursäktade eller låg nära en stereotyp. Elva uppgifter i omgången är helt nya eller har ny fråga (tre av dem i *Förintelsen*).
+- Förhandsvisning: alla 392 uppgifter i mobilstorlek, ljust och mörkt läge, med rätt facit. Alla fem figurer är sedda. Den lugna tonen är provad genom att köra delarna till slutet, och en vanlig del har kvar konfetti och stjärnor. Uppläsningen är inte avlyssnad.
+- **Källor (2026-12-25, öppnade):** USHMM (Danmark, Duckwitz, Évian, Le Chambon, von Galen), Naturvårdsverket, brottsbalken 16 kap. 8 § (SFS 2024:340), regeringsformen 2 kap., lag 2021:642, riksdagens beslut 29 maj 2024, humanisterna.se, SCB (KPIF), FAS, fn.se, bris.se. Bara sökträffar: UNHCR juni 2026, FN:s städer 2025, SMHI, WMO, IPCC, Norges elbilar, barntransporterna, Hédi Fried, 2 augusti och 1982, minnesdagarna, Lemkin, Ringelblum, Kuba, Berlin, Ungern, SOU 1994:11, Nato 2024, religionsfriheten 1860/1951, obon, styrräntan 2 procent, 46 länder i Europarådet.
+- **Osäkert (ingen öppnad källa):** Sveriges erbjudande i december 1942 om judar i Norge, Svenska kyrkan 2000, Petrov 1983, Bandung 1955, Sputnik, kärnvapenavtalet 1968, Europakonventionen 1995, Churchills tal 1946 om järnridån, begravningsseder i islam, judendom och hinduism, charvaka.
+- **Lektionsguiden (inte ändrad):** inga säkra fel hittade i SO åk 9.
+- **Så görs nästa omgång:** `arbete/so/uppdrag-ak9.md` är mallen. **Nästa: omgång 35, teknik åk 4–6 (13 delar).** Läs avsnittet "FÖRE FÖRSTA OMGÅNGEN I VARJE ÄMNESGRUPP" i `plan-resten.md` först.
+
 ### Kontrolleras varje år
+- SO åk 9: styrräntan och KPIF (samhällsekonomi, förklaringen och 3.7), UNHCR:s flyktingtal, FN:s städer, Sveriges utsläpp, havshöjningen, antalet kärnvapen, Norges elbilsandel, pengar som skickas hem (Världsbanken), 46 länder i Europarådet, brottsbalken 16 kap. 8 § (en ny proposition, 2025/26:179, antogs i juni 2026). Regeringsformen 2 kap. ändras 1 januari 2027, men inte paragraferna som används.
 - Samhällskunskap åk 8: straffbarhetsåldern (2.5 och förklaringen), tre veckor för överklagande, 116 006 och 116 111, sju diskrimineringsskäl. Geografi åk 8: SCB:s export, UNCTAD:s andel sjötransporter (cirka 80 procent), Costa Ricas "drygt 40 av 100 kronor" (2024).
 - **1 april 2027:** Riksdag och regering åk 7, uppgift 3.6: skriv "räckte" i stället för "räcker" i sista meningen.
 - Geografi åk 7: världens folkmängd, täthet och andel i städer (FN), 2,1 miljarder utan säkert dricksvatten och 106 miljoner som dricker ytvatten, jordbrukets andel av vattnet, avtalsläget för Nildammen.
