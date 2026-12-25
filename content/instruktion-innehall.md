@@ -319,6 +319,15 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **Källa i ett råd:** nämn bara en myndighet om den verkligen ger just det rådet.
 - **Ord som förklaras i en uppgift** måste förklaras i varje uppgift där de behövs, för uppgifterna visas blandade.
 
+### Vanliga fel från granskningen av NO åk 9
+- **Hjälp åt båda hållen:** i delar om gränser ska det finnas hjälp både för den som har blivit utsatt och för den som är orolig för att ha gått över någons gräns.
+- **Lagtext får inte skrämma bort från hjälp:** skriv vem lagen riktar sig mot, och att den som är utsatt alltid kan söka hjälp.
+- **Tystnadsplikt:** lova aldrig mer än vad som gäller. Nämn att det finns undantag och att man kan fråga innan man berättar.
+- **Felräkning som ger facit:** pröva de vanligaste felräkningarna, till exempel bara en subtraktion, och byt tal om någon ger rätt svar.
+- **Skämtsamma felalternativ:** ett svar som ingen skulle välja hjälper inte. Använd vanliga missuppfattningar.
+- **Lektionens exit ticket** får inte komma tillbaka med en ny berättelse runt samma fråga.
+- **Uppgift om "minst" eller "alltid" i ett råd** måste stå i källan. Skriv annars försiktigare.
+
 ## Särskilt för SO
 - **Geografi:** egna enkla kartskisser, klimatdiagram och tabeller. En karta som inte går att rita riktigt ersätts med text. Rita inga omtvistade gränser.
 - **Historia:** orsaker, följder, förändring och källor går före årtal. Skriv egna korta källtexter och märk dem som skrivna för övningen. Hitta aldrig på citat av verkliga personer.

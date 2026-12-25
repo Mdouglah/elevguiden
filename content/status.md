@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-24 (engelska åk 4, 5 och 6 publicerade; NO åk 4, 5, 6, 7 och 8 publicerade)
+**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -229,7 +229,20 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Lektionsguiden (inte ändrad):** inga sakfel hittade. Massan försvinner inte använder både "slutet system" och "stängt system".
 - **Så görs nästa omgång:** `arbete/no/uppdrag-ak8.md` är mallen. **Nästa: omgång 28, NO åk 9.**
 
+### Omgång 28 – NO åk 9 (klar och publicerad 2026-12-25)
+- 7 områden och 12 delar i `innehall/biologi-ak9.js`, `fysik-ak9.js` och `kemi-ak9.js`: 27 fasta uppgifter per del (324), 48 frågor i "Vad kan du redan?", skrivuppgift i alla 12 delar.
+- Två granskare som inte skrivit innehållet. Inget facit var fel. En vanlig felräkning gav rätt svar i en uppgift (Ekosystemen 3.5, nya tal). Två uppgifter är utbytta, och svaga svarsalternativ och ledtrådar är ändrade.
+- **Relationer, sexualitet och samtycke:** granskad ur två perspektiv, den som har blivit utsatt och den som har gått över en gräns. Hjälp finns nu för båda. Fler undantag från tystnadsplikten nämns. 15-årsgränsen förklaras också för två jämnåriga (brottsbalken 6 kap. 14 §). Läsbar version för Mustafa: `arbete/las-samtycke-ak9.md` (sparas inte i git).
+- Förhandsvisning: alla 372 uppgifter i mobilstorlek, ljust och mörkt läge, utan fel. All text i figurerna har kontrast minst 4,5. Uppläsningen är inte avlyssnad.
+- **Källor (öppnade 2026-12-25):** brottsbalken via data.riksdagen.se, Brottsoffermyndigheten, UMO, Polisen, BRIS, Brottsofferjouren, 1177, Strålsäkerhetsmyndigheten, SCB, Global Carbon Budget 2026 (förhandsversion), Naturvårdsverket, Havs- och vattenmyndigheten, Livsmedelsverket, Läkemedelsverket, Konsumentverket, NASA.
+- **Osäkert:** kolförråden 450, 1 700 och 37 000 miljarder ton (talen finns i en bild som inte gick att läsa), havsörnen och gifterna, energin för aluminium, nyttan med blöta mossar i norr och vem som prövar myggmedel (bara sökträffar). Densiteter, Venus faser och Vegas avstånd bygger på allmän kunskap. Naturvårdsverket skriver att återvinningssiffrorna troligen är för höga.
+- **Lektionsguiden (inte ändrad):** elsiffrorna för 2025 i Energikällor är preliminära (41/26 procent, SCB har ungefär 40/27). I samtyckeslektionen bör källraden kontrolleras (6 kap. ändrades 2026), och den räknar asexualitet som läggning, vilket lagen inte gör.
+- **Så görs nästa omgång:** en session i taget, två skrev i samma mapp samtidigt den här gången. **Nästa: omgång 29, SO åk 4.** NO är då klart för alla årskurser.
+
 ### Kontrolleras varje år
+- Biologi åk 9: brottsbalken 4, 6 och 16 kap., BRIS 116 111 och åldersgräns, Brottsofferjouren 116 006, 114 14, 1177 om test och skydd, läget för fjällräv och havsörn.
+- Fysik åk 9: Sveriges elproduktion (SCB), råden om sol, solarium, radon och mobil (Strålsäkerhetsmyndigheten).
+- Kemi åk 9: kolsiffrorna (Global Carbon Project), återvinning 98/92/34 procent (2025), regler för textil och batterier, myndigheternas ansvar, 010-456 67 00.
 - Fysik åk 8: råden vid elolycka (Elsäkerhetsverket, 1177), test av jordfelsbrytare minst två gånger per år, vad en privatperson får göra själv med el.
 - Kemi åk 8: råden om kolmonoxid och grillning, utsläppen från husens uppvärmning (0,6 miljoner ton 2024).
 - Biologi åk 8: 1177:s råd om antibiotika och vaccin.
