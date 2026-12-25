@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9 och SO åk 4 publicerade)
+**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9 och SO åk 4–5 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -249,7 +249,22 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Lektionsguiden (inte ändrad):** Sveriges naturlandskap skriver att landhöjningen är störst i Höga kusten, men i dag är den störst vid Norra Kvarken (SMHI). Vattnet vi använder bygger på 140 liter per dygn, Svenskt Vatten anger nu 132. Kyrkan förr och nu kopplar husförhören till lagen 1686 (husförhören blev vanligare efter 1726) och bör kontrolleras.
 - **Så görs nästa omgång:** `arbete/so/uppdrag-ak4.md` är mallen. `sla-ihop.mjs` tar bort två kommentarsrader i `fysik-ak9.js`, återställ den filen efteråt. **Nästa: omgång 30, SO åk 5.** Obs: Samerna och staten är en känslig del.
 
+### Omgång 30 – SO åk 5 (klar och publicerad 2026-12-25)
+- 10 områden och 12 delar i `innehall/geografi-ak5.js`, `historia-ak5.js`, `religionskunskap-ak5.js` och `samhallskunskap-ak5.js`: 27 fasta uppgifter per del (324), 62 frågor i "Vad kan du redan?", skrivuppgift i alla 12 delar.
+- Två granskare som inte skrivit innehållet. Inget facit var fel. Rättade sakfel: antal berättelser i Sanningskommissionens bok, första tryckta Bibeln på tyska, julivärdet för Luleå, kyrkan 1544, diskriminering i förening. Fyra uppgifter är utbytta.
+- **Samerna och staten:** skriven efter egna regler i `arbete/so/uppdrag-ak5.md` och läst extra noga av båda granskarna. Ingen person med samisk sakkunskap har läst den. Skribenten rekommenderar det, Mustafa avgör.
+- **Judendomen:** tre felsvar om pengar eller pris är borttagna, de låg nära en stereotyp.
+- Förhandsvisning: alla 386 uppgifter i mobilstorlek, ljust och mörkt läge, utan fel. Uppläsningen är inte avlyssnad.
+- **Källor (öppnade 2026-12-25):** Svenska kyrkans vitbok (Gunlög Fur), samer.se, minoritet.se, isof.se, Sametinget, Riksarkivet (Ingång till samisk historia), regeringen.se (Sanningskommissionen), Naturvårdsverket, SCB, SMHI, DMI, Populär Historia, Livrustkammaren, Historiska museet, Nordiska museet, SO-rummet, hebcal.com, Riksdagen, Unicef, Barnombudsmannen, bris.se, Medieombudsmannen, SKR, Avfall Sverige, Wikipedia.
+- **Osäkert:** bara sökträffar för återlämnade samiska föremål, klockskatten, Dackeupproret, Peder Swarts krönika, helgdagar som togs bort (1529 och 1544), Reykjaviks temperatur och att vatten mest betalas med avgifter. Allmän kunskap för mezuza, pekaren till Toran, Helsingfors temperatur, namnsdagar, id al-fitr och diwali 2026.
+- **Lektionsguiden (inte ändrad):** kommunlektionen i åk 5 säger att vatten, avlopp och sophämtning betalas med kommunalskatt. Sophämtning betalas med avgifter och vatten mest med avgifter.
+- **Så görs nästa omgång:** `arbete/so/uppdrag-ak5.md` är mallen. `sla-ihop.mjs` tar bort två kommentarsrader i `fysik-ak9.js`, återställ den filen efteråt. **Nästa: omgång 31, SO åk 6.**
+
 ### Kontrolleras varje år
+- Geografi åk 5: allemansrättens regler och hundtiden 1 mars–20 augusti (Naturvårdsverket), invånare per km² (2024).
+- Historia åk 5: vad som händer efter Sanningskommissionens rapport (september 2026), antal ledamöter i Sametinget (31).
+- Religionskunskap åk 5: tabellen för rosh hashana (till 2027) och tabellen "Bibliotekets pynt 2026".
+- Samhällskunskap åk 5: valåren 2026 och 2030, 290 kommuner, BRIS 116 111.
 - Religionskunskap åk 4: andelen medlemmar i Svenska kyrkan (51 av 100, slutet av 2025).
 - Geografi åk 4: vattenanvändning per person (132 liter, 2026) och fördelningen, markanvändning (SCB 2020), rådet om brunnsvatten.
 - Samhällskunskap åk 4: reglerna om märkning av reklam (Konsumentverket).

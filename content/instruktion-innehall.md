@@ -354,6 +354,15 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **Fakta som bara står i felförklaringen** måste stå i frågan, annars kan eleven inte utesluta svaret.
 - **Lektionens siffror** (8 mm, 6 månader) får inte komma tillbaka i en ny berättelse.
 
+### Vanliga fel från granskningen av SO åk 5
+- **Felsvar om pengar i religionsdelar** kan ligga nära en stereotyp. Använd andra felsvar.
+- **Övergrepp blir en räkneuppgift:** räkna aldrig på tvång eller förluster. Räkna på något från i dag i stället.
+- **Vem gjorde det?** Skriv "staten tvingade samer", inte "samer tvingades". Skriv inte "väljer att flytta" om någon flydde från tvång.
+- **Peka inte ut en religion** i exempel på diskriminering: skriv "barn med en viss religion". Kontrollera att exemplet verkligen är förbjudet i lag.
+- **"Först" och "hela"** i tabeller kontrolleras mot en källa (till exempel den första Bibeln på ett språk).
+- **Axelsiffror** med fyra siffror behöver högst fyra steg på axeln, annars krockar de i mobilen.
+- **Två uppgifter med samma slutsats** i en del räknas som en upprepning även om föremålen är olika.
+
 ## Särskilt för teknik
 - **Variera:** förstå ett system, hitta felet, välja material och motivera, läsa ritning, ordna steg i ett program, förutsäga vad programmet gör.
 - **Program** visas som text eller enkla block i figuren. Eleven kör ingen kod i appen.
