@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9 och SO åk 4–9 publicerade)
+**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–6 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -301,7 +301,19 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Lektionsguiden (inte ändrad):** inga säkra fel hittade i SO åk 9.
 - **Så görs nästa omgång:** `arbete/so/uppdrag-ak9.md` är mallen. **Nästa: omgång 35, teknik åk 4–6 (13 delar).** Läs avsnittet "FÖRE FÖRSTA OMGÅNGEN I VARJE ÄMNESGRUPP" i `plan-resten.md` först.
 
+### Omgång 35 – teknik åk 4–6 (klar och publicerad 2026-12-25)
+- 9 områden och 13 delar i `innehall/teknik-ak4.js`, `teknik-ak5.js` och `teknik-ak6.js`: 27 fasta uppgifter per del (351), 62 frågor i "Vad kan du redan?", skrivuppgift i alla 13 delar, 97 figurer.
+- Kursplanen jämförd i `content/kursplan-teknik.md`: skal och armering samt ett enkelt produktions- eller transportsystem saknas i åk 4–6, globala system utöver internet i åk 7–9. Fyra förslag på egna delar väntar på Mustafas svar.
+- Två granskare som inte skrivit innehållet. Inget facit var fel. Rättat för säkerheten: ingen går på en lös planka (Starka konstruktioner 1.4 och 2.8), och läckagelarmet har ett litet batteri. I *Säker och privat på nätet* lade två felsvar skuld på den som blivit lurad: uppgiften är ny. Fem uppgifter till, två exempel och två skrivuppgifter är utbytta därför att de låg för nära lektionen, en annan uppgift eller geografi åk 6. Omkring 30 fler ord godtas som svar.
+- Förhandsvisning: alla uppgifter (413 visningar med "Vad kan du redan?") i mobilstorlek, ljust och mörkt läge, med rätt facit. Alla figurer är sedda. Robotprogrammen är körda i två olika skript. Uppläsningen är inte avlyssnad.
+- **Källor (2026-12-25, öppnade):** Naturvårdsverket (deponiförbuden 2002 och 2005, förpackningar 2024 och 2027, textil, elavfall, avfallstrappan, fossil plast), Boverket och Kjell (brandvarnare), Polisen (cykelns utrustning, nätfiske), Transportstyrelsen, Svenskt Vatten, MSVA, Stockholm Vatten och Avfall, IMY, Internetkunskap, Bris, AFS 2008:3 (nödstopp), Malmö stad. Bara sökträffar: Naturvårdsverkets rapport om reningsverken på 1970-talet, optiska brandvarnare och ånga, långa lösenord, asbest på deponi, latex.
+- **Osäkert (allmän kunskap, ingen öppnad källa):** tvåhandsknappen, fakta om kugghjul och datorns delar, sopsug. Åldersgränser för sociala medier tas inte upp: ett förslag finns men inget beslut hittades.
+- **Lektionsguiden (inte ändrad):** *En prylens livscykel* åk 6 säger att trasiga textilier ska till textilinsamlingen. Sedan 1 oktober 2025 får mycket trasiga eller smutsiga textilier läggas i restavfallet (Naturvårdsverket).
+- **Provkod:** `arbete/granska/prov.js` (provAlla, figurer, galleri) laddas i webbläsaren med fetch och eval. `--fil` i kontrollskriptet fungerar bara innan delen är sammanslagen.
+- **Så görs nästa omgång:** `arbete/teknik/uppdrag-ak4-6.md` och `granskning-ak4-6.md` är mallar. **Nästa: omgång 36, teknik åk 7–9 (15 delar).**
+
 ### Kontrolleras varje år
+- Teknik åk 4–6: hämtningen av förpackningar från 2027, textilreglerna och undantagen, butikers mottagning av elavfall, rådet att testa brandvarnare en gång i månaden, cykelns lyktor och reflexer, Bris nummer.
 - SO åk 9: styrräntan och KPIF (samhällsekonomi, förklaringen och 3.7), UNHCR:s flyktingtal, FN:s städer, Sveriges utsläpp, havshöjningen, antalet kärnvapen, Norges elbilsandel, pengar som skickas hem (Världsbanken), 46 länder i Europarådet, brottsbalken 16 kap. 8 § (en ny proposition, 2025/26:179, antogs i juni 2026). Regeringsformen 2 kap. ändras 1 januari 2027, men inte paragraferna som används.
 - Samhällskunskap åk 8: straffbarhetsåldern (2.5 och förklaringen), tre veckor för överklagande, 116 006 och 116 111, sju diskrimineringsskäl. Geografi åk 8: SCB:s export, UNCTAD:s andel sjötransporter (cirka 80 procent), Costa Ricas "drygt 40 av 100 kronor" (2024).
 - **1 april 2027:** Riksdag och regering åk 7, uppgift 3.6: skriv "räckte" i stället för "räcker" i sista meningen.

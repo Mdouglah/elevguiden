@@ -419,6 +419,21 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **Säker och privat på nätet, AI, data och övervakning:** kontrollera lagar och åldersgränser. Inga namn på riktiga appar som exempel på bra eller dåligt.
 - **Vem passar för teknik?** Utmana stereotyper utan att upprepa dem som svar.
 
+### Vanliga fel från granskningen av teknik åk 4–6
+- **Exemplet löser den första uppgiften:** jämför exemplet med varje uppgift, också i spår 1.
+- **Modelltexten följer inte det uppgifterna lär ut:** kräver en uppgift exakta instruktioner ska modellen också ha antal steg och riktning.
+- **Nätsäkerhet:** ett felsvar lägger aldrig skuld på den som är lurad. Fråga vad som hjälper, inte vems fel det är.
+- **Råd om koder:** skilj på när sidan ber om koden vid inloggning och när en person ber om den.
+- **Hållfasthet:** ingen går eller står på en lös planka. Den sitter fast, eller så är lasten en låda.
+- **El nära vatten:** skriv att det är ett litet batteri.
+- **Råd ("bör") och krav ("ska")** är olika saker. Ett datum i en regel betyder inte att alla är klara då.
+- **Ett felsvar om när en teknik passar** får inte vara ett läge där tekniken faktiskt används.
+- **Exit ticket i ny förpackning:** "vilken del utför instruktionerna" och "visa för en annan skola" kom tillbaka med ny berättelse.
+- **Samma skrivupplägg i två ämnen** (följ en pryl, ett steg och miljön): läs de andra ämnenas skrivuppgifter i årskursen.
+- **"Skruv är bättre än lim"** högst en gång per del.
+- **Upplysningar i ett felsvar** (vikten på däcken) måste stå i frågan eller tabellen.
+- **Ordfrågor:** godta fler riktiga ord (resår, sensorer, rötgas).
+
 ## Särskilt för spanska, tyska och franska
 - **Språk:** förklaringar, frågor, ledtrådar och lösningar på svenska. Det eleven läser, hör, väljer och skriver är på språket. I åk 9 får korta frågor vara på språket.
 - **Nivå** kontrolleras mot kursplanen i moderna språk. Åk 6 utgår från noll.
