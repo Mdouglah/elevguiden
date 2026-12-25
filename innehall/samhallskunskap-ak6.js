@@ -180,11 +180,11 @@ omrade({ arskurs:6, amne:'samhallskunskap', omrade:'beslutsfattande-och-politisk
         'folkomröstning':'När de som har rösträtt röstar om en enda fråga.', 'ledamot':'En person som är vald till riksdagen eller ett fullmäktige.', 'utskott':'En mindre grupp i riksdagen som granskar förslag.', 'medborgare':'Den som hör till ett land enligt lagen.', 'budget':'En plan för hur pengar ska användas.', 'insändare':'En text som en läsare skickar till en tidning.', 'värdering':'Vad någon tycker är bra eller viktigt.' },
       antal:8, spar:{ 1:K1, 2:K2, 3:K3 },
       skriv:{
-        uppgift:'I en påhittad kommun vill eleverna ha ett tak över cykelstället vid skolan. Ingen av dem har rösträtt. Förklara hur de kan påverka och vem som beslutar. Skriv 5–8 meningar.',
-        checklista:['Jag skriver vem som beslutar.','Jag beskriver minst ett sätt att påverka utan rösträtt.','Jag förklarar varför politikerna kan säga ja eller nej.','Jag har skrivit 5–8 meningar.'],
+        uppgift:'I en påhittad kommun vill eleverna ha ett tak över cykelstället vid skolan. Ingen av dem har rösträtt. Förklara hur de kan påverka och vem som beslutar. Skriv 6–10 meningar.',
+        checklista:['Jag skriver vem som beslutar.','Jag beskriver minst ett sätt att påverka utan rösträtt.','Jag förklarar varför politikerna kan säga ja eller nej.','Jag har skrivit 6–10 meningar.'],
         exempel:'Det är kommunen som … Eleverna kan …, för då …',
         modell:{
-          1:'Kommunen har ansvar för skolan. Därför är det kommunen som beslutar om taket. Eleverna får inte rösta, men de kan skriva till politikerna. De kan också samla namn. Politikerna kan säga nej om pengarna behövs till annat.',
+          1:'Kommunen har ansvar för skolan. Därför är det kommunen som beslutar om taket. Eleverna får inte rösta, men de kan skriva till politikerna. De kan också samla namn. Politikerna kan säga ja om många cyklar till skolan. De kan säga nej om pengarna behövs till annat.',
           2:'Skolan hör till kommunen, så det är kommunen som beslutar. Eleverna har inte rösträtt, men de kan ändå påverka. Först kan de räkna hur många cyklar som blir blöta. Sedan kan de skriva till politikerna och skicka med sina siffror. Politikerna kan säga ja, eftersom fler då cyklar till skolan. De kan också säga nej, eftersom pengarna ska räcka till mycket.',
           3:'Det är kommunen som har ansvar för skolan, och därför beslutar kommunens politiker om taket. Eleverna är under 18 år och får inte rösta. De kan ändå påverka på flera sätt. Ett sätt är att ta reda på vad taket kostar och hur många som cyklar. Fakta gör det enklare för politikerna att säga ja. Ett annat sätt är att be den lokala tidningen skriva om saken. Men politikerna måste jämföra med annat, till exempel nya böcker. Kanske kan de mötas i en kompromiss, med tak över halva cykelstället.'
         }
@@ -374,11 +374,11 @@ omrade({ arskurs:6, amne:'samhallskunskap', omrade:'samhallsresurser-och-fordeln
         'svartarbete':'Arbete där man låter bli att betala skatt. Det är olagligt.', 'tjänst':'Något någon gör åt en annan, till exempel klipper håret.', 'behov':'Det någon måste ha.', 'hushåll':'De som bor tillsammans och delar på mat och kostnader.', 'argument':'Ett skäl för eller emot något.' },
       antal:8, spar:{ 1:K1, 2:K2, 3:K3 },
       skriv:{
-        uppgift:'En påhittad kommun funderar på att höja skatten för att anställa fler lärare. Förklara en fördel och en nackdel med förslaget. Du behöver inte skriva vad du själv tycker. Skriv 5–8 meningar.',
-        checklista:['Jag förklarar vad skatten ska användas till.','Jag skriver en fördel och förklarar den.','Jag skriver en nackdel och förklarar den.','Jag har skrivit 5–8 meningar.'],
+        uppgift:'En påhittad kommun funderar på att höja skatten för att anställa fler lärare. Förklara en fördel och en nackdel med förslaget. Du behöver inte skriva vad du själv tycker. Skriv 6–10 meningar.',
+        checklista:['Jag förklarar vad skatten ska användas till.','Jag skriver en fördel och förklarar den.','Jag skriver en nackdel och förklarar den.','Jag har skrivit 6–10 meningar.'],
         exempel:'En fördel är att … eftersom … En nackdel är att …',
         modell:{
-          1:'Kommunen vill höja skatten. Pengarna ska gå till fler lärare. En fördel är att eleverna kan få mer hjälp. En nackdel är att människor får mindre kvar av lönen. Då kan de inte köpa lika mycket.',
+          1:'Kommunen vill höja skatten. Pengarna ska gå till fler lärare. En fördel är att eleverna kan få mer hjälp. En nackdel är att människor får mindre kvar av lönen. Då kan de inte köpa lika mycket. Politikerna måste därför väga fördelen mot nackdelen.',
           2:'Kommunen vill höja skatten för att kunna anställa fler lärare. En fördel är att varje lärare då får färre elever. Eleverna kan få hjälp snabbare. En nackdel är att alla som arbetar får mindre pengar kvar. Det märks mest för den som har låg lön. Därför måste politikerna jämföra fördelen med nackdelen.',
           3:'Förslaget är att höja skatten och använda pengarna till fler lärare. En fördel är att eleverna kan få mer hjälp. På lång sikt kan det betyda att fler klarar skolan och får ett arbete. Då betalar de själva skatt. En nackdel är att människor får mindre kvar av sin lön redan nu. En del kanske flyttar till en kommun med lägre skatt. Ett annat sätt är att spara på något annat, men då märks det där. Partier som vill nå samma mål kan därför välja olika vägar.'
         }
@@ -566,11 +566,11 @@ omrade({ arskurs:6, amne:'samhallskunskap', omrade:'individer-och-gemenskaper', 
         'kommission':'En grupp som får i uppdrag att undersöka något.', 'varietet':'En form av ett språk.', 'resurser':'Det som behövs för att göra något, till exempel pengar och personal.', 'broschyr':'Ett litet häfte med information.' },
       antal:8, spar:{ 1:K1, 2:K2, 3:K3 },
       skriv:{
-        uppgift:'Varför har Sverige en lag som skyddar de nationella minoriteternas språk? Förklara med hjälp av det som hände förr och vad lagen kan betyda i dag. Skriv 5–8 meningar.',
-        checklista:['Jag nämner minst en nationell minoritet och ett språk.','Jag skriver något som staten gjorde förr.','Jag ger exempel på vad skyddet kan betyda i dag.','Jag har skrivit 5–8 meningar.'],
+        uppgift:'Varför har Sverige en lag som skyddar de nationella minoriteternas språk? Förklara med hjälp av det som hände förr och vad lagen kan betyda i dag. Skriv 6–10 meningar.',
+        checklista:['Jag nämner minst en nationell minoritet och ett språk.','Jag skriver något som staten gjorde förr.','Jag ger exempel på vad skyddet kan betyda i dag.','Jag har skrivit 6–10 meningar.'],
         exempel:'Förr bestämde staten att … Därför … I dag kan …',
         modell:{
-          1:'Tornedalingar är en nationell minoritet. Ett av språken i Sverige är meänkieli. Förr fick många barn inte tala meänkieli i skolan. Staten hade bestämt det. I dag kan barn få undervisning i språket.',
+          1:'Tornedalingar är en nationell minoritet. Ett av språken i Sverige är meänkieli. Förr fick många barn inte tala meänkieli i skolan. Staten hade bestämt det. I dag kan barn få undervisning i språket. Då kan språket leva vidare.',
           2:'Sverige har fem nationella minoriteter. En av dem är tornedalingar, och deras språk är meänkieli. Förr bestämde staten att barnen bara skulle tala svenska i skolan. Därför slutade många att använda språket hemma. I dag skyddar en lag språken. Barn kan få undervisning, och äldre kan få hjälp på sitt språk i en del kommuner. Då kan språket leva vidare.',
           3:'Sverige har en lag som skyddar bland annat finska, samiska och meänkieli. Ett skäl är att staten förr motarbetade språken. I Tornedalen fick många barn inte tala meänkieli i skolan. Följden blev att en del föräldrar slutade föra språket vidare. Staten har alltså ett ansvar för att språken har blivit svagare. I dag kan elever få undervisning, och i en del kommuner finns äldreomsorg på språket. Men en lag räcker inte om det saknas lärare. Därför behövs också pengar och vilja.'
         }

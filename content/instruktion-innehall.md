@@ -372,6 +372,19 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **"Saknar"** om en livsåskådning låter som en brist. Skriv "finns i de två första men inte i det sista".
 - **Linje ovanpå staplar:** staplarna ska ha fill-opacity:.35, annars syns linjen dåligt i mörkt läge.
 
+### Vanliga fel från granskningen av SO åk 7
+- **Ordfrågans svar står i en grannuppgift:** sök efter facitordet i alla frågor, svar, ledtrådar och lösningar i samma spår (`node arbete/granska/lack.mjs <åk>`).
+- **Skrivuppgiften kopierar delens lästext** eller en uppgift. Byt situation, inte bara namn.
+- **Berättelser från tidigare årskurser kommer tillbaka** med nya namn (den hemliga festen). Sök på situationen.
+- **Felsvaret är möjligt på riktigt:** fråga dig om man faktiskt kan göra så (odla mindre, behålla en slängd plånbok).
+- **Skämt i spår 1** (vila, ha roligt, brunt vatten) byts mot verkliga missuppfattningar.
+- **Slaveri och tvång i passiv form:** skriv vem som gjorde eller tillät det, och jämför aldrig ner det ("det var mindre än …").
+- **Bara det rätta argumentet har den ena åsikten:** ge minst ett felsvar från samma sida.
+- **Desinformation:** fråga varför människor blir lurade, inte varför lögnen fungerar bra.
+- **Tolkningar skrivs som tolkningar:** "forskare tror", "forskare diskuterar", särskilt om forntiden.
+- **"X säger … Vad talar tydligast emot?"** högst en gång per ämne och årskurs.
+- **2 + 2 och 2 · 2 ger samma svar.** Välj andra tal när ytan förstoras.
+
 ## Särskilt för teknik
 - **Variera:** förstå ett system, hitta felet, välja material och motivera, läsa ritning, ordna steg i ett program, förutsäga vad programmet gör.
 - **Program** visas som text eller enkla block i figuren. Eleven kör ingen kod i appen.

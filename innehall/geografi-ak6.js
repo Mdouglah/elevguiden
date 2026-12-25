@@ -198,11 +198,11 @@ omrade({ arskurs:'6', amne:'geografi', omrade:'geografiska-forhallanden-monster-
       antal:8,
       spar:{ 1:S1, 2:S2, 3:S3 },
       skriv:{
-        uppgift:'År 2025 bodde ungefär 18 miljoner människor i Nederländerna och ungefär 6 miljoner i Bulgarien. Nederländerna är ungefär 42 000 km². Bulgarien är ungefär 111 000 km². Jämför länderna. Var bor man tätast? Förklara också hur det kan märkas i landskapet. Skriv 5–8 meningar.',
-        checklista:['Jag jämför både invånare och yta.','Jag använder ordet befolkningstäthet.','Jag ger ett exempel på hur det kan märkas i landskapet.','Jag har skrivit 5–8 meningar.'],
+        uppgift:'År 2025 bodde ungefär 18 miljoner människor i Nederländerna och ungefär 6 miljoner i Bulgarien. Nederländerna är ungefär 42 000 km². Bulgarien är ungefär 111 000 km². Jämför länderna. Var bor man tätast? Förklara också hur det kan märkas i landskapet. Skriv 6–10 meningar.',
+        checklista:['Jag jämför både invånare och yta.','Jag använder ordet befolkningstäthet.','Jag ger ett exempel på hur det kan märkas i landskapet.','Jag har skrivit 6–10 meningar.'],
         exempel:'Nederländerna har fler invånare än Bulgarien, men landet är … Därför är befolkningstätheten …',
         modell:{
-          1:'Nederländerna har 18 miljoner invånare. Bulgarien har 6 miljoner. Men Nederländerna är ett mycket mindre land. Därför är befolkningstätheten högre där. Det kan märkas genom att städerna ligger nära varandra.',
+          1:'Nederländerna har 18 miljoner invånare. Bulgarien har 6 miljoner. Men Nederländerna är ett mycket mindre land. Därför är befolkningstätheten högre där. Det kan märkas genom att städerna ligger nära varandra. I Bulgarien är det längre mellan städerna.',
           2:'I Nederländerna bor ungefär 18 miljoner människor, och i Bulgarien bor ungefär 6 miljoner. Samtidigt är Nederländerna mindre än hälften så stort. Fler människor delar alltså på en mindre yta. Därför är befolkningstätheten högre i Nederländerna. Det kan märkas genom att städerna ligger tätt och att det finns många vägar. I Bulgarien finns det mer plats mellan städerna.',
           3:'Nederländerna har ungefär tre gånger så många invånare som Bulgarien men är mindre än hälften så stort. Därför är befolkningstätheten mycket högre i Nederländerna. Där bor mer än 400 människor per km², och i Bulgarien ungefär 60. I Nederländerna måste hus, vägar och åkrar dela på platsen. Det kan märkas genom att städerna nästan växer ihop. I Bulgarien finns det mer skog och berg mellan städerna. Men talen är genomsnitt. Även i Bulgarien finns det stora städer där man bor tätt.'
         }
@@ -399,11 +399,11 @@ omrade({ arskurs:'6', amne:'geografi', omrade:'hallbar-utveckling', namn:'Hållb
       antal:8,
       spar:{ 1:S1, 2:S2, 3:S3 },
       skriv:{
-        uppgift:'Följ en mobil från gruvan till affären. Berätta om minst två steg i varukedjan. Förklara hur ett av stegen påverkar miljön och hur ett av stegen påverkar människor. Föreslå också ett sätt att göra mobiler mer hållbara. Skriv 5–8 meningar.',
-        checklista:['Jag berättar om minst två steg i varukedjan.','Jag skriver om både miljö och människor.','Jag har ett förslag och förklarar varför det hjälper.','Jag har skrivit 5–8 meningar.'],
+        uppgift:'Följ en mobil från gruvan till affären. Berätta om minst två steg i varukedjan. Förklara hur ett av stegen påverkar miljön och hur ett av stegen påverkar människor. Föreslå också ett sätt att göra mobiler mer hållbara. Skriv 6–10 meningar.',
+        checklista:['Jag berättar om minst två steg i varukedjan.','Jag skriver om både miljö och människor.','Jag har ett förslag och förklarar varför det hjälper.','Jag har skrivit 6–10 meningar.'],
         exempel:'En mobil innehåller metaller som bryts i gruvor. I gruvan …',
         modell:{
-          1:'I en mobil finns metaller från gruvor. Gruvan kan skada naturen. Sedan sätts mobilen ihop i en fabrik. Många får arbete där, men de behöver bra lön och raster. Man kan laga sin mobil, för då behövs färre nya.',
+          1:'I en mobil finns metaller från gruvor. Gruvan kan skada naturen. Sedan sätts mobilen ihop i en fabrik. Många får arbete där, men de behöver bra lön och raster. Mitt förslag är att fler lagar sin mobil. Då behövs färre nya.',
           2:'En mobil börjar som malm i en gruva. När man bryter malm blir det stora hål och mycket avfall, och vattnet kan bli smutsigt. Metallerna fraktas sedan till fabriker. Där arbetar många människor, och det ger familjer en inkomst. Men en del har långa arbetsdagar och låg lön. Ett förslag är att göra mobiler som är enkla att laga. Då kan man använda dem längre, och färre nya behöver tillverkas.',
           3:'Mobilens varukedja går ofta genom många länder. I gruvor bryts malm, och det kan förstöra mark och vatten. Samtidigt ger gruvan arbete åt dem som bor nära. I fabriken sätts delarna ihop. Där är det viktigt med rimliga arbetstider och skydd mot farliga ämnen. Jag tycker att länder ska ha en regel om att det alltid ska finnas reservdelar. Då kan både köpare och verkstäder välja att laga. En nackdel är att fabrikerna kanske säljer färre mobiler, men fler kan få jobb med att laga dem.'
         }
@@ -609,11 +609,11 @@ omrade({ arskurs:'6', amne:'geografi', omrade:'geografins-metoder-och-verktyg', 
       antal:8,
       spar:{ 1:S1, 2:S2, 3:S3 },
       skriv:{
-        uppgift:'I Umeå är det ungefär −6 grader i januari och 16 grader i juli. Nederbörden är 52 mm i januari och 69 mm i juli. I Málaga i Spanien är det ungefär 13 grader i januari och 26 grader i juli. Nederbörden är 62 mm i januari och 0 mm i juli. Jämför klimatet på orterna. Skriv 5–8 meningar.',
-        checklista:['Jag jämför temperaturen på båda orterna.','Jag jämför nederbörden på båda orterna.','Jag använder minst tre av talen med enhet.','Jag har skrivit 5–8 meningar.'],
+        uppgift:'I Umeå är det ungefär −6 grader i januari och 16 grader i juli. Nederbörden är 52 mm i januari och 69 mm i juli. I Málaga i Spanien är det ungefär 13 grader i januari och 26 grader i juli. Nederbörden är 62 mm i januari och 0 mm i juli. Jämför klimatet på orterna. Skriv 6–10 meningar.',
+        checklista:['Jag jämför temperaturen på båda orterna.','Jag jämför nederbörden på båda orterna.','Jag använder minst tre av talen med enhet.','Jag har skrivit 6–10 meningar.'],
         exempel:'I januari är det kallare i Umeå än i Málaga. Där är det … grader, och i Málaga …',
         modell:{
-          1:'I januari är det −6 grader i Umeå. I Málaga är det 13 grader. Málaga är varmare också i juli. I Umeå regnar det 69 mm i juli. I Málaga kommer det 0 mm regn i juli.',
+          1:'I januari är det −6 grader i Umeå. I Málaga är det 13 grader. Málaga är varmare också i juli. I Umeå regnar det 69 mm i juli. I Málaga kommer det 0 mm regn i juli. Málaga har alltså en torrare sommar än Umeå.',
           2:'Umeå har mycket kallare vinter än Málaga. I januari är det −6 grader i Umeå men 13 grader i Málaga. I juli är det 16 grader i Umeå och 26 grader i Málaga. Nederbörden är också olika. I Umeå kommer det mer i juli än i januari. I Málaga är det tvärtom, för där är juli helt torr.',
           3:'Båda orterna är varmast i juli, men skillnaden mellan sommar och vinter är olika stor. I Umeå skiljer det 22 grader mellan januari och juli. I Málaga skiljer det bara 13 grader. Umeå ligger mycket längre norrut och har vinter med minusgrader. Därför kommer nederbörden i januari oftast som snö där. I Málaga är vintern mild, och då regnar det. I juli kommer det 69 mm i Umeå men 0 mm i Málaga. Málaga har alltså ett typiskt medelhavsklimat med torr sommar.'
         }

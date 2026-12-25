@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9 och SO åk 4–6 publicerade)
+**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9 och SO åk 4–7 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -270,7 +270,21 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Lektionsguiden (inte ändrad):** Så fattas beslut säger att alla som fyllt 18 röstar till alla tre delarna. Till riksdagen måste man vara svensk medborgare. Nationella minoriteter anger Länsstyrelsen för minoritet.se, uppdraget har flyttats 1 januari 2026 (Sametinget och MUCF).
 - **Så görs nästa omgång:** `arbete/so/uppdrag-ak6.md` är mallen. `sla-ihop.mjs` tar bort två kommentarsrader i `fysik-ak9.js`, återställ den filen efteråt. **Nästa: omgång 32, SO åk 7.**
 
+### Omgång 32 – SO åk 7 (klar och publicerad 2026-12-25)
+- 11 områden och 12 delar i `innehall/geografi-ak7.js`, `historia-ak7.js`, `religionskunskap-ak7.js` och `samhallskunskap-ak7.js`: 27 fasta uppgifter per del (324), 68 frågor i "Vad kan du redan?", skrivuppgift (6–8 meningar) i alla 12 delar.
+- Två granskare som inte skrivit innehållet. Rättade sakfel: måttet på lertavlan från Uruk (nu krukor, inte korn) och antalet självständiga länder i Afrika 1960 (10 och 27). Byte av bland annat skrivuppgiften i Budget, berättelsen om Adam och Nora, plånboksuppgiften och flera ordfrågor vars svar stod i en annan uppgift.
+- **Imperialismen:** de koloniserade folken står i centrum, idén om att européer var mer värda kallas fel, inga ursäkter och inga nedsättande ord enligt båda granskarna. Saint-Barthélemy (1.9) säger vem som tillät slaveriet. Museifrågan (3.5) tar inte ställning. Mustafa får gärna läsa dem.
+- Förhandsvisning: alla 392 uppgifter i mobilstorlek, ljust och mörkt läge, utan fel. Alla åtta figurer är sedda i båda lägena. Uppläsningen är inte avlyssnad.
+- **SO åk 6 rättad i samma sparande:** skrivuppgifterna bad om 5–8 meningar, planen säger 6–10. Alla 12 är ändrade, och modelltext 1 har minst sex meningar.
+- **Källor (2026-12-25, öppnade om inget annat står):** WHO, Worldometers, guineenews.org, cdli.earth, Museo Egizio, Järnvägsmuseet, SNL, Uppsala universitet, Swarthmore (kakaobojkotten), Riksdagen, regeringen.se, lagen.nu, Konsumentverket, Konsumenternas, SO-rummet, Medieombudsmannen, Stanford Encyclopedia, Pew, Wikipedia. Bara sökträffar: FN:s stadsdata, WHO/UNICEF JMP 2025, FAO, SCB, National Archives, Kronofogden, Myndigheten för psykologiskt försvar, Indiens konstitution.
+- **Osäkert (allmän kunskap, ingen öppnad källa):** britterna förde bort Asantes kung 1896, bojkotten i Bengalen 1905, Asantes vägar, Egyptens andel av Nilens vatten, namnet Mosi-oa-Tunya på kololo, folkmängd i Dubai, höjden för Addis Abeba.
+- **Lektionsguiden (inte ändrad):** *Riksdag och regering* åk 7 behöver uppdateras före 1 april 2027. Då krävs minst två tredjedelar av ledamöterna (233 av 349) i det andra beslutet om en grundlag, och minst 175 ja i det första. "Omkring 1,2 miljarder" hinduer är inte kontrollerat.
+- **Så görs nästa omgång:** `arbete/so/uppdrag-ak7.md` är mallen. `node arbete/granska/lack.mjs 7` hittar ordfrågor vars svar står i samma spår. **Nästa: omgång 33, SO åk 8.**
+
 ### Kontrolleras varje år
+- **1 april 2027:** Riksdag och regering åk 7, uppgift 3.6: skriv "räckte" i stället för "räcker" i sista meningen.
+- Geografi åk 7: världens folkmängd, täthet och andel i städer (FN), 2,1 miljarder utan säkert dricksvatten och 106 miljoner som dricker ytvatten, jordbrukets andel av vattnet, avtalsläget för Nildammen.
+- Historia åk 7: återlämnade Beninbronser. Religionskunskap åk 7: Pew-siffran 44 av 100. Samhällskunskap åk 7: valår, låneregler och kostnadstak.
 - Geografi åk 6: folkmängd (2025), EU:s 27 länder och 24 språk, Elfenbenskustens kakao.
 - Religionskunskap åk 6: datum för ramadan och id al-fitr (2026 och 2027).
 - Samhällskunskap åk 6: momssatser (maten 6 procent till och med 2027), bokmoms, rösträttsregler, 85 kommuner i förvaltningsområden (2026).

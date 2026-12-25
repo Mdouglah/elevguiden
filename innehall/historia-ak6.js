@@ -187,11 +187,11 @@ omrade({ arskurs:'6', amne:'historia', omrade:'stormaktstiden', namn:'Stormaktst
       antal:8,
       spar:{ 1:S1, 2:S2, 3:S3 },
       skriv:{
-        uppgift:'Förklara varför Vasa sjönk. Ta med minst en direkt orsak och minst två bakomliggande orsaker. Skriv också vilken orsak du tycker förklarar mest och varför. Skriv 5–8 meningar.',
-        checklista:['Jag har med en direkt orsak.','Jag har med minst två bakomliggande orsaker.','Jag förklarar vilken orsak som betyder mest och varför.','Jag har skrivit 5–8 meningar.'],
+        uppgift:'Förklara varför Vasa sjönk. Ta med minst en direkt orsak och minst två bakomliggande orsaker. Skriv också vilken orsak du tycker förklarar mest och varför. Skriv 6–10 meningar.',
+        checklista:['Jag har med en direkt orsak.','Jag har med minst två bakomliggande orsaker.','Jag förklarar vilken orsak som betyder mest och varför.','Jag har skrivit 6–10 meningar.'],
         exempel:'När Vasa seglade ut kom en vindby. Men skeppet hade problem redan innan, för …',
         modell:{
-          1:'Vasa sjönk när en vindby fick skeppet att luta. Vatten rann in genom luckorna. Men skeppet var ostadigt redan innan. Det var tungt högt upp, och det hade för lite barlast. Jag tycker att vikten förklarar mest, för andra skepp klarade vinden.',
+          1:'Vasa sjönk när en vindby fick skeppet att luta. Vatten rann in genom luckorna. Men skeppet var ostadigt redan innan. Det var tungt högt upp, och det hade för lite barlast. Jag tycker att vikten högt upp förklarar mest. Andra skepp klarade ju vinden.',
           2:'Den direkta orsaken var en vindby som fick Vasa att luta. Då rann vatten in genom de öppna luckorna. Men det fanns också bakomliggande orsaker. Skeppet hade tunga kanoner på två däck och för lite barlast i botten. Dessutom hade kungen bråttom, så ingen stoppade resan. Jag tycker att tyngden högt upp förklarar mest. Ett stadigt skepp hade rest sig igen.',
           3:'När Vasa sjönk 1628 var den direkta orsaken en vindby. Skeppet lutade, och vattnet forsade in genom de öppna luckorna. Men en vindby räcker inte som förklaring, för andra skepp klarade sådan vind. En bakomliggande orsak var att kanonerna på två däck gjorde skeppet tungt högt upp. En annan var att ingen kunde räkna ut i förväg om ett skepp var stadigt. En tredje var att kungen hade bråttom och att ingen vågade stoppa resan efter provet. Jag tycker att skeppets vikt förklarar mest, för utan den hade vinden inte räckt. Men om någon hade lyssnat på provet hade olyckan kanske ändå inte hänt.'
         }
@@ -525,11 +525,11 @@ omrade({ arskurs:'6', amne:'historia', omrade:'folkokning-andrade-maktforhalland
       antal:8,
       spar:{ 1:BS1, 2:BS2, 3:BS3 },
       skriv:{
-        uppgift:'Vid laga skifte delades byns jord om. Förklara vad som ändrades i byn. Skriv om minst en fördel och minst en nackdel. Berätta också för vem det var bra och för vem det var sämre. Skriv 5–8 meningar.',
-        checklista:['Jag förklarar vad laga skifte var.','Jag skriver om minst en fördel och en nackdel.','Jag berättar för vem det var bra och för vem det var sämre.','Jag har skrivit 5–8 meningar.'],
+        uppgift:'Vid laga skifte delades byns jord om. Förklara vad som ändrades i byn. Skriv om minst en fördel och minst en nackdel. Berätta också för vem det var bra och för vem det var sämre. Skriv 6–10 meningar.',
+        checklista:['Jag förklarar vad laga skifte var.','Jag skriver om minst en fördel och en nackdel.','Jag berättar för vem det var bra och för vem det var sämre.','Jag har skrivit 6–10 meningar.'],
         exempel:'Före laga skifte låg varje bondes jord på många ställen. Efter skiftet …',
         modell:{
-          1:'Vid laga skifte delades byns jord om. Varje bonde fick sin jord samlad. Det var bra för bonden, för arbetet gick fortare. Men många hus flyttades långt från grannarna. Det var sämre för den som inte ägde jord och hade djur på byns mark.',
+          1:'Vid laga skifte delades byns jord om. Före skiftet låg en bondes jord på många ställen. Nu fick varje bonde sin jord samlad. Det var bra för bonden, för arbetet gick fortare. Men många hus flyttades långt från grannarna. Det var sämre för den som inte ägde jord och hade djur på byns mark.',
           2:'Före laga skifte hade varje bonde många smala remsor jord. Efter skiftet låg jorden samlad på ett eller några få ställen. Det var en fördel för bönderna, för de kunde bestämma själva vad de skulle odla. En nackdel var att många gårdar flyttades. Då blev det långt till grannarna. För den som inte ägde jord kunde det bli sämre. Den gemensamma marken där deras djur hade betat delades upp.',
           3:'Laga skifte började 1827 och betydde att byns jord delades om. Förut låg allas remsor blandade, så bönderna måste arbeta på samma sätt samtidigt. Efter skiftet kunde varje bonde gräva diken och prova nya växter. Skördarna blev ofta större, och det var bra för hela landet när befolkningen ökade. Men förändringen hade ett pris. Många hus flyttades ut, och den gamla gemenskapen i byn blev svagare. Sämst gick det ofta för de obesuttna, som förlorade den gemensamma marken. Om skiftet var bra beror alltså på vem man frågar.'
         }
@@ -564,11 +564,11 @@ omrade({ arskurs:'6', amne:'historia', omrade:'folkokning-andrade-maktforhalland
       antal:8,
       spar:{ 1:ES1, 2:ES2, 3:ES3 },
       skriv:{
-        uppgift:'Förklara varför många människor flyttade från Sverige till Amerika på 1800-talet. Ta med minst en drivkraft och minst en dragkraft. Skriv också om en följd av emigrationen, i Sverige eller i Amerika. Skriv 5–8 meningar.',
-        checklista:['Jag har med minst en drivkraft i Sverige.','Jag har med minst en dragkraft i Amerika.','Jag skriver om en följd av emigrationen.','Jag har skrivit 5–8 meningar.'],
+        uppgift:'Förklara varför många människor flyttade från Sverige till Amerika på 1800-talet. Ta med minst en drivkraft och minst en dragkraft. Skriv också om en följd av emigrationen, i Sverige eller i Amerika. Skriv 6–10 meningar.',
+        checklista:['Jag har med minst en drivkraft i Sverige.','Jag har med minst en dragkraft i Amerika.','Jag skriver om en följd av emigrationen.','Jag har skrivit 6–10 meningar.'],
         exempel:'En drivkraft var att jorden inte räckte till alla i Sverige. Samtidigt …',
         modell:{
-          1:'Många flyttade till Amerika på 1800-talet. En drivkraft var att det var ont om jord i Sverige. En dragkraft var att det fanns arbete i Amerika. En del fick en biljett av en släkting. En följd var att det blev färre unga som kunde arbeta i Sverige.',
+          1:'Många flyttade till Amerika på 1800-talet. En drivkraft var att det var ont om jord i Sverige. En dragkraft var att det fanns arbete i Amerika. En del fick en biljett av en släkting. En följd var att det blev färre unga som kunde arbeta i Sverige. Därför kunde lönerna höjas där.',
           2:'På 1800-talet flyttade över en miljon människor från Sverige, de flesta till USA. En drivkraft var att jorden inte räckte till alla. En annan var att lönerna var låga. I Amerika fanns arbete i växande städer, och det var en dragkraft. Många fick också brev och biljetter från släkt som redan bodde där. En följd var att det blev ont om drängar och pigor i Sverige. Därför kunde lönerna höjas för dem som stannade.',
           3:'Det fanns flera skäl till att så många flyttade från Sverige till Amerika. Befolkningen hade ökat, och jorden räckte inte till alla. Det var en viktig drivkraft. Samtidigt lockade Amerika med arbete, högre löner och mark, och det var dragkrafter. Brev och betalda biljetter gjorde att den ena resan ledde till nästa. En del stannade inte, för ungefär en av fem flyttade tillbaka. En följd i Amerika var att nybyggare fick mark som staten hade tagit från ursprungsfolk. Samma flyttning kunde alltså ge möjligheter åt en grupp och förluster för en annan.'
         }

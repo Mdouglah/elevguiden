@@ -190,11 +190,11 @@ omrade({ arskurs:6, amne:'religionskunskap', omrade:'religioner-och-andra-livsas
         'sunni':'Den största riktningen i islam.', 'shia':'Den näst största riktningen i islam.', 'imam':'En ledare i en moské. Imamen leder ofta bönen.', 'nisch':'En böj inåt i en vägg.', 'pilgrim':'En person som är på vallfärd.', 'riktning':'En grupp inom en religion som tolkar en del saker på sitt sätt.' },
       antal:8, spar:{ 1:K1, 2:K2, 3:K3 },
       skriv:{
-        uppgift:'En skoltidning ska ha en ruta som heter ”Vad är ramadan?”. Skriv texten till rutan. Berätta vad många gör, vilka som inte behöver fasta och varför månaden kan vara viktig. Skriv 5–8 meningar.',
-        checklista:['Jag berättar vad många gör under ramadan.','Jag nämner någon som inte behöver fasta.','Jag förklarar varför månaden kan vara viktig.','Jag har skrivit 5–8 meningar.'],
+        uppgift:'En skoltidning ska ha en ruta som heter ”Vad är ramadan?”. Skriv texten till rutan. Berätta vad många gör, vilka som inte behöver fasta och varför månaden kan vara viktig. Skriv 6–10 meningar.',
+        checklista:['Jag berättar vad många gör under ramadan.','Jag nämner någon som inte behöver fasta.','Jag förklarar varför månaden kan vara viktig.','Jag har skrivit 6–10 meningar.'],
         exempel:'Ramadan är en månad då många muslimer … Men alla …',
         modell:{
-          1:'Ramadan är fastemånaden i islam. Många muslimer äter och dricker inget när det är ljust. På kvällen äter de tillsammans. Barn och sjuka behöver inte fasta. Månaden är viktig för att många tänker mer på Gud och på andra.',
+          1:'Ramadan är fastemånaden i islam. Många muslimer äter och dricker inget när det är ljust. På kvällen äter de tillsammans. Barn och sjuka behöver inte fasta. Månaden är viktig för att många tänker mer på Gud och på andra. När ramadan är slut firar många högtiden id al-fitr.',
           2:'Ramadan är en månad i den islamiska kalendern. Många muslimer fastar då från gryning till solnedgång. När solen har gått ner äter de, ofta med släkt och vänner. Barn, sjuka, gravida och resande behöver inte fasta. För många är månaden viktig, eftersom de ber mer och hjälper andra. Till sist firas högtiden id al-fitr.',
           3:'Ramadan är fastemånaden i islam, men den handlar om mer än mat. Många muslimer är utan mat och dryck från gryning till solnedgång. Då tänker en del på hur det är att vara hungrig varje dag. Andra tycker att det viktigaste är att be eller att läsa Koranen. Den som är sjuk eller på resa behöver inte fasta. En del ger i stället mat till någon annan. Muslimer firar ramadan på olika sätt, så man bör skriva ”många” och inte ”alla”. När månaden är slut firas id al-fitr.'
         }
@@ -375,11 +375,11 @@ omrade({ arskurs:6, amne:'religionskunskap', omrade:'religion-och-samhalle', nam
         'gudstjänst':'När människor samlas i kyrkan för att be, sjunga och lyssna.', 'böter':'Pengar som man måste betala som straff.', 'arkiv':'En plats där gamla papper och inspelningar sparas.', 'källa':'Något som ger kunskap, till exempel en bok, ett föremål eller en berättelse.' },
       antal:8, spar:{ 1:K1, 2:K2, 3:K3 },
       skriv:{
-        uppgift:'Hur påverkade kristnandet den samiska religionen, och hur kan samer tro i dag? Förklara. Berätta också om något som levde kvar. Skriv 5–8 meningar.',
-        checklista:['Jag skriver vad kyrkan och staten gjorde.','Jag ger exempel på något som levde kvar.','Jag använder ”många” eller ”en del” när jag skriver om i dag.','Jag har skrivit 5–8 meningar.'],
+        uppgift:'Hur påverkade kristnandet den samiska religionen, och hur kan samer tro i dag? Förklara. Berätta också om något som levde kvar. Skriv 6–10 meningar.',
+        checklista:['Jag skriver vad kyrkan och staten gjorde.','Jag ger exempel på något som levde kvar.','Jag använder ”många” eller ”en del” när jag skriver om i dag.','Jag har skrivit 6–10 meningar.'],
         exempel:'På 1600-talet ville kyrkan och staten … Men en del …',
         modell:{
-          1:'På 1600-talet ville kyrkan och staten att samerna skulle bli kristna. De förbjöd samernas religion. Då försvann mycket kunskap. Men jojken levde kvar. I dag är många samer kristna, och en del har ingen religion.',
+          1:'På 1600-talet ville kyrkan och staten att samerna skulle bli kristna. De förbjöd samernas religion. Då försvann mycket kunskap. Men jojken levde kvar. Många berättelser fördes också vidare. I dag är många samer kristna, och en del har ingen religion.',
           2:'Före kristendomen hade samerna en egen religion. På 1600- och 1700-talen förbjöd kyrkan och staten den. De tog också heliga trummor. Därför gick mycket kunskap förlorad. En del familjer höll ändå fast vid sina traditioner hemma. Berättelser och ortnamn finns kvar än i dag. Nu tror samer på olika sätt, och alla har religionsfrihet.',
           3:'Den samiska religionen såg olika ut i olika delar av Sápmi. På 1600- och 1700-talen tvingade kyrkan och staten samer att bli kristna. Följden blev att mycket kunskap försvann. Det vi vet kommer ofta från präster, som ville få bort religionen. Därför måste vi läsa deras texter med försiktighet. Annat har samer själva fört vidare, till exempel jojk och berättelser. I dag är många samer kristna, medan en del tar vara på äldre traditioner. Svenska kyrkan bad om ursäkt år 2021, men för en del räcker inte bara ord.'
         }
@@ -569,11 +569,11 @@ omrade({ arskurs:6, amne:'religionskunskap', omrade:'etik-och-livsfragor', namn:
         'filosof':'En person som undersöker stora frågor med hjälp av tankar och skäl.', 'tankeexperiment':'En påhittad situation som hjälper en att pröva en idé.', 'skäl':'Varför man tycker eller tror något.', 'värde':'Hur viktigt något är. Det behöver inte handla om pengar.', 'relationer':'Band mellan människor, till exempel i en familj eller mellan vänner.', 'tolka':'Att förstå något på ett visst sätt.' },
       antal:8, spar:{ 1:K1, 2:K2, 3:K3 },
       skriv:{
-        uppgift:'Två påhittade personer får frågan ”Vad är viktigast i livet?”. Den ena är religiös, och den andra är humanist. Skriv vad de kan svara och jämför svaren. Du behöver inte skriva vad du själv tycker. Skriv 5–8 meningar.',
-        checklista:['Jag skriver ett svar från varje person.','Jag ger ett skäl till varje svar.','Jag skriver något som är lika eller olika.','Jag har skrivit 5–8 meningar.'],
+        uppgift:'Två påhittade personer får frågan ”Vad är viktigast i livet?”. Den ena är religiös, och den andra är humanist. Skriv vad de kan svara och jämför svaren. Du behöver inte skriva vad du själv tycker. Skriv 6–10 meningar.',
+        checklista:['Jag skriver ett svar från varje person.','Jag ger ett skäl till varje svar.','Jag skriver något som är lika eller olika.','Jag har skrivit 6–10 meningar.'],
         exempel:'Den första personen är … och svarar att … eftersom …',
         modell:{
-          1:'Maryam är muslim. Maryam svarar att det viktigaste är att följa Gud och hjälpa andra. Gösta är humanist. Gösta svarar att det viktigaste är vänner, för människor behöver varandra. Båda tycker att andra människor är viktiga.',
+          1:'Maryam är muslim. Maryam svarar att det viktigaste är att följa Gud och hjälpa andra. Gösta är humanist. Gösta svarar att det viktigaste är vänner, för människor behöver varandra. Båda tycker att andra människor är viktiga. Men bara Maryam talar om Gud.',
           2:'Maryam är muslim och svarar att det viktigaste är att tjäna Gud. Maryam tänker att Gud har skapat människan. Därför vill Maryam vara god mot andra. Gösta är humanist och tror inte på någon gud. Gösta svarar att människor själva ger livet mening, till exempel genom att lära sig saker. En skillnad är att bara Maryam talar om Gud. En likhet är att båda vill göra något bra.',
           3:'Jonatan är kristen och svarar att det viktigaste är kärlek. Jonatan ser livet som en gåva från Gud och vill därför dela med sig. Vera är humanist och svarar också att kärlek är viktigast. Men Vera har ett annat skäl, för Vera tror att vi bara har varandra. Svaren är alltså lika, men skälen är olika. En annan kristen kunde ha svarat något helt annat. Frågan går inte att kontrollera, så ingen av dem kan bevisa att den har rätt. Ändå kan de förstå varandra bättre när de har hört skälen.'
         }
