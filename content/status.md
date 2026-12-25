@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9 och SO åk 4–7 publicerade)
+**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9 och SO åk 4–8 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -281,7 +281,18 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Lektionsguiden (inte ändrad):** *Riksdag och regering* åk 7 behöver uppdateras före 1 april 2027. Då krävs minst två tredjedelar av ledamöterna (233 av 349) i det andra beslutet om en grundlag, och minst 175 ja i det första. "Omkring 1,2 miljarder" hinduer är inte kontrollerat.
 - **Så görs nästa omgång:** `arbete/so/uppdrag-ak7.md` är mallen. `node arbete/granska/lack.mjs 7` hittar ordfrågor vars svar står i samma spår. **Nästa: omgång 33, SO åk 8.**
 
+### Omgång 33 – SO åk 8 (klar och publicerad 2026-12-25)
+- 11 områden och 12 delar i `innehall/geografi-ak8.js`, `historia-ak8.js`, `religionskunskap-ak8.js` och `samhallskunskap-ak8.js`: 27 fasta uppgifter per del (324), 68 frågor i "Vad kan du redan?", skrivuppgift (6–8 meningar) i alla 12 delar.
+- Två granskare som inte skrivit innehållet. Rättade fel: riksåklagaren överklagar till Högsta domstolen, Mussolini och partiförbudet (1926), ordningen i uppgiften om Indien, en lösning som hänvisade till svarens ordning, två fördomar och en rasidé som svarsalternativ. Sju uppgifter är helt utbytta, bland annat rösträtt för 16-åringar (nu ett skäl från varje sida).
+- **Straffbarhetsåldern** (lagtexten läst hos Riksdagen 2026-12-25): i regel 15 år när brottet begicks. För brott från 10 september 2026 kan den som var 14 år få påföljd om lägsta straffet är minst fyra års fängelse, även försök, förberedelse och stämpling. Upphör 10 september 2031 (brottsbalken 1 kap. 6 §, lag 2026:1528 och 2026:1555, bet. 2025/26:JuU41). Finns i förklaringen och i uppgift 2.5 i *Från brott till dom*.
+- Förhandsvisning: alla 392 uppgifter i mobilstorlek, ljust och mörkt läge, med rätt facit. Alla 14 figurer är sedda. Två diagramtexter som klipptes av är kortade. Uppläsningen är inte avlyssnad.
+- **Källor (2026-12-25, öppnade):** Riksdagen, rättegångsbalken, brottsbalken, Åklagarmyndigheten, Polisen, Domstol.se, Brottsoffermyndigheten, Brottsofferjouren, Bris, DO, lagen.nu, Forum för levande historia, USHMM, SNL, Gedenkstätte Deutscher Widerstand, soviethistory.msu.edu, bpb.de, National Army Museum, Malmö stad, Uppsala universitet, SCB, USGS, EOS, mapkibera.org, Tricycle, Stanford Encyclopedia, Wikipedia. Bara sökträffar: 444 röster 1933, Indien 1917 och 1919, valdeltagandet 1921 och 2018, UNCTAD, Costa Rica, Simeulue, Nepal, Island, de italienska professorerna.
+- **Osäkert (allmän kunskap, ingen öppnad källa):** hur många dagar strejken 1902 varade (texten säger "några dagar"), hundratusentals kvinnor i brittiska fabriker, plattornas och tsunamins fart, vilka frågor indier fick bestämma om efter 1919, att en del indiska soldater pressades.
+- **Lektionsguiden (inte ändrad):** *Från brott till dom* åk 8 kan lägga till att 14-årsregeln är tidsbegränsad och också gäller försök, förberedelse och stämpling.
+- **Så görs nästa omgång:** `arbete/so/uppdrag-ak8.md` är mallen. **Nästa: omgång 34, SO åk 9.**
+
 ### Kontrolleras varje år
+- Samhällskunskap åk 8: straffbarhetsåldern (2.5 och förklaringen), tre veckor för överklagande, 116 006 och 116 111, sju diskrimineringsskäl. Geografi åk 8: SCB:s export, UNCTAD:s andel sjötransporter (cirka 80 procent), Costa Ricas "drygt 40 av 100 kronor" (2024).
 - **1 april 2027:** Riksdag och regering åk 7, uppgift 3.6: skriv "räckte" i stället för "räcker" i sista meningen.
 - Geografi åk 7: världens folkmängd, täthet och andel i städer (FN), 2,1 miljarder utan säkert dricksvatten och 106 miljoner som dricker ytvatten, jordbrukets andel av vattnet, avtalsläget för Nildammen.
 - Historia åk 7: återlämnade Beninbronser. Religionskunskap åk 7: Pew-siffran 44 av 100. Samhällskunskap åk 7: valår, låneregler och kostnadstak.

@@ -385,6 +385,20 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **"X säger … Vad talar tydligast emot?"** högst en gång per ämne och årskurs.
 - **2 + 2 och 2 · 2 ger samma svar.** Välj andra tal när ytan förstoras.
 
+### Vanliga fel från granskningen av SO åk 8
+- **Ett felsvar som säger att en falsk lära var sann** får inte finnas, inte ens med bra bemötande. Fråga hur läran spreds eller vem som styrde.
+- **Fördomar som felsvar i statistikfrågor** (kvinnor och politik, äldre och telefoner). Låt felsvaret vara en felläsning av siffran.
+- **En nutida stridsfråga jämförd med en gammal orätt:** visa ett argument från varje sida, annars lutar frågan.
+- **Exemplet, en uppgift och skrivuppgiften har samma situation.** Jämför alla tre innan du lämnar.
+- **Samma slutsats flera gånger i en del.** Skriv varje uppgifts slutsats på en rad och jämför.
+- **Bara rätt svar säger emot (eller håller med):** låt felsvaren ta samma ställning av fel skäl.
+- **"Blev mördad", "hotas och slås":** skriv vem som gjorde det, även i ordna-rader.
+- **Lösningen får inte hänvisa till svarens ordning** ("den första meningen"). Svaren blandas.
+- **En ordna-uppgift ska bara ha en rimlig ordning.** Pröva att byta plats på två rader.
+- **En ny lag som kan ändras** används i högst en uppgift per del, och åldern räknas när brottet begicks.
+- **Förklara inte ett svårt ord i frågan om ordet bara står i rätt svar.** Skriv svaret enklare och ta ordet i lösningen.
+- **Text under diagram:** högst cirka 30 tecken, annars klipps den av.
+
 ## Särskilt för teknik
 - **Variera:** förstå ett system, hitta felet, välja material och motivera, läsa ritning, ordna steg i ett program, förutsäga vad programmet gör.
 - **Program** visas som text eller enkla block i figuren. Eleven kör ingen kod i appen.
