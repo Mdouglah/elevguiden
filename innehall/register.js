@@ -49,6 +49,7 @@ const INNEHALLSFILER = {
   '7-religionskunskap': ['religioner-och-andra-livsaskadningar', 'religion-och-samhalle', 'etik-och-livsfragor'],
   '7-samhallskunskap': ['beslutsfattande-och-politiska-ideer', 'samhallsresurser-och-fordelning', 'information-och-kommunikation'],
   '7-svenska': ['lasa-och-skriva', 'tala-lyssna-och-samtala', 'texter', 'sprakbruk', 'informationssokning-och-kallkritik', 'ord-och-sprakregler'],
+  '7-teknik': ['tekniska-losningar', 'arbetsmetoder-for-utveckling-av-tekniska-losningar', 'teknik-manniska-samhalle-och-miljo'],
   '8-biologi': ['natur-och-miljo', 'kropp-och-halsa', 'systematiska-undersokningar-och-granskning-av-information'],
   '8-engelska': ['kommunikationens-innehall', 'lyssna-och-lasa-reception', 'tala-skriva-och-samtala-produktion-och-interaktion', 'ord-och-sprakregler'],
   '8-fysik': ['fysiken-i-naturen-och-samhallet', 'systematiska-undersokningar-och-granskning-av-information'],
@@ -59,6 +60,7 @@ const INNEHALLSFILER = {
   '8-religionskunskap': ['religioner-och-andra-livsaskadningar', 'religion-och-samhalle', 'etik-och-livsfragor'],
   '8-samhallskunskap': ['rattigheter-och-rattsskipning', 'beslutsfattande-och-politiska-ideer', 'individer-och-gemenskaper'],
   '8-svenska': ['lasa-och-skriva', 'tala-lyssna-och-samtala', 'texter', 'sprakbruk', 'informationssokning-och-kallkritik', 'ord-och-sprakregler'],
+  '8-teknik': ['tekniska-losningar', 'arbetsmetoder-for-utveckling-av-tekniska-losningar', 'teknik-manniska-samhalle-och-miljo'],
   '9-biologi': ['kropp-och-halsa', 'natur-och-miljo', 'systematiska-undersokningar-och-granskning-av-information'],
   '9-engelska': ['kommunikationens-innehall', 'lyssna-och-lasa-reception', 'tala-skriva-och-samtala-produktion-och-interaktion', 'ord-och-sprakregler'],
   '9-fysik': ['fysiken-i-naturen-och-samhallet', 'systematiska-undersokningar-och-granskning-av-information'],
@@ -68,5 +70,6 @@ const INNEHALLSFILER = {
   '9-matematik': ['taluppfattning-och-tals-anvandning', 'algebra', 'geometri', 'sannolikhet-och-statistik', 'samband-och-forandring', 'problemlosning'],
   '9-religionskunskap': ['religioner-och-andra-livsaskadningar', 'religion-och-samhalle', 'etik-och-livsfragor'],
   '9-samhallskunskap': ['rattigheter-och-rattsskipning', 'samhallsresurser-och-fordelning', 'granskning-av-samhallsfragor'],
-  '9-svenska': ['lasa-och-skriva', 'tala-lyssna-och-samtala', 'texter', 'sprakbruk', 'informationssokning-och-kallkritik', 'ord-och-sprakregler']
+  '9-svenska': ['lasa-och-skriva', 'tala-lyssna-och-samtala', 'texter', 'sprakbruk', 'informationssokning-och-kallkritik', 'ord-och-sprakregler'],
+  '9-teknik': ['tekniska-losningar', 'arbetsmetoder-for-utveckling-av-tekniska-losningar', 'teknik-manniska-samhalle-och-miljo']
 };

@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–6 publicerade)
+**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -312,7 +312,17 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Provkod:** `arbete/granska/prov.js` (provAlla, figurer, galleri) laddas i webbläsaren med fetch och eval. `--fil` i kontrollskriptet fungerar bara innan delen är sammanslagen.
 - **Så görs nästa omgång:** `arbete/teknik/uppdrag-ak4-6.md` och `granskning-ak4-6.md` är mallar. **Nästa: omgång 36, teknik åk 7–9 (15 delar).**
 
+### Omgång 36 – teknik åk 7–9 (klar och publicerad 2026-12-26)
+- 9 områden och 15 delar i `innehall/teknik-ak7.js`, `teknik-ak8.js` och `teknik-ak9.js`: 27 fasta uppgifter per del (405), 66 frågor i "Vad kan du redan?", skrivuppgift i alla 15 delar, 76 figurer. Därmed är all teknik åk 4–9 skriven.
+- Två granskare som inte skrivit innehållet. Inget facit var fel. Rättat: två felsvar i *Vem passar för teknik?* som låg för nära en fördom eller nedvärderade kort utbildning, en ledtråd som hänvisade till något som inte stod i tabellen, en spegel ritad åt fel håll och antalet länder bakom rymdteleskopet (14, inte 15). Fyra uppgifter är helt utbytta därför att de upprepade teknik åk 4, en annan del eller samma tema, och en har fått ny exempellista. Figurtexter som klipptes vid kanten är flyttade.
+- Förhandsvisning: alla uppgifter (471 visningar med "Vad kan du redan?") i mobilstorlek, ljust och mörkt läge, med rätt facit. Alla figurer är sedda. Köer, vägar, matriser och de flesta programmen är räknade i skript. Uppläsningen är inte avlyssnad.
+- **Källor (2026-12-26, öppnade):** EU-kommissionen (AI-förordningen), Riksdagen (lag 2018:218, 13 år), IMY (kamerabevakning), PTS (kakor), SCB (el och yrkeshögskolan 2025), Naturvårdsverket (transporter och förpackningar 2025), Svenska kraftnät, ITU (sjökablar), NASA, VTI (krockdockan 2022), Svenskt kvinnobiografiskt lexikon, Holmen, RFC 5737. Årtalen i *Teknik och vetenskap*: engelska Wikipedia och sökträffar hos bland annat APS, IEEE och Nobelprize.org.
+- **Osäkert:** att armeringen ligger upptill i en utkragande balkong och över ett mittstöd bygger på allmän hållfasthetslära. Automatiserade beslut, hur länge en film sparas åt polisen och hur tiden på dygnet spelar in vid kamerabevakning är inte bekräftade hos IMY. Ursprungsgarantier, utbildningsvägar och gummi i kyla är allmän kunskap. Kamkwambas examensår (2014) anges olika.
+- **Lektionsguiden (inte ändrad):** internetlektionen i åk 7 skriver "mer än 99 procent", ITU skriver nu "ungefär 99 procent". Elens väg i åk 8 anger 17 000 km stamnät, vilket inte gick att bekräfta hos Svenska kraftnät (sökträffar säger 16 000–17 500).
+- **Så görs nästa omgång:** `arbete/teknik/uppdrag-ak7-9.md` är mall för upplägget. **Nästa: omgång 37, moderna språk.** Läs avsnitt F i planen först: egen språkgranskare, och fråga Mustafa om en språklärare ska läsa före publicering.
+
 ### Kontrolleras varje år
+- Teknik åk 7–9: AI-förordningen (högriskreglerna är uppskjutna till december 2027 och augusti 2028) och eventuella ändringar i GDPR, 13-årsgränsen, reglerna för kamerabevakning, elen 2025 (39 av 167 TWh vind), examinerade från yrkeshögskolan 2025, utsläppen från transporter 2025, pappersåtervinningen 2025, ITU:s 99 procent och rasttiderna för lastbilsförare.
 - Teknik åk 4–6: hämtningen av förpackningar från 2027, textilreglerna och undantagen, butikers mottagning av elavfall, rådet att testa brandvarnare en gång i månaden, cykelns lyktor och reflexer, Bris nummer.
 - SO åk 9: styrräntan och KPIF (samhällsekonomi, förklaringen och 3.7), UNHCR:s flyktingtal, FN:s städer, Sveriges utsläpp, havshöjningen, antalet kärnvapen, Norges elbilsandel, pengar som skickas hem (Världsbanken), 46 länder i Europarådet, brottsbalken 16 kap. 8 § (en ny proposition, 2025/26:179, antogs i juni 2026). Regeringsformen 2 kap. ändras 1 januari 2027, men inte paragraferna som används.
 - Samhällskunskap åk 8: straffbarhetsåldern (2.5 och förklaringen), tre veckor för överklagande, 116 006 och 116 111, sju diskrimineringsskäl. Geografi åk 8: SCB:s export, UNCTAD:s andel sjötransporter (cirka 80 procent), Costa Ricas "drygt 40 av 100 kronor" (2024).

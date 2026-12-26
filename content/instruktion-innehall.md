@@ -434,6 +434,21 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **Upplysningar i ett felsvar** (vikten på däcken) måste stå i frågan eller tabellen.
 - **Ordfrågor:** godta fler riktiga ord (resår, sensorer, rötgas).
 
+### Vanliga fel från granskningen av teknik åk 7–9
+- **Två grupper människor i en uppgift:** inget felsvar får rangordna dem ("kör bäst", "är bättre på").
+- **Yrken:** ett felsvar nedvärderar aldrig ett yrke eller en kort utbildning, och säger inte att personen ska ändra sig.
+- **Ledtråd till en tabell eller figur** nämner bara sådant som står där.
+- **Beskrivningen av en figur** har samma ord som figuren, och riktningar (mot, bort från) stämmer med det ritade.
+- **Lista med exempel** ("Vilket går åt andra hållet?") återanvänder inte delens andra uppgifter. Då står deras svar där.
+- **Skala och tal:** exemplet, uppgiften och skrivuppgiften får inte ha samma lösning, även om föremålen är olika.
+- **Räkna föremål och teman:** högst två uppgifter om samma sorts sak, och högst en tredjedel med samma budskap.
+- **"Vad kan du redan?"** prövar delens huvudord, inte ett sidotema.
+- **AI "tänker" inte,** inte heller i ett felsvar.
+- **Diagram** har samma avgränsning som källan (tunga lastbilar, inte alla lastbilar).
+- **Skydd på maskiner:** skriv vem skyddet skyddar. Två knappar skyddar den som trycker, inte alla.
+- **Text längst ner i en figur** behöver cirka 8 enheters marginal, annars klipps g, p och y.
+- **Jämför med alla lägre årskurser,** inte bara året före.
+
 ## Särskilt för spanska, tyska och franska
 - **Språk:** förklaringar, frågor, ledtrådar och lösningar på svenska. Det eleven läser, hör, väljer och skriver är på språket. I åk 9 får korta frågor vara på språket.
 - **Nivå** kontrolleras mot kursplanen i moderna språk. Åk 6 utgår från noll.
