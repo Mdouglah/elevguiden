@@ -1,6 +1,14 @@
 # Förslag: dopning och dold reklam i Lektionsguiden
 
-Uppdrag i fem delar, del 3. Skriven 2026-12-27. **Inget är ändrat i lektionerna. Mustafa ska godkänna först.**
+Uppdrag i fem delar, del 3. Skriven 2026-12-27. **Inlagt på datorn samma dag, inte publicerat. Mustafa ska godkänna publiceringen.**
+
+## Avvikelser från förslaget när texterna lades in
+Lektionsmallen har gränser för antal rader, och några texter behövde därför flyttas:
+- *Förebygga skador:* bildordlistan får ha högst tio ord. Dopning ersatte "rätt skor" och "avstängd" är inte med.
+- *Förebygga skador:* svaret till en elev som frågar vilket medel som fungerar bäst ligger under formuleringar i stället för om–då. Några gamla faktapunkter är sammanslagna, ingen text är borttagen.
+- *Förebygga skador:* stationskort 1, cirkeln, läser också kort 4, eftersom svaret på Start 2 finns där. Rubriken för uppgift 1 säger "fyll i vid station 2–6".
+- *Köp nu, betala sen?:* rådet om riktiga influerare ligger under känslighet i stället för om–då. Två gamla faktapunkter är sammanslagna.
+- *Köp nu, betala sen?, Fördjupa 4:* "svår att se" blev "inte syns tydligt", eftersom ordet svår inte får stå på elevbladen.
 
 ## Stämmer det att de saknas?
 
