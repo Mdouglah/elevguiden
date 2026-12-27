@@ -3313,7 +3313,7 @@ function koord(punkter = [], o = {}){
     s += `<text x="${X(i)}" y="${Y(0)+16}" text-anchor="middle" font-size="11">${i}</text>`;
     if (i) s += `<text x="${X(0)-6}" y="${Y(i)+4}" text-anchor="end" font-size="11">${i}</text>`;
   }
-  s += `<text x="${X(N)+8}" y="${Y(0)+4}" font-size="13" font-style="italic">x</text><text x="${X(0)-14}" y="${Y(N)-4}" font-size="13" font-style="italic">y</text>`;
+  s += `<text x="${X(N)+8}" y="${Y(0)+4}" font-size="13" font-style="italic">x</text><text x="${X(0)+6}" y="${Y(N)-4}" font-size="13" font-style="italic">y</text>`;
   for (const f of (o.figurer || [])) {
     const pts = f.p.map(([a, b]) => `${X(a)},${Y(b)}`).join(' ');
     s += f.sluten === false ? `<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2"/>` : `<polygon points="${pts}" fill="none" stroke="currentColor" stroke-width="2"/>`;

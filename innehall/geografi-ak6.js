@@ -460,7 +460,7 @@ const S1 = [
   V('Aram vill veta hur mycket det brukar regna i maj i Sjövik. Var i diagrammet ska Aram titta?', 'På den femte stapeln och skalan till höger',
     [['På linjens femte ring och skalan till vänster','Vad visar linjen: hur varmt det är eller hur mycket det regnar?'],['På den tredje stapeln och skalan till höger','Två månader börjar på M. Vilken månad är den tredje på året?']],
     ['Visas regn med linjen eller med staplarna?','Räkna månaderna från vänster. Vilket nummer har maj?'],
-    'Staplarna visar nederbörd, alltså regn och snö. Maj är den femte månaden. Man läser av stapelns höjd mot skalan till höger.', SJOVIK),
+    'Staplarna visar hur mycket det brukar regna och snöa. Maj är den femte månaden. Man läser av stapelns höjd mot skalan till höger.', SJOVIK),
   N('Hur många millimeter nederbörd brukar det komma i Sjövik i oktober? Nederbörd är regn och snö.', 150,
     [[10,'Så många grader är det i oktober. Vilken skala hör till staplarna?'],[120,'Det är stapeln för september. Vilket nummer har oktober?'],[130,'Det är stapeln för november. Vilket nummer har oktober?']],
     ['Är det linjen eller staplarna som visar nederbörd?','Leta upp den tionde stapeln. Gå rakt åt höger från dess topp till skalan.'],

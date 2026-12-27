@@ -2329,9 +2329,9 @@ function tradSvg(forsta, andra){
   });
   andra.forEach((b, j) => {
     const y = ys[0] - 22 + j * (44 / Math.max(1, andra.length - 1));
-    t += `<line x1="170" y1="${ys[0]}" x2="210" y2="${y}" stroke="currentColor" stroke-width="2"/><text x="216" y="${y + 5}">${esc(b)}</text>`;
+    t += `<line x1="184" y1="${ys[0]}" x2="210" y2="${y}" stroke="currentColor" stroke-width="2"/><text x="216" y="${y + 5}">${esc(b)}</text>`;
   });
-  for (let i = 1; i < n; i++) t += `<text x="180" y="${ys[i] + 5}">…</text>`;
+  for (let i = 1; i < n; i++) t += `<text x="212" y="${ys[i] + 5}">…</text>`;
   return `<svg viewBox="0 0 300 ${h}" role="img" aria-label="Ett träddiagram. Första grenen, ${esc(forsta[0])}, delar sig i ${esc(andList(andra))}. Grenarna för ${esc(andList(forsta.slice(1)))} är inte ritade än.">${t}</svg>`;
 }
 

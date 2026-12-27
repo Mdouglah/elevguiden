@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-27 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade)
+**Senast uppdaterad:** 2026-12-27 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -350,7 +350,17 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - Förhandsvisning: alla uppgifter (396 visningar) i mobilstorlek, ljust och mörkt läge, med rätt facit och utan konsolfel. **Uppläsningen är inte avlyssnad:** datorn har ingen fransk röst. Lyssna särskilt på bokstavsnamnen i *Les nombres* (1.5, 2.5, 3.6).
 - **Källor (2026-12-27, öppnade):** OIF:s rapport 2026, Académie française, OQLF, Usito, franska Wikipedia (Québec, Monaco, Martinique, La Réunion, Marocko, Haiti, Gorée med flera), au-senegal.com, vacances-scolaires.com. Bara sökträffar: gästkortet i Genève, ingefärsjuice i Västafrika, "moins quart" i Québec. Avstånden från Paris är uträknade ur koordinater.
 - **Osäkert:** priserna i Dakar är påhittade och rimliga, inte belagda. 9 grader i bergen på La Réunion är ett värde i en berättelse.
-- **Nästa: omgång 40, helhetskontrollen.**
+
+### Omgång 40 – helhetskontroll (klar och publicerad 2026-12-27)
+- **Allt finns:** 473 av 473 delar har innehåll, inget "Kommer snart". Lektionsguiden har inga nya lektioner.
+- **Prov:** alla uppgifter (cirka 12 300 visningar per läge) i mobilstorlek, ljust och mörkt läge. Rätt facit, inga felsvar godkänns, inget utanför skärmen, inga konsolfel. Bråksvar måste provas som "3/4" i prov.js.
+- **Figurer:** 19 161 slumpade mattefigurer och 556 övriga genomsökta. Rättat i matematik: mått som skars av i kanten (åk 9 likformighet och sammansatta figurer), rubriken i tärningstabellen, namnen på linjerna i graferna (åk 6, står nu till höger om linjen), två linjer som kunde sluta i samma punkt (åk 6), y vid koordinatsystemet (åk 4), träddiagrammet (åk 5), cirkeldiagram, gradskiva och spegling (åk 6), årtalet i diagrammet (åk 8).
+- **Lika uppgifter:** alla uppgifter jämförda med varandra. Ändrat: salt i vatten (kemi åk 4), tejp (svenska åk 9). Kvar med flit som repetition mellan årskurser: minoritetsspråken (samhällskunskap åk 6, svenska åk 6 och 8), ansvarig utgivare (åk 5 och 8), höns och kaniner (matematik åk 4 och 9), jämföra bråk.
+- **Ämnesord som också står i en annan uppgift i samma spår** finns i NO, SO åk 4–6, svenska och engelska. Bara två är ändrade, där grannuppgiften skrev ut förklaringen (nederbörd, vind). Resten är vanlig repetition.
+- **Hastighet** (publicerade sidan, dator sex gånger långsammare): snabbt 3G – något syns efter 1,3 s, allt klart efter 3,1 s, ett ämne öppnas på 0,8–1,5 s. Långsamt 3G – 2,3 s, 11 s och 2–3 s. Det tyngsta ämnet är matematik åk 6.
+- **Kontrolleras varje år:** listan har skrivits den 23–27 december 2026. Kontrollerat igen med sökning: styrräntan 2 procent (Riksbanken 16 december), hämtning av förpackningar från 1 januari 2027, Bris, Rätt att välja (dygnet runt), straffbarhetsåldern. Övriga punkter är inte kontrollerade igen.
+- Startsidans text och README är ändrade enligt `content/texter-till-plattformen-2.md` (Mustafas ja 2026-12-27).
+- **Frågor till Mustafa:** de praktiska ämnena (90 lektioner i Lektionsguiden åk 4–9: bild, musik, slöjd och idrott 18 var, hem- och konsumentkunskap 18), svag kontrast i 56 figurer.
 
 ### Kontrolleras varje år
 - Franska, *La francophonie* (åk 9): OIF:s siffror (396 miljoner fransktalande, andelarna i länderna; skriv alltid "selon l'OIF", Marockos folkräkning säger lägre), folkmängderna och loven på La Réunion. *En voyage* (åk 8): gästkortet i Genève.

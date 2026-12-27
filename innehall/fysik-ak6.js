@@ -317,7 +317,7 @@ const VA1 = [
   V('Björkarna på skolgården svajar en blåsig dag. Vad är orsak och vad är verkan?', 'Luft rör sig, och då svajar grenarna',
     [['Grenarna svajar, och då blir det vind','Kan det blåsa på en plats utan träd, till exempel ute på havet?'],['Löven blir kalla, och då svajar grenarna','Svajar grenarna varje gång det är kallt? Vad knuffar på dem?']],
     ['Vad finns runt grenarna och kan knuffa på dem?','Tänk dig ett öppet hav utan träd. Kan det blåsa där?'],
-    'Vind är luft som rör sig. Luften knuffar på grenarna. Det blåser även där det inte finns några träd.'),
+    'Luften knuffar på grenarna, så att de svajar. Det blåser även där det inte finns några träd.'),
   T('En segelbåt får fart när luft trycker mot seglet. Vad kallas luft som rör sig?', 'vind', ['vinden','en vind','blåst','vindar'],
     [['storm','Storm är när det blåser mycket hårt. Vad är det gemensamma ordet?'],['lufttryck','Lufttrycket kan få luften att röra sig. Vad heter det när den rör sig?']],
     ['Vad känner man mot kinden ute på en öppen plats?','Samma sak får grenar att svaja och drakar att flyga.'],

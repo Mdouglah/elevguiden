@@ -1088,7 +1088,7 @@ function linjeFig({ ar, varden, rubrik, aria }){
   t += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T - 6}" stroke="currentColor" stroke-width="2"/>`;
   t += `<polyline points="${varden.map((v, i) => `${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
   varden.forEach((v, i) => { t += `<circle cx="${X(i)}" cy="${Y(v)}" r="4" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="1.5"/>`; });
-  return `<svg viewBox="0 0 300 205" role="img" aria-label="${aria}">${t}</svg>`;
+  return `<svg viewBox="0 0 308 205" role="img" aria-label="${aria}">${t}</svg>`;
 }
 
 /* En liten och en stor biljett. Den stora är k gånger så bred och k gånger så hög. */

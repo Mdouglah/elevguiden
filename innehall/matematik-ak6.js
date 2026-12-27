@@ -1545,7 +1545,7 @@ function triFig(A, B, lbl, label){
     if (lbl[i]) t += txt(V[0] + ux*34, V[1] + uy*34 + 5, lbl[i], 'middle', 13);
   });
   if (B === 90) t += ratVinkel(p[1][0], p[1][1], -1, -1);
-  return svg(280, 150, `${label} ${EJ_SKALA}`, t + ejSkala(280, 150));
+  return svg(280, 160, `${label} ${EJ_SKALA}`, t + ejSkala(280, 160));
 }
 
 /* Klocka med en visare som pekar på 12, 3, 6 eller 9 */
@@ -1951,7 +1951,7 @@ const S = {
   speglaTal(){ const m=rnd(4,8), a=pick([...Array(13).keys()].filter(x => x!==m && 2*m-x >= 0 && 2*m-x <= 12 && Math.abs(x-m) >= 1)), ans=2*m-a;
     const w=[[m+a, 'Du räknade från 0 i stället för från spegellinjen. Hur långt från linjen ligger A?'], [a, 'Det är där A ligger nu. Spegelbilden hamnar på andra sidan linjen.']].filter(x => x[0]!==ans && x[0] <= 20);
     return numQ({ prompt:`Spegellinjen står vid ${m}. Punkten A står vid ${a}. Vid vilket tal hamnar A när du speglar den i linjen?`, answer:ans,
-      figure:rutnat(12, 2, `Ett rutnät med talen 0 till 12 längs den nedre kanten. En streckad spegellinje står vid ${m}. Punkten A står vid ${a}.`, (Pp) => { const [lx]=Pp(m,0), [ax, ay]=Pp(a,1); let t=streck(lx, 4, lx, 56, 2.5) + prick(ax, ay, 5) + txt(ax+7, ay-7, 'A', 'start', 13); for (let i=0; i<=12; i+=2) t += txt(Pp(i,0)[0], 66, i, 'middle', 11); return t; }).replace(/viewBox="0 0 260 60"/, 'viewBox="0 0 260 72"'),
+      figure:rutnat(12, 2, `Ett rutnät med talen 0 till 12 längs den nedre kanten. En streckad spegellinje står vid ${m}. Punkten A står vid ${a}.`, (Pp) => { const [lx]=Pp(m,0), [ax, ay]=Pp(a,1); let t=streck(lx, 4, lx, 56, 2.5) + prick(ax, ay, 5) + txt(ax+7, ay-7, 'A', 'start', 13); for (let i=0; i<=12; i+=2) t += txt(Pp(i,0)[0], 66, i, 'middle', 11); return t; }).replace(/viewBox="0 0 260 60"/, 'viewBox="0 0 268 72"'),
       hints:['Hur många steg är det från A till spegellinjen?', `Från ${a} till ${m} är det ${Math.abs(m-a)} steg. Gå lika många steg till på andra sidan.`],
       solution:`A ligger ${Math.abs(m-a)} steg ${a < m ? 'till vänster' : 'till höger'} om linjen. Spegelbilden hamnar ${Math.abs(m-a)} steg ${a < m ? 'till höger' : 'till vänster'} om linjen, vid ${ans}.`,
       wrongs:w }); },
@@ -2406,7 +2406,8 @@ function cirkelSvg(delar, U, beskr){
     t += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}">${esc(d.namn)}</text>`;
     a += d.n / U * 2 * Math.PI;
   });
-  return `<svg viewBox="0 0 300 200" role="img" aria-label="${esc(beskr)}">${t}</svg>`;
+  const bred = delar.some(d => String(d.namn).length > 10) ? 26 : 0;
+  return `<svg viewBox="${-bred} 0 ${300 + 2 * bred} 200" role="img" aria-label="${esc(beskr)}">${t}</svg>`;
 }
 
 /* Lyckohjul med n lika stora delar, där k är skuggade, och en pil i mitten. */
@@ -2687,7 +2688,7 @@ const PAR = () => pick([[MYNT, TARN], [SNURRA(3), TARN], [{ ...SNURRA(4), rub:'S
 const best = X => ({ Mynt:"myntet", "Tärning":"tärningen", Snurra:"snurran" })[X.rub] || X.rub.toLowerCase();
 const harMynt = (A, B) => (A === MYNT || B === MYNT) ? ' F är framsida och B är baksida.' : '';
 function utfallSvg(A, B, cell, extra){
-  const rad = A.ut, kol = B.ut, H = 30, W0 = 110, W = (296 - W0) / kol.length, h = H * (rad.length + 1) + 4;
+  const rad = A.ut, kol = B.ut, H = 30, W0 = A.rub.length + B.rub.length > 14 ? 134 : 110, W = (296 - W0) / kol.length, h = H * (rad.length + 1) + 4;
   let t = `<rect x="2" y="2" width="296" height="${h - 4}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
   t += `<text x="8" y="21" font-size="12" font-weight="bold">${esc(A.rub)} / ${esc(B.rub.toLowerCase())}</text>`;
   kol.forEach((k, j) => { const x = 2 + W0 + W * j;
@@ -3303,12 +3304,16 @@ function graf({ linjer = [], punkter = [], xmax, ymax, xstep, ystep, xlabStep, y
   }
   t += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T - 6}" stroke="currentColor" stroke-width="2"/>`;
   t += `<text x="${(L + R) / 2}" y="${H - 4}" text-anchor="middle">${xlab}</text><text x="4" y="16">${ylab}</text>`;
+  /* Linjernas namn står till höger om slutpunkten. Ligger två namn för nära varandra flyttas de isär. */
+  const namn = linjer.filter(l => l.namn).map(l => ({ s:l.namn, y:Y(l.pts[l.pts.length - 1][1]) + 5 })).sort((a, b) => a.y - b.y);
+  for (let k = 1; k < namn.length; k++) if (namn[k].y - namn[k - 1].y < 16) namn[k].y = namn[k - 1].y + 16;
+  const extra = namn.length ? 8 + 8 * Math.max(...namn.map(n => n.s.length)) : 0;
+  for (const n of namn) t += `<text x="${R + 7}" y="${n.y}">${n.s}</text>`;
   for (const ln of linjer) {
     t += `<polyline points="${ln.pts.map(p => `${X(p[0])},${Y(p[1])}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"${ln.streckad ? ' stroke-dasharray="7 5"' : ''}/>`;
-    if (ln.namn) { const p = ln.pts[ln.pts.length - 1]; t += `<text x="${X(p[0]) - 4}" y="${Y(p[1]) - 8}" text-anchor="end">${ln.namn}</text>`; }
   }
   for (const p of punkter) t += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5.5" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="1.5"/>`;
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">${t}</svg>`;
+  return `<svg viewBox="0 0 ${W + extra} ${H}" role="img" aria-label="${aria}">${t}</svg>`;
 }
 const punktStr = p => `(${fmt(p[0])}, ${fmt(p[1])})`;
 
@@ -3581,7 +3586,7 @@ const T = {
       diagnose: () => 'Punkten (0, 0) betyder 0 på båda axlarna. Hur många köper du, och vad kostar det?' }); },
 
   /* Spår 2 */
-  treLinjer(){ const S = pick([10, 15, 20]), typer = shuffle(['prop', 'start', 'kurva']), bok = ['A', 'B', 'C'];
+  treLinjer(){ const S = pick([10, 15]), typer = shuffle(['prop', 'start', 'kurva']), bok = ['A', 'B', 'C'];
     const lin = typer.map((t, i) => { const l = t === 'start' ? LINJER.start(S) : LINJER[t]; return { pts:l.pts, namn:bok[i], txt:l.txt, t }; });
     const ratt = `Linje ${bok[typer.indexOf('prop')]}`, startL = `Linje ${bok[typer.indexOf('start')]}`;
     return choiceQ({ instr:'Välj den linje som visar ett proportionellt samband.', prompt:'Vilken linje visar ett proportionellt samband?', options:bok.map(b => `Linje ${b}`), answer:ratt,

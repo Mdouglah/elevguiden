@@ -734,7 +734,7 @@ const fix = o => ({ ...o, prompt:sp(o.prompt), hints:o.hints.map(sp), solution:s
 const nQ = o => numQ(fix(o)), cQ = o => choiceQ(fix(o));
 
 /* ---------- Ritverktyg ---------- */
-const svg = (w, h, label, inner) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label} Figuren är inte ritad i rätt storlek.">${inner}${txt(w - 4, 12, 'Inte ritad i rätt storlek', 'end', 11)}</svg>`;
+const svg = (w, h, label, inner) => `<svg viewBox="-16 0 ${w + 16} ${h}" role="img" aria-label="${label} Figuren är inte ritad i rätt storlek.">${inner}${txt(w - 4, 12, 'Inte ritad i rätt storlek', 'end', 11)}</svg>`;
 const txt = (x, y, s, anchor='middle', size=14) => `<text x="${Math.round(x)}" y="${Math.round(y)}" text-anchor="${anchor}" style="font-size:${size}px">${s}</text>`;
 const lin = (p, q, w=2.5, streckad=false) => `<line x1="${Math.round(p[0])}" y1="${Math.round(p[1])}" x2="${Math.round(q[0])}" y2="${Math.round(q[1])}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round"${streckad ? ' stroke-dasharray="6 4"' : ''}/>`;
 const poly = pts => `<polygon points="${pts.map(p => p.map(Math.round).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
