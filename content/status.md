@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-27 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade)
+**Senast uppdaterad:** 2026-12-27 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -342,7 +342,18 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Osäkert:** ordskillnader mellan länderna (Paradeiser, Velo, Tram), föhnvinden, betygsskalan i Tyskland och andelen som bor i städer i Schweiz är allmän kunskap.
 - **Så görs nästa omgång:** `arbete/sprak/uppdrag-tyska.md`, `granskning-tyska.md` och `huvud-tyska.txt` är mall. **Nästa: omgång 39, franska.** Byt språkfälten till 'fr'. Jämför uppgift för uppgift med både spanskan och tyskan.
 
+### Omgång 39 – franska åk 6–9 (publicerad 2026-12-27)
+- **Ingen språklärare har läst franskan.** Fråga Mustafa före publicering om han vill vänta på det.
+- 12 områden med en del var i `innehall/franska-ak6.js` till `franska-ak9.js`: 27 fasta uppgifter per del (324), 72 frågor i "Vad kan du redan?", skrivuppgift i 11 delar (inte *Les nombres*), 10 figurer (klockor, två sorters kartor, väderbild).
+- Appen är inte ändrad: stödet för franska byggdes i omgång 37. Svar utan accent, cedilj och œ godkänns, och rätt stavning visas. Provat med 107 skrivsätt.
+- Tre granskare som inte skrivit innehållet: en bara för franskan, en för fakta och facit, en för svenska och pedagogik. Alla uträkningar och kartvägar stämde. Rättat: ett felsvar som gick att försvara (raisins/russin), en fråga med två rimliga svar, en skrivuppgift som inte var trygg (stolen mitt i gatan står nu på torget), sju nya uppgifter i stället för sådana som låg för nära spanskan, tyskan eller en annan årskurs, två nya för att de gav svaret på en annan uppgift, och svar som läckte i lästexter. Väderbilden var avskuren (ett fast mellanslag i svg-koden) och är hel nu. Den nya franskan är läst en gång till av språkgranskaren.
+- Förhandsvisning: alla uppgifter (396 visningar) i mobilstorlek, ljust och mörkt läge, med rätt facit och utan konsolfel. **Uppläsningen är inte avlyssnad:** datorn har ingen fransk röst. Lyssna särskilt på bokstavsnamnen i *Les nombres* (1.5, 2.5, 3.6).
+- **Källor (2026-12-27, öppnade):** OIF:s rapport 2026, Académie française, OQLF, Usito, franska Wikipedia (Québec, Monaco, Martinique, La Réunion, Marocko, Haiti, Gorée med flera), au-senegal.com, vacances-scolaires.com. Bara sökträffar: gästkortet i Genève, ingefärsjuice i Västafrika, "moins quart" i Québec. Avstånden från Paris är uträknade ur koordinater.
+- **Osäkert:** priserna i Dakar är påhittade och rimliga, inte belagda. 9 grader i bergen på La Réunion är ett värde i en berättelse.
+- **Nästa: omgång 40, helhetskontrollen.**
+
 ### Kontrolleras varje år
+- Franska, *La francophonie* (åk 9): OIF:s siffror (396 miljoner fransktalande, andelarna i länderna; skriv alltid "selon l'OIF", Marockos folkräkning säger lägre), folkmängderna och loven på La Réunion. *En voyage* (åk 8): gästkortet i Genève.
 - Tyska, *Die deutschsprachigen Länder* (åk 9): invånartalen (Österrike 9,2, Schweiz 9,1, Luxemburg 0,7, Sverige 10,6 miljoner, Liechtenstein 41 000), rösträttsåldern i Tyskland (förslag om 16 år lades i maj 2026), pendlarna i Liechtenstein, andelarna i Sydtyrolen och att Sverige har bokstavsbetyg (ändras med nya betygssystemet). Gratis kollektivtrafik i Luxemburg och linbanans restid (12 minuter) även i *Auf Reisen* (åk 8).
 - Spanska: Instituto Cervantes siffror (640 och 520 miljoner 2026) i förklaringen, 2.8 och 3.6 i *El mundo hispanohablante*, invånarantalen i 1.7 och läsåret i Uruguay (1.2 och 3.7). Ekvatorialguineas huvudstad är Ciudad de la Paz sedan januari 2026, så skriv inte att Malabo är huvudstad.
 - Teknik åk 7–9: AI-förordningen (högriskreglerna är uppskjutna till december 2027 och augusti 2028) och eventuella ändringar i GDPR, 13-årsgränsen, reglerna för kamerabevakning, elen 2025 (39 av 167 TWh vind), examinerade från yrkeshögskolan 2025, utsläppen från transporter 2025, pappersåtervinningen 2025, ITU:s 99 procent och rasttiderna för lastbilsförare.

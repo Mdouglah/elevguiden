@@ -490,6 +490,20 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **Siffror om yta:** skriv om havet är med. **Gratis** har ofta undantag (första klass).
 - **Skämtsvar** som ingen väljer räknas inte som felsvar.
 
+### Vanliga fel från granskningen av franska
+- **Fast mellanslag** (före ? ! : ;) får bara stå i texter, aldrig i svg-koden (viewBox): då skärs bilden av. Titta på konsolen.
+- **Läs om hela spåret efter en rättning.** Ett nytt klockslag eller ett exempel i en lösning kan bli svaret på en annan uppgift.
+- **Sök svaret även i svenska** frågor och felsvar ("den tredje dagen", "lyssnarna"), i repliker som ska ordnas och i rättningen av ett fel.
+- **Två uträkningar i samma spår** får inte ha samma svar, och svaret får inte stå som ett annat tal i texten.
+- **Samma idé i en annan årskurs eller ett annat språk** räknas också, inte bara på samma nummer.
+- **Godkända svar provas i själva luckan:** hela meningen ska bli rätt.
+- **Trygghet i modelltexter:** okända vuxna, foto utan att fråga, att vistas i gatan.
+- **Modell 1** ska ha med allt som uppgiften ber om, inte bara checklistan.
+- **Felsvar** får inte bygga på något som texten inte nämner.
+- **Être i passé composé** gäller vissa verb, inte all förflyttning (marcher, courir, voyager tar avoir).
+- **Grand-mère, tante, oncle** säger inte vilken sida av släkten: skriv båda på svenska.
+- **Regionala ord:** "en del" eller "bland annat", inte "i landet X säger man".
+
 # Livstemana (Livet i skolan, omgång 14)
 
 Sex teman i två versioner: `innehall/livsteman-ak4-6.js` (`LIVSTEMAN['4-6'] = [ … ];`) och
