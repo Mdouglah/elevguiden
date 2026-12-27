@@ -154,11 +154,141 @@ const K3 = [
     'I en demokrati bestämmer majoriteten mycket, men inte allt. Lagar skyddar alla människors rättigheter. Kommunen ska behandla alla lika.')
 ];
 
+/* Partier, val och regering: regler kontrollerade 2026-12-27 (riksdagen.se, val.se). Bara påhittade partier i uppgifterna. */
+const EKO = TEXT('Valet på Ekö (skriven för övningen)', 'Ekö är ett påhittat land. Parlamentet, alltså de folkvalda, har 50 platser. Det finns tre partier.', 'Månpartiet får 21 platser. Stjärnpartiet får 16 platser. Solpartiet får 13 platser.',
+  'Månpartiet firar, för det är störst. Men nästa dag säger Stjärnpartiet och Solpartiet: ”Vi har pratat med varandra. Vi vill styra tillsammans.”');
+const DAL = TEXT('Sju långa veckor (skriven för övningen)', 'I det påhittade landet Dalland har parlamentet 200 platser. Efter valet föreslår talmannen Freja som statsminister. 112 säger nej, och förslaget stoppas.',
+  'Freja och Milo leder var sitt parti. Freja vill bygga järnvägar. Milo vill sänka skatten. Landet har inte råd med båda sakerna på en gång. De möts varje dag i flera veckor.',
+  'Till slut säger Milo: ”Vi bygger en järnväg i stället för tre. Då kan vi sänka skatten lite.” Freja suckar men nickar.',
+  'Talmannen föreslår Freja igen. Nu säger 95 nej, 88 ja och 17 avstår. Freja blir statsminister, och Milo blir minister.');
+const GRANSK = TEXT('Frågan i kammaren (skriven för övningen)', 'I det påhittade landet Nordö lovade regeringen att bygga tjugo nya simhallar. Efter tre år finns det fyra.',
+  'Alva sitter i parlamentet men hör till ett parti som inte är med i regeringen. Alva ställer en fråga till ministern i kammaren, alltså salen där parlamentet möts: ”Var är de andra sexton?”',
+  'Ministern svarar att priset på betong har stigit. Alva har läst en rapport. ”Priset steg först i år”, säger Alva. Tidningarna skriver om svaret. En månad senare lägger regeringen fram en ny plan med datum för varje simhall.');
+
+const R1 = [
+  V('Ett parti är en grupp människor med liknande idéer om samhället. Vad gör ett parti?', 'Berättar vad det vill ändra och ställer upp i val',
+    [['Dömer den som har brutit mot en lag och bestämmer straffet','Vilka arbetar med det: partier eller domstolar?'],['Bestämmer vad människor ska rösta på','Vem väljer vad du ska rösta på?']],
+    ['Vad vill ett parti att väljarna ska veta?','Tänk på affischer och tal före ett val.'],
+    'Partier samlar människor med liknande idéer. De berättar vad de vill, och sedan väljer folket. Därför blir det enklare att veta vad man röstar på.'),
+  V('Läs texten. Kan Månpartiet bestämma allt själv?', 'Nej, 21 är mindre än hälften av 50.',
+    [['Ja, för Månpartiet har fått flest platser av alla.','Hur många platser har de andra två tillsammans?'],['Nej, 50 platser är för få för ett land.','Beror det på hur många platser som finns?']],
+    ['Vad är hälften av 50?','Jämför 21 med hälften. Är det mer eller mindre?'],
+    'Hälften av 50 är 25. Månpartiet har bara 21. Det är störst men har ingen majoritet. Majoritet betyder mer än hälften.', EKO),
+  N('Läs texten. Hur många platser har Stjärnpartiet och Solpartiet tillsammans?', 29,
+    [[37,'Så många har Månpartiet och Stjärnpartiet. Vilka två gäller frågan?'],[34,'Så många har Månpartiet och Solpartiet. Vilka två gäller frågan?'],[19,'Räkna tiotalen en gång till. Vad är 10 + 10?']],
+    ['Vilka två tal behöver du?','Lägg ihop 16 och 13.'],
+    '16 + 13 = 29. Det är mer än hälften av 50. Därför kan de två mindre partierna styra tillsammans.', EKO),
+  T('Partier som får många röster får många platser i riksdagen. En sådan plats har ett eget namn. Det börjar på man… Vilket ord är det?', 'mandat', ['ett mandat','mandatet','mandaten','mandater'],
+    [['stol','Man sitter på en stol, men vad heter själva platsen som partiet får?'],['ledamot','Ledamoten är personen. Vad heter platsen?'],['röst','Rösten kommer från väljaren. Vad får partiet för rösterna?']],
+    ['Vad fördelas mellan partierna när rösterna är räknade?','Ordet har sex bokstäver. Du hittar det i förklaringen om riksdagsvalet.'],
+    'Platsen heter mandat. Riksdagen har 349 mandat. Ju fler röster ett parti får, desto fler mandat.', 'Ordet betyder en plats i riksdagen. Hur fortsätter det efter man…?'),
+  V('Statsministern leder regeringen. Hur får Sverige en statsminister?', 'Riksdagen röstar om ett förslag från talmannen.',
+    [['Folket röstar på en person i ett eget val till statsminister.','Vad röstar man på i riksdagsvalet: ett parti eller en statsminister?'],['Kungen väljer den som passar bäst.','Får kungen bestämma i politiken?']],
+    ['Vem leder arbetet i riksdagen och lägger fram förslaget?','Folket väljer riksdagen. Vad gör riksdagen sedan?'],
+    'Talmannen föreslår en person, och riksdagen röstar. Folket väljer alltså inte statsministern direkt. Men folket väljer dem som röstar.'),
+  V('En minister har ansvar för en del av det som regeringen gör. Vem bestämmer vilka som blir ministrar?', 'Statsministern',
+    [['Talmannen','Talmannen föreslår en person. Vilken?'],['Väljarna','Står ministrarnas namn på valsedeln?']],
+    ['Vem är chef för regeringen?','Tänk på en lagledare som väljer sitt lag.'],
+    'Statsministern väljer ministrar när riksdagen har godkänt förslaget. Ministrarna har olika områden, till exempel skola eller miljö.'),
+  O('Ett nytt parti vill komma in i riksdagen. Ordna det som händer.', ['Partiet får platser i riksdagen.','Några personer med samma idéer startar ett parti.','Tillräckligt många röstar på partiet.','Partiet berättar för väljarna vad det vill.'], 'BDCA',
+    ['Vad måste finnas innan någon kan rösta på det?','Behöver väljarna veta något innan de röstar?'],
+    'Först startar partiet (B). Sedan berättar det vad det vill (D). Om tillräckligt många röstar på det (C) får det platser (A). Gränsen är oftast fyra procent av rösterna.', 'Kan man rösta på ett parti som ingen har hört talas om?'),
+  V('De partier som inte är med i regeringen kallas ofta opposition. Vad gör de?', 'De granskar regeringen och ger egna förslag.',
+    [['De åker hem och väntar på nästa val.','Har de fortfarande sina platser i riksdagen?'],['De måste rösta ja till allt som regeringen föreslår.','Får de tycka något annat?']],
+    ['Har de kvar sina platser efter valet?','Tänk på vem som annars skulle säga till om något blir fel.'],
+    'Oppositionen sitter kvar i riksdagen. Den ställer frågor, granskar och lägger egna förslag. Då kan väljarna jämföra.'),
+  V('Ett parti vill bygga ett bibliotek. Ett annat vill bygga en fotbollsplan. De bygger ett mindre bibliotek och en liten bollplan. Vad är det ett exempel på?', 'En kompromiss',
+    [['En majoritet','Majoritet handlar om antal. Vad har partierna gjort med sina idéer?'],['En folkomröstning','Har folket röstat om det här?']],
+    ['Fick båda precis det de ville?','Vad kallas det när alla ger upp något och alla får något?'],
+    'I en kompromiss ger alla upp något. Partier behöver ofta kompromissa, för ett ensamt parti har sällan mer än hälften av platserna.')
+];
+const R2 = [
+  V('Läs texten. Varför stoppades Freja första gången?', 'Mer än hälften av 200 sade nej.',
+    [['Milo hade redan blivit statsminister.','Vad blev Milo till slut?'],['Freja hade inte tänkt på skatten.','Vad står det om omröstningen?']],
+    ['Hur många sade nej, och hur många är hälften?','Hälften av 200 är 100. Jämför med talet i texten.'],
+    '112 är mer än 100. Då stoppas förslaget. Andra gången sade bara 95 nej, och då gick det igenom.', DAL),
+  V('Läs texten. Vad gav Freja upp för att få bli statsminister?', 'Två av sina tre järnvägar',
+    [['Hela sin plan om järnvägar','Hur många järnvägar blir det?'],['Sin plats i parlamentet','Står det något om det?']],
+    ['Vad ville Freja från början, och vad blev det till slut?','Läs vad Milo säger om järnvägarna.'],
+    'Freja får en järnväg i stället för tre. Milo får sänka skatten, men bara lite. Båda gav upp något och båda fick något.', DAL),
+  V('Läs texten. Fler sade nej än ja den andra gången. Ändå blev Freja statsminister. Hur kan det komma sig?', 'De som sade nej var färre än hälften av alla.',
+    [['De som avstod räknas som ja-röster.','Vad betyder det att avstå? Säger man ja då?'],['Talmannen fick bestämma när det blev jämnt.','Var det lika många ja och nej?']],
+    ['Vad krävs för att stoppa ett förslag?','Jämför 95 med hälften av 200. Bry dig inte om ja-rösterna.'],
+    'För att stoppa förslaget behövs mer än 100 nej. Det var bara 95. Så fungerar det också i Sverige: riksdagen behöver inte älska förslaget, det räcker att den tål det.', DAL),
+  V('Tabellen visar vad tre påhittade partier vill. Vilka två har enklast att samarbeta?', 'Klövern och Vallmon',
+    [['Klövern och Tisteln','Titta på en kolumn i taget. I hur många är de överens?'],['Vallmon och Tisteln','Titta på en kolumn i taget. I hur många är de överens?']],
+    ['I hur många frågor tycker varje par lika?','Räkna lika svar för varje par. Paret med flest är svaret.'],
+    'Klövern och Vallmon är överens om skolan och parkerna. Bara skatten skiljer dem åt. Då räcker det med en kompromiss.',
+    TABELL('Tre påhittade partier', ['Parti','Skatten','Fler lärare','Fler parker'], [['Klövern','höja','ja','ja'],['Vallmon','sänka','ja','ja'],['Tisteln','sänka','nej','nej']])),
+  V('Partier är ofta oense om hur mycket skatt människor ska betala. Vilken mening förklarar bäst varför?', 'De tycker olika om vad som ska betalas gemensamt.',
+    [['Partierna får inte veta hur mycket skatt som kommer in till landet.','Är det en hemlighet, eller tycker de olika om vad som är viktigt?'],['De måste vara oense, för så står det i lagen.','Får partier komma överens om de vill?']],
+    ['Vad används skatten till?','Tänk på två frågor: Vad ska vi betala tillsammans? Vad ska var och en betala själv?'],
+    'Högre skatt kan ge mer pengar till det gemensamma. Lägre skatt gör att var och en får behålla mer. Partierna väger det olika, och båda sidor har skäl för det de tycker.'),
+  N('Ett påhittat parlament har 80 platser. Parti A har 34 platser. Hur många platser till behöver partiet minst för att få mer än hälften?', 7,
+    [[6,'Då blir det 40. Är 40 mer än hälften av 80, eller precis hälften?'],[46,'Så många platser har de andra. Behöver A alla?'],[41,'Så många platser behövs det. Hur många har A redan?']],
+    ['Vad är hälften av 80? Vad är mer än det?','Det behövs 41 platser. Räkna från 34.'],
+    'Hälften är 40, så det behövs minst 41. 41 − 34 = 7. Partiet kan leta efter ett litet parti att samarbeta med.'),
+  O('Efter valet i ett påhittat land. Ordna det som händer.', ['Statsministern presenterar sina ministrar.','Partiledarna berättar för talmannen vilka de kan samarbeta med.','Parlamentet godkänner förslaget.','Talmannen lägger fram ett namn.'], 'BDCA',
+    ['Vad behöver talmannen veta innan namnet läggs fram?','Kan ministrarna väljas innan statsministern är godkänd?'],
+    'Talmannen pratar med partierna (B) och lägger fram ett namn (D). Parlamentet godkänner (C). Sedan kommer ministrarna (A).', 'Vem får reda på vad partierna vill, och varför behövs det först?'),
+  V('Tor säger: ”Regeringen har 44 av 100 platser. Då kan den aldrig få igenom något.” Vad har Tor missat?', 'Andra partier kan rösta ja i en del frågor.',
+    [['Regeringen får rösta två gånger.','Hur många röster har varje plats?'],['44 är mer än hälften av 100.','Vad är hälften av 100?']],
+    ['Vilka har de andra 56 platserna? Måste de alltid säga nej?','Tänk på ett förslag som många partier gillar.'],
+    'En regering kan ha färre än hälften av platserna. Då måste den prata med andra partier om varje förslag. Det kan ta tid, men fler får vara med och påverka.'),
+  V('På valdagen är det tre val: till riksdagen, till regionen och till kommunen. Ines röstar på ett parti till riksdagen och ett annat till kommunen. Är det tillåtet?', 'Ja, man kan tycka olika om olika frågor.',
+    [['Nej, då räknas ingen av rösterna.','Är det ett val eller flera olika val?'],['Ja, men bara om partierna samarbetar.','Vem bestämmer hur en väljare får rösta?']],
+    ['Hur många valsedlar lägger man på valdagen?','Kommunen och riksdagen bestämmer om olika saker. Vad kan det betyda för väljaren?'],
+    'Det är tre olika val med tre valsedlar. Man får välja olika partier. Någon kan till exempel gilla ett partis idéer om skolor i kommunen och ett annat partis idéer om försvaret.')
+];
+const R3 = [
+  V('Läs texten. Hur kunde Alva påverka regeringen utan att vara med i den?', 'Genom att fråga öppet och visa fakta',
+    [['Genom att rösta bort ministern','Står det något om en omröstning?'],['Genom att själv bygga simhallar','Vem bygger simhallarna?']],
+    ['Vad gjorde Alva i kammaren?','Vad hände efter att tidningarna hade skrivit?'],
+    'Alva använde en rapport och ställde frågan så att alla hörde. Tidningarna spred svaret, och regeringen måste göra något. Så kan oppositionen påverka mellan valen.', GRANSK),
+  V('Läs texten. Vad visar Alvas svar om betongen?', 'Att ministerns förklaring inte räcker',
+    [['Att betong har blivit billigare','Vad säger Alva om priset i år?'],['Att regeringen aldrig ville ha simhallar','Går det att veta det från texten?']],
+    ['När steg priset? När lovade regeringen att bygga?','Regeringen hade tre år på sig. Hur var priset de första åren?'],
+    'Priset steg först i år. De första åren kan alltså inte förklaras med betongen. Alva säger inte att ministern ljuger, utan visar att något saknas i svaret.', GRANSK),
+  V('Tabellen visar platserna i ett påhittat parlament med 100 platser. Två partier ska bilda regering och ha mer än hälften. Lind och Alm vägrar att samarbeta. Ek och Rönn vägrar också. Vilka två partier kan det bli?', 'Lind och Rönn',
+    [['Lind och Ek','Räkna platserna. Blir det mer än hälften, eller precis hälften?'],['Alm och Rönn','Räkna platserna. Blir det mer än hälften, eller precis hälften?']],
+    ['Vilka par är kvar när du har strukit dem som vägrar?','Räkna platserna i varje par. Vilket får minst 51?'],
+    'Lind och Rönn får 40 + 14 = 54. Lind och Ek får 50, och det är bara precis hälften. Alm och Rönn får också 50. Både siffrorna och viljan att samarbeta avgör.',
+    TABELL('Platser', ['Parti','Platser'], [['Lind','40'],['Alm','36'],['Rönn','14'],['Ek','10']])),
+  V('I en del länder måste ett parti få fyra eller fem procent av rösterna för att få platser. Vilket är ett skäl emot en sådan gräns?', 'De som röstar på små partier får ingen som talar för dem.',
+    [['Det blir enklare att bilda en regering när det är färre partier.','Är det ett skäl för eller emot gränsen?'],['Stora partier förlorar alla sina platser.','Påverkas ett parti med trettio procent av gränsen?']],
+    ['Vem drabbas av gränsen?','Tänk dig ett parti med tre procent. Vad händer med de rösterna?'],
+    'Gränsen gör att det blir färre partier och ofta enklare att bilda regering. Men röster på de minsta partierna ger inga platser. Sverige har en gräns på fyra procent.'),
+  V('Tre partier lovar olika saker. Vilket löfte är enklast för väljarna att kontrollera efter fyra år?', '”Vi ska anställa 500 fler poliser.”',
+    [['”Vi ska göra landet till en bättre plats.”','Hur mäter man det?'],['”Vi ska alltid lyssna på folket.”','Hur kan man veta om det har hänt?']],
+    ['Vilket löfte går att räkna?','Tänk på vad du skulle leta efter om fyra år.'],
+    'Antalet poliser går att räkna före och efter. De andra löftena låter bra men kan betyda nästan vad som helst. Det är klokt att fråga: Hur ska vi veta om ni har gjort det?'),
+  V('Ett påhittat parlament har 60 platser. Ett förslag till statsminister stoppas om mer än hälften säger nej. 28 säger nej och 20 säger ja. Björkpartiet (2 platser) och Tallpartiet (10 platser) avstår. Vad hade hänt om bara ett av dem hade sagt nej i stället?', 'Bara Tallpartiet hade kunnat stoppa förslaget.',
+    [['Båda partierna hade kunnat stoppa förslaget var för sig.','Räkna 28 + 2. Är det mer än hälften av 60?'],['Inget av partierna hade kunnat stoppa förslaget.','Räkna 28 + 10. Är det mer än hälften av 60?']],
+    ['Hur många nej krävs när det finns 60 platser?','Pröva partierna ett i taget. Lägg ihop deras platser med de 28.'],
+    'Det krävs minst 31 nej. 28 + 10 = 38, så Tallpartiet hade kunnat stoppa förslaget. 28 + 2 = 30 är bara precis hälften. Den som avstår hjälper alltså till att släppa fram förslaget.'),
+  V('Tre partier vill alla ha bättre skolor. Det första vill ha mindre klasser. Det andra vill ge lärarna högre lön. Det tredje vill låta elever välja skola. Vad visar det?', 'Partier kan ha samma mål men välja olika vägar.',
+    [['Partierna har olika mål men samma väg.','Vad vill alla tre uppnå?'],['Det spelar ingen roll vilket av partierna man röstar på.','Blir skolan likadan oavsett vilket förslag som vinner?']],
+    ['Vad är lika och vad är olika?','Skriv målet på en rad och de tre förslagen under.'],
+    'Alla vill ha bättre skolor, men de tror på olika lösningar. När man jämför partier räcker det alltså inte att fråga vad de vill. Man måste också fråga hur.'),
+  O('En regering i ett påhittat land tappar sitt stöd. Ordna från orsak till följd.', ['Partierna börjar prata om en ny regering.','Två partier i regeringen blir oense om ett kraftverk.','Regeringen har inte längre stöd av tillräckligt många och avgår.','Det ena partiet lämnar regeringen.'], 'BDCA',
+    ['Vad är det första problemet?','Kan stödet försvinna innan partiet har lämnat regeringen?'],
+    'Partierna blir oense (B). Det ena lämnar (D). Då saknas stödet, och regeringen avgår (C). Till sist börjar arbetet med en ny (A). En regering kan alltså bytas ut också mellan valen.', 'Vad är det som gör att regeringen förlorar sitt stöd?'),
+  V('Två elever diskuterar. Mira: ”Det är bäst när ett enda parti har majoritet.” Otto: ”Det är bäst när flera måste samarbeta.” Vilket skäl passar Mira?', '”Då går det fort att fatta beslut, och alla vet vem som har ansvaret.”',
+    [['”Då måste förslagen passa fler människor än de som röstade på det största partiet.”','Vem får mest inflytande då: ett parti eller flera?'],['”Då kan ett parti inte ändra allt på en gång.”','Är det en fördel med ett parti eller med flera?']],
+    ['Vad är bra med att bara ett parti bestämmer?','Pröva varje skäl: Stämmer det när ett parti styr själv?'],
+    'Ett parti med majoritet kan besluta snabbt, och ansvaret är tydligt. När flera samarbetar får fler påverka, men det tar längre tid. Båda har bra skäl. Det är en fråga om vad man tycker är viktigast.')
+];
+
 omrade({ arskurs:6, amne:'samhallskunskap', omrade:'beslutsfattande-och-politiska-ideer', namn:'Beslutsfattande och politiska idéer',
   vadKanDu:[
-    { del:'samhallskunskap-ak6-sa-fattas-beslut', spar:1, uppgift:K1[0] }, { del:'samhallskunskap-ak6-sa-fattas-beslut', spar:1, uppgift:K1[1] },
-    { del:'samhallskunskap-ak6-sa-fattas-beslut', spar:2, uppgift:K2[2] }, { del:'samhallskunskap-ak6-sa-fattas-beslut', spar:2, uppgift:K2[7] },
-    { del:'samhallskunskap-ak6-sa-fattas-beslut', spar:3, uppgift:K3[7] }, { del:'samhallskunskap-ak6-sa-fattas-beslut', spar:3, uppgift:K3[4] }
+    { del:'samhallskunskap-ak6-sa-fattas-beslut', spar:1, uppgift:K1[0] },
+    { del:'samhallskunskap-ak6-partier-och-val', spar:1, uppgift:R1[1] },
+    { del:'samhallskunskap-ak6-sa-fattas-beslut', spar:1, uppgift:K1[1] },
+    { del:'samhallskunskap-ak6-sa-fattas-beslut', spar:2, uppgift:K2[2] },
+    { del:'samhallskunskap-ak6-partier-och-val', spar:2, uppgift:R2[6] },
+    { del:'samhallskunskap-ak6-partier-och-val', spar:2, uppgift:R2[7] },
+    { del:'samhallskunskap-ak6-sa-fattas-beslut', spar:3, uppgift:K3[7] },
+    { del:'samhallskunskap-ak6-partier-och-val', spar:3, uppgift:R3[4] }
   ],
   delar:{
     'samhallskunskap-ak6-sa-fattas-beslut': {
@@ -189,6 +319,32 @@ omrade({ arskurs:6, amne:'samhallskunskap', omrade:'beslutsfattande-och-politisk
           3:'Det är kommunen som har ansvar för skolan, och därför beslutar kommunens politiker om taket. Eleverna är under 18 år och får inte rösta. De kan ändå påverka på flera sätt. Ett sätt är att ta reda på vad taket kostar och hur många som cyklar. Fakta gör det enklare för politikerna att säga ja. Ett annat sätt är att be den lokala tidningen skriva om saken. Men politikerna måste jämföra med annat, till exempel nya böcker. Kanske kan de mötas i en kompromiss, med tak över halva cykelstället.'
         }
       }
+    },
+    'samhallskunskap-ak6-partier-och-val': {
+      titel:'Partier, val och regering',
+      forklaring:[
+        'Ett [[parti]] är en grupp människor med liknande idéer om samhället. Partier föreslår lagar och ställer upp i val. De är oense om en del frågor, till exempel hur hög skatten ska vara.',
+        'I riksdagsvalet röstar folket på partier. Ju fler röster ett parti får, desto fler [[mandat]] får det i riksdagen. Det finns 349 mandat. Mer än hälften kallas [[majoritet]].',
+        'Sedan ska Sverige få en [[regering]]. [[Talmannen|talman]] föreslår en [[statsminister]], och riksdagen röstar. Om mer än hälften säger nej stoppas förslaget. Annars är det godkänt. Statsministern väljer sedan ministrar.',
+        'Ett parti har sällan majoritet. Därför måste partier ofta samarbeta och göra en [[kompromiss]]. Det största partiet är inte alltid med i regeringen. Partierna som inte är med i regeringen kallas ofta [[opposition]]. De granskar regeringen och ger egna förslag.'
+      ],
+      exempel:{ titel:'Exempel: Vilka kan styra tillsammans?', steg:[
+        'Ett påhittat parlament har 30 platser. Parti A har 14, parti B har 9 och parti C har 7.',
+        'Hälften av 30 är 15. Det behövs alltså minst 16 platser för en majoritet.',
+        'A är störst men har bara 14.',
+        'A och B har 23 tillsammans. A och C har 21. B och C har precis 16.',
+        'Alla tre paren räcker. Nu beror det på vilka partier som kan komma överens.'] },
+      ord:{ 'parti':'En grupp människor med liknande idéer om samhället, som man kan rösta på.', 'mandat':'En plats i riksdagen.', 'majoritet':'Mer än hälften.', 'regering':'Statsministern och de andra ministrarna. De styr landet.', 'talman':'Den som leder arbetet i riksdagen.', 'statsminister':'Den som leder regeringen.',
+        'kompromiss':'En lösning där alla ger upp något.', 'opposition':'Partier som inte är med i regeringen.', 'minister':'En person i regeringen med ansvar för ett område.', 'parlament':'De folkvalda som beslutar om lagar. I Sverige heter parlamentet riksdagen.', 'avstå':'Att varken rösta ja eller nej.', 'procent':'Hundradelar. 4 procent är 4 av 100.' },
+      antal:8, spar:{ 1:R1, 2:R2, 3:R3 },
+      skriv:{
+        uppgift:'I det påhittade landet Björnland har parlamentet 100 platser. Rävpartiet har 42, Ugglepartiet 33 och Lopartiet 25. Rävpartiet är störst, men efter valet bildar Ugglepartiet och Lopartiet regering. Förklara för en yngre elev hur det kan bli så. Skriv 6–10 meningar.',
+        checklista:['Jag använder ordet majoritet.','Jag använder siffror ur texten.','Jag berättar hur en statsminister blir vald.','Jag har skrivit 6–10 meningar.'],
+        exempel:'Rävpartiet fick flest platser. Men det räcker inte, för …',
+        modell:{
+          1:'Rävpartiet är störst med 42 platser. Men 42 är inte mer än hälften av 100. Det har alltså ingen majoritet. Ugglepartiet har 33 och Lopartiet har 25. Tillsammans har de 58. Talmannen föreslår en statsminister från ett av de partierna. Parlamentet röstar, och de flesta säger inte nej. Därför får de två partierna styra.',
+          2:'Man kan tro att det största partiet alltid får bestämma. Så är det inte. Rävpartiet har 42 av 100 platser, och det är mindre än hälften. Om alla andra säger nej kan partiet inte styra. Ugglepartiet och Lopartiet har pratat med varandra och gjort en kompromiss. De har 58 platser tillsammans, och det är en majoritet. Talmannen föreslår därför någon av deras ledare som statsminister. När parlamentet röstar är det bara Rävpartiet som säger nej. Förslaget går igenom.',
+          3:'I ett val tävlar partierna om platser, men det är inte som ett lopp där den som är först vinner allt. Rävpartiet har flest platser, 42 av 100. Ändå har 58 platser gått till andra partier. Talmannen föreslår en statsminister, och förslaget stoppas om mer än hälften i parlamentet röstar nej. Ugglepartiet och Lopartiet kan säga nej tillsammans, för de har majoritet. De kan också enas om en egen statsminister. Då måste båda ge upp något de har lovat. Rävpartiet blir opposition och kan granska dem. Om de två partierna blir osams kan allt ändras igen.' } }
     }
   }
 });

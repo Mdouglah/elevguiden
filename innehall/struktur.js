@@ -2019,6 +2019,11 @@ const STRUKTUR = {
       "id": "samhallskunskap-ak6-sa-fattas-beslut",
       "titel": "Kommun, region och stat",
       "mal": "Vad kommun, region och stat ansvarar för och hur val går till."
+     },
+     {
+      "id": "samhallskunskap-ak6-partier-och-val",
+      "titel": "Partier, val och regering",
+      "mal": "Beskriva vad partier gör och hur ett valresultat blir en regering."
      }
     ]
    },
@@ -3278,6 +3283,16 @@ const STRUKTUR = {
       "id": "samhallskunskap-ak8-politiska-ideer",
       "titel": "Politiska idéer",
       "mal": "Beskriva liberalism, konservatism och socialism och hur de syns i dag."
+     },
+     {
+      "id": "samhallskunskap-ak8-demokrati-och-diktatur",
+      "titel": "Demokrati och diktatur",
+      "mal": "Jämföra hur länder styrs och avgöra vad som gör ett land demokratiskt."
+     },
+     {
+      "id": "samhallskunskap-ak8-eu",
+      "titel": "Sverige och EU",
+      "mal": "Förklara hur EU fattar beslut och hur besluten påverkar oss i Sverige."
      }
     ]
    },

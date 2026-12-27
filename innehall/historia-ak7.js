@@ -74,7 +74,11 @@ const I1 = [
   V('Göran gör hela stolar för hand i en verkstad. Sedan byter Göran till en fabrik. Där är arbetet att borra samma hål i samma sorts bräda hela dagen. Vad är en fördel för fabriken?', 'Var och en blir snabb på en liten uppgift.',
     [['Var och en får bestämma hur stolen ska se ut.','Göran borrar samma hål hela dagen. Hur mycket går det då att bestämma?'],['Var och en lär sig alla delar av hantverket.','Vad lär man sig om man bara gör en sak?']],
     ['Vad händer med farten när man gör samma sak hundra gånger?','Frågan gäller fabriken. Vad vill den som äger fabriken få fram mycket av?'],
-    'När arbetet delas upp i små delar går det fortare. Det kallas arbetsdelning. För Göran kunde det bli enformigt. Kunskapen om att bygga hela stolar behövdes inte längre.')
+    'När arbetet delas upp i små delar går det fortare. Det kallas arbetsdelning. För Göran kunde det bli enformigt. Kunskapen om att bygga hela stolar behövdes inte längre.'),
+T('Ett land har allt fler fabriker. År för år flyttar människor från byarna, och en allt större del av befolkningen bor i städer. Vad kallas det?', 'urbanisering', ['urbaniseringen','urbanisation','en urbanisering'],
+    [['industrialisering','Det handlar om fabrikerna. Vad kallas det när städerna växer?'],['emigration','Då flyttar man till ett annat land. Vart flyttar människorna här?'],['inflyttning','Ja, till städerna. Men vilket ämnesord börjar på u?']],
+    ['Vilken förändring handlar frågan om: var man arbetar eller var man bor?','Ordet börjar på urban, som betyder att något hör till en stad.'],
+    'Det heter urbanisering. Industrialisering och urbanisering hör ofta ihop: fabrikerna behövde arbetare, och arbetarna behövde bo i närheten.', 'Ordet handlar om städer. På vilken bokstav börjar det?')
 ];
 const I2 = [
   V('Läs texten. Vad är Thomas och Mr Hall överens om?', 'Att maskinerna väver mycket fortare än en människa',
@@ -111,7 +115,12 @@ const I2 = [
   T('Ångmaskiner behövde ett bränsle som fanns i stora mängder i brittiska gruvor. Det är svart och brinner länge. Vad heter det?', 'kol', ['stenkol','kolet','stenkolet'],
     [['olja','Olja blev viktig senare. Vad bröt man i gruvorna på 1700- och 1800-talet?'],['ved','Ved kommer från träd. Vad bryter man i en gruva?'],['järn','Järn brinner inte som bränsle. Vad eldade man med för att smälta järnet?'],['träkol','Träkol gör man av ved. Vilket bränsle bröts i gruvor?']],
     ['Vad eldade man med i de första ångloken?','Bränslet har bildats av växter under miljoner år.'],
-    'Det är kol, ofta kallat stenkol. Det gav mycket mer kraft än vindkraft och vattenhjul kunde ge på samma plats. Men gruvarbetet var farligt, och röken var skadlig.', 'Tänk på vad som bröts i gruvor och eldades i ånglok. Vad är det?')
+    'Det är kol, ofta kallat stenkol. Det gav mycket mer kraft än vindkraft och vattenhjul kunde ge på samma plats. Men gruvarbetet var farligt, och röken var skadlig.', 'Tänk på vad som bröts i gruvor och eldades i ånglok. Vad är det?'),
+V('Tabellen visar varför tre personer flyttade till en fabriksstad på 1800-talet. Vem tvingades bort från landet i stället för att lockas av staden?', 'Karl',
+    [['Hedda','Var det något i byn eller något i staden som avgjorde för Hedda?'],['Nils','Vad hoppades Nils på? Finns det i byn eller i staden?']],
+    ['Vilket skäl handlar om byn, och vilka handlar om staden?','Skilj på det som får någon att lämna en plats och det som lockar någon till en ny.'],
+    'Karl hade varken jord eller arbete. Sådant drev bort människor från landet. Hedda och Nils lockades av något i staden. De flesta som flyttade hade nog skäl av båda sorterna.',
+    TABELL('Tre som flyttade (skrivet för övningen)', ['Person','Skäl'], [['Hedda','fabriken betalar lön varje vecka'],['Karl','storebror fick gården, och ingen i byn behöver en dräng'],['Nils','vännerna i staden berättar om kvällsskola']]))
 ];
 const I3 = [
   V('Läs texten. Du vill veta hur det var att arbeta i Mr Halls fabrik. Vilken röst behöver du mest till?', 'En person som sköter en av hans maskiner varje dag',
@@ -149,7 +158,11 @@ const I3 = [
   V('Moa säger: ”Alla fick det sämre när fabrikerna kom.” Vilket faktum talar tydligast emot Moa?', 'Tyg, tidningar och resor blev billigare för många.',
     [['Arbetsdagen i en fabrik var ofta tolv timmar.','Stöder det Moa, eller talar det emot?'],['Bostäderna nära fabrikerna var ofta trånga.','Är det något som blev bättre eller sämre?']],
     ['Vad behöver du visa för att gå emot ordet alla?','Dela in de tre uppgifterna i för och emot. Vilken hamnar ensam?'],
-    'Moa har rätt i att mycket var hårt. Men ordet alla stämmer inte, för en del följder var bra för många. Historiker brukar därför fråga: bättre eller sämre för vem, och när?')
+    'Moa har rätt i att mycket var hårt. Men ordet alla stämmer inte, för en del följder var bra för många. Historiker brukar därför fråga: bättre eller sämre för vem, och när?'),
+V('Greta och Emil flyttar till samma fabriksstad år 1870. Greta får arbete i ett tryckeri och ett eget rum. Emil delar rum med sju andra och blir sjuk av det smutsiga vattnet. Vad kan man säga om flytten till städerna?', 'Den gav möjligheter, men följderna blev olika för olika människor.',
+    [['Den var bra för alla, eftersom det fanns arbete i staden.','Hade Emil det bra där?'],['Den var dålig för alla, eftersom städerna var trånga och smutsiga.','Vad fick Greta genom att flytta?']],
+    ['Vad är lika för Greta och Emil, och vad är olika?','Pröva varje slutsats på båda två. Stämmer den för både Greta och Emil?'],
+    'Samma flytt kunde leda till olika liv. Lön, bostad och hälsa avgjorde mycket. Städerna växte ofta fortare än man hann bygga hus, avlopp och vattenledningar. Två exempel räcker inte för att säga hur de flesta hade det.')
 ];
 
 /* ---------- Del 2: De första civilisationerna ---------- */
@@ -289,6 +302,7 @@ omrade({ arskurs:'7', amne:'historia', omrade:'samhallsomvandlingar-framvaxten-a
         '[[Industrialiseringen|industrialisering]] började i Storbritannien i slutet av 1700-talet. Maskiner började göra det som människor hade gjort för hand. [[Ångmaskinen|ångmaskin]] eldades med kol och drev [[fabriker|fabrik]], pumpar och tåg. I Sverige kom förändringen igång på allvar omkring 1870.',
         'Varor blev billigare, och resor gick fortare. Det fanns nya jobb, och städerna växte. Men arbetsdagarna var långa, bostäderna trånga och luften full av rök. Många barn arbetade.',
         'Arbetare gick ihop i [[fackföreningar|fackförening]] för att [[förhandla]] om lön och arbetstid. Ägarna hade också kostnader och risker. Staten började så småningom stifta lagar om arbete.',
+        'Varför flyttade så många till städerna? På landet blev människorna fler, och alla kunde inte få egen jord eller arbete. I städerna fanns fabriker som behövde arbetare och betalade lön. När en allt större del av befolkningen bor i städer kallas det [[urbanisering]].',
         'När du läser om den här tiden kan du alltid fråga: Blev det bättre eller sämre, och för vem?'
       ],
       exempel:{ titel:'Exempel: vad ändrade telegrafen?', steg:[
@@ -302,6 +316,8 @@ omrade({ arskurs:'7', amne:'historia', omrade:'samhallsomvandlingar-framvaxten-a
         'industrialisering':'När maskiner och fabriker tar över arbete som förut gjordes för hand.',
         'ångmaskin':'En maskin som drivs av ånga från kokande vatten.',
         'fabrik':'En byggnad där man tillverkar varor med maskiner.',
+        'urbanisering':'Att en allt större del av befolkningen bor i städer.',
+        'dräng':'En man som var anställd för att arbeta på en gård.',
         'fackförening':'En förening för arbetare som vill förhandla om lön och villkor.',
         'förhandla':'Att diskutera för att komma överens.',
         'barnarbete':'När barn arbetar i stället för att gå i skolan.',

@@ -489,7 +489,11 @@ const S1 = [
   N('En grupp går en slinga på 6 km. De plockar upp skräp som andra har lämnat. På varje kilometer hittar de 4 burkar. Hur många burkar plockar de upp?', 24,
     [[10,'Du har lagt ihop talen. Det är 4 burkar på varje kilometer. Hur många kilometer går de?'],[20,'Kontrollera antalet kilometer. Har du räknat med alla?']],
     ['Hur många burkar är det på 2 km?','Rita en rad med sex streck, ett för varje kilometer. Skriv 4 på varje.'],
-    'Det är 6 kilometer med 4 burkar på varje. 6 · 4 = 24 burkar.')
+    'Det är 6 kilometer med 4 burkar på varje. 6 · 4 = 24 burkar.'),
+T('Det har inte regnat på länge, och skogen är torr. Kommunen beslutar att man inte får göra upp eld i naturen. Vad kallas ett sådant beslut?', 'eldningsförbud', ['ett eldningsförbud','eldningsförbudet','eldningsforbud','eldnings förbud'],
+    [['brandlarm','Ett brandlarm säger till när det brinner. Vad heter beslutet som gör att det inte börjar brinna?'],['brandfara','Brandfaran är skälet. Vad heter själva beslutet?'],['förbud','Ja, det är ett förbud. Vad är det man inte får göra?']],
+    ['Vad är det man inte får göra?','Sätt ihop två ord: ett som handlar om att elda och ett som betyder att man inte får.'],
+    'Det heter eldningsförbud. Ibland är det skärpt, och då är reglerna ännu strängare. Kolla alltid vad som gäller i kommunen innan ni går ut.', 'Ordet börjar på elda. Vad kallas det när man inte får göra något?')
 ];
 const S2 = [
   V('En åker är full av vete i juli. På andra sidan åkern ligger badplatsen. Varför ska man ta vägen runt?', 'Vetet trampas ner och går förlorat.',
@@ -527,7 +531,11 @@ const S2 = [
   V('Naturvårdsverket säger att man ska ta med matrester hem. Farah säger: ”Ett äpple är ju natur.” Vilket svar till Farah är bäst?', 'Djur kan bli sjuka av rester, och andra vill ha en fin plats.',
     [['Äpplen ruttnar aldrig, så skräpet ligger kvar för alltid.','Ett äpple ruttnar till slut. Vilka kan ändå få problem av matrester?'],['Allt som är natur får ligga kvar, så äpplet är okej.','Vad säger Naturvårdsverket om matrester? Vad kan hända med djuren?']],
     ['Vilka mer än människor kan hitta matresterna?','Allemansrätten handlar om hänsyn. Vem ska man visa hänsyn till här?'],
-    'Ett äpple bryts ner, men det tar tid. Matrester kan göra djur sjuka. Lämnar många rester blir platsen tråkig för nästa besökare.')
+    'Ett äpple bryts ner, men det tar tid. Matrester kan göra djur sjuka. Lämnar många rester blir platsen tråkig för nästa besökare.'),
+V('Det är inget eldningsförbud. Moa och en vuxen vill göra upp en liten eld. Det finns ingen färdig eldstad. Var är det klokast att elda?', 'På grus nära vatten, långt från träd och torrt gräs',
+    [['På en slät berghäll, för sten kan aldrig börja brinna','Berget brinner inte. Men vad kan hända med sten som blir mycket varm?'],['På mossa i skogen, för den är mjuk och ofta fuktig','Vad händer om det ligger kvar glöd nere i mossan?']],
+    ['Vad kan ta skada eller börja brinna på varje plats?','Tänk på två saker: marken under elden och hur ni ska släcka den.'],
+    'Grus och sand brinner inte. En berghäll kan spricka av värmen, och i mossa kan det glöda länge utan att det syns. Släck elden med mycket vatten. Låt den vuxna kontrollera att det inte finns någon glöd kvar. Stoppa aldrig handen i askan.')
 ];
 const S3 = [
   V('Läs texten. Vilken förklaring visar bäst att allemansrätten är både en rätt och ett ansvar?', 'De fick tälta, men de såg till att platsen blev som förut.',
@@ -567,7 +575,11 @@ const S3 = [
   N('Ett tält sliter bort växter på 5 m². En grupp har 12 tält. Den andra har 3 tält. Hur många kvadratmeter mer sliter den stora gruppen?', 45,
     [[60,'Så mycket sliter den stora gruppen. Hur mycket sliter den lilla?'],[15,'Så mycket sliter den lilla gruppen. Vad är frågan?'],[9,'Så många fler tält är det. Hur mycket sliter varje tält?'],[75,'Du har lagt ihop grupperna. Vad betyder ”hur mycket mer”?']],
     ['Hur många fler tält har den stora gruppen?','Räkna ut hur mycket varje grupp sliter. Jämför sedan talen.'],
-    'Den stora gruppen sliter 12 · 5 = 60 m². Den lilla sliter 3 · 5 = 15 m². 60 − 15 = 45 m² mer. Det är ett skäl till att stora grupper ska fråga om lov.')
+    'Den stora gruppen sliter 12 · 5 = 60 m². Den lilla sliter 3 · 5 = 15 m². 60 − 15 = 45 m² mer. Det är ett skäl till att stora grupper ska fråga om lov.'),
+V('En familj vill grilla vid en fast grillplats i skogen. Det är torrt, och på radion säger de att det är eldningsförbud i flera kommuner. Vad måste familjen ta reda på?', 'Om förbudet gäller i kommunen, och om det är skärpt',
+    [['Om det finns andra som grillar där just nu','Kan man vara säker på att andra följer reglerna?'],['Om grillplatsen har plats för hela familjen','Det är bra att veta. Men säger det om det är tillåtet att grilla?']],
+    ['Är reglerna lika överallt och vid alla förbud?','Det finns två sorters förbud. Vad kan skilja dem åt på en fast grillplats?'],
+    'Vid eldningsförbud kan det vara tillåtet att grilla på fasta grillplatser. Vid skärpt eldningsförbud får man oftast inte grilla där heller. Kommunens eller länsstyrelsens webbplats visar vad som gäller. Är familjen osäker tar de med mat som inte behöver värmas.')
 ];
 
 omrade({ arskurs:'5', amne:'geografi', omrade:'hallbar-utveckling', namn:'Hållbar utveckling',
@@ -586,7 +598,9 @@ omrade({ arskurs:'5', amne:'geografi', omrade:'hallbar-utveckling', namn:'Hållb
         '[[Allemansrätten|allemansrätten]] betyder att alla får vara i naturen i Sverige. Det gäller också på mark som någon annan äger. Man får till exempel gå, cykla, bada och plocka vilda bär.',
         'Rätten är också ett ansvar. Man visar [[hänsyn]] till djur, växter, [[markägaren|markägare]] och andra människor. Fråga dig: Stör jag någon? Förstör jag något?',
         'Allemansrätten gäller inte på en [[tomt]] eller i [[hemfridszonen|hemfridszon]] nära ett hus. Man går inte där det växer säd eller små planterade träd. Man får inte plocka [[fridlysta|fridlyst]] växter, bryta levande grenar eller lämna skräp.',
-        'Man får tälta någon enstaka natt långt från hus. Från 1 mars till 20 augusti får hundar inte springa lösa. I ett [[naturreservat]] kan det finnas egna regler. Gå ut i naturen med en vuxen, och ät bara bär och svamp som en vuxen säkert känner igen.'
+        'Man får tälta någon enstaka natt långt från hus. Från 1 mars till 20 augusti får hundar inte springa lösa. I ett [[naturreservat]] kan det finnas egna regler. Gå ut i naturen med en vuxen, och ät bara bär och svamp som en vuxen säkert känner igen.',
+        'Elda bara tillsammans med en vuxen. Välj helst en färdig eldstad, eller grus och sand. Elda inte på en berghäll, för den kan spricka. Ha vatten nära, och släck elden helt med vatten innan ni går.',
+        'När det är torrt kan kommunen eller länsstyrelsen besluta om [[eldningsförbud]]. Då får man inte göra upp eld i naturen, men ibland får man grilla på en fast grillplats. Vid [[skärpt eldningsförbud]] får man oftast inte grilla där heller. Kolla alltid vad som gäller i kommunen innan ni går ut.'
       ],
       exempel:{ titel:'Exempel: får man paddla och gå i land?', steg:[
         'En familj paddlar kanot. De vill gå i land och äta matsäck.',
@@ -597,6 +611,8 @@ omrade({ arskurs:'5', amne:'geografi', omrade:'hallbar-utveckling', namn:'Hållb
       ] },
       ord:{
         'allemansrätten':'Rätten för alla att vara i naturen, också på mark som någon annan äger.',
+        'eldningsförbud':'Ett beslut om att man inte får göra upp eld i naturen, eftersom det är torrt och kan börja brinna.',
+        'skärpt eldningsförbud':'Ett strängare förbud. Då får man oftast inte grilla på fasta grillplatser i naturen heller.',
         'hänsyn':'Att tänka på andra så att ingen blir störd och inget förstörs.',
         'markägare':'Den som äger marken.',
         'tomt':'Marken runt ett hus där någon bor.',
