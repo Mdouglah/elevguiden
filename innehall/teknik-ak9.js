@@ -82,7 +82,7 @@ const T1 = [
     'Dalen ligger på andra sidan älven och bron är enda vägen dit. Berga och Cedern ligger på samma sida som Alby.',
     NAT(170, 'Karta med fyra platser och en älv. Alby har väg till Berga och till Cedern. Berga och Cedern har väg till varandra. Från Cedern går en väg över älven till Dalen. Där vägen korsar älven finns en bro.',
       { A:[35, 40, 'Alby'], B:[135, 40, 'Berga'], C:[85, 120, 'Cedern', 0, 24], D:[260, 120, 'Dalen', 0, 24] }, [['A','B'],['A','C'],['B','C'],['C','D']],
-      `<path d="M185 10 C175 60 195 90 185 160" fill="none" stroke="currentColor" stroke-width="7" style="stroke-opacity:.3"/>` + TXT(197, 30, 'älv', 'start') + `<rect x="172" y="113" width="28" height="14" fill="none" stroke="currentColor" stroke-width="2"/>` + TXT(186, 106, 'bro'))),
+      `<path d="M185 10 C175 60 195 90 185 160" fill="none" stroke="currentColor" stroke-width="7" style="stroke-opacity:.8"/>` + TXT(197, 30, 'älv', 'start') + `<rect x="172" y="113" width="28" height="14" fill="none" stroke="currentColor" stroke-width="2"/>` + TXT(186, 106, 'bro'))),
   V('Ett företag ska skicka 900 ton stålplåt 500 km. Det finns järnväg ända fram till kunden. Leveransen får ta två dygn. Vilket sätt passar bäst?', 'Ett godståg',
     [['Ett transportflygplan','Flyg går fort, men hur mycket kan ett plan lyfta? Är det bråttom?'],['En stor lastbil','En lastbil tar några tiotal ton. Hur många turer skulle det bli?']],
     ['Vad är viktigast här: hur fort det går eller hur mycket som ryms?','Jämför 900 ton med vad varje fordon ungefär kan bära.'],
@@ -271,7 +271,7 @@ const PUNKTER = (rader, maxVikt, minTid) => { const X = v => r1(45 + v / 300 * 2
 const KARTA = (kol, rad, text, platser, linje) => { const c = 32, x0 = 40, y0 = 28, X = k => x0 + k * c, Y = r => y0 + r * c; let s = '';
   for (let k = 0; k <= kol; k++) s += `<line x1="${X(k)}" y1="${Y(0)}" x2="${X(k)}" y2="${Y(rad)}" stroke="currentColor" stroke-width="0.6"/>`;
   for (let r = 0; r <= rad; r++) s += `<line x1="${X(0)}" y1="${Y(r)}" x2="${X(kol)}" y2="${Y(r)}" stroke="currentColor" stroke-width="0.6"/>`;
-  if (linje) s += `<polyline points="${linje.map(([k, r]) => `${X(k)},${Y(r)}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="5" style="stroke-opacity:.55"/>`;
+  if (linje) s += `<polyline points="${linje.map(([k, r]) => `${X(k)},${Y(r)}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="5" style="stroke-opacity:.8"/>`;
   s += platser.map(([k, r, n, dy = -12]) => `<circle cx="${X(k)}" cy="${Y(r)}" r="7" fill="currentColor"/>` + TXT(X(k), Y(r) + dy, n)).join('');
   return SVG(Y(rad) + 52, text, s + LINJE(x0, Y(rad) + 40, x0 + c, Y(rad) + 40) + TXT(x0 + c + 8, Y(rad) + 45, '= 1 km', 'start')); };
 

@@ -759,7 +759,7 @@ function cylFig(mattText, hText, typ='r'){
 function triPrismaFig(bText, hText, lText){
   const A = [30,140], B = [140,140], C = [70,62], d = [120,-40], A2 = [A[0] + d[0], A[1] + d[1]], B2 = [B[0] + d[0], B[1] + d[1]], C2 = [C[0] + d[0], C[1] + d[1]];
   let t = lin(A2, B2, 1.5, true) + lin(A, A2, 1.5, true) + lin(C2, A2, 1.5, true);
-  t += `<polygon points="${[A, B, C].map(p => p.join(',')).join(' ')}" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
+  t += `<polygon points="${[A, B, C].map(p => p.join(',')).join(' ')}" style="fill:var(--n-terracotta-soft);fill-opacity:.35" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
   t += lin(B, B2) + lin(C, C2) + lin(B2, C2);
   t += lin(C, [C[0], A[1]], 1.5, true) + txt((A[0] + B[0]) / 2, A[1] + 20, bText) + txt(C[0] + 6, 112, hText, 'start', 13) + txt((B[0] + B2[0]) / 2 + 10, (B[1] + B2[1]) / 2 + 18, lText, 'start');
   t += txt(296, 166, INTE_SKALA, 'end', 11);
@@ -1067,11 +1067,11 @@ function stapelFig({ rubrik, staplar, ticks, aria }){
   const L = 52, R = 290, T = rubrik ? 34 : 14, B = 178, n = ticks.length - 1;
   const Y = v => { for (let i = 0; i < n; i++) if (v >= ticks[i] - 1e-9 && v <= ticks[i + 1] + 1e-9) return B - (B - T) * (i + (v - ticks[i]) / (ticks[i + 1] - ticks[i])) / n; return B; };
   let t = rubrik ? `<text x="${(L + R) / 2}" y="18" text-anchor="middle" style="font-weight:600">${rubrik}</text>` : '';
-  ticks.forEach(v => { t += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="currentColor" stroke-width="1" opacity=".22"/><text x="${L - 6}" y="${Y(v) + 5}" text-anchor="end">${numSp(v)}</text>`; });
+  ticks.forEach(v => { t += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="currentColor" stroke-width="1" opacity=".8"/><text x="${L - 6}" y="${Y(v) + 5}" text-anchor="end">${numSp(v)}</text>`; });
   const w = 56, gap = (R - L - staplar.length * w) / (staplar.length + 1);
   staplar.forEach(([namn, v], i) => {
     const x = L + gap + i * (w + gap);
-    t += `<rect x="${x}" y="${Y(v)}" width="${w}" height="${B - Y(v)}" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="2"/>`;
+    t += `<rect x="${x}" y="${Y(v)}" width="${w}" height="${B - Y(v)}" style="fill:var(--n-terracotta-soft);fill-opacity:.35" stroke="currentColor" stroke-width="2"/>`;
     t += `<text x="${x + w / 2}" y="${B + 20}" text-anchor="middle">${namn}</text>`;
   });
   t += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T - 6}" stroke="currentColor" stroke-width="2"/>`;
@@ -1083,7 +1083,7 @@ function linjeFig({ ar, varden, rubrik, aria }){
   const L = 40, R = 290, T = 34, B = 180, ymax = Math.ceil(Math.max(...varden) / 10) * 10 + 10;
   const X = i => L + (R - L) * i / (ar.length - 1), Y = v => B - (B - T) * v / ymax;
   let t = `<text x="${(L + R) / 2}" y="18" text-anchor="middle" style="font-weight:600">${rubrik}</text>`;
-  for (let v = 0; v <= ymax; v += 10) t += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="currentColor" stroke-width="1" opacity=".22"/><text x="${L - 6}" y="${Y(v) + 5}" text-anchor="end">${v}</text>`;
+  for (let v = 0; v <= ymax; v += 10) t += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="currentColor" stroke-width="1" opacity=".8"/><text x="${L - 6}" y="${Y(v) + 5}" text-anchor="end">${v}</text>`;
   ar.forEach((a, i) => { if (i % 2 === 0) t += `<text x="${X(i)}" y="${B + 18}" text-anchor="middle" style="font-size:12px">${a}</text>`; t += `<line x1="${X(i)}" y1="${B}" x2="${X(i)}" y2="${B + 5}" stroke="currentColor" stroke-width="1.5"/>`; });
   t += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T - 6}" stroke="currentColor" stroke-width="2"/>`;
   t += `<polyline points="${varden.map((v, i) => `${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
@@ -1094,7 +1094,7 @@ function linjeFig({ ar, varden, rubrik, aria }){
 /* En liten och en stor biljett. Den stora är k gånger så bred och k gånger så hög. */
 function bildFig(k, a, b){
   const w = 34, h = 22, bx = 150;
-  const bilj = (x, y, s) => `<rect x="${x}" y="${y}" width="${w * s}" height="${h * s}" rx="${3 * s}" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="2"/><line x1="${x + w * s * .7}" y1="${y + 3}" x2="${x + w * s * .7}" y2="${y + h * s - 3}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  const bilj = (x, y, s) => `<rect x="${x}" y="${y}" width="${w * s}" height="${h * s}" rx="${3 * s}" style="fill:var(--n-terracotta-soft);fill-opacity:.35" stroke="currentColor" stroke-width="2"/><line x1="${x + w * s * .7}" y1="${y + 3}" x2="${x + w * s * .7}" y2="${y + h * s - 3}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>`;
   const yb = 150;
   return `<svg viewBox="0 0 300 190" role="img" aria-label="Två bilder av en biljett. Den vänstra visar ${numSp(a)} biljetter. Den högra visar ${numSp(b)} biljetter och är ${k} gånger så bred och ${k} gånger så hög som den vänstra.">${bilj(40, yb - h, 1)}${bilj(bx, yb - h * k, k)}<text x="${40 + w / 2}" y="${yb + 22}" text-anchor="middle">${numSp(a)} st</text><text x="${bx + w * k / 2}" y="${yb + 22}" text-anchor="middle">${numSp(b)} st</text></svg>`;
 }
@@ -1448,7 +1448,7 @@ function tabell(rader, aria){
     for (let k = 1; k <= kol; k++) {
       const x = L + (k - 1) * cw, v = typeof r[k] === 'number' ? numSp(r[k]) : String(r[k]);
       t += `<rect x="${x}" y="${y}" width="${cw}" height="${h}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
-      if (v === '?') t += `<circle cx="${x + cw / 2}" cy="${y + h / 2}" r="11" style="fill:var(--n-terracotta-soft)"/>`;
+      if (v === '?') t += `<circle cx="${x + cw / 2}" cy="${y + h / 2}" r="11" style="fill:var(--n-terracotta-soft);fill-opacity:.35;stroke:currentColor;stroke-width:1.5"/>`;
       t += `<text x="${x + cw / 2}" y="${y + 22}" text-anchor="middle">${v}</text>`;
     }
   });
@@ -1463,11 +1463,11 @@ function graf({ linjer = [], punkter = [], xmax, ymax, xstep, ystep, xlabStep, y
   const X = v => L + (R - L) * v / xmax, Y = v => B - (B - T) * v / ymax;
   let t = '';
   for (let v = 0; v <= xmax + 1e-9; v += xstep) {
-    t += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${B}" stroke="currentColor" stroke-width="1" opacity=".22"/>`;
+    t += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${B}" stroke="currentColor" stroke-width="1" opacity=".8"/>`;
     if (Math.round(v / xlabStep * 1000) % 1000 === 0) t += `<text x="${X(v)}" y="${B + 17}" text-anchor="middle">${fmt(v)}</text>`;
   }
   for (let v = 0; v <= ymax + 1e-9; v += ystep) {
-    t += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="currentColor" stroke-width="1" opacity=".22"/>`;
+    t += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="currentColor" stroke-width="1" opacity=".8"/>`;
     if (Math.round(v / ylabStep * 1000) % 1000 === 0) t += `<text x="${L - 6}" y="${Y(v) + 5}" text-anchor="end">${fmt(v)}</text>`;
   }
   t += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T - 6}" stroke="currentColor" stroke-width="2"/>`;

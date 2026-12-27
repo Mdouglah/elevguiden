@@ -312,6 +312,7 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 
 ### Vanliga fel från granskningen av NO åk 8
 - **Text på färgad yta i figurer:** en yta med `var(--n-terracotta-soft)` som har text ovanpå ska ha `fill-opacity:.35`. Annars är kontrasten för låg i båda lägena.
+- Kontrast i figurer: text minst 4,5:1, linjer och former minst 3:1, i båda lägena. Även linjer och prickar på orange yta kräver `fill-opacity:.35` och kantlinje. Orange punkter och bågar utan kant: `--n-terracotta`. Rutnät och hjälplinjer: opacitet minst .8. Det som är "färgat" ska också ha ränder eller märke. Ljusa kanter: `var(--t-bg,var(--n-tint))`.
 - **Facit i frågan:** svaret på en räkneuppgift får inte vara ett tal som redan står i frågan.
 - **Tumregeln ger svaret:** när uppgiften ska räknas på ett sätt får tumregeln (10 procent) inte ge samma tal.
 - **Formler och namn i samma del:** en jon eller formel som är svaret i en uppgift får inte stå i en annan uppgifts tabell eller alternativ.

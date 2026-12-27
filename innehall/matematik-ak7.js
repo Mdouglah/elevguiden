@@ -604,7 +604,7 @@ function vinkelText(V, P, Q, vinkel, s, bage=true){
   const d = Math.min(52, 22 / Math.sin(vinkel / 2 * D2R));
   let t = '';
   if (bage) { const R = 17, kryss = e1[0] * e2[1] - e1[1] * e2[0];
-    t += `<path d="M${r1(V[0] + R * e1[0])},${r1(V[1] + R * e1[1])} A${R},${R} 0 0 ${kryss > 0 ? 1 : 0} ${r1(V[0] + R * e2[0])},${r1(V[1] + R * e2[1])}" fill="none" style="stroke:var(--n-terracotta-soft)" stroke-width="4"/>`; }
+    t += `<path d="M${r1(V[0] + R * e1[0])},${r1(V[1] + R * e1[1])} A${R},${R} 0 0 ${kryss > 0 ? 1 : 0} ${r1(V[0] + R * e2[0])},${r1(V[1] + R * e2[1])}" fill="none" style="stroke:var(--n-terracotta)" stroke-width="4"/>`; }
   return t + txt(V[0] + b[0] * d, V[1] + b[1] * d + 5, s);
 }
 function ratMark(V, P, Q){ const e1 = enhet(V, P), e2 = enhet(V, Q), k = 12;
@@ -1283,7 +1283,7 @@ function tabell(rader, aria){
     for (let k = 1; k <= kol; k++) {
       const x = L + (k - 1) * cw, v = typeof r[k] === 'number' ? fmt(r[k]) : String(r[k]);
       t += `<rect x="${x}" y="${y}" width="${cw}" height="${h}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
-      if (v === '?') t += `<circle cx="${x + cw / 2}" cy="${y + h / 2}" r="11" style="fill:var(--n-terracotta-soft)"/>`;
+      if (v === '?') t += `<circle cx="${x + cw / 2}" cy="${y + h / 2}" r="11" style="fill:var(--n-terracotta-soft);fill-opacity:.35;stroke:currentColor;stroke-width:1.5"/>`;
       t += `<text x="${x + cw / 2}" y="${y + 22}" text-anchor="middle">${v}</text>`;
     }
   });
@@ -1297,11 +1297,11 @@ function graf({ linjer = [], punkter = [], xmax, ymax, xstep, ystep, xlabStep, y
   const X = v => L + (R - L) * v / xmax, Y = v => B - (B - T) * v / ymax;
   let t = '';
   for (let v = 0; v <= xmax + 1e-9; v += xstep) {
-    t += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${B}" stroke="currentColor" stroke-width="1" opacity=".22"/>`;
+    t += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${B}" stroke="currentColor" stroke-width="1" opacity=".8"/>`;
     if (Math.round(v / xlabStep * 1000) % 1000 === 0) t += `<text x="${X(v)}" y="${B + 17}" text-anchor="middle">${fmt(v)}</text>`;
   }
   for (let v = 0; v <= ymax + 1e-9; v += ystep) {
-    t += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="currentColor" stroke-width="1" opacity=".22"/>`;
+    t += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="currentColor" stroke-width="1" opacity=".8"/>`;
     if (Math.round(v / ylabStep * 1000) % 1000 === 0) t += `<text x="${L - 6}" y="${Y(v) + 5}" text-anchor="end">${fmt(v)}</text>`;
   }
   t += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T - 6}" stroke="currentColor" stroke-width="2"/>`;

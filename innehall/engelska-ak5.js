@@ -769,7 +769,7 @@ const TEXT = (rubrik, ...stycken) => ({ figure: FIG.lastext(rubrik, stycken, 'en
 const BV = (...a) => { const f = V(...a); return () => { const q = f(); return { ...q, options: q.options.slice().sort() }; }; };
 
 /* ---------- Figurer: bara streck, currentColor och temats mjuka terrakotta ---------- */
-const MJUK = 'style="fill:var(--n-terracotta-soft)"';
+const MJUK = 'style="fill:var(--n-terracotta-soft);fill-opacity:.35;stroke:currentColor"';
 const SVG = (w, h, aria, inre) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}" style="max-width:${w}px;margin-bottom:10px"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${inre}</g></svg>`;
 const BOKSTAV = (x, y, t, ank = 'middle') => `<text x="${x}" y="${y}" text-anchor="${ank}" stroke="none">${t}</text>`;
 /* Tre rutor bredvid varandra: A, B och C. Varje ruta är 84 × 82. */

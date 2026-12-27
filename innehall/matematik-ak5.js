@@ -9,6 +9,8 @@
 /* === OMRÅDE: taluppfattning-och-tals-anvandning === */
 /* === OMRÅDE: taluppfattning-och-tals-anvandning (matematik åk 5) === */
 /* Delat skrivs med / som i Lektionsguidens lektioner för åk 4–6 (till exempel 52 / 10). */
+/* Ränder på det som är färgat, så att det syns även utan färg. Mönstret ligger i samma figur. */
+var RANDER = '<defs><pattern id="randig" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--n-terracotta-soft);fill-opacity:.35"/><line x1="0" y1="0" x2="0" y2="5" stroke="currentColor" stroke-width="2.4"/></pattern></defs>';
 (function(){
 
 /* ---------- Hjälpfunktioner ---------- */
@@ -38,9 +40,9 @@ function hundraruta(k){
   let t = '';
   for (let i = 0; i < 100; i++) {
     const r = Math.floor(i/10), c = i % 10;
-    t += `<rect x="${5 + c*14}" y="${5 + r*14}" width="14" height="14" stroke="currentColor" stroke-width="1" ${i < k ? 'style="fill:var(--n-terracotta-soft)"' : 'fill="none"'}/>`;
+    t += `<rect x="${5 + c*14}" y="${5 + r*14}" width="14" height="14" stroke="currentColor" stroke-width="1" ${i < k ? 'style="fill:url(#randig)"' : 'fill="none"'}/>`;
   }
-  return `<svg viewBox="0 0 150 150" role="img" aria-label="En hundraruta med 100 små rutor i 10 rader. ${k} rutor är färgade.">${t}</svg>`;
+  return `<svg viewBox="0 0 150 150" role="img" aria-label="En hundraruta med 100 små rutor i 10 rader. ${k} rutor är färgade.">${RANDER}${t}</svg>`;
 }
 /* Staplar: rader [[antal delar, antal färgade], …] */
 function staplar(rader){
@@ -48,10 +50,10 @@ function staplar(rader){
   const besk = [];
   rader.forEach(([d, n], i) => {
     const y = 10 + i*44, w = 260 / d;
-    for (let j = 0; j < d; j++) t += `<rect x="${10 + j*w}" y="${y}" width="${w}" height="28" stroke="currentColor" stroke-width="1.5" ${j < n ? 'style="fill:var(--n-terracotta-soft)"' : 'fill="none"'}/>`;
+    for (let j = 0; j < d; j++) t += `<rect x="${10 + j*w}" y="${y}" width="${w}" height="28" stroke="currentColor" stroke-width="1.5" ${j < n ? 'style="fill:url(#randig)"' : 'fill="none"'}/>`;
     besk.push(`stapel ${i+1} är delad i ${d} lika delar${n ? ` och ${n} är färgade` : ' och ingen är färgad'}`);
   });
-  return `<svg viewBox="0 0 280 ${rader.length*44 + 6}" role="img" aria-label="Lika långa staplar: ${besk.join(', ')}.">${t}</svg>`;
+  return `<svg viewBox="0 0 280 ${rader.length*44 + 6}" role="img" aria-label="Lika långa staplar: ${besk.join(', ')}.">${RANDER}${t}</svg>`;
 }
 /* Tallinje för decimaltal: lo och hi i hundradelar, n steg, prick vid steg nummer m */
 function tallinjeDec(lo, hi, n, m){
@@ -62,7 +64,7 @@ function tallinjeDec(lo, hi, n, m){
     t += `<line x1="${X(i)}" y1="${stor ? 20 : 25}" x2="${X(i)}" y2="${stor ? 44 : 39}" stroke="currentColor" stroke-width="${stor ? 2.5 : 1.5}"/>`;
   }
   t += `<text x="${X(0)}" y="62" text-anchor="middle">${H(lo)}</text><text x="${X(n)}" y="62" text-anchor="middle">${H(hi)}</text>`;
-  t += `<circle cx="${X(m)}" cy="32" r="6" style="fill:var(--n-terracotta-soft)"/>`;
+  t += `<circle cx="${X(m)}" cy="32" r="6" style="fill:var(--n-terracotta)"/>`;
   return `<svg viewBox="0 0 300 70" role="img" aria-label="En tallinje från ${H(lo)} till ${H(hi)} med ${n} lika stora steg. En prick står vid steg nummer ${m} från ${H(lo)}."><line x1="10" y1="32" x2="290" y2="32" stroke="currentColor" stroke-width="2"/>${t}</svg>`;
 }
 
@@ -1469,7 +1471,7 @@ const EJ_SKALA = 'Figuren är inte ritad i rätt storlek.';
 
 /* ---------- Ritverktyg ---------- */
 const svg = (w, h, label, inner) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>`;
-const poly = (pts, fill=false, w=2.5) => `<polygon points="${pts.map(p => p.join(',')).join(' ')}" ${fill ? 'style="fill:var(--n-terracotta-soft)"' : 'fill="none"'} stroke="currentColor" stroke-width="${w}" stroke-linejoin="round"/>`;
+const poly = (pts, fill=false, w=2.5) => `<polygon points="${pts.map(p => p.join(',')).join(' ')}" ${fill ? 'style="fill:var(--n-terracotta-soft);fill-opacity:.15"' : 'fill="none"'} stroke="currentColor" stroke-width="${w}" stroke-linejoin="round"/>`;
 const linje = (x1, y1, x2, y2, w=2.5) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${w}"/>`;
 const streck = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 4"/>`;
 const txt = (x, y, s, anchor='middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}">${s}</text>`;
@@ -1479,8 +1481,8 @@ const ratVinkel = (x, y, dx=1, dy=-1) => `<polyline points="${x+dx*10},${y} ${x+
 function rutnat(cols, rows, label, inner){
   const S=20, W=cols*S+20, H=rows*S+20, P=(x,y) => [10+x*S, 10+y*S];
   let g='';
-  for (let x=0; x<=cols; x++) g += `<line x1="${10+x*S}" y1="10" x2="${10+x*S}" y2="${10+rows*S}" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>`;
-  for (let y=0; y<=rows; y++) g += `<line x1="10" y1="${10+y*S}" x2="${10+cols*S}" y2="${10+y*S}" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>`;
+  for (let x=0; x<=cols; x++) g += `<line x1="${10+x*S}" y1="10" x2="${10+x*S}" y2="${10+rows*S}" stroke="currentColor" stroke-opacity=".9" stroke-width="1"/>`;
+  for (let y=0; y<=rows; y++) g += `<line x1="10" y1="${10+y*S}" x2="${10+cols*S}" y2="${10+y*S}" stroke="currentColor" stroke-opacity=".9" stroke-width="1"/>`;
   return svg(W, H, label, g + inner(P));
 }
 
@@ -1507,7 +1509,7 @@ const lFig = (L, w1, h1, h2) => svg(290, 160, `En L-formad figur. Hela figuren �
 /* ---------- Utvikningar ---------- */
 /* Utvikning av kvadrater: cells = [[kolumn, rad], …]. lbl = bokstäver, mark = index som färgas. */
 function kvadratNat(cells, ox=0, oy=0, S=24, lbl=null, mark=-1){
-  return cells.map(([c,r], i) => `<rect x="${ox+c*S}" y="${oy+r*S}" width="${S}" height="${S}" ${i===mark ? 'style="fill:var(--n-terracotta-soft)"' : 'fill="none"'} stroke="currentColor" stroke-width="2"/>` +
+  return cells.map(([c,r], i) => `<rect x="${ox+c*S}" y="${oy+r*S}" width="${S}" height="${S}" ${i===mark ? 'style="fill:var(--n-terracotta-soft);fill-opacity:.35"' : 'fill="none"'} stroke="currentColor" stroke-width="2"/>` +
     (lbl ? txt(ox+c*S+S/2, oy+r*S+S/2+5, lbl[i]) : '')).join('');
 }
 const natBredd = cells => Math.max(...cells.map(c => c[0])) + 1;
@@ -2287,7 +2289,7 @@ function linjeSvg({xs, ymax, ystep, etikettVar, serier, enhet, beskr}){
   let t = '';
   for (let v = 0; v <= ymax; v += ystep) {
     const lbl = v % etikettVar === 0;
-    t += `<line x1="${X0}" y1="${yp(v)}" x2="${X1}" y2="${yp(v)}" stroke="currentColor" stroke-width="${lbl ? 0.8 : 0.5}" stroke-opacity="${lbl ? 0.45 : 0.25}"/>`;
+    t += `<line x1="${X0}" y1="${yp(v)}" x2="${X1}" y2="${yp(v)}" stroke="currentColor" stroke-width="${lbl ? 0.8 : 0.5}" stroke-opacity=".8"/>`;
     if (lbl) t += `<text x="${X0 - 6}" y="${yp(v) + 5}" text-anchor="end">${numSp(v)}</text>`;
   }
   t += `<line x1="${X0}" y1="${Y0 - 6}" x2="${X0}" y2="${Y1}" stroke="currentColor" stroke-width="2"/><line x1="${X0}" y1="${Y1}" x2="${X1}" y2="${Y1}" stroke="currentColor" stroke-width="2"/>`;
@@ -2295,7 +2297,7 @@ function linjeSvg({xs, ymax, ystep, etikettVar, serier, enhet, beskr}){
   t += `<text x="4" y="12">${esc(enhet)}</text>`;
   serier.forEach(s => {
     t += `<polyline points="${s.v.map((v, i) => `${xp(i)},${yp(v)}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.5"${s.streckad ? ' stroke-dasharray="7 5"' : ''}/>`;
-    s.v.forEach((v, i) => { t += s.streckad ? `<rect x="${xp(i) - 4}" y="${yp(v) - 4}" width="8" height="8" style="fill:var(--n-terracotta-soft)" stroke="currentColor"/>` : `<circle cx="${xp(i)}" cy="${yp(v)}" r="4.5" fill="currentColor"/>`; });
+    s.v.forEach((v, i) => { t += s.streckad ? `<rect x="${xp(i) - 4}" y="${yp(v) - 4}" width="8" height="8" style="fill:var(--t-bg,var(--n-tint))" stroke="currentColor" stroke-width="1.5"/>` : `<circle cx="${xp(i)}" cy="${yp(v)}" r="4.5" fill="currentColor"/>`; });
   });
   return `<svg viewBox="0 0 300 196" role="img" aria-label="${esc(beskr)}">${t}</svg>`;
 }
@@ -3096,7 +3098,7 @@ function tabell(rader, aria){
     for (let k = 1; k <= kol; k++) {
       const x = L + (k - 1) * cw, v = String(r[k]);
       t += `<rect x="${x}" y="${y}" width="${cw}" height="${h}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
-      if (v === '?') t += `<circle cx="${x + cw / 2}" cy="${y + h / 2}" r="11" style="fill:var(--n-terracotta-soft)"/>`;
+      if (v === '?') t += `<circle cx="${x + cw / 2}" cy="${y + h / 2}" r="11" style="fill:var(--n-terracotta-soft);fill-opacity:.35;stroke:currentColor;stroke-width:1.5"/>`;
       t += `<text x="${x + cw / 2}" y="${y + 22}" text-anchor="middle">${v}</text>`;
     }
   });
@@ -3110,11 +3112,11 @@ function graf({ linjer = [], punkter = [], xmax, ymax, xstep, ystep, xlabStep, y
   const X = v => L + (R - L) * v / xmax, Y = v => B - (B - T) * v / ymax;
   let t = '';
   for (let v = 0; v <= xmax + 1e-9; v += xstep) {
-    t += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${B}" stroke="currentColor" stroke-width="1" opacity=".22"/>`;
+    t += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${B}" stroke="currentColor" stroke-width="1" opacity=".8"/>`;
     if (Math.round(v / xlabStep * 1000) % 1000 === 0) t += `<text x="${X(v)}" y="${B + 17}" text-anchor="middle">${v}</text>`;
   }
   for (let v = 0; v <= ymax + 1e-9; v += ystep) {
-    t += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="currentColor" stroke-width="1" opacity=".22"/>`;
+    t += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="currentColor" stroke-width="1" opacity=".8"/>`;
     if (Math.round(v / ylabStep * 1000) % 1000 === 0) t += `<text x="${L - 6}" y="${Y(v) + 5}" text-anchor="end">${v}</text>`;
   }
   t += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T - 6}" stroke="currentColor" stroke-width="2"/>`;
@@ -3845,8 +3847,8 @@ const FIGP = {
   ram(n){
     const s = 24, x0 = 150 - n*s/2; let t = '';
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const kant = i === 0 || j === 0 || i === n-1 || j === n-1;
-      t += `<rect x="${x0 + i*s}" y="${6 + j*s}" width="${s}" height="${s}" ${kant ? 'style="fill:var(--n-terracotta-soft)"' : 'fill="none"'} stroke="currentColor" stroke-width="1.5"/>`; }
-    return `<svg viewBox="0 0 300 ${n*s + 12}" role="img" aria-label="En kvadratisk uteplats med ${n} gånger ${n} plattor. Plattorna längs kanten är markerade.">${t}</svg>`;
+      t += `<rect x="${x0 + i*s}" y="${6 + j*s}" width="${s}" height="${s}" ${kant ? 'style="fill:url(#randig)"' : 'fill="none"'} stroke="currentColor" stroke-width="1.5"/>`; }
+    return `<svg viewBox="0 0 300 ${n*s + 12}" role="img" aria-label="En kvadratisk uteplats med ${n} gånger ${n} plattor. Plattorna längs kanten är markerade.">${RANDER}${t}</svg>`;
   }
 };
 

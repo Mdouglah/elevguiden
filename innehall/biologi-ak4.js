@@ -38,7 +38,7 @@ const NAT = (H, noder, pilar) => { const B = n => n.length * 8 + 14, G = Object.
   let s = '';
   pilar.forEach(([a, b]) => { const [x1, y1] = kant(G[a], G[b], a), [x2, y2] = kant(G[b], G[a], b), v = Math.atan2(y2 - y1, x2 - x1), P = d => `${(x2 - 11 * Math.cos(v + d)).toFixed(1)},${(y2 - 11 * Math.sin(v + d)).toFixed(1)}`;
     s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="currentColor" stroke-width="1.8"/><polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${P(.42)} ${P(-.42)}" fill="currentColor"/>`; });
-  noder.forEach(([n, x, y]) => { s += `<rect x="${x - B(n) / 2}" y="${y - 13}" width="${B(n)}" height="26" rx="8" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="1.3"/><text x="${x}" y="${y + 5}" text-anchor="middle">${esc(n)}</text>`; });
+  noder.forEach(([n, x, y]) => { s += `<rect x="${x - B(n) / 2}" y="${y - 13}" width="${B(n)}" height="26" rx="8" style="fill:var(--n-terracotta-soft);fill-opacity:.35" stroke="currentColor" stroke-width="1.3"/><text x="${x}" y="${y + 5}" text-anchor="middle">${esc(n)}</text>`; });
   return { figure:`<svg viewBox="0 0 300 ${H}" role="img" aria-label="Figur med pilar. ${pilar.map(([a, b]) => `Pil från ${a} till ${b}`).join('. ')}.">${s}</svg>` }; };
 
 /* ---------- Del 1: Livet i en skogsdunge ---------- */
@@ -445,7 +445,7 @@ const STAPLAR = (titel, enhet, max, steg, rader) => { const x0 = 100, b = 180, X
   return { figure:`<svg viewBox="0 0 300 ${h + 40}" role="img" aria-label="Stapeldiagram: ${esc(titel)}, i ${esc(enhet)}. ${rader.map(([n, v]) => `${esc(n)} ${fmt(v)}`).join(', ')}."><text x="0" y="13">${esc(titel)}</text>${s}<text x="${x0 + b / 2}" y="${h + 35}" text-anchor="middle">${esc(enhet)}</text></svg>` }; };
 
 /* Enkel kropp framifrån med fem numrerade organ. Ingen ansiktsform, inget kön. */
-const KROPP = (() => { const f = 'style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="1.8"';
+const KROPP = (() => { const f = 'style="fill:var(--n-terracotta-soft);fill-opacity:.35" stroke="currentColor" stroke-width="1.8"';
   /* strecket slutar vid cirkelns kant */
   const nr = (n, x, y, x2, y2) => { const d = 12 / Math.hypot(x2 - x, y2 - y); return `<line x1="${x}" y1="${y}" x2="${(x2 - (x2 - x) * d).toFixed(1)}" y2="${(y2 - (y2 - y) * d).toFixed(1)}" stroke="currentColor" stroke-width="1.2"/><circle cx="${x2}" cy="${y2}" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="${x2}" y="${y2 + 5}" text-anchor="middle">${n}</text>`; };
   return { figure:`<svg viewBox="0 0 300 270" role="img" aria-label="En kropp framifrån med fem numrerade organ. Nummer 1 sitter i huvudet. Nummer 2 är två stora organ, ett på varje sida i bröstet. Nummer 3 är ett litet organ mellan dem. Nummer 4 är en rundad påse under bröstet. Nummer 5 är ett långt, veckat rör längst ner i magen.">
@@ -662,7 +662,7 @@ const STAPLAR = (titel, enhet, max, steg, rader) => { const x0 = 100, b = 180, X
 
 /* Rutat papper där de fyllda rutorna visar hur mycket av lövet som är kvar: RUTOR([['Start', 12], ['Efter en månad', 7]]) – två rutnät med 4 × 4 rutor */
 const RUTOR = (par) => { let s = ''; par.forEach(([n, k], i) => { const x0 = 20 + i * 150; s += `<text x="${x0 + 56}" y="15" text-anchor="middle">${esc(n)}</text>`;
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) s += `<rect x="${x0 + c * 28}" y="${26 + r * 28}" width="28" height="28" ${r * 4 + c < k ? 'style="fill:var(--n-terracotta-soft)"' : 'fill="none"'} stroke="currentColor" stroke-width="1.3"/>${r * 4 + c < k ? `<circle cx="${x0 + c * 28 + 14}" cy="${40 + r * 28}" r="4" fill="currentColor"/>` : ''}`; });
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) s += `<rect x="${x0 + c * 28}" y="${26 + r * 28}" width="28" height="28" ${r * 4 + c < k ? 'style="fill:var(--n-terracotta-soft);fill-opacity:.35"' : 'fill="none"'} stroke="currentColor" stroke-width="1.3"/>${r * 4 + c < k ? `<circle cx="${x0 + c * 28 + 14}" cy="${40 + r * 28}" r="4" fill="currentColor"/>` : ''}`; });
   return { figure:`<svg viewBox="0 0 300 145" role="img" aria-label="Två rutnät. ${par.map(([n, k]) => `${n}: ${k} fyllda rutor`).join('. ')}.">${s}</svg>` }; };
 const KYLA = STAPLAR('Så mycket löv var kvar', 'rutor', 20, 5, [['kylskåp',18],['klassrum',9]]);
 const PUMPA = TEXT('Pumpan på komposten',

@@ -96,7 +96,7 @@ const FIG = {
       t += `<line x1="${X(v)}" y1="${big ? 22 : 26}" x2="${X(v)}" y2="${big ? 42 : 38}" stroke="currentColor" stroke-width="${big ? 2.5 : 1.5}"/>`;
       if (lbl) t += `<text x="${X(v)}" y="60" text-anchor="middle">${negStr(v)}</text>`;
     }
-    const m = mark != null ? `<circle cx="${X(mark)}" cy="32" r="6" style="fill:var(--n-terracotta-soft)"/>` : '';
+    const m = mark != null ? `<circle cx="${X(mark)}" cy="32" r="6" style="fill:var(--n-terracotta)"/>` : '';
     return `<svg viewBox="0 0 ${W} 70" role="img" aria-label="En tallinje från ${negStr(a)} till ${negStr(b)}${mark != null ? `, med en prick vid ${negStr(mark)}` : ''}"><line x1="${x0 - 8}" y1="32" x2="${W - x0 + 8}" y2="32" stroke="currentColor" stroke-width="2"/>${t}${m}</svg>`;
   }
 };

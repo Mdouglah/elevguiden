@@ -36,7 +36,7 @@ const KLOCKA = (tim, halv) => {
   let siffror = '';
   for (let i = 1; i <= 12; i++) { const [x, y] = p(i * 30, 72); siffror += `<text x="${x}" y="${(+y + 5).toFixed(1)}" text-anchor="middle">${i}</text>`; }
   const kort = halv ? `mitt emellan ${tim} och ${tim === 12 ? 1 : tim + 1}` : `på ${tim}`;
-  return { figure:`<svg viewBox="0 0 200 200" role="img" aria-label="En klocka. Den korta visaren pekar ${kort}. Den långa visaren pekar på ${halv ? 6 : 12}." style="max-width:200px"><circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="3"/>${siffror}${visare(tim * 30 + (halv ? 15 : 0), 38, 6)}${visare(halv ? 180 : 0, 56, 3)}<circle cx="100" cy="100" r="5" style="fill:var(--n-terracotta-soft)"/></svg>` };
+  return { figure:`<svg viewBox="0 0 200 200" role="img" aria-label="En klocka. Den korta visaren pekar ${kort}. Den långa visaren pekar på ${halv ? 6 : 12}." style="max-width:200px"><circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="3"/>${siffror}${visare(tim * 30 + (halv ? 15 : 0), 38, 6)}${visare(halv ? 180 : 0, 56, 3)}<circle cx="100" cy="100" r="5" style="fill:var(--n-terracotta)"/></svg>` };
 };
 
 /* ---------- Del 1: My day ---------- */
@@ -393,7 +393,7 @@ const LJUDEN = audio => ({ audio, audioLang:'en', optLang:'en' });
 const TEXT = (rubrik, stycken) => FIG.lastext(rubrik, stycken, 'en');
 
 /* ---------- Figurer: bara streck, currentColor och temats mjuka terrakotta ---------- */
-const MJUK = 'style="fill:var(--n-terracotta-soft)"';
+const MJUK = 'style="fill:var(--n-terracotta-soft);fill-opacity:.35;stroke:currentColor"';
 const SVG = (w, h, aria, inre) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}" style="max-width:${w}px;margin-bottom:10px"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${inre}</g></svg>`;
 const BOKSTAV = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" stroke="none">${t}</text>`;
 /* Tre rutor bredvid varandra: A, B och C. Varje ruta är 84 × 82 och ritas med 0,0 i sitt övre vänstra hörn. */

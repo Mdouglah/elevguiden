@@ -362,6 +362,15 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - Startsidans text och README är ändrade enligt `content/texter-till-plattformen-2.md` (Mustafas ja 2026-12-27).
 - **Frågor till Mustafa:** de praktiska ämnena (90 lektioner i Lektionsguiden åk 4–9: bild, musik, slöjd och idrott 18 var, hem- och konsumentkunskap 18), svag kontrast i 56 figurer.
 
+### Nytt uppdrag: fyra delar (från 2026-12-27, se `content/plan-fyra-delar.md`)
+- **Del 1, kontrast: klar och publicerad 2026-12-27.** Mustafa valde alla grupper. Listan finns i `content/kontrast-figurer.md`.
+  - Alla figurer åk 4–9 är mätta igen i båda lägena: ingen text under 4,5. Bara en yta når inte 3: havet i *Imperialismen* åk 7, som har en egen tydlig kantlinje.
+  - 45 226 uppgiftsvarianter jämförda med förra versionen: ingen uppgift, inget facit och inga ord i figurerna har ändrats.
+  - Lösningarna: ljusare orange med kant, `--n-terracotta` för punkter och bågar, rutnät .8–.9, ränder (`RANDER` överst i matematik åk 4–6) och märke på metallerna i periodiska systemet.
+  - Ljusa kanter i figurer ska ha `var(--t-bg,var(--n-tint))`, eftersom frågerutan har olika färg i olika ämnen.
+  - Skript (bara på datorn): `arbete/kontrast/mat.js` (mäter), `jamfor.mjs` (jämför med förra versionen) och `galleri.js` (visar figurer).
+- Del 2, 3 och 4: inte påbörjade.
+
 ### Kontrolleras varje år
 - Franska, *La francophonie* (åk 9): OIF:s siffror (396 miljoner fransktalande, andelarna i länderna; skriv alltid "selon l'OIF", Marockos folkräkning säger lägre), folkmängderna och loven på La Réunion. *En voyage* (åk 8): gästkortet i Genève.
 - Tyska, *Die deutschsprachigen Länder* (åk 9): invånartalen (Österrike 9,2, Schweiz 9,1, Luxemburg 0,7, Sverige 10,6 miljoner, Liechtenstein 41 000), rösträttsåldern i Tyskland (förslag om 16 år lades i maj 2026), pendlarna i Liechtenstein, andelarna i Sydtyrolen och att Sverige har bokstavsbetyg (ändras med nya betygssystemet). Gratis kollektivtrafik i Luxemburg och linbanans restid (12 minuter) även i *Auf Reisen* (åk 8).

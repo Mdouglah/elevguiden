@@ -41,7 +41,7 @@ const LIN = (x1, y1, x2, y2, w = 2, mer = '') => `<line x1="${x1}" y1="${y1}" x2
 const TXT = (x, y, t, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}">${esc(t)}</text>`;
 const PIL = (x1, y1, x2, y2) => { const L = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / L, v = (y2 - y1) / L, r = n => Math.round(n * 10) / 10, bx = x2 - u * 9, by = y2 - v * 9;
   return LIN(r(x1), r(y1), r(bx), r(by)) + `<polygon points="${r(x2)},${r(y2)} ${r(bx - v * 5)},${r(by + u * 5)} ${r(bx + v * 5)},${r(by - u * 5)}" fill="currentColor"/>`; };
-const YTA = (x, y, b, h) => `<rect x="${x}" y="${y}" width="${b}" height="${h}" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="1.5"/>`;
+const YTA = (x, y, b, h) => `<rect x="${x}" y="${y}" width="${b}" height="${h}" style="fill:var(--n-terracotta-soft);fill-opacity:.35" stroke="currentColor" stroke-width="1.5"/>`;
 /* Stänger mellan punkter. p = { A:[x, y] }, s = ['AB', …], namn = { A:[dx, dy] } (punkter som ska ha bokstav) */
 const STANG = (h, text, p, s, namn = {}, mer = '') => SVG(h, text, s.map(([a, b]) => LIN(...p[a], ...p[b], 4)).join('')
   + Object.values(p).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="currentColor"/>`).join('')

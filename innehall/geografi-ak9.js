@@ -249,7 +249,7 @@ const FRAMTID = (() => { const X = a => 40 + (a - 2030) / 60 * 200, Y = g => 190
   for (const [a] of w) s += `<text x="${X(a)}" y="212" text-anchor="middle">${a}</text>`;
   const L = (k, st) => `<polyline points="${w.map(r => X(r[0]) + ',' + Y(r[k])).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.5" ${st}/>`;
   s += L(1, 'stroke-dasharray="7 5"') + L(2, '');
-  s += w.map(r => `<circle cx="${X(r[0])}" cy="${Y(r[2])}" r="4" fill="currentColor"/><rect x="${X(r[0]) - 4}" y="${Y(r[1]) - 4}" width="8" height="8" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="1.5"/>`).join('');
+  s += w.map(r => `<circle cx="${X(r[0])}" cy="${Y(r[2])}" r="4" fill="currentColor"/><rect x="${X(r[0]) - 4}" y="${Y(r[1]) - 4}" width="8" height="8" style="fill:var(--t-bg,var(--n-tint))" stroke="currentColor" stroke-width="1.5"/>`).join('');
   s += `<text x="252" y="${Y(3.6) + 5}">B</text><text x="252" y="${Y(1.8) + 5}">A</text>`;
   return { figure:`<svg viewBox="0 0 300 238" role="img" aria-label="Linjediagram: så mycket varmare än 1850–1900, i grader. Linje A, streckad: år 2030 1,5, år 2050 1,7, år 2090 1,8. Linje B, hel: år 2030 1,5, år 2050 2,1, år 2090 3,6."><text x="0" y="13">Grader varmare än 1850–1900</text>${s}<text x="140" y="232" text-anchor="middle">A: låga utsläpp  B: höga utsläpp</text></svg>` }; })();
 const SVERIGE = STAPLAR('Sveriges utsläpp år 2025', 'miljoner ton', 20, 5, [['transporter', 17], ['industri', 14], ['jordbruk', 6], ['övrigt', 10]]);
@@ -464,7 +464,7 @@ const TABELL = (titel, kolumner, rader) => { const c = 'style="border-bottom:1px
 const JARNVAG = (() => { const o = [['Alma', 40, 60, '+'], ['Berg', 110, 80, '+'], ['Dala', 185, 60, '+'], ['Ekö', 225, 165, '−'], ['Fors', 60, 160, '−'], ['Gård', 140, 175, '−']];
   let s = '<path d="M252 25 Q238 60 250 95 T248 160 T252 200" fill="none" stroke="currentColor" stroke-width="2"/><path d="M262 60 q6 -6 12 0 t12 0 M262 100 q6 -6 12 0 t12 0 M262 140 q6 -6 12 0 t12 0" fill="none" stroke="currentColor" stroke-width="1.5"/>';
   s += '<path d="M10 52 L40 60 L110 80 L185 60 L240 50" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="7 4"/>';
-  for (const [n, x, y, t] of o) s += `<circle cx="${x}" cy="${y}" r="11" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="1.5"/><path d="M${x - 6} ${y} h12${t === '+' ? ` M${x} ${y - 6} v12` : ''}" stroke="currentColor" stroke-width="2.5" fill="none"/><text x="${x}" y="${y + 28}" text-anchor="middle">${n}</text>`;
+  for (const [n, x, y, t] of o) s += `<circle cx="${x}" cy="${y}" r="11" style="fill:var(--t-bg,var(--n-tint))"/><circle cx="${x}" cy="${y}" r="11" style="fill:var(--n-terracotta-soft);fill-opacity:.35" stroke="currentColor" stroke-width="1.5"/><path d="M${x - 6} ${y} h12${t === '+' ? ` M${x} ${y - 6} v12` : ''}" stroke="currentColor" stroke-width="2.5" fill="none"/><text x="${x}" y="${y + 28}" text-anchor="middle">${n}</text>`;
   return { figure:`<svg viewBox="0 0 300 245" role="img" aria-label="Kartskiss med sex orter. En järnväg går genom Alma, Berg och Dala. Havet ligger till höger. Alma, Berg och Dala har ett plustecken. Ekö vid havet, Fors och Gård har ett minustecken. Plus betyder fler invånare, minus betyder färre.">${s}<text x="0" y="220">Tjock streckad linje: järnväg</text><text x="0" y="239">+ fler invånare   − färre invånare</text></svg>` }; })();
 /* Två staplar där axeln börjar på 990 i stället för 0. */
 const AXEL = (() => { const Y = v => 170 - (v - 990) / 20 * 130; let s = '';

@@ -764,7 +764,7 @@ function bananFig(L, d){
 }
 /* Rektangulär gräsmatta med en rund damm */
 function dammFig(a, b, r){
-  const t = poly([[30,28],[250,28],[250,150],[30,150]]) + `<circle cx="140" cy="89" r="32" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="2"/>` + lin([140,89], [172,89], 1.5) + `<circle cx="140" cy="89" r="2.5" fill="currentColor"/>` + txt(156, 82, r, 'middle', 13) + txt(140, 168, a) + txt(23, 94, b, 'end');
+  const t = poly([[30,28],[250,28],[250,150],[30,150]]) + `<circle cx="140" cy="89" r="32" style="fill:var(--n-terracotta-soft);fill-opacity:.35" stroke="currentColor" stroke-width="2"/>` + lin([140,89], [172,89], 1.5) + `<circle cx="140" cy="89" r="2.5" fill="currentColor"/>` + txt(156, 82, r, 'middle', 13) + txt(140, 168, a) + txt(23, 94, b, 'end');
   return svg(300, 178, `En rektangel som är ${a} lång och ${b} bred. Mitt i finns en cirkel med radien ${r}.`, t);
 }
 /* Fönster: rektangel med en halvcirkel ovanpå */
@@ -775,10 +775,10 @@ function fonsterFig(w, h){
 /* Randigt område: kvadrat minus cirkel, eller ring */
 function randigFig(typ, a, b){
   if (typ === 'kvadrat') {
-    const t = `<path d="M90,30 H210 V150 H90 Z M150,30 A60,60 0 1 0 150,150 A60,60 0 1 0 150,30 Z" fill-rule="evenodd" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="2.5"/>` + txt(150, 168, a);
+    const t = `<path d="M90,30 H210 V150 H90 Z M150,30 A60,60 0 1 0 150,150 A60,60 0 1 0 150,30 Z" fill-rule="evenodd" style="fill:var(--n-terracotta-soft);fill-opacity:.35" stroke="currentColor" stroke-width="2.5"/>` + txt(150, 168, a);
     return svg(300, 178, `En kvadrat med sidan ${a}. I kvadraten finns en cirkel som når alla fyra sidor. Området mellan kvadraten och cirkeln är färgat.`, t);
   }
-  const t = `<path d="M150,20 A70,70 0 1 0 150,160 A70,70 0 1 0 150,20 Z M150,55 A35,35 0 1 0 150,125 A35,35 0 1 0 150,55 Z" fill-rule="evenodd" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="2.5"/>` + lin([150,90], [150 - 70 * 0.8, 90 - 70 * 0.6], 1.5) + lin([150,90], [185,90], 1.5) + `<circle cx="150" cy="90" r="2.5" fill="currentColor"/>` + txt(98, 70, a, 'end', 13) + txt(168, 84, b, 'middle', 13);
+  const t = `<path d="M150,20 A70,70 0 1 0 150,160 A70,70 0 1 0 150,20 Z M150,55 A35,35 0 1 0 150,125 A35,35 0 1 0 150,55 Z" fill-rule="evenodd" style="fill:var(--n-terracotta-soft);fill-opacity:.35" stroke="currentColor" stroke-width="2.5"/>` + lin([150,90], [150 - 70 * 0.8, 90 - 70 * 0.6], 1.5) + lin([150,90], [185,90], 1.5) + `<circle cx="150" cy="90" r="2.5" fill="currentColor"/>` + txt(98, 70, a, 'end', 13) + txt(168, 84, b, 'middle', 13);
   return svg(300, 178, `Två cirklar med samma mittpunkt. Den stora har radien ${a} och den lilla radien ${b}. Ringen mellan dem är färgad.`, t);
 }
 /* Rätvinklig trapets: vänster sida lodrät, höger sida sned */
@@ -1149,7 +1149,7 @@ function ladFig(lador, lo, hi, rubrik, aria){
   for (let v = lo; v <= hi; v++) {
     const stor = v % lbl === 0;
     t += `<line x1="${X(v)}" y1="${B}" x2="${X(v)}" y2="${B + (stor ? 9 : 5)}" stroke="currentColor" stroke-width="${stor ? 1.8 : 1}"/>`;
-    if (stor) { t += `<text x="${X(v)}" y="${B + 24}" text-anchor="middle">${v}</text><line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${B}" stroke="currentColor" stroke-width="1" opacity=".18"/>`; }
+    if (stor) { t += `<text x="${X(v)}" y="${B + 24}" text-anchor="middle">${v}</text><line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${B}" stroke="currentColor" stroke-width="1" opacity=".8"/>`; }
   }
   t += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/>`;
   lador.forEach((l, i) => {
@@ -1157,7 +1157,7 @@ function ladFig(lador, lo, hi, rubrik, aria){
     t += `<text x="${L - 8}" y="${y + 5}" text-anchor="end">${l.namn}</text>`;
     t += `<line x1="${X(a)}" y1="${y}" x2="${X(q1)}" y2="${y}" stroke="currentColor" stroke-width="2"/><line x1="${X(q3)}" y1="${y}" x2="${X(b)}" y2="${y}" stroke="currentColor" stroke-width="2"/>`;
     t += `<line x1="${X(a)}" y1="${y - 9}" x2="${X(a)}" y2="${y + 9}" stroke="currentColor" stroke-width="2"/><line x1="${X(b)}" y1="${y - 9}" x2="${X(b)}" y2="${y + 9}" stroke="currentColor" stroke-width="2"/>`;
-    t += `<rect x="${X(q1)}" y="${y - 16}" width="${X(q3) - X(q1)}" height="32" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="2"/>`;
+    t += `<rect x="${X(q1)}" y="${y - 16}" width="${X(q3) - X(q1)}" height="32" style="fill:var(--n-terracotta-soft);fill-opacity:.35" stroke="currentColor" stroke-width="2"/>`;
     t += `<line x1="${X(m)}" y1="${y - 16}" x2="${X(m)}" y2="${y + 16}" stroke="currentColor" stroke-width="3"/>`;
   });
   return `<svg viewBox="0 0 300 ${B + 34}" role="img" aria-label="${aria}">${t}</svg>`;
@@ -1579,8 +1579,8 @@ function graf({ k, m, xmax = 6, ymax, ystep = 1, ylab = 2, aria }){
   const W = 300, H = 230, L = 40, R = 286, T = 16, B = 196;
   const X = v => L + (R - L) * v / xmax, Y = v => B - (B - T) * v / ymax;
   let t = '';
-  for (let v = 0; v <= xmax; v++) t += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${B}" stroke="currentColor" stroke-width="1" opacity=".22"/><text x="${X(v)}" y="${B + 18}" text-anchor="middle">${v}</text>`;
-  for (let v = 0; v <= ymax; v += ystep) { t += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="currentColor" stroke-width="1" opacity=".22"/>`; if (v % ylab === 0) t += `<text x="${L - 6}" y="${Y(v) + 5}" text-anchor="end">${v}</text>`; }
+  for (let v = 0; v <= xmax; v++) t += `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${B}" stroke="currentColor" stroke-width="1" opacity=".8"/><text x="${X(v)}" y="${B + 18}" text-anchor="middle">${v}</text>`;
+  for (let v = 0; v <= ymax; v += ystep) { t += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" stroke="currentColor" stroke-width="1" opacity=".8"/>`; if (v % ylab === 0) t += `<text x="${L - 6}" y="${Y(v) + 5}" text-anchor="end">${v}</text>`; }
   t += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="currentColor" stroke-width="2"/><line x1="${L}" y1="${B}" x2="${L}" y2="${T - 4}" stroke="currentColor" stroke-width="2"/><text x="${R - 4}" y="${B - 6}" text-anchor="end">x</text><text x="${L + 8}" y="${T + 6}">y</text>`;
   /* Linjen klipps vid y = 0 och y = ymax */
   let x1 = 0, x2 = xmax;
