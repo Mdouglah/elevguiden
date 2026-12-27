@@ -384,7 +384,7 @@ Hela uppdraget står i `content/plan-fem-delar.md`. En del i taget. Vänta på M
 - **Del 5 (Skolverkets remissförslag): planen är klar i `content/plan-remiss-2028.md`.** Ett förslag som kan ändras, inget är ändrat i apparna. Bygg inget på förslaget. Nästa avstämning: efter 14 maj 2027, när Skolverket lämnar omarbetade förslag till regeringen. Uppdraget i fem delar är därmed klart. Mustafa har inte svarat på frågorna i planens avsnitt 7 eller på synpunkterna i del 4.
 
 ### Jämförelse mellan Lektionsguiden och Elevguiden (2026-12-27)
-794 lektioner (256 i F–3, 90 praktiska i åk 4–9, 448 övriga i åk 4–9) och 473 delar (448 med samma id som en lektion, 25 egna). Ingen lektion i åk 4–9 utanför de praktiska ämnena saknar del. Luckorna mot Lgr22 är märkta "fyll nu" (28 delar, tre omgångar A–C) eller "vänta" i `content/plan-remiss-2028.md` avsnitt 6. **Bygg inget förrän Mustafa har svarat.**
+794 lektioner (256 i F–3, 90 praktiska i åk 4–9, 448 övriga i åk 4–9) och 473 delar (448 med samma id som en lektion, 25 egna). Ingen lektion i åk 4–9 utanför de praktiska ämnena saknar del. Luckorna mot Lgr22 är märkta "fyll nu" (30 delar, tre omgångar A–C; upplägget för omgång A är godkänt 2026-12-27, se `content/plan-omgang-a.md`) eller "vänta" i `content/plan-remiss-2028.md` avsnitt 6. **Bygg inget förrän Mustafa har svarat.**
 
 ### Kontrolleras varje år
 - Franska, *La francophonie* (åk 9): OIF:s siffror (396 miljoner fransktalande, andelarna i länderna; skriv alltid "selon l'OIF", Marockos folkräkning säger lägre), folkmängderna och loven på La Réunion. *En voyage* (åk 8): gästkortet i Genève.
