@@ -475,6 +475,21 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **"I landet X säger man ofta …"** kräver en källa. Skriv annars "också".
 - **Repliker** på spanska har långt streck utan mellanslag (—Hola).
 
+### Vanliga fel från granskningen av tyska
+- **Samma uppgift på samma plats i ett annat språk:** jämför uppgift för uppgift (1.6 mot 1.6) med språken som är klara. Det räcker inte att byta föremål.
+- **Samma fras i två årskurser** (Was bekommen Sie?): sök i de lägre årskurserna.
+- **Skrivuppgiften mot delens lästexter:** samma situation räknas som en upprepning. Lektionens bild räknas också.
+- **Flera rätta översättningar** (nästa = nächste eller zweite): godta alla eller lås svaret i frågan. Skriv aldrig "rätt tänkt" om ett svar som räknas som fel.
+- **Svaret på en lucka** får inte stå i ljudet eller en numrerad mening i samma spår (Gestern, Deshalb).
+- **Delens egen regel** (verb + gern, verbet först i uppmaningar, participet sist) ska följas i alla rätta svar och modelltexter, även i bisatser.
+- **Talspråk och regionala ord:** skriv "standardtyska" i frågan och kalla inte formen omöjlig (kleiner wie).
+- **"Kommer från" är inte "född i".**
+- **Skriv "hör du" bara när uppgiften har ljud.**
+- **Modelltext 1** ska klara minsta antalet meningar utan hälsningen.
+- **"Använd fakta från övningarna" går inte att följa** när eleven skriver. Ge en lista.
+- **Siffror om yta:** skriv om havet är med. **Gratis** har ofta undantag (första klass).
+- **Skämtsvar** som ingen väljer räknas inte som felsvar.
+
 # Livstemana (Livet i skolan, omgång 14)
 
 Sex teman i två versioner: `innehall/livsteman-ak4-6.js` (`LIVSTEMAN['4-6'] = [ … ];`) och
