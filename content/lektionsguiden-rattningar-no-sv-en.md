@@ -50,7 +50,7 @@ Uppdrag i fem delar, del 2. Skriven 2026-12-27. **Inget är ändrat. Mustafa ska
 10. **Kropp som exempel – Samma sak, olika känsla, svenska åk 6** (bilden)
     - Nu: mager – smal – slank visas som negativt, neutralt och positivt.
     - Problem: orden är rätt, men eleverna får lära sig att värdera kroppar.
-    - Förslag: "gammal": skräpig – gammal – antik. Orden finns redan på Start-bladet, så där behövs då ett annat exempel. Ett annat alternativ är ruckel – hus – villa, som nu står i facit till Fortsätt-bladet.
+    - Förslag: byt till snokande – nyfiken – vetgirig. Orden används inte på elevbladen, så inget svar avslöjas.
 
 ## Kan bli bättre
 
