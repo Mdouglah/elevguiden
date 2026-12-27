@@ -165,7 +165,7 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - Appen: fältet `audioLang` – ljudet kan vara på engelska när frågan är på svenska.
 - Andra blicken (två granskare): inget fel facit, 35 punkter rättade, bland annat några frågor där två svar gick att försvara (I like carrot, eight a.m., gåtan om kusinen).
 - Förhandsvisning: alla 216 uppgifter i mobilstorlek, ljust läge med röst och mörkt läge utan röst (rösten efterliknad), utan fel. Engelska åk 7 provad igen efter ändringen av ljudet, utan fel. Uppläsningen är inte avlyssnad.
-- Lektionsguiden, My day åk 4: lärartexten om "half eight" kan behöva förtydligas (rättat 2026-12-27: i brittiskt vardagstal betyder det 8.30). Inte ändrat.
+- Lektionsguiden, My day åk 4: lärartexten om "half eight" kan behöva förtydligas (i brittiskt vardagstal betyder det 8.30). Tillagt 2026-12-27.
 
 ### Omgång 21 – engelska åk 5 (klar 2026-12-24)
 - 4 områden och 8 delar i `innehall/engelska-ak5.js`, 27 fasta uppgifter per del, 32 frågor i "Vad kan du redan?", skrivuppgift i 5 delar (inte What does it mean?, Listen for details och One cat, two cats).
@@ -185,7 +185,7 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - Förhandsvisning: alla 372 uppgifter (även startfrågorna) i mobilstorlek, ljust och mörkt läge, utan fel. Uppläsningen är inte avlyssnad.
 - **Källor (lästa 2026-12-24):** luftens sammansättning (snl.no, Wikipedia, UCAR), organen (1177), svalda magneter (Giftinformationscentralen, Läkartidningen), solen och ögonen (ARPANSA, NEI), rönn och skogssork (Woodland Trust), djur (Skansen, Jordbruksverket, Jägareförbundet). Mätvärden i tabeller och diagram är skrivna för övningen.
 - **Osäkert:** nedbrytningstakt för olika löv och några trädkännetecken bygger på allmän kunskap och är inte uppslagna.
-- **Fel i Lektionsguiden (inte ändrade, väntar på Mustafa):** "löser sig" förklaras som att ämnet försvinner i vattnet (kemi åk 4, två lektioner). "Flik" förklaras som hacket i bladets kant, men är delen som sticker ut (Känn igen träd och växter).
+- **Fel i Lektionsguiden (rättade 2026-12-27):** "löser sig" förklaras som att ämnet försvinner i vattnet (kemi åk 4, två lektioner). "Flik" förklaras som hacket i bladets kant, men är delen som sticker ut (Känn igen träd och växter).
 - **Egna delar i NO:** förslagen finns i `content/kursplan-no.md`. Byggs bara om Mustafa säger ja.
 - **Så görs nästa omgång:** `arbete/no/huvud.txt` har hjälpfunktionerna för tabeller och staplar. **Nästa: omgång 24, NO åk 5.**
 
@@ -378,7 +378,7 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 ### Uppdrag i fem delar (från 2026-12-27)
 Hela uppdraget står i `content/plan-fem-delar.md`. En del i taget. Vänta på Mustafas godkännande innan något ändras och före nästa del.
 - **Del 1 (stänk i ögat): KLAR och publicerad 2026-12-27 (Lektionsguiden 17b0d21).** Mustafas texter ligger ute i *Textiltryck* och *Ytbehandling av trä*, en kort rad i Snabbvyn i fyra försök, och "ring Giftinformationscentralen om ni är osäkra" i fem ättiksråd. Kontrollerat på riktiga sidan i ljust och mörkt läge. Avsnittet heter Säkerhet i kemilektionerna. *Så såg det ut före:* Rådet är rättat och publicerat i sju kemilektioner i Lektionsguiden och i kemi åk 7 i Elevguiden. De publicerade texterna är lika med filerna på datorn, och stämmer med 1177 (sidan öppnad, uppdaterad 2023-06-16). Två slöjdlektioner fick inte rådet: *Textiltryck* åk 5 säger bara "skölj med vatten och kontakta skolsköterskan" och *Ytbehandling av trä* åk 7 säger inget om ögon. Oljetrasor i *Ytbehandling av trä*: rådet finns redan på många ställen.
-- **Del 2 (NO, svenska, engelska): listan är klar och väntar på Mustafas ja.** Den finns i `content/lektionsguiden-rattningar-no-sv-en.md`: 8 sakfel, 2 som Mustafa ska bedöma, 6 som kan bli bättre. Inget är ändrat.
+- **Del 2 (NO, svenska, engelska): KLAR. Mustafa godkände alla 16 punkterna, publicerade 2026-12-27 (Lektionsguiden 332b282).** Listan med gamla och nya texter finns i `content/lektionsguiden-rattningar-no-sv-en.md`. Sexton lektioner och två bilder är ändrade. Kvar att fråga om: pilen på bildordkortet för flik pekar in mot hacket, inte på fliken.
 - Del 3–5: inte påbörjade.
 
 ### Kontrolleras varje år

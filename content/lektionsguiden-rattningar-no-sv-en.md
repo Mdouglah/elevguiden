@@ -1,6 +1,8 @@
 # Lektionsguiden: saker att rätta i NO, svenska och engelska
 
-Uppdrag i fem delar, del 2. Skriven 2026-12-27. **Inget är ändrat. Mustafa ska godkänna först.**
+Uppdrag i fem delar, del 2. Skriven 2026-12-27. **KLART: Mustafa godkände alla 16 punkterna. De är rättade och publicerade 2026-12-27 (Lektionsguiden 332b282).** Texterna under "Nu" är de gamla texterna.
+
+**Kvar att fråga Mustafa om:** pilen på bildordkortet för flik (`bio4trd-ord-flik.svg`) pekar in mot hacket, inte på fliken. Inte ändrat.
 
 ## Sakfel
 
