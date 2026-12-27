@@ -48,6 +48,24 @@ function parseFrac(raw){
 }
 /* Olika apostrofer (don't och don’t) räknas som samma tecken */
 const norm = s => String(s).toLowerCase().trim().replace(/[’‘´`]/g, "'").replace(/\s+/g,' ').replace(/[.!?]+$/,'');
+/* Spanska, tyska och franska (svarLang på uppgiften): svaret godkänns också utan accent, tilde, ç, omljud och ¿ ¡.
+   Tyska: ae, oe, ue och ss godkänns för ä, ö, ü och ß. Ger svaret utan tecken, i de former som kan godkännas. */
+const utanTecken = (s, lang) => {
+  const bar = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/ß/g, 'ss').trim();
+  const n = norm(s).replace(/[¿¡]/g, '').trim();
+  return lang === 'de' ? [bar(n), bar(n.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue'))] : [bar(n)];
+};
+/* Den rätta stavningen när svaret är rätt men saknar tecken (eller stor bokstav i ett tyskt substantiv), annars null */
+const rattStavning = (q, raw) => {
+  if (q.kind !== 'text' || !q.svarLang) return null;
+  const alla = [q.answer, ...(q.accept || [])], ren = x => String(x).trim().replace(/[.!?]+$/, '').trim();
+  const exakt = alla.find(x => norm(x) === norm(raw));
+  if (exakt !== undefined) return q.svarLang === 'de' && ren(exakt) !== ren(raw) && /[A-ZÄÖÜ]/.test(ren(exakt)) ? exakt : null;
+  const mina = utanTecken(raw, q.svarLang);
+  if (!mina[0]) return null;
+  const traff = alla.find(x => utanTecken(x, q.svarLang).some(u => mina.includes(u)));
+  return traff === undefined ? null : traff;
+};
 
 /* Frågebyggare. Varje fråga har hints (ledtrådar, minst en) och solution (lösningen).
    diagnose(raw) ger en förklaring av ett vanligt fel, eller null. */

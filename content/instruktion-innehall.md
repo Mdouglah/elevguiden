@@ -459,6 +459,21 @@ Hela uppdraget står i `content/plan-resten.md`. Det går före äldre regler n�
 - **Artikeln** skrivs ut när ett nytt substantiv lärs ut.
 - **Länderna:** visa att språken talas i många länder. Kontrollera fakta, inga stereotyper.
 - **Språkgranskning** av en agent som bara letar språkfel. Skriv i status.md att ingen språklärare har läst, tills Mustafa har låtit någon göra det. Fråga Mustafa före publicering om han vill vänta på den läsningen.
+- **Fälten i koden:** skriven uppgift på språket har `svarLang:'es'` ('de', 'fr'). Alternativ på språket: `optLang`. Ljud: `audio` och `audioLang`. Blanda inte språk i samma fält, då läser fel röst.
+
+### Vanliga fel från granskningen av spanska
+- **Citat** i ledtråd, felförklaring och lösning ska stå ordagrant i ljudet eller texten. Kontrollera igen när texten har ändrats.
+- **Ordna ord till en mening:** pröva om språket tillåter en annan ordföljd (Las arañas no me gustan). Lås i så fall första ordet i frågan.
+- **Regler med "bara" och "alltid"** prövas mot alla ord i samma del.
+- **Ledtråd via ett svenskt ord** som stavas nästan likadant är svaret.
+- **Lektionens fasta repliker** kommer lätt tillbaka ordagrant i dialoger och modelltexter.
+- **Lucktextens mening** får inte stå i en lästext i samma del.
+- **De sex frågorna i "Vad kan du redan?"** läses tillsammans: ett ord eleven ska skriva får inte stå i de andra fem.
+- **Lucka i spår 3** kräver en regel eller ett val, inte bara ett ord ur ordlistan.
+- **Räkna teman** i berättelser och skrivuppgifter (borttappade saker, stranden, meddelande till en kompis).
+- **Ord som hör ihop:** anoche – cenar, a gran altura, dentro de una hora. Översätt inte ord för ord.
+- **"I landet X säger man ofta …"** kräver en källa. Skriv annars "också".
+- **Repliker** på spanska har långt streck utan mellanslag (—Hola).
 
 # Livstemana (Livet i skolan, omgång 14)
 

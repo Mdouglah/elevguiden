@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-25 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 publicerade)
+**Senast uppdaterad:** 2026-12-27 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -321,7 +321,19 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
 - **Lektionsguiden (inte ändrad):** internetlektionen i åk 7 skriver "mer än 99 procent", ITU skriver nu "ungefär 99 procent". Elens väg i åk 8 anger 17 000 km stamnät, vilket inte gick att bekräfta hos Svenska kraftnät (sökträffar säger 16 000–17 500).
 - **Så görs nästa omgång:** `arbete/teknik/uppdrag-ak7-9.md` är mall för upplägget. **Nästa: omgång 37, moderna språk.** Läs avsnitt F i planen först: egen språkgranskare, och fråga Mustafa om en språklärare ska läsa före publicering.
 
+### Omgång 37 – spanska åk 6–9 (klar och publicerad 2026-12-27)
+- **Ingen språklärare har läst spanskan.** Mustafa valde 2026-12-27 att publicera ändå. Rätta om en språklärare hittar något.
+- 12 områden med en del var i `innehall/spanska-ak6.js` till `spanska-ak9.js`: 27 fasta uppgifter per del (324), 72 frågor i "Vad kan du redan?", skrivuppgift i 11 delar (inte *Los números*), 15 figurer (klockor, kartor, väderkartor).
+- **Ändrat i appen** (`index.html`, `innehall/verktyg.js`, enligt avsnitt F): fältet `svarLang` ('es', 'de', 'fr') på en skriven uppgift gör att svar utan accent, tilde, ç, omljud och ¿ ¡ godkänns, och rätt stavning visas ("Så här skrivs det: mañana"). Tyska: ae/oe/ue/ss och liten bokstav i substantiv. Uppgifter utan fältet rättas som förut. Meddelandet om saknad röst säger nu spansk, tysk eller fransk.
+- Tre granskare som inte skrivit innehållet: en bara för spanskan, en för fakta och facit, en för svenska och pedagogik. Inget facit var fel. Rättat: en regel om räkneord som inte stämde, ett ordval (badminton), hänvisningar till ord som inte fanns i ljudet eller texten, ledtrådar som gav svaret, uppgifter som låg för nära lektionen eller upprepade varandra (tio nya) och tre skrivuppgifter med ny situation. Den nya spanskan är läst en gång till av språkgranskaren.
+- Förhandsvisning: alla uppgifter (396 visningar) i mobilstorlek, ljust och mörkt läge, med rätt facit och utan konsolfel. **Uppläsningen är inte avlyssnad:** datorn har ingen spansk röst. Texten visas i stället, och det är provat.
+- **Kursplanen:** `content/kursplan-moderna-sprak.md` visar vad ingen del täcker och har förslag på egna delar.
+- **Källor (2026-12-26 och 27, öppnade):** Instituto Cervantes årsböcker 2025 och 2026, AEMET (Madrid), bogota.gov.co, Bolivias grundlag, Isof, spanska Wikipedia (Bariloche, Punta Arenas, Paraguay, Ekvatorialguinea, Costa Rica, linbanan i La Paz). Bara sökträffar: SCB, folkräkningarna i Uruguay och Costa Rica, läsåret i Uruguay, RAE (sidorna släppte inte in hämtningen).
+- **Osäkert:** ordskillnader mellan länder (camión, remera, playera, mesero, talle) och vos-formerna är allmän kunskap. Folkräkningen i Costa Rica 2022 är delvis en uppskattning.
+- **Så görs nästa omgång:** `arbete/sprak/uppdrag-spanska.md`, `granskning-spanska.md` och `huvud-spanska.txt` är mall. **Nästa: omgång 38, tyska.** Byt språkfälten till 'de', egna exempel, inte översättningar.
+
 ### Kontrolleras varje år
+- Spanska: Instituto Cervantes siffror (640 och 520 miljoner 2026) i förklaringen, 2.8 och 3.6 i *El mundo hispanohablante*, invånarantalen i 1.7 och läsåret i Uruguay (1.2 och 3.7). Ekvatorialguineas huvudstad är Ciudad de la Paz sedan januari 2026, så skriv inte att Malabo är huvudstad.
 - Teknik åk 7–9: AI-förordningen (högriskreglerna är uppskjutna till december 2027 och augusti 2028) och eventuella ändringar i GDPR, 13-årsgränsen, reglerna för kamerabevakning, elen 2025 (39 av 167 TWh vind), examinerade från yrkeshögskolan 2025, utsläppen från transporter 2025, pappersåtervinningen 2025, ITU:s 99 procent och rasttiderna för lastbilsförare.
 - Teknik åk 4–6: hämtningen av förpackningar från 2027, textilreglerna och undantagen, butikers mottagning av elavfall, rådet att testa brandvarnare en gång i månaden, cykelns lyktor och reflexer, Bris nummer.
 - SO åk 9: styrräntan och KPIF (samhällsekonomi, förklaringen och 3.7), UNHCR:s flyktingtal, FN:s städer, Sveriges utsläpp, havshöjningen, antalet kärnvapen, Norges elbilsandel, pengar som skickas hem (Världsbanken), 46 länder i Europarådet, brottsbalken 16 kap. 8 § (en ny proposition, 2025/26:179, antogs i juni 2026). Regeringsformen 2 kap. ändras 1 januari 2027, men inte paragraferna som används.

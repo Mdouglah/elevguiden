@@ -585,6 +585,7 @@ function areaStars(ak, amne, om){ const k = okey(ak, amne, om), delar = delarMed
    till Google eller någon annan. Finns ingen sådan röst döljs knappen. */
 const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 const LANGS = { sv:'sv-SE', en:'en-GB', es:'es-ES', de:'de-DE', fr:'fr-FR' };
+const ROSTNAMN = { sv:'svensk', en:'engelsk', es:'spansk', de:'tysk', fr:'fransk' };
 const VOICE_QUALITY = /natural|neural|enhanced|förbättrad|premium/i;
 const VOICE_FEMALE = /sofie|hillevi|klara|alva|hedvig|astrid|ingrid|\bfemale\b/i;
 let voices = [];
@@ -913,7 +914,7 @@ function viewQuiz(){
   const audioLang = q.audioLang || lang; /* ljudet kan vara på engelska när frågan är på svenska */
   const listen = q.audio ? `<div class="listen">${canSpeak && bestVoice(audioLang)
       ? `${speakBtn(q.audio, audioLang, 'Lyssna')}<span class="n-small">Lyssna så många gånger du vill.</span>`
-      : `<p class="n-small" style="margin:0 0 8px">Den här enheten har ingen ${audioLang === 'en' ? 'engelsk' : 'svensk'} röst. Läs texten i stället.</p><p style="margin:0" lang="${audioLang}">${esc(q.audio)}</p>`}</div>` : '';
+      : `<p class="n-small" style="margin:0 0 8px">Den här enheten har ingen ${ROSTNAMN[audioLang] || 'svensk'} röst. Läs texten i stället.</p><p style="margin:0" lang="${audioLang}">${esc(q.audio)}</p>`}</div>` : '';
   return `<div class="qhead"><span>${head}${tryInfo}</span><span>${vkd ? 'Fråga' : 'Uppgift'} ${R.i + 1} av ${n}</span></div>
     <div class="bar" aria-hidden="true"><span style="width:${(R.i / n) * 100}%"></span></div>
     ${q.meta ? `<p class="meta">${esc(q.meta)}</p>` : ''}
@@ -1298,7 +1299,7 @@ function isCorrect(q, raw){
     return !!dec && dec[1].length >= 2 && Math.round(q.answer * 1000) % 10 !== 0 && Math.abs(v - q.answer) < 0.006;
   }
   if (q.kind === 'fraction') { const f = parseFrac(raw); return !!f && f.n === q.answer.n && f.d === q.answer.d; }
-  return [q.answer, ...(q.accept || [])].map(norm).includes(norm(raw));
+  return [q.answer, ...(q.accept || [])].map(norm).includes(norm(raw)) || rattStavning(q, raw) !== null;
 }
 function explain(q, raw){
   if (q.kind === 'fraction') {
@@ -1340,6 +1341,8 @@ function check(){
     if (lugn()) text = 'Det stämmer.';
     else if (R.tries === 0) text = pick(['Rätt på första försöket!','Rätt! Snyggt tänkt.','Precis rätt!','Snyggt!','Där satt den!']);
     else { const n = R.tries + 1; text = `Rätt på försök ${n}! Bra att du inte gav upp.`; }
+    const stavning = rattStavning(q, raw);
+    if (stavning) text += ` Så här skrivs det: ${stavning}`;
     R.feedback = {type:'ok', text};
     R.done = true;
     R.fx = R.tries === 0 ? 'small' : 'small';
