@@ -85,11 +85,37 @@ I alla ämnen: ny del om hur undervisningen ska gå till, och mer konkret text o
 
 **Kan vänta helt till de slutliga kursplanerna:** nya lektioner, flyttar mellan årskurser, nya rubriker, nya kopplingar till kursplanen. De praktiska ämnena i Elevguiden väntar redan. Byggs de efter beslutet slipper vi göra dem två gånger.
 
-## 6. Frågor till Mustafa (ingen brådska)
+## 6. Luckor: fyll nu eller vänta
+Tillagt 2026-12-27 efter jämförelsen mellan apparna. Räknat i filerna: Lektionsguiden har 794 lektioner, Elevguiden 473 delar. De 448 lektionerna för åk 4–9 utan praktiska ämnen har var sin del. Resten är 25 egna delar i svenska och engelska. Ingen hel lektion saknas.
+
+Luckorna nedan gäller innehåll i Lgr22 som **ingen av apparna** har en egen lektion eller del om (`kursplan-no.md`, `kursplan-so.md`, `kursplan-teknik.md`, `kursplan-moderna-sprak.md`). Årskurserna är **dagens**. Förslag, inget är byggt. Omgång A–C väntar på Mustafas ja.
+
+**Fyll nu** (gäller i Lgr22 och finns kvar i förslaget), 28 delar:
+
+| Omgång | Delar |
+|---|---|
+| A (10) | Demokrati och diktatur, EU (sh 8) · Arbetsliv och rättigheter på jobbet (sh 9) · Riksdag, regering och val (sh 6) · Varför har vi lagar? (sh 5) · Kolonisation och slavhandel (hi 7) · Revolutioner och nya idéer (hi 7) · Sömn, stress och beroende (bi 8) · Frisk och sjuk (bi 5) · Livets utveckling (bi 6) · Genteknik (bi 9) |
+| B (10) | Fast, flytande och gas – partiklar (ke 5) · Kolhydrater, proteiner och fetter (ke 8) · Densitet och partiklar (fy 7) · El och magnetism (fy 9) · Klimatzoner i världen (ge 6) · Olika villkor i världen och FN (ge 6) · Levnadsvillkor i världen (ge 9) · Kristendom, islam och judendom: inriktningar (re 8) · Hinduism och buddhism, en första bild (re 6) · Östersjöväldet (hi 6) |
+| C (8) | Sårbara platser (ge 8) · Religion i medier (re 6) · Från en kyrka till många (re 9) · Varmt och kallt (fy 5) · Var kommer energin ifrån? (fy 6) · Skal och armering (tk 6) · Satelliter och navigering (tk 9) · Skriv en teknisk rapport (tk 8) |
+
+Två delar som redan finns saknar ett moment: elda i naturen och eldningsförbud (*Allemansrätten*, ge 5) och varför människor flyttade till städerna (*Den industriella revolutionen*, hi 7). Kan tas i omgång A.
+
+**Vänta** (föreslås flyttas eller försvinna):
+- Från råvara till sak (ke 6) och Från fabrik till affär (tk 5): processen från råvara till produkt flyttas till teknik i högstadiet.
+- Vattnets väg och rening (ke 9): vattenrening nämns bara i mellanstadiet i förslaget.
+- Hur används vikingarna i dag? (hi 5): vikingatiden flyttas till lågstadiet och historiebruk tas bort.
+- Antiken (hi 7–9): flyttas till mellanstadiet.
+- Migration, integration och segregation i Sverige (sh 7–9): har ingen tydlig plats i förslaget för samhällskunskap.
+
+**Språken väntar på språklärarnas svar:** 9 förslag, 3 vardera i spanska, tyska och franska. Innehållet finns kvar i förslaget. En egen omgång.
+
+Svenska och engelska åk 7–9 och matematik är inte jämförda med kursplanen på det här sättet.
+
+## 7. Frågor till Mustafa (ingen brådska)
 - Ska dagens version för åk 9–10 finnas kvar till sommaren 2030, bredvid den nya?
 - Ska Elevguiden fortsätta börja där mellanstadiet börjar (nya åk 5)?
 
-## 7. Vad jag har läst och inte läst
+## 8. Vad jag har läst och inte läst
 - **Läst:** Skolverkets sidor om remissen, de nya kursplanerna, betygen och den tioåriga grundskolan, och konsekvensutredningens genomgång av ämnesändringarna.
 - **Bara delvis läst:** själva kursplanerna. Jag har kontrollerat delar av historia, kemi, fysik, biologi, teknik, hem- och konsumentkunskap, idrott, slöjd, svenska och matematik. För övriga ämnen bygger tabellen på konsekvensutredningen.
 - **Inte läst:** anpassad grundskola, specialskola, sameskola, modersmål, dans, judiska studier och teckenspråk. Modersmålsguiden behöver alltså en egen genomgång. Timplanen är inte jämförd ämne för ämne.
