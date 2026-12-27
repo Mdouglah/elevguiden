@@ -46,5 +46,6 @@ Efter A5: jämför matematik samt svenska och engelska åk 7–9 med Lgr22. Visa
 **A2:** visa hela texten till Sömn, stress och beroende före publicering. Den ska inte beskriva hur droger används eller göra dem spännande. Den ska visa att beroende går att få hjälp med och inte skuldbelägga elever som har beroende i familjen.
 
 ## Läget
-- **De fem texterna om 15-årsgränsen:** godkända och ändrade 2026-12-27, inte publicerade. Tre i Lektionsguiden (*Från brott till dom*, version 1.3, ligger bara på datorn och är inte sparad i git) och två i Elevguiden (sparade i `ny-elevguiden`). De publiceras tillsammans med A1.
-- **A1:** inte påbörjad.
+- **De fem texterna om 15-årsgränsen:** publicerade 2026-12-27 tillsammans med A1.
+- **A1: KLAR och publicerad 2026-12-27** (Lektionsguiden 81f8b80, Elevguiden 068da55). Källorna står i `content/status.md`.
+- **A2:** inte påbörjad. Mustafa ska läsa hela texten till *Sömn, stress och beroende* före publicering.

@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-27 (engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
+**Senast uppdaterad:** 2026-12-27 (**omgång A1 klar och publicerad, 476 delar**; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -382,6 +382,21 @@ Hela uppdraget står i `content/plan-fem-delar.md`. En del i taget. Vänta på M
 - **Del 3 (dopning och dold reklam): klar och publicerad 2026-12-27 i tre lektioner (version 1.1, Lektionsguiden 2a3c1fc).** Kontrollerad på riktiga sidan i mobilstorlek, ljust och mörkt. Utskrift på papper är inte provad. Underlag: `content/forslag-dopning-dold-reklam.md`. Dopning finns nu i Förebygga skador (idrott åk 9), dold reklam i Köp nu, betala sen? (åk 8) och i Reklam för mat (åk 5). Dopingjourens telefon är stängd sedan 2022: använd inte numret.
 - **Del 4 (visa Kroppsideal och hälsa, åk 8): läsversionen är klar i `content/las-kroppsideal-och-halsa-ak8.md`.** Lektionen är inte ändrad. Mustafa läser den som kurator. Mina synpunkter: rådet att fråga elevhälsan om ätstörning krockar med sekretessen, "när du är klar" på Start handlar om den egna kroppen fast samtalsreglerna säger nej, station 1 kräver att stå på ett ben och hoppa, Exit ticket 1 nämner "smal", kortet Här finns hjälp kommer först i slutet.
 - **Del 5 (Skolverkets remissförslag): planen är klar i `content/plan-remiss-2028.md`.** Ett förslag som kan ändras, inget är ändrat i apparna. Bygg inget på förslaget. Nästa avstämning: efter 14 maj 2027, när Skolverket lämnar omarbetade förslag till regeringen. Uppdraget i fem delar är därmed klart. Mustafa har inte svarat på frågorna i planens avsnitt 7 eller på synpunkterna i del 4.
+
+### Omgång A (från 2026-12-27, se `content/plan-omgang-a.md`)
+- **A1: KLAR och publicerad 2026-12-27.** Lektionsguiden 81f8b80 (797 lektioner), Elevguiden 068da55 (476 delar, 27 uppgifter i varje ny del).
+  - Nya ämnen i båda apparna: *Demokrati och diktatur* (åk 8), *Sverige och EU* (åk 8), *Partier, val och regering* (åk 6).
+  - Tillägg i befintliga delar: eldning och eldningsförbud i *Allemansrätten* (åk 5) och urbanisering i *Den industriella revolutionen* (åk 7), tre nya uppgifter i varje.
+  - De fem godkända texterna om 15-årsgränsen är publicerade.
+  - Granskat av två som inte skrivit texterna (fakta och facit, språk och ton). Inget markerat svar var fel. Rättat bland annat: påhittade landsnamn som låg nära verkliga, tvetydiga frågor, ledtrådar som avslöjade svaret och en uppgift om Danmarks kung.
+  - Provat i mobilstorlek i ljust och mörkt läge. Tabellerna fick kortare ord så att de får plats i mobilen.
+  - **Källor (öppnade 2026-12-27 om inget annat står):**
+    - Valet 2026: val.se (fastställt resultat 19 september) och riksdagen.se (mandaten). Regeringen: riksdagen.se (Så bildas regeringen, omröstningen 30 november i öppna data), regeringen.se.
+    - EU: riksdagen.se (EU och riksdagen 2026, En EU-lag blir till), european-union.europa.eu (Sverige), EU-kommissionen (gemensam laddare), citizens-initiative.europa.eu.
+    - Demokrati: Freedom House, Freedom in the World 2026 (gäller år 2025): Finland 100, Sverige 99, Norge 99, Uruguay 97, Saudiarabien 9, Kuba 9, Belarus 7.
+    - Eldning: Naturvårdsverket (Eldning) och länsstyrelsen i Jönköping. Urbanisering: SCB (Från land till stad).
+  - **Ses över varje år:** poängen från Freedom House, mandat och regering (kort 6 och omröstningen i åk 6-lektionen), antal EU-länder och ledamöter.
+- **A2: inte påbörjad.** Hela texten till *Sömn, stress och beroende* visas för Mustafa före publicering.
 
 ### Jämförelse mellan Lektionsguiden och Elevguiden (2026-12-27)
 794 lektioner (256 i F–3, 90 praktiska i åk 4–9, 448 övriga i åk 4–9) och 473 delar (448 med samma id som en lektion, 25 egna). Ingen lektion i åk 4–9 utanför de praktiska ämnena saknar del. Luckorna mot Lgr22 är märkta "fyll nu" (30 delar, tre omgångar A–C; upplägget för omgång A är godkänt 2026-12-27, se `content/plan-omgang-a.md`) eller "vänta" i `content/plan-remiss-2028.md` avsnitt 6. **Bygg inget förrän Mustafa har svarat.**
