@@ -369,7 +369,11 @@ Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbets
   - Lösningarna: ljusare orange med kant, `--n-terracotta` för punkter och bågar, rutnät .8–.9, ränder (`RANDER` överst i matematik åk 4–6) och märke på metallerna i periodiska systemet.
   - Ljusa kanter i figurer ska ha `var(--t-bg,var(--n-tint))`, eftersom frågerutan har olika färg i olika ämnen.
   - Skript (bara på datorn): `arbete/kontrast/mat.js` (mäter), `jamfor.mjs` (jämför med förra versionen) och `galleri.js` (visar figurer).
-- Del 2, 3 och 4: inte påbörjade.
+- **Del 2 (underlag till språklärare): klar 2026-12-27, Mustafa gick vidare till del 3. Väntar på svar från språklärare.** Tre Word-dokument (spanska, tyska, franska) och ett meddelande ligger i `arbete/sprakgranskning/`. Mappen finns bara på Mustafas dator, inte på GitHub eller webben. Varje dokument har frågor om osäkra ställen (26, 25 och 25), en lyssningslista (10, 11 och 12 ljud) och alla 324 uppgifter med rätt svar. Inget är skickat och inget i språken är ändrat.
+- **Ändra inget i språken förrän Mustafa kommer tillbaka med lärarens svar.** Frågorna finns i `arbete/sprakgranskning/fragor.mjs`. Dokumenten byggs med `bilder.mjs` och `bygg.mjs` i samma mapp.
+- **Del 3 (mindre saker i Lektionsguiden): KLAR. Elva lektioner är rättade och publicerade 2026-12-27 (Lektionsguiden 4fc6cde).** Den finns i `content/lektionsguiden-rattningar.md`: 4 sakfel, 7 saker som kan bli bättre och 3 anteckningar som inte behöver ändras (internet 99 procent, stamnätet 17 000 km, antalet hinduer). Tolv filer är ändrade i `LektionsGuiden/content` (elva lektioner och bilden sam5-kommunen.svg), och kontrollskriptet godkänner alla 794 lektioner. Elevguiden har inget av sakfelen.
+- **Uppskrivet i NO, svenska och engelska** (står vid varje omgång ovan) ingår inte i del 3. Fråga Mustafa.
+- **Del 4 (plan för de praktiska ämnena): planen är klar. Mustafa beslutade 2026-12-27 att VÄNTA med ämnena. Bygg inget förrän Mustafa säger till.** Den finns i `content/plan-praktiska-amnen.md`: 68 av 90 lektioner föreslås bli delar, tio omgångar (41–50), hem- och konsumentkunskap först. Åtta beslut, varav 1, 2 och 3 behövs för att börja. Inget innehåll och ingen kod är skriven.
 
 ### Kontrolleras varje år
 - Franska, *La francophonie* (åk 9): OIF:s siffror (396 miljoner fransktalande, andelarna i länderna; skriv alltid "selon l'OIF", Marockos folkräkning säger lägre), folkmängderna och loven på La Réunion. *En voyage* (åk 8): gästkortet i Genève.
