@@ -64,17 +64,17 @@ Idrott och hälsa, årskurs 8 · Hälsa och levnadsvanor · 60 minuter · versio
 
 ## Stöd för olika behov
 
-**Läsa och skriva:** Kortläsaren läser fallkorten högt. Fallen är korta och har samma innehåll för alla. I uppgift 1 räcker stödord. Bedöm resonemanget, inte stavningen.
+**Stöd i läsning och skrivning:** Kortläsaren läser fallkorten högt. Fallen är korta och har samma innehåll för alla. I uppgift 1 räcker stödord. Bedöm resonemanget, inte stavningen.
 
-**Fokus:** Rörelsestationerna (1 och 5) varvas med samtalsstationerna. Eleven kan få rollen som kortläsare eller tidhållare för gruppen.
+**Hjälp att komma igång och hålla fokus:** Rörelsestationerna (1 och 5) varvas med samtalsstationerna. Eleven kan få rollen som kortläsare eller tidhållare för gruppen.
 
-**Förutsägbarhet:** Visa lektionens gång och samtalsreglerna. Säg i förväg att lektionen handlar om kroppsideal och hälsa, att man pratar om påhittade personer och att man får ta en paus utan att förklara varför.
+**Förutsägbarhet och tydlighet:** Visa lektionens gång och samtalsreglerna. Säg i förväg att lektionen handlar om kroppsideal och hälsa, att man pratar om påhittade personer och att man får ta en paus utan att förklara varför.
 
-**Svenska språket:** Gå igenom hälsa, kroppsideal, redigera, flöde, jämföra, självkänsla och stöd med bildordlistan. Ge exempel på ord som handlar om vad någon gör: modig, snabb, stark, hjälpsam.
+**Stöd i svenska språket:** Gå igenom hälsa, kroppsideal, redigera, flöde, jämföra, självkänsla och stöd med bildordlistan. Ge exempel på ord som handlar om vad någon gör: modig, snabb, stark, hjälpsam.
 
 **Mer utmaning:** Eleven går till triangelbladet. Extra uppgift: ”Gör ett förslag på tre regler för en idrottsförening som vill att alla ska trivas, oavsett kropp. Motivera varje regel.”
 
-**Självtillit:** Inga svar är fel i samtalen. Eleven kan välja att lyssna och skriva i stället för att prata. Beröm resonemang: ”Bra att du tänkte på vem som har nytta av bilden.”
+**Stöd för självtilliten:** Inga svar är fel i samtalen. Eleven kan välja att lyssna och skriva i stället för att prata. Beröm resonemang: ”Bra att du tänkte på vem som har nytta av bilden.”
 
 **Kroppsångest och omklädning:** Eleven känner sig obekväm med att byta om eller visa kroppen, eller mår dåligt av att prata om kroppar. Lektionen kräver inga idrottskläder. Eleven får välja att vara kortläsare eller sekreterare och kan sitta med vid samtalen utan att prata. Låt eleven veta i förväg vad lektionen handlar om och att det går bra att ta en paus.
 
