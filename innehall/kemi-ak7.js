@@ -602,7 +602,7 @@ const S1 = [
   V('Omar får ett stänk av en svagt sur lösning i ögat. Vad ska hända först?', 'Ögat sköljs direkt, och läraren ropas dit.',
     [['Omar torkar ögat och ser om det går över.','Vad gör ämnet i ögat under tiden?'],['Någon letar upp etiketten och läser den.','Den behövs snart. Men vad kan inte vänta?']],
     ['Vad är det som får bort ämnet från ögat?','Varje sekund räknas när något har hamnat i ögat.'],
-    'Vattnet tar bort ämnet, och det är bråttom. Omar sköljer med mycket ljummet vatten i minst 15 minuter. Läraren hjälper till och tar reda på vad ämnet är. Är det frätande ringer läraren 112 direkt, medan Omar fortsätter att skölja.'),
+    'Vattnet tar bort ämnet, och det är bråttom. Omar håller isär ögonlocken och sköljer med mycket vatten, helst ljummet, i minst 15 minuter. Läraren hjälper till och tar reda på vad ämnet är. Är det frätande eller okänt ringer läraren 112 direkt, medan Omar fortsätter att skölja.'),
   O('En klass ska göra en laboration. Ordna det som behöver hända.', ['De bestämmer vilka skydd som behövs.','De börjar laborera.','De läser etiketterna på flaskorna.','De funderar på vad som kan hända.'], 'CDAB',
     ['Vad behöver man veta om ämnena innan man kan bedöma riskerna?','Ett skydd ska passa en risk. Vad måste man då hitta först?'],
     'Först tar de reda på vilka ämnen det är (C). Sedan tänker de på vad som kan hända (D) och väljer skydd (A). Därefter laborerar de (B).', 'Går det att välja skydd innan man vet vad som kan hända?'),
@@ -726,7 +726,7 @@ omrade({ arskurs:'7', amne:'kemi', omrade:'systematiska-undersokningar-och-grans
     'Före en [[laboration]] görs en [[riskbedömning]]. Den svarar på tre frågor: Vad kan hända? Hur allvarligt är det? Hur skyddar vi oss? Läraren ansvarar för den och skriver ner den. Klassen kan vara med och tänka.',
     '[[Etiketten|etikett]] visar en [[farosymbol]] och ofta ett [[signalord]]: Varning eller Fara. Fara är allvarligast. Risken beror också på mängden och på [[koncentrationen|koncentration]]. En mindre mängd och en svagare lösning ger lägre risk.',
     'Bäst är att ta bort en risk. Går det inte väljer man skydd som passar: [[skyddsglasögon]] mot stänk, uppsatt hår vid eld, [[dragskåp]] mot skadlig gas. Märk alla kärl. Ät och drick aldrig i labbet.',
-    'Händer något: säg till läraren direkt. Den som får ett stänk i ögat sköljer genast med mycket ljummet vatten i [[ögonduschen|ögondusch]] i minst 15 minuter och ropar på läraren. Är ämnet frätande ringer läraren 112 så snart det går och begär Giftinformation, medan sköljningen fortsätter. Är det inte akut kan en vuxen ringa Giftinformationscentralen, 010-456 67 00.'
+    'Händer något: säg till läraren direkt. Den som får ett stänk i ögat ropar på läraren, håller isär ögonlocken och sköljer genast med mycket vatten, helst ljummet, i [[ögonduschen|ögondusch]] i minst 15 minuter. Är ämnet frätande eller okänt ringer läraren 112 så snart det går och begär Giftinformation, medan sköljningen fortsätter. Är det inte akut kan en vuxen ringa Giftinformationscentralen, 010-456 67 00.'
   ],
   exempel:{ titel:'Exempel: En risk i taget', steg:[
     'En klass ska lösa färgat salt i vatten i höga, smala glas.',
