@@ -170,7 +170,7 @@ omrade({ arskurs:8, amne:'samhallskunskap', omrade:'rattigheter-och-rattsskipnin
       forklaring:[
         'När ett brott anmäls gör polisen en utredning, en [[förundersökning]]. [[Åklagaren|åklagare]] bestämmer om bevisen räcker för [[åtal]]. Då blir det rättegång i [[tingsrätten]]. Där dömer oftast en domare och tre [[nämndemän]].',
         'Den som är åtalad kallas [[tilltalad]] och har rätt till en [[försvarare]]. Den som har drabbats kallas [[målsägande]]. Alla räknas som oskyldiga tills en domstol har dömt. Det kallas [[oskuldspresumtion]]. Åklagaren ska bevisa brottet. Den som är missnöjd med domen kan [[överklaga]]. Allt detta hör till [[rättssäkerhet]].',
-        'Den som döms får en [[påföljd]], till exempel böter. Den som var under 15 år när brottet begicks kan i regel inte dömas. För brott från och med den 10 september 2026 kan en 14-åring dömas, men bara för de allvarligaste brotten. Unga får ofta särskilda påföljder.',
+        'Den som döms får en [[påföljd]], till exempel böter. Huvudregeln är att den som var under 15 år när brottet begicks inte kan dömas. Men sedan den 10 september 2026 kan en 14-åring dömas för vissa allvarliga brott. Det undantaget gäller i fem år. Unga får ofta särskilda påföljder.',
         'Har du eller någon du känner drabbats av ett brott? Prata med en vuxen du litar på. Brottsofferjouren har 116 006 och Bris 116 111. De lyssnar också om någon i familjen är misstänkt eller dömd. Ring 112 när det är bråttom.'
       ],
       exempel:{ titel:'Exempel: Vem gör vad?', steg:[
