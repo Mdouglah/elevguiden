@@ -1,6 +1,6 @@
 # Förslag: dopning och dold reklam i Lektionsguiden
 
-Uppdrag i fem delar, del 3. Skriven 2026-12-27. **Inlagt på datorn samma dag, inte publicerat. Mustafa ska godkänna publiceringen.**
+Uppdrag i fem delar, del 3. Skriven 2026-12-27. **Publicerat samma dag efter Mustafas ja (Lektionsguiden 2a3c1fc).**
 
 ## Avvikelser från förslaget när texterna lades in
 Lektionsmallen har gränser för antal rader, och några texter behövde därför flyttas:
