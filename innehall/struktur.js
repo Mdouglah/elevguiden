@@ -3940,6 +3940,17 @@ const STRUKTUR = {
       "mal": "Undersöka en samhällsfråga ur flera perspektiv och ta ställning med argument."
      }
     ]
+   },
+   {
+    "id": "individer-och-gemenskaper",
+    "namn": "Individer och gemenskaper",
+    "delar": [
+     {
+      "id": "samhallskunskap-ak9-migration-integration",
+      "titel": "Migration, integration och segregation",
+      "mal": "Förklara migration, integration och segregation och resonera om orsaker, följder och olika åsikter."
+     }
+    ]
    }
   ],
   "teknik": [

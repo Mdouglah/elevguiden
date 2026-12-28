@@ -591,3 +591,183 @@ omrade({ arskurs:9, amne:'samhallskunskap', omrade:'granskning-av-samhallsfragor
 });
 })();
 /* === SLUT: granskning-av-samhallsfragor === */
+
+/* === OMRÅDE: individer-och-gemenskaper === */
+/* Samhällskunskap åk 9: Individer och gemenskaper. Fakta kontrollerade 2026-12-28 (SCB, Migrationsverket, Boverket, Skolverket). */
+/* Orter, personer och röster är påhittade om inget annat står. */
+(function(){
+
+/* V(fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg) */
+const V = (prompt, ratt, fel, hints, solution, mer = {}) => fast({ kind:'choice', instr:'Välj det svar som passar bäst.', prompt,
+  options:[ratt, ...fel.map(f => f[0])], answer:ratt, hints, solution,
+  diagnose: raw => { const f = fel.find(x => x[0] === raw); return f ? f[1] : null; }, ...mer });
+/* T(fråga, svar, [godkända varianter], [[felsvar, förklaring], …], [ledtrådar], lösning, förklaring av andra fel, tillägg): ett kort ord */
+const T = (prompt, answer, accept, fel, hints, solution, annars, mer = {}) => fast({ kind:'text', instr:'Skriv ett ord.', prompt, answer, accept, hints, solution,
+  diagnose: raw => { const f = fel.find(x => norm(x[0]) === norm(raw)); return f ? f[1] : String(raw).trim() ? annars : null; }, ...mer });
+/* O(fråga, rader, rätt ordning som 'BCAD', [ledtrådar], lösning, förklaring av fel): eleven skriver bokstäverna i ordning */
+const O = (prompt, rader, ratt, hints, solution, fel, mer = {}) => { const b = ratt.split('');
+  return fast({ kind:'text', instr:`Skriv bokstäverna i rätt ordning, till exempel ${b.slice().sort().join(' ')}.`, prompt,
+    answer:b.join(' '), accept:[ratt, b.join(', '), b.join(','), b.join('-'), b.join(' - '), b.join(' – ')],
+    figure: FIG.lastext(null, rader.map((r, i) => `${'ABCDE'[i]}. ${r}`)), hints, solution, diagnose: raw => String(raw).trim() ? fel : null, ...mer }); };
+/* N(fråga, rätt tal, [[fel tal, förklaring], …], [ledtrådar], lösning, tillägg): skriv enheten i frågan */
+const N = (prompt, answer, wrongs, hints, solution, mer = {}) => () => numQ({ instr:'Skriv svaret som ett tal.', prompt, answer, wrongs, hints, solution, ...mer });
+/* Lästext, numrerade meningar och tabell. Lägg som sista argument: V(…, TEXT('Rubrik', 'stycke 1', 'stycke 2')).
+   Text och tabell tillsammans: { figure: TEXT(…).figure + TABELL(…).figure } */
+const TEXT = (rubrik, ...stycken) => ({ figure: FIG.lastext(rubrik, stycken) });
+const TABELL = (titel, kolumner, rader) => { const c = 'style="border-bottom:1px solid currentColor;padding:6px 8px 6px 0;text-align:left;vertical-align:top"', p = x => `<p style="margin:0">${esc(x)}</p>`;
+  return { figure:`<div class="lastext"><h3>${esc(titel)}</h3><table style="width:100%;border-collapse:collapse"><thead><tr>${kolumner.map(k => `<th scope="col" ${c}>${p(k)}</th>`).join('')}</tr></thead><tbody>${rader.map(r => `<tr>${r.map((x, i) => i ? `<td ${c}>${p(x)}</td>` : `<th scope="row" ${c}>${p(x)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>` }; };
+
+const MI = 'samhallskunskap-ak9-migration-integration';
+const P1 = [
+  V('Migration betyder att människor flyttar för att bo på en ny plats. Vilket är ett exempel på migration?', 'En familj lämnar Norge och bosätter sig i Sverige.',
+    [['En familj åker till Norge på semester i två veckor.','Var bor familjen när semestern är slut?'],['En familj har släktingar som bor i Norge.','Är det någon som byter plats att bo på?']],
+    ['Vem har fått ett nytt hem?','Skilj på att resa, att ha släkt och att flytta.'],
+    'Familjen byter hem. Man kan också flytta inom ett land, till exempel från Skåne till Norrbotten. Det är också migration.'),
+  T('Att flytta till ett land kallas att invandra. Vad kallas det att flytta från ett land?', 'utvandra', ['utvandrar','utvandring','att utvandra','utvandrade','emigrera','emigrerar','emigration','att emigrera'],
+    [['invandra','Det är att flytta in. Vad blir det åt andra hållet?'],['flytta','Det stämmer åt båda hållen. Vilket ord liknar invandra men visar att man lämnar landet?']],
+    ['Byt ut början av ordet invandra.','Vad är motsatsen till in?'],
+    'Den som lämnar ett land utvandrar. Samma person invandrar till det nya landet. Ett annat ord för att utvandra är emigrera.', 'Titta på början av ordet invandra. Vilken början visar att man lämnar landet?'),
+  V('Vanliga skäl att flytta är arbete, familj, studier och skydd. Selma flyttar till Finland för att bli läkare. När utbildningen är klar vill Selma flytta hem. Vilket skäl har Selma?', 'studier',
+    [['arbete','Arbetar Selma redan som läkare, eller är det något som ska komma senare?'],['skydd','Finns det något farligt som Selma behöver lämna?']],
+    ['Vad ska Selma göra i Finland de närmaste åren?','Skilj på det Selma gör nu och det som kommer efteråt.'],
+    'Selma flyttar för att gå en utbildning. En person kan också ha flera skäl på samma gång, till exempel studier och familj.'),
+  V('Asyl är skydd i ett annat land. Vem har skäl att söka asyl?', 'Mira, som riskerar fängelse för sina åsikter',
+    [['Tor, som har fått ett nytt jobb på ett sjukhus','Är Tor i fara, eller är det något som lockar på den nya platsen?'],['Alva, som vill bo närmare sina barnbarn','Vad är Alvas skäl: fara eller familj?']],
+    ['Vem är i fara där den bor?','Fundera på vad som händer om personen stannar.'],
+    'Mira riskerar att bli förföljd för sina åsikter. Tor flyttar för arbete och Alva för familjen. I Sverige prövar Migrationsverket varje ansökan om asyl för sig.'),
+  N('Ett år flyttar 900 personer till Alvhamn och 650 personer flyttar därifrån. Hur många fler är det som flyttar dit än därifrån?', 250,
+    [[1550,'Du har lagt ihop talen. Hur stor är skillnaden mellan dem?'],[350,'Kontrollera hundratalen. Hur långt är det från 650 till 900?']],
+    ['Vilka två tal ska du jämföra?','Börja på 650. Hur mycket fattas till 900?'],
+    '900 − 650 = 250. Den som bara läser att 900 har flyttat dit får inte hela bilden. Man behöver båda talen.'),
+  V('Segregation betyder att grupper lever åtskilda. Vilket är ett exempel på segregation?', 'De med hög och de med låg inkomst bor långt från varandra.',
+    [['Två familjer med olika inkomst bor i samma hus och möts ofta.','Lever familjerna åtskilda?'],['En stad har fyra parker men bara ett bibliotek.','Handlar det om grupper av människor?']],
+    ['Leta efter två grupper som sällan möts.','Vilka bor på olika platser?'],
+    'Här är två grupper åtskilda efter inkomst. Grupper kan också vara åtskilda efter till exempel utbildning, ursprung eller ålder.'),
+  V('Integration handlar om att alla kan delta i samhället. Både den som är ny och resten av samhället behöver göra något. Vad kan en chef på ett företag göra?', 'Bedöma dem som söker jobb efter vad de kan',
+    [['Anställa personer som chefen redan känner','Vilken chans får den som är ny på orten?'],['Säga nej till alla som är nya i landet','Vad händer med den som är ny och är bäst på jobbet?']],
+    ['Vad gör att den som är ny får samma chans som andra?','Tänk på en person som kan jobbet men inte känner någon på företaget.'],
+    'Om chefen ser till vad personen kan får alla en ärlig chans. Den som är ny har också ett eget ansvar, till exempel att lära sig språket, följa lagarna och söka jobb. Därför säger man att integration går åt två håll.'),
+  V('Lo föddes i Finland och flyttade till Sverige som bebis. Lo är svensk medborgare. Räknas Lo som utrikes född i statistiken?', 'Ja, för Lo är född i ett annat land.',
+    [['Nej, för Lo har bott här nästan hela livet.','Handlar ordet född om var man har bott eller var man kom till världen?'],['Nej, för Lo är svensk medborgare.','Ändras platsen där man är född när man blir medborgare?']],
+    ['Dela upp ordet: utrikes och född.','Vilken uppgift om Lo handlar om födelsen?'],
+    'Statistiken räknar bara var man är född. År 2025 var drygt 20 procent av Sveriges invånare utrikes födda. Siffran säger inget om vilket språk de talar eller hur länge de har bott här.'),
+  O('En flytt kan börja med en händelse och få följder för en hel ort. Ordna det som händer i Bruksby.', ['Skolan i Bruksby får färre elever.','Många familjer flyttar till andra orter.','Den stora fabriken i Bruksby stänger.','De som arbetade i fabriken hittar inga nya jobb i närheten.'], 'CDBA',
+    ['Vilken händelse startar allt?','Varför flyttar familjerna? Det måste komma före flytten.'],
+    'Fabriken stänger (C), jobben saknas (D), familjer flyttar (B) och skolan får färre elever (A). Orten som människor lämnar påverkas alltså också, inte bara orten de kommer till.', 'Varför flyttar familjerna? Och vad händer med skolan när de har flyttat?')
+];
+const P2 = [
+  V('I staden Tegelby bor de flesta med lång utbildning i centrum. De flesta med kort utbildning bor i utkanten. Vilken typ av segregation är det?', 'Socioekonomisk',
+    [['Etnisk','Säger texten något om var människorna kommer ifrån?'],['Demografisk','Säger texten något om hur gamla människorna är?']],
+    ['Vad är det som skiljer grupperna åt i texten?','Leta efter samma ord i tabellen.'],
+    'Uppdelningen följer utbildning. Då är den socioekonomisk. I verkligheten kan flera typer finnas på samma plats.',
+    TABELL('Tre typer av segregation', ['Typ','Uppdelning efter'], [['Socioekonomisk','inkomst, utbildning eller arbete'],['Etnisk','ursprung'],['Demografisk','ålder, till exempel barnfamiljer och äldre']])),
+  V('En tidning skriver att området Backen är segregerat. En forskare säger att det är hela staden som är segregerad. Hur tänker forskaren?', 'Det behövs minst två delar för att något ska vara åtskilt.',
+    [['Ett enda område är för litet för att någon ska kunna mäta det.','Handlar det om storleken, eller om hur delarna förhåller sig till varandra?'],['En stad har fler problem än ett område.','Säger ordet segregation något om hur många problem som finns?']],
+    ['Kan en ensam sak vara åtskild?','Vilka andra delar av staden behöver man jämföra Backen med?'],
+    'Segregation beskriver ett förhållande mellan delar. Ett område med bara höga inkomster är också en del av uppdelningen, även om det sällan är det som tidningarna skriver om.'),
+  N('År 2025 flyttade ungefär 89 400 personer till Sverige och 77 500 personer flyttade från Sverige. Hur många fler flyttade hit än härifrån?', 11900,
+    [[166900,'Du har lagt ihop talen. Hur stor är skillnaden?'],[12900,'Kontrollera tusentalen. Hur långt är det från 77 500 till 89 400?']],
+    ['Vilket räknesätt visar en skillnad?','Gå från 77 500 till 80 000 och sedan vidare till 89 400.'],
+    '89 400 − 77 500 = 11 900. Många flyttar alltså åt båda hållen. Den största gruppen som flyttade hit var födda i Sverige och kom tillbaka. Källa: SCB.'),
+  V('Tabellen visar hur många som sökte asyl i Sverige fyra olika år. Vilken slutsats stämmer med tabellen?', 'Antalet kan ändras mycket från ett år till ett annat.',
+    [['Antalet har ökat hela tiden sedan 2013.','Jämför 2015 med 2016. Åt vilket håll går det?'],['Antalet är ungefär lika stort från år till år.','Hur många gånger större är talet för 2015 än talet för 2016?']],
+    ['Jämför två rader i taget.','Hur stor är skillnaden mellan 2015 och 2016?'],
+    'År 2015 var antalet mer än fem gånger så stort som 2016. Krig i andra länder och ändrade regler i Sverige och EU påverkar hur många som söker. De flesta som har flytt från Ukraina har skydd enligt ett särskilt EU-beslut och finns inte med här.',
+    TABELL('Personer som sökte asyl i Sverige (avrundat, SCB)', ['År','Antal'], [['2013','54 300'],['2015','162 900'],['2016','28 900'],['2025','6 700']])),
+  T('En hyresvärd säger nej till en familj som kommer från ett annat land. Det enda skälet är ursprunget. Det är förbjudet i lag. Vad kallas det? Ordet börjar på dis-.', 'diskriminering', ['diskriminera','diskriminerar','diskrimination','diskriminiering','diskriminerig','diskreminering','en diskriminering'],
+    [['distans','Det betyder avstånd. Vad kallas det när någon behandlas sämre för till exempel sitt ursprung?'],['rasism','Det kan ligga bakom. Vad heter handlingen i lagen? Ordet börjar på dis-.']],
+    ['Vad heter det när någon behandlas sämre för till exempel sitt ursprung, sitt kön eller sin ålder?','Myndigheten som arbetar mot det förkortas DO.'],
+    'Lagen gäller bland annat när man söker jobb, bostad eller utbildning. Den som har blivit utsatt kan anmäla till Diskrimineringsombudsmannen, DO.', 'Tänk på vad D står för i DO. Vilket ord på dis- är det?'),
+  V('I ett påhittat försök skickas två likadana ansökningar till 100 företag. Bara namnet är olika. Den ena får svar från 30 företag, den andra från 20. Vad tyder försöket på?', 'Att namnet kan påverka vem som får svar',
+    [['Att den ena personen har bättre utbildning','Vad står det om innehållet i ansökningarna?'],['Att alla företag väljer efter namnet','Kan samma företag ha svarat på båda ansökningarna?']],
+    ['Vad är det enda som skiljer ansökningarna åt?','Försöket visar en skillnad. Hur mycket kan man säga utan att gå för långt?'],
+    'Allt utom namnet är lika, så namnet är den troliga förklaringen. Men försöket visar inte hur varje enskilt företag tänker. Ett försiktigt ord som ”kan” passar därför bra.'),
+  V('I Tegelby vill många bo nära släkt och vänner. Ingen har bestämt att staden ska delas upp, men det blir så ändå. Vad visar exemplet?', 'Många små val kan tillsammans dela en stad.',
+    [['Någon måste ha planerat uppdelningen i hemlighet.','Vad säger texten om vem som har bestämt?'],['Det är familjernas fel att staden är uppdelad.','Har varje familj gjort något fel när den vill bo nära sin släkt?']],
+    ['Vad händer när tusen familjer väljer på samma sätt?','Skilj på vad en familj vill och vad resultatet blir för hela staden.'],
+    'Varje val är rimligt, men resultatet blir något som ingen har valt. Egna val är en av flera orsaker. Skillnader i inkomst och var olika sorters bostäder ligger spelar också stor roll.'),
+  V('Vilken mening är en åsikt och inte en faktauppgift?', 'Kommunen borde ha fler språkkurser.',
+    [['Kommunens språkkurs har 240 deltagare i år.','Går det att räkna deltagarna?'],['Av deltagarna fick 60 ett arbete förra året.','Kan man ta reda på om det stämmer?']],
+    ['Vilken mening kan man inte kontrollera genom att räkna?','Leta efter ett ord som visar vad någon vill.'],
+    'Ordet ”borde” visar en åsikt. Man kan använda faktauppgifterna som stöd, men två personer kan läsa samma siffror och ändå vilja olika saker.'),
+  O('Två skolor i Tegelby har elever från var sitt område. Ordna det som händer när kommunen vill ändra på det.', ['Kommunen beslutar att bygga en gemensam skola mitt i staden.','Elever från båda områdena lär känna varandra.','Kommunen ser i sin statistik att skolorna har elever från var sitt område.','Den nya skolan öppnar och eleverna börjar i samma klasser.'], 'CADB',
+    ['Vad behöver kommunen veta innan den beslutar något?','Kan eleverna lära känna varandra innan skolan har öppnat?'],
+    'Kommunen ser uppdelningen (C), beslutar (A), skolan öppnar (D) och eleverna möts (B). Alla behöver inte tycka att det är en bra lösning. Någon kan få längre väg till skolan.', 'Vad är det som gör att kommunen alls börjar fundera på en ny skola?')
+];
+const P3 = [
+  V('Medelinkomsten i staden Ostholm har ökat med 10 procent. Kan staden ändå ha blivit mer segregerad?', 'Ja, om ökningen bara skedde där inkomsten redan var hög.',
+    [['Nej, för när medelvärdet ökar har alla fått högre inkomst.','Två personer tjänar 20 och 40. Den som tjänar 40 får 60. Vad händer med medelvärdet, och vad får den andra?'],['Nej, för inkomsten har ingen betydelse för var man bor.','Vad avgör vilka bostäder en familj har råd med?']],
+    ['Vad säger ett medelvärde om skillnaderna mellan områden?','Tänk dig två stadsdelar med olika inkomst. När växer skillnaden mellan dem?'],
+    'Ett medelvärde döljer skillnader. För att veta något om segregation behöver man jämföra områden med varandra, inte bara se på hela staden.'),
+  N('Tabellen visar två skolor. Hur många procentenheter skiljer det mellan skolorna i andelen elever som har föräldrar med högskoleutbildning?', 40,
+    [[80,'Det är skillnaden i antal elever. Hur stor andel av 200 är 140? Och 60?'],[70,'Det är andelen i Norra skolan. Hur stor är den i Södra skolan?'],[30,'Det är andelen i Södra skolan. Vad ska den jämföras med?']],
+    ['Räkna först ut hur många procent det är i varje skola.','140 av 200 är lika mycket som 70 av 100. Hur mycket är 60 av 200?'],
+    '140 av 200 är 70 procent och 60 av 200 är 30 procent. Skillnaden är 40 procentenheter. Med andelar kan man jämföra skolor även när de är olika stora.',
+    TABELL('Två skolor i Ostholm (skrivet för övningen)', ['Skola','Alla elever','Elever som har föräldrar med högskoleutbildning'], [['Norra','200','140'],['Södra','200','60']])),
+  V('Enligt Skolverket beror ungefär 25 procent av ökningen av skolsegregationen mellan 1998 och 2024 på skolvalet, alltså att elever kan välja skola. En elev skriver: ”Utan skolval försvinner en fjärdedel av skolsegregationen.” Vad är fel?', 'Siffran gäller ökningen och inte hela segregationen.',
+    [['Siffran är för låg, för skolvalet är den största orsaken.','Hur stor del av ökningen blir kvar om 25 procent beror på skolvalet?'],['Siffran gäller bara hur det var före 1998.','Vilka år nämner Skolverket?']],
+    ['Läs orden precis före ”skolsegregationen” i den första meningen.','Fanns det segregation redan 1998?'],
+    'En del av uppdelningen fanns redan 1998. Siffran förklarar det som har kommit till sedan dess. Resten av ökningen, ungefär 75 procent, beror enligt Skolverket på att vi bor mer uppdelat.'),
+  V('Ett förslag är att den som söker jobb i kommunen ska vara anonym i början, så att chefen inte ser namnet. Vilken orsak till ojämlikhet vill förslaget påverka?', 'Att någon väljs bort bara för sitt namn',
+    [['Att det finns för få lediga jobb i kommunen','Blir jobben fler när ansökan är anonym?'],['Att den som söker saknar rätt utbildning','Ändras personens utbildning av att namnet är dolt?']],
+    ['Vad är det chefen inte får veta?','Vilket problem försvinner när just den uppgiften är dold?'],
+    'Förslaget riktar sig mot en enda orsak. Den som i stället tror att problemet är språket eller utbildningen föreslår kanske kurser eller tydligare krav på att lära sig svenska. När du läser ett förslag kan du alltid fråga: Vilken orsak räknar det med?'),
+  V('Många läkare flyttar från land A till land B, där lönen är högre. Vem kan förlora på det?', 'Land A, som har utbildat läkarna och behöver dem',
+    [['Land B, som får fler läkare till sina sjukhus','Får land B mer eller mindre av det som behövs i vården?'],['Ingen, för läkarna får högre lön än förut','Läkarna tjänar på det. Vilka patienter blir utan läkare?']],
+    ['Vad har varje land före och efter flytten?','Vem har betalat för läkarnas utbildning?'],
+    'Land A kan få brist på läkare. Men bilden har flera sidor: många skickar pengar till sin familj, och en del flyttar hem igen med ny kunskap. Samma flytt kan alltså ge både vinster och förluster.'),
+  V('Vad är Ada och Bo överens om?', 'Att det finns företag som saknar personal',
+    [['Att fler ska få flytta hit för att arbeta','Vad säger Bo om det?'],['Att utbildning är det bästa sättet att få personal','Nämner Ada utbildning?']],
+    ['Vilket problem utgår båda från?','Skilj på problemet och på lösningen.'],
+    'De ser samma problem men vill lösa det på olika sätt. Hur många som ska få flytta till Sverige och vilka regler som ska gälla är politiska frågor där partierna tycker olika. Det blir ett bättre samtal om man först hittar det man är överens om.',
+    TEXT('Två röster (skrivna för övningen)', 'Ada: ”Företagen hittar inte personal. Låt fler flytta hit för att arbeta.”', 'Bo: ”Företagen hittar inte personal. Men utbilda först dem som redan bor här och saknar jobb.”')),
+  T('Tidningarna skriver nästan bara om brott i ett område. Någon som aldrig har varit där säger: ”Alla som bor där är likadana.” Vad kallas en sådan åsikt, som man har bestämt i förväg? Svara med ett ord på sex bokstäver. Det börjar på för-.', 'fördom', ['fördomar','en fördom','fördommar','fördomen','fördomsfull'],
+    [['förtal','Det är att sprida skadliga uppgifter om en viss person. Vad kallas en åsikt om en hel grupp som man inte känner?'],['förslag','Ett förslag är något man vill göra. Vad kallas en dom som man fäller i förväg?']],
+    ['Vad vet personen egentligen om dem som bor där?','Ordet används när någon dömer en hel grupp utan att känna den.'],
+    'Ordet är fördom. Tidningarna kan ha rätt i det de skriver, men ett urval av händelser säger inte hur alla som bor där är.', 'Personen fäller en dom före den vet något. Vilket ord på för- är det?'),
+  O('Ett dåligt rykte kan göra en stad mer uppdelad. I det här påhittade exemplet börjar det med medierna. Ordna händelserna.', ['En del av dem som bor där flyttar till andra områden.','Medierna skriver bara om problemen i området.','Affären i området får färre kunder och stänger.','Allt fler får en dålig bild av området.'], 'BDAC',
+    ['Vad händer med människors bild av området när de bara läser om problem?','Vad måste ha hänt innan affären får färre kunder?'],
+    'Bilden i medierna (B) sprids (D), en del flyttar (A) och affären stänger (C). Så behöver det inte gå. Många trivs och bor kvar, och kedjan kan brytas, till exempel med bra skola och service.', 'Varför flyttar en del därifrån? Och varför får affären färre kunder?'),
+  V('En kommun startar läxhjälp i ett område. Året efter har betygen stigit där. Kommunen säger att det beror på läxhjälpen. Vad behöver man veta för att kunna pröva det?', 'Om betygen också har stigit där det inte finns läxhjälp',
+    [['Om läxhjälpen är omtyckt av eleverna och deras föräldrar','Kan något vara omtyckt utan att höja betygen?'],['Om politikerna i kommunen är nöjda med resultatet','Visar det vad som orsakade att betygen steg?']],
+    ['Vad mer kan ha hänt under samma år?','Vad kan man jämföra området med?'],
+    'Om betygen steg lika mycket överallt kan något annat vara orsaken, till exempel nya lärare eller andra prov. Med en jämförelse går det att se om läxhjälpen gjorde skillnad.')
+];
+
+omrade({ arskurs:9, amne:'samhallskunskap', omrade:'individer-och-gemenskaper', namn:'Individer och gemenskaper',
+  vadKanDu:[
+    { del:MI, spar:1, uppgift:P1[3] }, { del:MI, spar:1, uppgift:P1[5] },
+    { del:MI, spar:2, uppgift:P2[0] }, { del:MI, spar:2, uppgift:P2[7] },
+    { del:MI, spar:3, uppgift:P3[0] }, { del:MI, spar:3, uppgift:P3[5] }
+  ],
+  delar:{
+    [MI]: {
+      titel:'Migration, integration och segregation',
+      forklaring:[
+        '[[Migration]] är att människor flyttar, inom ett land eller mellan länder. Vanliga skäl är arbete, familj, studier och skydd. En [[flykting]] riskerar förföljelse i sitt land och kan få [[asyl]] i ett annat. Många som flyttar till Sverige är födda här och kommer tillbaka.',
+        '[[Integration]] handlar om att alla ska kunna delta i samhället med samma rättigheter, skyldigheter och möjligheter. Det går åt två håll. Den som är ny behöver till exempel lära sig språket. Samhället behöver ge alla en ärlig chans.',
+        '[[Segregation]] är att grupper lever åtskilda. Uppdelningen kan följa inkomst och utbildning, ursprung eller ålder. Den har flera orsaker samtidigt: skillnader i inkomst, var olika sorters bostäder ligger, vad människor själva väljer och [[diskriminering]].',
+        'En följd kan vara att barn går i olika skolor och sällan möts. Vad samhället bör göra är en politisk fråga där människor tycker olika. Skilj därför på [[fakta]], som går att kontrollera, och [[värdering]]ar, som visar vad någon tycker är viktigt.'
+      ],
+      exempel:{ titel:'Exempel: Så kan du förklara en uppdelad stad', steg:[
+        'Vad ser vi? I den påhittade staden Marby bor nästan alla barnfamiljer i norr och nästan alla äldre i söder.',
+        'Vilket begrepp passar? Segregation, för två grupper lever åtskilda. Uppdelningen följer ålder.',
+        'Vad kan orsaken vara? I norr finns stora radhus. I söder finns små lägenheter med hiss.',
+        'Vad blir följden? Barnen och de äldre möts sällan. Skolan ligger långt från dem som skulle vilja hjälpa till där.',
+        'Vad kan man tycka? En vill blanda stora och små bostäder. En annan vill hellre ha en träffpunkt mitt i staden. Båda har skäl för sitt förslag.'] },
+      ord:{ 'migration':'Att människor flyttar, inom ett land eller mellan länder.', 'integration':'Att alla kan delta i samhället med samma rättigheter, skyldigheter och möjligheter.', 'segregation':'Att grupper lever åtskilda.', 'flykting':'En person som har lämnat sitt land och riskerar förföljelse där.', 'asyl':'Skydd i ett annat land.', 'diskriminering':'När någon behandlas sämre för till exempel sitt ursprung, sitt kön eller sin ålder.', 'fakta':'Uppgifter som går att kontrollera.', 'värdering':'Vad någon tycker är viktigt eller rätt.',
+        'förföljelse':'När någon jagas, fängslas eller skadas, till exempel för sin tro eller sina åsikter.', 'medborgare':'En person som har medborgarskap i ett land. Det ger till exempel rätt till landets pass.', 'utrikes född':'Född i ett annat land än det man bor i.', 'ursprung':'Var en person eller personens familj kommer ifrån.', 'inkomst':'Pengar som man får, till exempel lön.', 'medelinkomst':'Alla inkomster ihop, delat med antalet personer.', 'socioekonomisk':'Som har med inkomst, utbildning och arbete att göra.', 'etnisk':'Som har med ursprung och kultur att göra.', 'demografisk':'Som har med befolkningen att göra, till exempel ålder.', 'procentenhet':'Skillnaden mellan två procenttal.', 'hyresvärd':'Den som äger en bostad och hyr ut den.', 'anonym':'Utan att namnet syns.', 'statistik':'Siffror som någon har samlat in och ordnat.', 'rykte':'Vad människor säger och tror om något.' },
+      antal:8, spar:{ 1:P1, 2:P2, 3:P3 },
+      skriv:{
+        uppgift:'I den påhittade orten Alvhamn bor de som har bott där länge i den gamla byn. De som har flyttat dit de senaste åren bor i nya hus på andra sidan järnvägen. Grupperna möts sällan. Förklara läget med begreppen segregation och integration. Ta med två orsaker, en följd och två olika åsikter om vad kommunen bör göra. Skriv 7–9 meningar.',
+        checklista:['Jag använder begreppen segregation och integration.','Jag ger två orsaker och en följd.','Jag visar två olika åsikter med skäl.','Jag har skrivit 7–9 meningar.'],
+        exempel:'Alvhamn är segregerat, eftersom … En orsak kan vara … En annan orsak kan vara … Det kan leda till … Några tycker att … Andra tycker att …',
+        modell:{
+          1:'I Alvhamn finns segregation, för två grupper bor åtskilda. En orsak är att de nya husen byggdes på andra sidan järnvägen. En annan orsak är att människor gärna bor nära dem de redan känner. En följd är att grupperna inte lär känna varandra. Då går integrationen långsamt, för alla får inte samma chans att delta i det som händer på orten. Några tycker att kommunen ska ordna en gemensam träffpunkt, för då får alla en plats att mötas på. Andra tycker att pengarna ska gå till skolan, för där möts barnen varje dag.',
+          2:'Alvhamn är segregerat, eftersom de som har bott där länge och de som är nya lever på var sin sida av järnvägen. En orsak är att det bara fanns plats för nya hus på den ena sidan. En annan kan vara att bostäderna kostar olika mycket. Följden kan bli att de nya invånarna inte får veta vilka jobb och föreningar som finns. Då går integrationen långsammare. Integration går åt två håll, så både föreningarna och de nya invånarna behöver ta kontakt. Några vill att kommunen bygger en gångbro, så att vägen blir kortare. Andra säger att en bro inte räcker och vill hellre ge pengar till föreningar som värvar medlemmar på båda sidor.',
+          3:'Uppdelningen i Alvhamn är ett exempel på segregation, men det behöver inte vara någon som ville ha det så. Kommunen byggde där marken var ledig, och den som flyttade in tog den bostad som fanns. När grupperna väl bor åtskilda fortsätter det, eftersom man oftast umgås med sina grannar. En följd kan bli att varje sida får fördomar om den andra. Det gör integrationen långsammare, för den bygger på att alla får samma möjligheter att delta. En åsikt är att kommunen ska blanda nya och gamla hus när den bygger nästa gång. Skälet är att vardagliga möten då sker av sig själva. En annan åsikt är att var och en ska få välja sina kontakter, och att kommunen bara ska se till att service och skola är lika bra. För att välja behöver kommunen veta om människor saknar kontakt eller är nöjda som det är.' } }
+    }
+  }
+});
+})();
+/* === SLUT: individer-och-gemenskaper === */

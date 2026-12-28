@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-28 (**omgång A2 klar och publicerad, 478 delar. Nästa: A3, där Mustafa läser Migration, integration och segregation före publicering**; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
+**Senast uppdaterad:** 2026-12-28 (**A3 påbörjad: Migration, integration och segregation publicerad, 479 delar. Nästa i A3: Arbetsliv (åk 9) och Varför har vi lagar? (åk 5)**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -405,6 +405,11 @@ Hela uppdraget står i `content/plan-fem-delar.md`. En del i taget. Vänta på M
   - Andra blicken (två granskare): inget fel facit. Rättat bland annat två tvetydiga frågor, två övningar som liknade lektionen, ledtrådar som gav svaret och en fråga om känslig hud inför klassen.
   - Tid hemma efter magsjuka: 1177 säger minst ett dygn för skolbarn, Folkhälsomyndigheten minst ett par dagar efter sista symtomen. Det står i lärartexten.
   - **Ses över varje år:** vaccin i skolan (åk 1–2, 5 och 8–9).
+- **A3, del 1: Migration, integration och segregation (samhällskunskap åk 9) KLAR** (publicerad 2026-12-28, efter att Mustafa fått hela texten i `content/lasversion-migration-integration-segregation.md` och gett klartecken): lektion om den påhittade staden Lindstad i Lektionsguiden, och del med 27 övningar och skrivuppgift i Elevguiden, samma id `samhallskunskap-ak9-migration-integration`. Nytt område i Elevguiden åk 9: Individer och gemenskaper.
+  - Medvetna val: Lindstad delas av bostäder och inkomst, inte av ursprung. Fyra förslag utan partinamn. Ingen elev behöver säga vad den tycker. Reglerna för medborgarskap är inte med.
+  - Källor (2026-12-28): SCB (befolkningen 2025, utrikes födda, asylsökande per år, flyktingar och arbete 2019), Migrationsverket (flykting, asylsökande), Boverket (Segregationsbarometern; sidan om boendesegregation och rapport 2023:23 bara som utdrag), Skolverket (pressmeddelande 2 september 2025), regeringens mål för integration, SOU 2024:12 (utdrag), DO.
+  - Andra blicken (två granskare): ett facit som inte alltid stämde är rättat. Rättat också bland annat definitionerna av flykting och medborgare, och balansen mellan de fyra förslagen.
+  - **Ses över varje år:** SCB:s siffror, Migrationsverkets ord för asylsökande och målet för integrationspolitiken. Siffrorna om arbete är från 2019: byt när SCB har nyare.
 
 ### Jämförelse mellan Lektionsguiden och Elevguiden (2026-12-27)
 794 lektioner (256 i F–3, 90 praktiska i åk 4–9, 448 övriga i åk 4–9) och 473 delar (448 med samma id som en lektion, 25 egna). Ingen lektion i åk 4–9 utanför de praktiska ämnena saknar del. Luckorna mot Lgr22 är märkta "fyll nu" (30 delar, tre omgångar A–C; upplägget för omgång A är godkänt 2026-12-27, se `content/plan-omgang-a.md`) eller "vänta" i `content/plan-remiss-2028.md` avsnitt 6. **Bygg inget förrän Mustafa har svarat.**
