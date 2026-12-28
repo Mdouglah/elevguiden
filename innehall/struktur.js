@@ -1095,6 +1095,11 @@ const STRUKTUR = {
       "id": "biologi-ak5-matens-vag",
       "titel": "Matens väg genom kroppen",
       "mal": "Hur maten bryts ner och tas upp i kroppen."
+     },
+     {
+      "id": "biologi-ak5-frisk-och-sjuk",
+      "titel": "Frisk och sjuk",
+      "mal": "Berätta om vanliga sjukdomar, hur man skyddar sig och vad som får kroppen att må bra."
      }
     ]
    },

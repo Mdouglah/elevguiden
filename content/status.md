@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-28 (**omgång A2 halvvägs: Sömn, stress och beroende åk 8 publicerad, 477 delar. Kvar i A2: Frisk och sjuk åk 5**; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
+**Senast uppdaterad:** 2026-12-28 (**omgång A2 klar och publicerad, 478 delar. Nästa: A3, där Mustafa läser Migration, integration och segregation före publicering**; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -400,7 +400,11 @@ Hela uppdraget står i `content/plan-fem-delar.md`. En del i taget. Vänta på M
   - Texten beskriver medvetet inte hur medel används. Beroende i familjen finns bara på faktakort 5 och i övning 2.8 (Liv hos kuratorn).
   - Källor: 1177 (sömn, stress, droger, alkohol, nikotin, barn i familjer), UMO, Hjärnfonden, Livsmedelsverket 2026 (koffein), lag (2022:1257) 19 §, socialtjänstlagen (2025:400) 19 kap. 1 §, Bris, Maskrosbarn, Trygga Barnen, Sluta-röka-linjen. Kontrollera stödlinjernas nummer och öppettider varje läsår.
   - Andra blicken (två granskare): inget fel facit. Rättat bland annat tre situationer som liknade lektionen, två ordna-uppgifter med flera möjliga ordningar, felsvar som kunde såra och för starka löften om att bli fri.
-- **A2, del 2: Frisk och sjuk (åk 5)** är inte påbörjad.
+- **A2, del 2: Frisk och sjuk (biologi åk 5) KLAR** (publicerad 2026-12-28): lektion med Färgsmittan (tvättbar fingerfärg) och sex sjukdomskort, och del med 27 övningar och skrivuppgift i Elevguiden, samma id `biologi-ak5-frisk-och-sjuk`.
+  - Källor (öppnade 2026-12-28): 1177 (förkylning, förkylning hos barn, influensa, vinterkräksjuka, halsfluss, handtvätt, feber, astma, typ 1-diabetes, barns sömn), Folkhälsomyndigheten (vinterns smittor, vinterkräksjuka, barnvaccinationsprogrammet, vaccin mot mässling, fysisk aktivitet), Bris.
+  - Andra blicken (två granskare): inget fel facit. Rättat bland annat två tvetydiga frågor, två övningar som liknade lektionen, ledtrådar som gav svaret och en fråga om känslig hud inför klassen.
+  - Tid hemma efter magsjuka: 1177 säger minst ett dygn för skolbarn, Folkhälsomyndigheten minst ett par dagar efter sista symtomen. Det står i lärartexten.
+  - **Ses över varje år:** vaccin i skolan (åk 1–2, 5 och 8–9).
 
 ### Jämförelse mellan Lektionsguiden och Elevguiden (2026-12-27)
 794 lektioner (256 i F–3, 90 praktiska i åk 4–9, 448 övriga i åk 4–9) och 473 delar (448 med samma id som en lektion, 25 egna). Ingen lektion i åk 4–9 utanför de praktiska ämnena saknar del. Luckorna mot Lgr22 är märkta "fyll nu" (30 delar, tre omgångar A–C; upplägget för omgång A är godkänt 2026-12-27, se `content/plan-omgang-a.md`) eller "vänta" i `content/plan-remiss-2028.md` avsnitt 6. **Bygg inget förrän Mustafa har svarat.**

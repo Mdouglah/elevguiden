@@ -551,15 +551,146 @@ const M3 = [
     'Mening 2 stämmer inte. Blodet hämtar den mesta näringen i tunntarmen. Där finns tarmluddet, som gör ytan stor.', { ...RADER('Maten börjar brytas ner redan i munnen.','Blodet hämtar den mesta näringen i tjocktarmen.','Vatten tas upp i både tunntarmen och tjocktarmen.','Levern hjälper till fast maten inte passerar den.'), instr:'Skriv meningens nummer.' })
 ];
 
+/* ---------- Frisk och sjuk ---------- */
+/* Fakta kontrollerade 2026-12-28 (1177, Folkhälsomyndigheten). Personerna och siffrorna är påhittade. */
+const RORELSE = TABELL('Iris vecka (minuter)', ['Dag','Cyklar','Leker ute'], [['Måndag','15','50'],['Tisdag','20','10'],['Onsdag','0','40']]);
+const KALAS = TEXT('Kalaset (skriven för övningen)',
+  'Mio kräks på fredagskvällen. På lördagen mår Mio bra igen, och klockan tolv börjar elvaårskalaset. Åtta barn äter popcorn ur samma skål.',
+  'På söndagen är tre av gästerna magsjuka. Leia är en av dem. Leia kräks sista gången klockan 18.',
+  'På måndagen är Leia pigg. Klockan 17 börjar simträningen. ”Då går jag dit!” säger Leia. ”Har det gått ett helt dygn då?” undrar pappa.');
+const PUMP = TEXT('Vilgots pump (skriven för övningen)',
+  'Vilgot har typ 1-diabetes. Kroppen har slutat göra insulin. Insulin hjälper kroppen att använda sockret i blodet. Därför får Vilgot insulin från en liten pump, dag och natt.',
+  '”Har du ätit för mycket godis?” frågar en ny klasskamrat.',
+  '”Nej, det beror inte på vad jag har ätit”, säger Vilgot. ”Kroppens försvar tog fel och skadade cellerna som gör insulin.”',
+  '”Kan jag få det av dig?” ”Nej. Du kan låna min penna utan att bli sjuk.”');
+const MAGE = TABELL('Magsjuka elever i en skola (påhittade siffror)', ['Dag','Sjuka'], [['Måndag','1'],['Tisdag','3'],['Onsdag','7'],['Torsdag','13']]);
+
+const H1 = [
+  V('Varför blir man förkyld?', 'Ett virus har kommit in i kroppen.',
+    [['Man har ätit för lite frukt.','Frukt är bra för kroppen. Men vad är det som smittar?'],['Man har frusit ute på rasten.','Det kan kännas kallt och obehagligt. Men vad är det som smittar?']],
+    ['Vad är det som kan smitta?','Det är så litet att det inte syns.'],
+    'Förkylning beror nästan alltid på ett virus. Det går från person till person utan att någon ser det. Det är inte någons fel att bli förkyld.'),
+  V('Alva känner att en nysning är på väg. Det finns inget papper i närheten. Vad är bäst att göra?', 'Nysa i armvecket',
+    [['Nysa i händerna','Vad tar Alva i med händerna sedan?'],['Nysa rakt fram','Vart flyger dropparna då?']],
+    ['Var ska dropparna hamna för att inte nå någon annan?','Vilken del av kroppen tar man nästan aldrig i saker med?'],
+    'I armvecket fastnar många av dropparna i tyget. Då hamnar de inte på händerna, och färre flyger iväg till någon annan.'),
+  T('Nils tar tempen. Termometern visar 38,6 grader. Vad kallas det när kroppen är så varm?', 'feber', ['febern','hög feber','har feber','man har feber'],
+    [['sjuk','Nils kan vara sjuk. Men vad kallas det när kroppen är för varm?'],['varm','Ja, kroppen är varm. Vad heter det när den är 38 grader eller mer?'],['förkylning','Det är en sjukdom. Vad kallas det att kroppen är för varm?']],
+    ['Det är ett tecken på att kroppen arbetar mot en sjukdom.','Vad brukar man säga att en person har när pannan är het?'],
+    'Det kallas feber när kroppen är 38 grader eller varmare. Den hjälper kroppens försvar, för virus och bakterier trivs sämre när det är varmt.', 'Vad säger man att en person har när termometern visar 38 grader eller mer?'),
+  V('Vilken av de här sjukdomarna smittar inte?', 'Astma',
+    [['Influensa','Den beror på ett virus. Vad kan ett virus göra?'],['Vinterkräksjuka','Vad brukar hända i en klass när någon får den?']],
+    ['Vilka av dem beror på ett virus?','En av sjukdomarna handlar om luftrör som är känsliga.'],
+    'Vid astma är luftrören känsliga. Det kommer inte av ett virus från någon annan. Man kan leka och dela saker som vanligt.'),
+  N('Man ska tvätta händerna med tvål i ungefär 30 sekunder. Lo sjunger en ramsa som tar 10 sekunder. Hur många gånger ska Lo sjunga ramsan?', 3,
+    [[20,'Du har räknat 30 − 10. Hur många gånger får 10 plats i 30?'],[40,'Du har lagt ihop talen. Hur många gånger får 10 plats i 30?'],[300,'Du har räknat 30 · 10. Hur många gånger får 10 plats i 30?']],
+    ['Hur lång tid har gått när Lo har sjungit ramsan två gånger?','Räkna 10, 20 och så vidare tills du är framme.'],
+    '10 + 10 + 10 = 30. Lo ska sjunga ramsan 3 gånger. Då hinner tvålen få bort det mesta av smutsen, virusen och bakterierna.'),
+  V('Noel har klappat en hund och ska äta en smörgås. Vad ska Noel göra först?', 'Tvätta händerna med tvål och vatten',
+    [['Torka av händerna på tröjan','Försvinner det som inte syns då?'],['Skölja fingertopparna i kallt vatten','Var på händerna kan det finnas bakterier? Vad mer än vatten behövs?']],
+    ['Vad kan finnas på händerna fast det inte syns?','Vad gör att smuts släpper från huden?'],
+    'Tvålen gör att smuts, virus och bakterier släpper från huden. Sedan sköljer vattnet bort dem. Det är bra att göra före maten och efter toaletten.'),
+  O('Tuva ska tvätta händerna före maten. Ordna det som händer.', ['Tuva gnuggar in tvålen i ungefär 30 sekunder.','Tuva torkar händerna torra.','Tuva blöter händerna och tar tvål.','Tuva sköljer bort tvålen.'], 'CADB',
+    ['Vad behövs på händerna innan man kan gnugga?','Vad måste bort innan man torkar sig?'],
+    'Tuva tar vatten och tvål (C) och gnuggar (A). Då släpper smuts, virus och bakterier från huden. Vattnet sköljer bort dem (D). Sist torkar Tuva händerna (B).', 'Vad behöver Tuva göra innan tvålen kan sköljas bort?'),
+  V('Barn mår bra av att röra sig minst 60 minuter om dagen. Vilken dag gör Iris det?', 'På måndagen',
+    [['På tisdagen','Hur mycket blir 20 + 10?'],['På onsdagen','Hur många minuter leker Iris ute den dagen? Räcker det?']],
+    ['Lägg ihop minuterna för varje dag.','Vilken dag blir det 60 eller mer?'],
+    'På måndagen blir det 15 + 50 = 65 minuter. All rörelse räknas ihop. Hjärtat, musklerna och skelettet blir starkare, och många sover bättre.', RORELSE),
+  V('Samir ligger vaken för att det snurrar många oroliga tankar i huvudet. Vad är ett bra första steg?', 'Berätta för en vuxen som Samir litar på',
+    [['Hålla tankarna för sig själv','Vem kan hjälpa till om ingen vet?'],['Titta på mobilen tills tankarna är borta','Vad gör ljuset och alla intryck med den som ska sova?']],
+    ['Hälsa handlar också om hur man har det i tankarna.','Vad kan göra att Samir inte är ensam med oron?'],
+    'Att må bra gäller både kroppen och tankarna. En vuxen hemma, läraren, skolsköterskan eller kuratorn kan lyssna och hjälpa. Man kan också ringa Bris på 116 111 eller chatta på bris.se.')
+];
+const H2 = [
+  V('Läs om kalaset. Hur kan smittan ha spridits?', 'Många händer tog ur samma skål.',
+    [['Barnen åt mycket popcorn på kort tid.','Kan popcorn ge flera barn samma magsjuka? Vad mer hade barnen gemensamt?'],['Barnen var ute i kylan för länge.','Står det något om det i texten? Vad gjorde alla barnen?']],
+    ['Vad gjorde alla åtta barnen på kalaset?','Mio kräktes kvällen före. Vad kan finnas kvar på händerna?'],
+    'Man kan smitta fast man mår bra igen. Smittan kan ha följt med en hand till skålen och sedan till fler händer. Det syns inte utanpå, så det är inte Mios fel. Därför är rådet att vänta minst ett dygn.', KALAS),
+  V('Läs om kalaset. Har det gått ett dygn för Leia när simträningen börjar?', 'Nej, det fattas en timme.',
+    [['Ja, för det är en ny dag.','Hur många timmar är ett dygn?'],['Ja, det har gått en timme mer än ett dygn.','Vad är klockan 24 timmar efter söndag klockan 18?']],
+    ['Hur många timmar är ett dygn?','Börja vid Leias sista kräkning. Vad är klockan 24 timmar senare?'],
+    'Ett dygn är 24 timmar. Från söndag klockan 18 till måndag klockan 18 är det ett dygn. Klockan 17 fattas det en timme. Leia kan vänta till nästa träning.', KALAS),
+  T('Man kan tvätta händerna, vaccinera sig och borsta tänderna för att en sjukdom inte ska komma. Vad kallas det med ett ord? Att …', 'förebygga', ['att förebygga','förebyggande','förebygger','före bygga'],
+    [['förhindra','Det betyder nästan samma sak. Vilket ord börjar på före-?'],['skydda','Det är nära. Vilket ord börjar på före-?'],['bota','Det gör man när någon redan är sjuk. Vad gör man i förväg?'],['behandla','Det gör man när någon redan är sjuk. Vad gör man i förväg?']],
+    ['Gör man det innan eller efter att någon blir sjuk?','Ordet börjar på före-.'],
+    'Det kallas att förebygga. Då gör man något i förväg. Att behandla är det man gör när sjukdomen redan har kommit.', 'Vilket ord betyder att göra något i förväg så att det inte blir dåligt?'),
+  V('Yasmin har influensa. Varför får Yasmin inte antibiotika?', 'Den verkar på bakterier, inte på virus.',
+    [['Den är bara till för vuxna personer.','Barn kan också få antibiotika. Vad beror influensa på?'],['Febern måste bli högre först.','Vad är det som gör Yasmin sjuk: virus eller bakterier?']],
+    ['Vad beror influensa på?','Vad är det antibiotika kan stoppa?'],
+    'Influensa beror på ett virus. Antibiotika kan inte stoppa virus. Yasmin behöver vila och dricka. Blir någon mycket sjuk ska vården bedöma vad som behövs.'),
+  V('Tabellen visar hur två personer mår. Vem har troligen influensa?', 'Lo, för febern är hög och kroppen värker.',
+    [['Kim, för näsan rinner mycket mer än hos den andra.','Vid vilken sjukdom är snuva det vanligaste?'],['Kim, för temperaturen är lägre och Kim är bara lite trött.','Vilken av sjukdomarna är oftast kraftigast?']],
+    ['Vilken av sjukdomarna brukar vara kraftigast?','Jämför temperaturen och hur kroppen känns.'],
+    'Influensa är oftast kraftigare än en förkylning, med hög feber och värk i kroppen. Tabellen ger en ledtråd, men det behövs ett prov för att veta säkert.',
+    TABELL('Så mår de', ['','Kim','Lo'], [['Temperatur','37,9','39,6'],['Näsan','rinner','lite täppt'],['Kroppen','lite trött','värker']])),
+  O('Ett virus kommer in i kroppen. Ordna det som händer.', ['I värmen går det långsammare för viruset att bli fler.','Viruset kommer in genom näsan.','Kroppen är frisk, och temperaturen blir som vanligt.','Försvaret märker viruset och höjer temperaturen.'], 'BDAC',
+    ['Vad måste hända innan försvaret kan märka något?','Vad är det för nytta med att kroppen blir varm?'],
+    'Viruset kommer in (B). Försvaret höjer temperaturen (D). I värmen går det långsammare för viruset att bli fler (A), och försvaret hinner ikapp. Sedan blir temperaturen som vanligt (C).', 'Varför blir kroppen varm? Vad har hänt före?'),
+  N('En skola har 240 elever. En dag i februari är en sjättedel av eleverna hemma och sjuka. Hur många elever är i skolan?', 200,
+    [[40,'Så många är hemma. Hur många är kvar i skolan?'],[234,'Du har tagit bort 6 elever. Hur många är en sjättedel av 240?'],[280,'Du har lagt till de sjuka. Är de i skolan eller hemma?']],
+    ['Hur mycket är 240 delat med 6?','Räkna först ut hur många som är sjuka. Ta sedan bort dem från alla elever.'],
+    '240 / 6 = 40 elever är hemma. 240 − 40 = 200 elever är i skolan. När de sjuka vilar hemma är det färre som kan bli smittade.'),
+  V('Vad gör ett vaccin?', 'Det låter kroppen öva innan smittan kommer.',
+    [['Det gör en sjuk person frisk på en dag.','Får man vaccin före eller efter att man har blivit sjuk?'],['Det skyddar mot alla sjukdomar på en gång.','Varför finns det då olika vaccin?']],
+    ['När får man ett vaccin: före eller efter sjukdomen?','Tänk på hur ett lag gör före en match.'],
+    'Vaccinet visar kroppen något ofarligt som liknar smittan. Då lär sig försvaret känna igen den. I Sverige är vaccinerna i barnvaccinationsprogrammet gratis.'),
+  V('Astma smittar inte. Ändå kan Elis få mer besvär av sin astma när en kompis är förkyld. Varför?', 'Elis kan bli förkyld, och då påverkas luftrören.',
+    [['Kompisens förkylning kan göras om till astma i luften mellan dem.','Vad är det som smittar: förkylningen eller astman?'],['Elis får astma på nytt varje gång någon hostar i närheten.','Har Elis astma redan innan kompisen hostar?']],
+    ['Vad kan Elis bli smittad av?','Hur är luftrören hos den som har astma?'],
+    'Förkylningen smittar, men inte astman. Luftrören är känsliga hos Elis, så en förkylning kan göra dem trängre. Då kan medicin som man andas in hjälpa.')
+];
+const H3 = [
+  V('Tabellen visar hur många elever som är magsjuka varje dag. Hur förändras antalet?', 'Det ökar mer för varje dag.',
+    [['Det ökar lika mycket varje dag.','Hur stor är ökningen från måndag till tisdag? Och från onsdag till torsdag?'],['Det ökar mindre för varje dag.','Jämför den första ökningen med den sista. Vilken är störst?']],
+    ['Räkna ut hur många fler det är varje dag.','Från måndag till tisdag är det 2 fler. Hur är det sedan?'],
+    'Det blir 2 fler, sedan 4 fler och sedan 6 fler. Ökningen blir större för varje dag. Därför är det bra att stoppa smittan tidigt.', MAGE),
+  V('Vad kan förklara att de sjuka ökar som i tabellen?', 'Fler sjuka kan smitta ännu fler.',
+    [['En person smittar alla andra.','Hur skulle tisdagen se ut om en enda elev smittade alla?'],['Alla blev smittade samtidigt.','Hur skulle tabellen se ut om alla blev sjuka på en gång?']],
+    ['Hur många kan föra smittan vidare på måndagen? Och på onsdagen?','Tänk på vad varje ny sjuk elev kan göra med smittan.'],
+    'Varje elev som blir sjuk kan smitta flera andra. Ju fler som är sjuka, desto fler vägar finns det för smittan. Stannar några hemma i tid blir det färre vägar.', MAGE),
+  V('Läs om Vilgot. Vad tror klasskamraten först, som inte stämmer?', 'Att diabetes kommer av godis',
+    [['Att Vilgot får insulin också på natten','Vad står det i texten om dag och natt?'],['Att man kan låna Vilgots penna','Vem säger det, och stämmer det?']],
+    ['Vad är det första klasskamraten frågar?','Jämför den frågan med det Vilgot svarar.'],
+    'Klasskamraten trodde att godis var orsaken. Typ 1-diabetes beror inte på vad man har ätit. Det är inte Vilgots fel, och det är bra att fråga så att man får veta.', PUMP),
+  V('Läs om Vilgot. Varför behövs pumpen också när Vilgot mår bra?', 'Kroppen gör inget eget insulin.',
+    [['Pumpen lär kroppen att göra insulin igen.','Vad har hänt med cellerna som gör insulin?'],['Insulinet hindrar att andra blir smittade.','Vad säger Vilgot om att låna pennan?']],
+    ['Vad är det kroppen har slutat med?','Behöver kroppen använda socker bara när man är sjuk?'],
+    'Kroppen använder socker hela tiden, också när man sover. Utan insulin fungerar det inte. Insulinet botar inte sjukdomen, men med det kan Vilgot leka, idrotta och gå i skolan.', PUMP),
+  T('Freja och Elias har båda ont i halsen och hostar. Ändå har de olika sjukdomar. Läkaren säger: ”Samma ______ kan finnas vid flera sjukdomar. Därför tar vi ett prov.” Vilket ord saknas?', 'symtom', ['symptom','ett symtom','symtomen','ett symptom','symptomen'],
+    [['sjukdom','Freja och Elias har olika sjukdomar. Vad är det som är lika?'],['virus','Provet kan visa om det är ett virus. Vad kallas det man märker, till exempel hosta?'],['tecken','Ja, det betyder tecken. Vilket ord använder läkaren?']],
+    ['Vad är lika hos Freja och Elias?','Ordet betyder tecken på att man är sjuk.'],
+    'Ordet är symtom. Hosta och ont i halsen är symtom som finns vid flera sjukdomar. Därför behöver vården ibland ta ett prov för att veta vad det är.', 'Vad kallas det man märker när man är sjuk, till exempel hosta?'),
+  N('Tänk dig att en person blir sjuk på dag 1. Varje person som blir sjuk smittar två nya dagen efter, och sedan inga fler. Hur många nya blir sjuka på dag 5?', 16,
+    [[31,'Så många är det om man räknar ihop alla dagar. Hur många är nya på dag 5?'],[8,'Det är de nya på dag 4. Hur många blir det nästa dag?'],[10,'Du har lagt till 2 varje dag. Men varje person smittar två. Vad händer med antalet?'],[32,'Det är de nya på dag 6. Räkna dagarna en gång till. Vilket tal hör till dag 5?']],
+    ['På dag 2 är det 2 nya. Hur många nya smittar de?','Skriv upp dag för dag. Vad händer med antalet varje gång?'],
+    '1, 2, 4, 8, 16. Antalet nya dubblas varje dag. I verkligheten går det inte så jämnt, men modellen visar varför en smitta kan växa fort.'),
+  V('Många är magsjuka på en skola. Rektorn köper handsprit till matsalen. Vad är det bästa rådet till rektorn?', 'Se till att alla hinner tvätta händerna med tvål.',
+    [['Köp mer handsprit och ställ en flaska på varje bord i matsalen.','Räcker handsprit mot magsjuka?'],['Ta bort handspriten och vänta tills alla är friska igen.','Hur sprids smittan medan man väntar?']],
+    ['Vad tar bäst bort virus som ger magsjuka?','Rektorn vill stoppa smittan före maten. Vad behövs i matsalen?'],
+    'Handsprit räcker inte mot virus som ger magsjuka. Tvål och vatten sköljer bort dem. Då behövs både tvål och tid, till exempel fem minuter före lunchen.'),
+  V('Två elever har halsfluss. Den ena får antibiotika men inte den andra. Hur kan det vara rätt i båda fallen?', 'Den ena kan ha bakterier och den andra virus.',
+    [['Den ena är längre och behöver därför mer medicin än den andra.','Vad är det antibiotika verkar på?'],['Den andra har haft ont i halsen förut och är därför van.','Vad kan halsfluss bero på?']],
+    ['Halsfluss kan bero på två olika saker. Vilka?','Vad kan antibiotika stoppa, och vad kan den inte stoppa?'],
+    'Halsfluss kan bero på bakterier eller virus. Antibiotika verkar bara på bakterier. Vården kan ta ett prov i halsen. Ibland går det också över utan medicin.'),
+  V('En bebis är för liten för att få vaccin mot mässling. Hur kan bebisen ändå få skydd?', 'Genom att de flesta runt omkring är vaccinerade',
+    [['Genom att bebisen får antibiotika i förväg av en läkare','Mässling beror på ett virus. Vad verkar antibiotika på?'],['Genom att bebisen är inomhus hela vintern','Kan någon ta med sig viruset hem?']],
+    ['Hur kommer viruset fram till bebisen?','Tänk på vägen. Vad händer om personerna på vägen inte blir sjuka?'],
+    'Mässlingsviruset går från människa till människa. När de flesta är vaccinerade hittar det sällan fram till bebisen. Vaccinet skyddar alltså fler än den som får det.')
+];
+
 const MV = 'biologi-ak5-matens-vag';
+const FS = 'biologi-ak5-frisk-och-sjuk';
 omrade({ arskurs:'5', amne:'biologi', omrade:'kropp-och-halsa', namn:'Kropp och hälsa',
   vadKanDu:[
     { del:MV, spar:1, uppgift:M1[0] },
+    { del:FS, spar:1, uppgift:H1[3] },
     { del:MV, spar:1, uppgift:M1[3] },
-    { del:MV, spar:2, uppgift:M2[0] },
+    { del:FS, spar:2, uppgift:H2[3] },
     { del:MV, spar:2, uppgift:M2[5] },
+    { del:FS, spar:2, uppgift:H2[7] },
     { del:MV, spar:3, uppgift:M3[3] },
-    { del:MV, spar:3, uppgift:M3[2] }
+    { del:FS, spar:3, uppgift:H3[7] }
   ],
   delar:{
     'biologi-ak5-matens-vag':{
@@ -603,6 +734,48 @@ omrade({ arskurs:'5', amne:'biologi', omrade:'kropp-och-halsa', namn:'Kropp och 
           1:'I munnen krossar tänderna riset. Musklerna i matstrupen trycker ner det. I magsäcken knådas riset med magsaft. I tunntarmen går näringen till blodet.',
           2:'Resan börjar i munnen, där riset tuggas och blandas med saliv. Musklerna i matstrupen trycker det till magsäcken. Där knådas det med sur magsaft. I tunntarmen bryts riset ner till mycket små delar, och näringen går till blodet. Tjocktarmen tar upp vatten ur det som är kvar.',
           3:'Här i munnen krossar tänderna riskornen, och enzymer i saliven börjar dela stärkelsen. Struplocket stänger luftstrupen, och tuggan trycks ner genom matstrupen. I magsäcken knådas riset med sur magsaft, så att det blir som en soppa. Sedan kommer vi till tunntarmen, där väggen är full av tarmludd. Den stora ytan gör att mycket näring kan gå till blodet. I tjocktarmen tas vatten upp, och resterna samlas i ändtarmen.'
+        }
+      }
+    },
+    'biologi-ak5-frisk-och-sjuk':{
+      titel:'Frisk och sjuk',
+      forklaring:[
+        'Många sjukdomar beror på [[virus]] eller [[bakterier|bakterie]]. De är så små att de inte syns. En sjukdom som går från en person till en annan [[smittar|smitta]]. Smittan kan komma med droppar när någon hostar eller nyser, och via händer och saker.',
+        'Man kan [[förebygga]] sjukdomar. Tvätta händerna med tvål i ungefär 30 sekunder. Nys i armvecket. Stanna hemma när du är sjuk. Ett [[vaccin]] låter kroppen öva i förväg.',
+        'När kroppen är 38 grader eller varmare kallas det [[feber]]. Den hjälper kroppens försvar. [[Antibiotika|antibiotika]] är medicin som verkar på bakterier men inte på virus.',
+        'En del sjukdomar smittar inte, till exempel [[astma]] och typ 1-diabetes. Det är inte någons fel att bli sjuk. Kroppen mår bra av sömn, rörelse, mat och av att ha någon att prata med. Undrar du något om din kropp kan du fråga skolsköterskan.'
+      ],
+      exempel:{ titel:'Exempel: Nora har ont i halsen', steg:[
+        'Nora har ont i halsen, är snuvig och har 38,2 grader.',
+        'Vad kan det vara? Det liknar en förkylning. Den beror nästan alltid på ett virus.',
+        'Hjälper antibiotika? Nej, inte mot virus. Nora behöver vila och dricka.',
+        'Kan Nora smitta? Ja. Därför stannar Nora hemma och hostar i armvecket.',
+        'När kan Nora gå till skolan? När febern har varit borta ett dygn utan medicin och Nora orkar en hel skoldag.'
+      ] },
+      ord:{
+        'virus':'Något mycket litet som kan göra oss sjuka. Det måste in i kroppens celler för att bli fler.',
+        'bakterie':'En mycket liten levande cell. De flesta är ofarliga, men några gör oss sjuka.',
+        'smitta':'När en sjukdom går från en person till en annan.',
+        'förebygga':'Göra något i förväg så att något dåligt inte händer.',
+        'vaccin':'Något man får i förväg så att kroppen kan öva på att stoppa en sjukdom.',
+        'feber':'När kroppen är 38 grader eller varmare.',
+        'antibiotika':'Medicin som verkar på bakterier men inte på virus.',
+        'astma':'Sjukdom där luftrören är känsliga. Den smittar inte.',
+        'insulin':'Ett ämne som hjälper kroppen att använda sockret i blodet.',
+        'typ 1-diabetes':'Sjukdom där kroppen har slutat göra insulin. Den smittar inte.',
+        'symtom':'Tecken på att man är sjuk, till exempel hosta.',
+        'dygn':'24 timmar.'
+      },
+      antal:8,
+      spar:{ 1:H1, 2:H2, 3:H3 },
+      skriv:{
+        uppgift:'Fotbollslaget Kometen ska åka på cup och sova i en skola. Förra året blev halva laget magsjukt. Skriv råd till laget, så att fler får vara friska i år. Förklara varför råden hjälper. Skriv 4–7 meningar.',
+        checklista:['Jag berättar hur smittan kan spridas.','Jag ger minst två råd.','Jag förklarar varför råden hjälper.','Jag skriver vad den som blir sjuk ska göra.','Jag har skrivit 4–7 meningar.'],
+        exempel:'Hej Kometen! Magsjuka sprids snabbt via händerna. Därför …',
+        modell:{
+          1:'Magsjuka sprids med händerna. Tvätta händerna med tvål före maten, för då sköljs viruset bort. Drick ur din egen flaska, så att smittan inte går vidare. Den som blir sjuk ska vila och säga till en ledare.',
+          2:'Hej Kometen! Magsjuka beror på ett virus som sprids snabbt via händer och saker. Tvätta händerna med tvål och vatten före maten och efter toaletten. Då sköljs viruset bort. Dela inte vattenflaskor, för då kan smittan gå från mun till mun. Den som blir sjuk ska säga till en ledare och vila på ett eget ställe.',
+          3:'Hej Kometen! När många sover och äter nära varandra finns det många vägar för smittan. Magsjuka beror på ett virus som följer med händerna till handtag, bollar och mat. Därför ska alla tvätta händerna med tvål i ungefär 30 sekunder före maten. Den som kräks ska vila för sig själv, så att färre blir smittade. Den ska också vänta minst ett dygn efter den sista kräkningen innan den spelar igen, för man kan smitta fast man mår bra. Det är inte någons fel att bli sjuk, så var snälla mot varandra.'
         }
       }
     }
