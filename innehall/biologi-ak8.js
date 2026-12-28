@@ -546,15 +546,143 @@ const F3 = [
     'Handtvätt tar bort smittämnen från huden (P). Vaccin gör att minnesceller bildas (Q). Antibiotika verkar på bakterier i kroppen (R). De tre sätten ersätter inte varandra.')
 ];
 
+/* ---------- Sömn, stress och beroende ---------- */
+/* Fakta kontrollerade 2026-12-28 (1177, UMO, Hjärnfonden). Inget om hur medel används. Personerna är påhittade. */
+const VECKA = TEXT('Tages cup (skriven för övningen)', 'Tage spelar fyra matcher på två dagar. Laget sover i en gympasal, och Tage ligger vaken länge.',
+  'Före sista matchen slår hjärtat fort, och axlarna är spända. Tage glömmer vad tränaren nyss har sagt.',
+  'På måndagen är cupen över. Tage går ut med hunden, äter i lugn och ro och somnar klockan tio. På tisdagen känns huvudet klarare.');
+const EBBA = TEXT('Tränaren som slutade (skriven för övningen)', 'Ebba är handbollstränare och använde nikotin i många år. ”De första veckorna utan var jag irriterad på allt”, berättar Ebba. ”Jag trodde att det var stressen på jobbet. Men på vårdcentralen sa de att hjärnan hade vant sig och behövde tid.”',
+  'De gjorde en plan. En kollega tog en promenad med Ebba varje lunch. En stödlinje ringde en gång i veckan.',
+  'Efter ett bakslag i mars gjorde vårdcentralen och Ebba en ny plan. ”Ingen skällde”, säger Ebba.');
+const START = TEXT('Ska skolan börja senare? (skriven för övningen)', 'En skola funderar på att börja klockan nio i stället för åtta. Två personer skriver i skoltidningen.',
+  '”I tonåren flyttas den inre klockan. Många somnar sent och väcks när kroppen fortfarande är inställd på natt. En senare start ger mer sömn.” Nova, elev',
+  '”Då slutar skolan också senare. Bussarna går inte lika ofta, och träningarna krockar med sista lektionen. Dessutom kan alla lägga sig ännu senare.” Per, lärare');
+const S1 = [
+  V('Läs om Tages cup. Vilka tecken på stress märker Tage i kroppen?', 'Hjärtat slår fort, och axlarna är spända.',
+    [['Huvudet känns klarare när cupen är slut.','Hände det under stressen eller efter att Tage hade vilat?'],['Tage spelar fyra matcher på två dagar.','Händer det inne i kroppen eller runt omkring Tage?']],
+    ['Vad händer i kroppen före sista matchen?','Läs det andra stycket en gång till.'],
+    'När vi är stressade slår hjärtat fortare och musklerna spänns. Många får också ont i magen eller huvudet. Det är kroppens sätt att reagera.', VECKA),
+  V('Läs om Tages cup. Vad hjälpte Tage att återhämta sig?', 'En lugn kväll och en hel natts sömn',
+    [['Att spela många matcher tätt efter varandra','Var det då Tage mådde bättre?'],['Att sova i en gympasal med laget','Hur sov Tage där?']],
+    ['Vad gjorde Tage på måndagen?','Jämför måndagen med natten i gympasalen.'],
+    'Efter en period med stress behöver kroppen återhämtning. Det kan vara sömn, en lugn måltid, en promenad eller något annat som ger vila.', VECKA),
+  T('Kroppen har en inre klocka som styr när vi är trötta och pigga under dygnet. Vad kallas det?', 'dygnsrytm', ['dygnsrytmen','en dygnsrytm','dygnsrytmer','dygns rytm'],
+    [['dygn','Ett dygn är 24 timmar. Vad kallas mönstret som upprepas varje dygn?'],['klocka','Ja, det liknar en klocka. Vad heter kroppens mönster med ett ord?'],['sömn','Sömnen är en del av det. Vad heter hela mönstret?']],
+    ['Vad kallas 24 timmar med ett ord?','Lägg till ett ord som också finns i musik, för något som upprepas.'],
+    'Det kallas dygnsrytm. Dagsljus hjälper kroppen att hålla rytmen. Därför är det bra att gå ut när det är ljust.', 'Ordet börjar med det som är 24 timmar långt. Vad kallas något som upprepas i samma takt?'),
+  V('Hjärnan arbetar också när vi sover. Vad gör den?', 'Den sparar minnen från dagen.',
+    [['Den vilar helt, precis som benen.','Vad händer i hjärnan när vi drömmer?'],['Den samlar in nya intryck.','Kommer det fler eller färre intryck när vi sover?']],
+    ['Vad behöver hjärnan göra med allt som har hänt under dagen?','Tänk på varför man kan minnas bättre efter en god natt.'],
+    'När vi sover sorterar hjärnan intryck och sparar minnen. Samtidigt vilar kroppen. Därför hör sömn och lärande ihop.'),
+  N('Tonåringar behöver ungefär 8–10 timmars sömn per natt. Selma somnar klockan 21.30 och vaknar klockan 06.30. Hur många timmar sover Selma?', 9,
+    [[15,'Du har räknat 21 − 6. Hur många timmar är det från kvällen till morgonen?'],[8,'Räkna till midnatt först. Hur långt är det från 21.30 till 24.00?']],
+    ['Hur långt är det från 21.30 till midnatt?','Det är 2,5 timmar till midnatt. Lägg till timmarna efter midnatt.'],
+    '2,5 timmar före midnatt och 6,5 timmar efter blir 9 timmar. Det ligger mitt i det som de flesta tonåringar behöver.'),
+  O('En hund skäller plötsligt bakom Sixten. Ordna det som händer i kroppen.', ['Hjärtat slår fortare, och musklerna spänns.','Hjärnan uppfattar att något kan vara farligt.','Pulsen sjunker när Sixten ser att hunden är kopplad.','Hjärnan skickar signaler ut i kroppen.'], 'BDAC',
+    ['Vad måste hjärnan göra innan kroppen kan reagera?','Vad händer när faran är över?'],
+    'Hjärnan uppfattar en fara (B) och skickar signaler (D). Då slår hjärtat fortare (A). När det är lugnt igen sjunker pulsen (C). Stress har hjälpt människor att klara faror i alla tider.', 'Kan hjärtat börja slå fortare innan hjärnan har skickat några signaler?'),
+  T('En person kan inte låta bli ett ämne, fast personen vill sluta. Vad kallas det?', 'beroende', ['ett beroende','beroendet','beroenden','beroendesjukdom'],
+    [['vana','En vana kan man oftast ändra på själv. Vad kallas det när hjärnan har fastnat?'],['abstinens','Det är hur man mår när ämnet saknas. Vad kallas hela tillståndet?'],['missbruk','Det ordet används ibland. Vilket ord används oftast i vården i dag?']],
+    ['Vilket ord säger att man inte klarar sig utan något?','Ordet börjar på be-.'],
+    'Det kallas beroende. Det handlar om att hjärnan har förändrats, inte om svag vilja. Det går att få hjälp.', 'Ordet säger att man inte klarar sig utan något. Hur börjar det?'),
+  V('Vem kan fastna i nikotin, så att det blir jobbigt att sluta?', 'Vem som helst',
+    [['Bara vuxna','Vad vet vi om hjärnor som fortfarande utvecklas?'],['Bara den som inte vet att nikotin är farligt','Kan kunskap hindra hjärnan från att vänja sig?']],
+    ['Hos vilka människor kan hjärnan vänja sig vid ett ämne?','Vad vet du om vilka som har ett belöningssystem?'],
+    'Hjärnan kan vänja sig hos alla människor. Arv, hur man mår och vad som händer i livet påverkar risken. Det syns inte utanpå vem som får svårt att sluta, och ingen väljer att fastna.'),
+  V('Nils har haft ont i magen före skolan i flera veckor. Vad är ett bra första steg?', 'Prata med skolsköterskan eller en vuxen hemma',
+    [['Vänta och se om det går över till sommaren','Hur länge har det redan pågått?'],['Plugga längre på kvällarna för att komma ikapp','Vad händer med kroppen när den får mindre vila?']],
+    ['Vem kan hjälpa Nils att ta reda på vad det beror på?','Tänk på vuxna som finns nära Nils i skolan och hemma.'],
+    'Ont i magen kan bero på stress men också på annat. Därför är det bra att ta hjälp. Skolsköterskan och kuratorn är till för alla elever, och man behöver inte ha ett stort problem för att gå dit.')
+];
+const S2 = [
+  V('Läs om Ebba. Varför blev Ebba irriterad utan nikotin?', 'Hjärnan hade vant sig vid ämnet och reagerade när det saknades.',
+    [['Ebba hade för mycket att göra på jobbet och hann aldrig vila ordentligt.','Vad fick Ebba veta på vårdcentralen?'],['Ebba tyckte inte om att prata med vårdcentralen.','När blev Ebba irriterad: på mötet eller när nikotinet saknades?']],
+    ['Vad trodde Ebba först, och vad fick Ebba veta sedan?','Läs en gång till vad de sa på vårdcentralen.'],
+    'Det Ebba kände kallas abstinens. Det är ett tecken på att hjärnan ställer om sig. Det är jobbigt, men för de flesta blir det bättre med tiden.', EBBA),
+  V('Läs om Ebba. Hur gjorde planen att Ebba inte blev ensam?', 'Flera personer följde upp hur det gick.',
+    [['Ebba fick en plan att följa på egen hand.','Vilka fler är med i planen?'],['Hela handbollslaget fick veta vad som hade hänt.','Vilka är med enligt texten?']],
+    ['Vilka är med i planen?','Leta efter vem som gör något varje dag och vem som gör något varje vecka.'],
+    'Kollegan, stödlinjen och vårdcentralen är med. Många behöver försöka flera gånger. Då är det bra att någon hjälper till med en ny plan i stället för att skälla.', EBBA),
+  V('Vilket exempel visar stress som pågår för länge?', 'Olle har för mycket att göra hela hösten och sover dåligt.',
+    [['Olle får hög puls före ett lopp och vilar sedan.','Får kroppen vila efteråt?'],['Olle blir skrämd av en smäll och skrattar åt det efter en stund.','Hur länge pågår stressen?']],
+    ['Hur lång tid tar det i varje exempel?','Leta efter det exempel där kroppen inte får återhämta sig.'],
+    'Kort stress är inte farlig om kroppen får vila efteråt. När stressen pågår länge utan återhämtning kan man sova sämre, få ont och tappa koncentrationen. Då behövs hjälp att ändra på något.'),
+  V('Tabellen visar ett reaktionstest med samma grupp vid tre tillfällen. Hur hänger sömn och reaktion ihop?', 'Med mindre sömn tar det längre tid att reagera.',
+    [['Med mindre sömn går det fortare att reagera.','Är 0,38 sekunder en kortare eller längre tid än 0,25?'],['Sömnen spelar ingen roll för hur gruppen reagerar.','Är tiderna lika på de tre raderna?']],
+    ['Betyder ett större tal att man är snabbare eller långsammare?','Följ tiderna uppifrån och ner medan sömnen minskar.'],
+    'Tiden ökar från 0,25 till 0,38 sekunder när gruppen sover mindre. På en cykel i trafiken kan en sådan skillnad vara viktig.',
+    TABELL('Reaktionstest (påhittade siffror)', ['Sömn','Tid att reagera'], [['9 timmar','0,25 s'],['7 timmar','0,29 s'],['5 timmar','0,38 s']])),
+  N('Tilde vill sova i genomsnitt 8 timmar per natt under fem nätter. Måndag till torsdag sover Tilde 7, 9, 7 och 8 timmar. Hur många timmar behöver Tilde sova den femte natten?', 9,
+    [[8,'Då blir det 39 timmar. Hur många timmar är 5 · 8?'],[31,'Så mycket har Tilde sovit hittills. Hur mycket fattas?'],[40,'Så mycket ska det bli på fem nätter. Hur mycket har Tilde redan sovit?']],
+    ['Hur många timmar blir det på fem nätter?','Räkna ut 5 · 8 och ta bort det som Tilde redan har sovit.'],
+    '5 · 8 = 40 timmar. 7 + 9 + 7 + 8 = 31. 40 − 31 = 9 timmar. Kroppen mår oftast bäst av ungefär samma sovtider varje dag, så det bästa är att fördela sömnen jämnt.'),
+  O('Så kan oro och sömnbrist förstärka varandra. Ordna händelserna.', ['Majken är trött första dagen och glömmer vad hen ska göra.','Majken är nervös inför praon som börjar nästa dag.','På kvällen efter första dagen oroar sig Majken ännu mer.','Majken ligger vaken länge natten före praon.'], 'BDAC',
+    ['Vad är det som startar alltihop?','Vad blir följden dagen efter en natt med lite sömn?'],
+    'Oron (B) gör att Majken ligger vaken (D). Tröttheten gör det svårt att minnas (A), och då växer oron (C). Cirkeln kan brytas, till exempel om handledaren skriver en lista över dagens uppgifter.', 'Varför är Majken trött första dagen? Vad måste ha hänt före?'),
+  T('Hjärnan har en del som får oss att vilja göra om sådant som känns bra. Den reagerar på god mat, skratt och musik. Vad kallas systemet?', 'belöningssystemet', ['belöningssystem','ett belöningssystem','belönings systemet','belöningsystemet','belöningsystem'],
+    [['dopamin','Dopamin är ett ämne som finns i systemet. Vad heter själva systemet?'],['nervsystemet','Det är en del av nervsystemet. Vilken del handlar om att vilja göra om något?'],['hjärnan','Ja, det finns i hjärnan. Vad heter systemet?']],
+    ['Vad kan man få när man har gjort något bra?','Sätt ihop det ordet med ordet systemet.'],
+    'Det heter belöningssystemet. Det har hjälpt människor att äta, umgås och lära sig nytt. Nikotin, alkohol och narkotika kan ge en starkare signal i samma system, och därför kan hjärnan vänja sig.', 'Tänk på ordet för något man får som tack. Vad blir det ihop med ”systemet”?'),
+  V('En vuxen i Livs familj har ett beroende. Liv pratar med kuratorn. Vad är ett bra svar från kuratorn?', '”Det är aldrig ett barns fel, och du kan få stöd.”',
+    [['”Du kan få stöd när den vuxna har slutat.”','Behöver Liv vänta på någon annan för att få stöd?'],['”Vi börjar med vad du kan göra för att den vuxna ska sluta.”','Vem har ansvaret: ett barn eller vuxna?']],
+    ['Vem har ansvar för att en vuxen får hjälp?','Vilket svar handlar om hur Liv själv kan få det bättre?'],
+    'Ett beroende beror inte på vad ett barn har sagt eller gjort. Vuxna har ansvaret. Liv kan få stöd för egen del, också om den vuxna inte söker hjälp. Kuratorn och Bris, 116 111, finns för alla barn.'),
+  V('Sovrum A är ljust med en mobil på kudden. Sovrum B är mörkt med mobilen i köket. Hur kan sovrum B hjälpa den som ska sova?', 'Det finns mindre som håller hjärnan vaken.',
+    [['Dygnsrytmen slutar att fungera när det är mörkt.','Vad hjälper kroppen att förstå att det är natt?'],['Det finns mer att göra för den som inte kan somna.','Behöver hjärnan mer eller mindre att hålla reda på när man ska sova?']],
+    ['Vad skiljer rummen åt?','Tänk på vad ljus och meddelanden gör med en trött hjärna.'],
+    'Mörker och lugn hjälper kroppen att varva ner. 1177 rekommenderar att lägga undan skärmar ungefär en timme före läggdags och att ha mobilen i ett annat rum.')
+];
+const S3 = [
+  V('Läs texten om skolans start. Vilket argument bygger på biologi?', 'Den inre klockan flyttas i tonåren.',
+    [['Bussarna går inte lika ofta på eftermiddagen.','Handlar det om kroppen eller om trafiken?'],['Träningarna krockar med sista lektionen.','Handlar det om kroppen eller om schemat?']],
+    ['Vad handlar biologi om?','Leta efter argumentet som förklarar vad som händer i kroppen.'],
+    'Att dygnsrytmen flyttas i tonåren är ett biologiskt argument. Bussarna och träningarna är praktiska argument. Båda sorterna behövs när en skola ska bestämma sig.', START),
+  V('Läs texten om skolans start. Vilken undersökning visar bäst vem som har rätt om sömnen?', 'Mäta elevernas sömn före och efter ändringen, och på en skola som inte ändrar',
+    [['Fråga Nova och Per hur mycket de själva sover under en vanlig vecka','Räcker två personer för att säga något om en hel skola?'],['Räkna hur många elever som vill börja klockan nio och hur många som inte vill','Visar det vad eleverna tycker eller hur mycket de sover?']],
+    ['Vad är det Nova och Per är oense om när det gäller sömnen?','En bra undersökning har något att jämföra med.'],
+    'Per tror att elever kan börja lägga sig senare. Nova tror att sömnen ökar. Då måste man mäta sömnen före och efter. En skola utan ändring visar om något annat, till exempel årstiden, har påverkat.', START),
+  V('Tabellen visar pulsen hos två elever i samband med en redovisning. Vem behöver mer tid för återhämtning?', 'Bo, för pulsen är hög en timme efteråt.',
+    [['Ada, för pulsen är högst under redovisningen.','Vad har hänt med Adas puls en timme efteråt?'],['Ingen, för båda har fått högre puls av att redovisa.','Ser talen lika ut på den sista raden?']],
+    ['Vilken rad visar hur kroppen mår när allt är över?','Jämför pulsen en timme efteråt med vilopulsen för var och en.'],
+    'Adas puls går från 118 ner till 72, nästan som i vila. Bos puls är fortfarande 101. Hög puls under en redovisning är normalt. Det viktiga är om kroppen får lugna sig efteråt.',
+    TABELL('Puls, slag per minut (påhittade siffror)', ['När?','Ada','Bo'], [['I vila','70','71'],['Under','118','112'],['En timme efter','72','101']])),
+  V('I en enkät har de elever som dricker mest energidryck också sovit minst. En elev säger: ”Drycken gör att de sover för lite.” Vad behöver man också tänka på?', 'Den som sover för lite kanske dricker mer för att orka.',
+    [['En enkät kan aldrig säga något om sömn.','Vad kan man få veta av många svar?'],['Alla som dricker energidryck sover för lite.','Gäller ett samband varje person i enkäten?']],
+    ['Kan pilen gå åt andra hållet?','Vad kan ha kommit först: tröttheten eller drycken?'],
+    'Två saker som hänger ihop behöver inte bero på varandra på det sätt man först tror. Drycken kan störa sömnen, tröttheten kan leda till drycken, eller så påverkar något tredje båda, till exempel sena kvällar. En enkät räcker inte för att avgöra det.'),
+  V('God mat och ett ämne som nikotin påverkar båda belöningssystemet. Vad skiljer dem åt?', 'Ämnet ger en så stark signal att hjärnan kan anpassa sig.',
+    [['Maten ger en starkare signal än ämnet.','Vilket av dem kan ge abstinens?'],['De ger lika starka signaler i hjärnan.','Varför vänjer sig hjärnan vid det ena men inte det andra?']],
+    ['Vilken del av kroppen vänjer sig vid ett beroende?','Vad händer i hjärnan när den får samma ämne gång på gång?'],
+    'Både mat och nikotin leder till att bland annat dopamin frisätts. Beroendeframkallande ämnen kan ge en starkare signal än vardagliga saker. När hjärnan anpassar sig kan vanliga saker kännas mindre roliga en tid.'),
+  V('”När behandlingen är slut är allt klart”, säger Folke. Vad saknas i Folkes förklaring?', 'Att hjärnan kan behöva tid och stöd också efteråt',
+    [['Att behandling bara kan hjälpa första gången man försöker','Vad kan man göra efter ett bakslag?'],['Att man måste klara tiden efteråt på egen hand','Vad kan stöd från andra bidra med?']],
+    ['Hur lång tid kan det ta för hjärnan att ställa om sig?','Tänk på vad som kan hända efter att det har gått bra en tid.'],
+    'Hjärnan har anpassat sig och behöver tid. Samtal, stöd och ibland läkemedel hjälper, och stödet kan behövas länge. Ett bakslag är vanligt och betyder inte att det är kört.'),
+  O('Under lovet får Alve problem med dygnsrytmen. Ordna från orsak till följd.', ['Kroppens inre klocka ställer in sig på de nya tiderna.','På första skoldagens morgon väcks Alve klockan sju, när kroppen tror att det är natt.','Alve är uppe lite senare för varje dag på lovet.','Kvällen före första skoldagen försöker Alve somna klockan tio men kan inte.'], 'CADB',
+    ['Vad gör Alve som påverkar den inre klockan?','Vad måste hända först för att Alve inte ska kunna somna klockan tio?'],
+    'Alve är uppe allt senare (C), och klockan ställer om sig (A). Kvällen före skolan är kroppen inte trött (D), och morgonen kommer för tidigt (B). Dagsljus på morgonen och tidigare kvällar ställer tillbaka klockan, men det tar några dagar.', 'Varför kan Alve inte somna kvällen före skolan? Vad måste ha hänt innan?'),
+  N('En skola frågar 240 elever om sömn (påhittade siffror). 35 procent sover minst 8 timmar på skolnätter. Hur många elever sover mindre än 8 timmar?', 156,
+    [[84,'Så många sover minst 8 timmar. Hur många är det som inte gör det?'],[65,'Det är procenten. Hur många elever är 65 procent av 240?'],[205,'Du har tagit bort 35 elever. Men 35 är procent. Hur många elever är det?']],
+    ['Hur många procent sover mindre än 8 timmar?','Dra bort 35 från 100. Hur räknar man ut så många procent av 240?'],
+    '0,65 · 240 = 156 elever. När så många sover för lite räcker det inte att ge råd till en elev i taget. Då kan skolan också behöva se över läxor, prov och tider.'),
+  V('Nikotin får inte säljas till den som är under 18 år. Vilket skäl har med hjärnan att göra?', 'Unga hjärnor utvecklas och är särskilt känsliga.',
+    [['Vuxna hjärnor kan inte bli beroende av nikotin.','Vilka kan få ett beroende?'],['Affärer tjänar mindre pengar på yngre kunder.','Handlar det om hjärnan eller om ekonomi?']],
+    ['Vad är skillnaden mellan en hjärna som är 14 år och en som är 40 år?','Leta efter ett skäl som gäller just unga.'],
+    'Hjärnan fortsätter att utvecklas efter tonåren. 1177 skriver att barn och unga är särskilt känsliga för nikotin, och att det kan vara jobbigare att sluta ju yngre man är när man börjar. Åldersgränsen är till för att skydda.')
+];
+
 const FO = 'biologi-ak8-kroppens-forsvar';
+const SO = 'biologi-ak8-somn-stress-beroende';
 omrade({ arskurs:'8', amne:'biologi', omrade:'kropp-och-halsa', namn:'Kropp och hälsa',
   vadKanDu:[
     { del:FO, spar:1, uppgift:F1[2] },
+    { del:SO, spar:1, uppgift:S1[3] },
     { del:FO, spar:1, uppgift:F1[5] },
-    { del:FO, spar:2, uppgift:F2[0] },
+    { del:SO, spar:2, uppgift:S2[2] },
     { del:FO, spar:2, uppgift:F2[2] },
+    { del:SO, spar:2, uppgift:S2[6] },
     { del:FO, spar:3, uppgift:F3[1] },
-    { del:FO, spar:3, uppgift:F3[4] }
+    { del:SO, spar:3, uppgift:S3[4] }
   ],
   delar:{
     'biologi-ak8-kroppens-forsvar':{
@@ -600,6 +728,46 @@ omrade({ arskurs:'8', amne:'biologi', omrade:'kropp-och-halsa', namn:'Kropp och 
           2:'Hej Nyfiken! Ett vaccin förebygger en sjukdom, och antibiotika behandlar en sjukdom. Vaccinet tränar kroppen med en ofarlig del av ett smittämne. Då bildas antikroppar och minnesceller, så att försvaret går snabbt om det riktiga smittämnet kommer. Antibiotika tränar inte kroppen utan stoppar bakterier som redan har gjort någon sjuk. Mot virus, till exempel vid en förkylning, verkar det inte alls. Därför är det en läkare som avgör om antibiotika behövs.',
           3:'Hej Nyfiken! Båda hjälper oss mot smittämnen, men de gör det på helt olika sätt. Ett vaccin ges i förväg och låter immunförsvaret öva på en ofarlig del av ett virus eller en bakterie. Efteråt finns minnesceller kvar, och de kan snabbt sätta igång försvaret om smittämnet dyker upp. Antibiotika ges i stället när någon har blivit sjuk av bakterier, och då är det medicinen som angriper dem. Virus är inte celler, så på dem har antibiotika ingen verkan. En annan skillnad är att bakterier kan bli resistenta om antibiotika används ofta. Därför skriver läkare bara ut det när det behövs.'
         }
+      }
+    },
+    'biologi-ak8-somn-stress-beroende':{
+      titel:'Sömn, stress och beroende',
+      forklaring:[
+        'När du sover vilar kroppen, och hjärnan sorterar intryck och sparar minnen. Tonåringar behöver ungefär 8–10 timmars sömn per natt. Kroppens inre klocka kallas [[dygnsrytm]]. I tonåren blir många trötta senare på kvällen än förut. Dagsljus på dagen och mindre skärm före läggdags hjälper.',
+        '[[Stress]] ger kroppen kraft när något är viktigt eller farligt. Hjärtat slår fortare, och musklerna spänns. Det är inte farligt om kroppen får [[återhämtning]] efteråt. Pågår stressen länge kan man få ont, sova sämre och tappa koncentrationen.',
+        'Hjärnans [[belöningssystem]] får oss att vilja göra om sådant som känns bra. [[Nikotin]], alkohol och narkotika påverkar samma system så starkt att det kommer ur balans. Då kan hjärnan vänja sig, och ett [[beroende]] kan börja. Utan ämnet mår personen dåligt en tid. Det kallas [[abstinens]]. Det handlar inte om svag vilja.',
+        'Det finns bra hjälp mot beroende, och många mår bättre med rätt stöd. Det kan ta tid. Har en vuxen i familjen ett beroende är det aldrig barnets fel, och det är inte barnets uppgift att lösa det. Du kan prata med skolsköterskan, kuratorn eller en annan vuxen du litar på. Bris har öppet dygnet runt på 116 111. Är det akut fara ringer du 112.'
+      ],
+      exempel:{ titel:'Exempel: Vad händer i Idas kropp?', steg:[
+        'Ida ska sjunga inför hela skolan. Hjärtat bultar, och händerna darrar.',
+        'Vad händer? Hjärnan skickar signaler, och kroppen får mer kraft.',
+        'Är det farligt? Nej. Det är kort stress, och den kan hjälpa Ida att fokusera.',
+        'Vad behövs efteråt? Återhämtning. Ida sitter ner, dricker vatten och skrattar med en vän.',
+        'Slutsats: Kort stress är inte farlig. Det blir ett problem först om kroppen aldrig får vila.'] },
+      ord:{
+        'dygnsrytm':'Kroppens inre klocka. Den styr när vi är trötta och pigga.',
+        'stress':'När kroppen får mer kraft för att något är viktigt eller farligt.',
+        'återhämtning':'När kroppen vilar och får ny kraft.',
+        'belöningssystem':'Den del av hjärnan som får oss att vilja göra om något som känns bra.',
+        'nikotin':'Ett ämne som är starkt beroendeframkallande. Får inte säljas till den som är under 18 år.',
+        'beroende':'När man inte kan låta bli något, fast man vill sluta.',
+        'abstinens':'Att må dåligt en tid när kroppen saknar ett ämne den har vant sig vid.',
+        'dopamin':'Ett ämne i hjärnan som bland annat får oss att vilja göra om något.',
+        'puls':'Hur många gånger hjärtat slår på en minut.',
+        'stödlinje':'Ett telefonnummer eller en chatt där man kan få hjälp.',
+        'bakslag':'När något går sämre igen efter att det har gått bra.',
+        'kurator':'En person på skolan som man kan prata med om hur man mår.'
+      },
+      antal:8,
+      spar:{ 1:S1, 2:S2, 3:S3 },
+      skriv:{
+        uppgift:'Noel är en påhittad elev i åttan. Noel har sovit fem timmar per natt i två veckor och har hjärtklappning före varje lektion. Noel skriver till skoltidningen: ”Alla andra orkar. Vad är det för fel på mig?” Skriv tidningens svar till Noel, inte om dig själv. Förklara vad som händer i kroppen och ge råd. Skriv 6–8 meningar.',
+        checklista:['Jag förklarar vad som händer i kroppen eller hjärnan.','Jag ger minst två råd.','Jag skriver vem Noel kan prata med.','Mitt svar är vänligt och skyller inte på Noel.','Jag har skrivit 6–8 meningar.'],
+        exempel:'Hej Noel! Det är inget fel på dig. När man sover för lite …',
+        modell:{
+          1:'Hej Noel! Det är inget fel på dig. Det låter som att din kropp är stressad och har fått för lite sömn. Då slår hjärtat fortare. Lägg undan mobilen en timme innan du ska sova. Gå ut en stund varje dag när det är ljust. Berätta för skolsköterskan om hjärtklappningen och hur du mår. Du ska inte behöva lösa det här ensam.',
+          2:'Hej Noel! Tack för att du skrev, och nej, det är inget fel på dig. Hjärtklappning kan vara ett tecken på att kroppen är stressad. När du dessutom sover fem timmar hinner kroppen inte återhämta sig, och hjärnan får det jobbigare att koncentrera sig. Försök att lägga dig lite tidigare varje kväll, så att den inre klockan hinner med. Be också din mentor om hjälp att planera skolarbetet. Prata med skolsköterskan om hjärtklappningen, för det är bra att någon undersöker den. Vi är säkra på att fler i skolan känner som du.',
+          3:'Hej Noel! Du skriver att alla andra orkar, men det syns inte utanpå hur människor har det. Stress gör att hjärnan skickar signaler, och då slår hjärtat fortare. Det är meningen att det ska gå över, men utan sömn får kroppen ingen återhämtning. Då blir du mer stressad och sover ännu sämre. Cirkeln går att bryta: fasta sovtider och dagsljus hjälper dygnsrytmen, och en vuxen kan hjälpa dig att ta bort något ur schemat. Börja med att gå till skolsköterskan eller kuratorn, så att ni kan ta reda på vad hjärtklappningen beror på. Att be om hjälp är inte svagt, utan ett klokt sätt att ta hand om sig.' }
       }
     }
   } });

@@ -3081,6 +3081,11 @@ const STRUKTUR = {
       "id": "biologi-ak8-kroppens-forsvar",
       "titel": "Kroppens försvar",
       "mal": "Hur immunförsvaret fungerar och vad som skiljer virus från bakterier."
+     },
+     {
+      "id": "biologi-ak8-somn-stress-beroende",
+      "titel": "Sömn, stress och beroende",
+      "mal": "Förklara hur sömn, stress och beroendeframkallande medel påverkar kropp och hjärna, och vad som kan hjälpa."
      }
     ]
    },
