@@ -3034,6 +3034,11 @@ const STRUKTUR = {
       "id": "matematik-ak8-volym-prisma-cylinder",
       "titel": "Volym av prisma och cylinder",
       "mal": "Beräkna volym av prismor och cylindrar."
+     },
+     {
+      "id": "matematik-ak8-kongruens-konstruktion",
+      "titel": "Kongruens och konstruktion",
+      "mal": "Konstruera en triangel med linjal, passare och gradskiva och avgöra om två figurer är kongruenta."
      }
     ]
    },
@@ -3045,6 +3050,11 @@ const STRUKTUR = {
       "id": "matematik-ak8-diagram-som-vilseleder",
       "titel": "Diagram som vilseleder",
       "mal": "Upptäcka och förklara hur ett diagram kan vilseleda."
+     },
+     {
+      "id": "matematik-ak8-egen-undersokning",
+      "titel": "Gör en egen undersökning",
+      "mal": "Planera en undersökning, välja vilka som ska svara och visa resultatet på ett rättvist sätt."
      },
      {
       "id": "matematik-ak8-kombinationer",
@@ -3699,6 +3709,11 @@ const STRUKTUR = {
       "id": "matematik-ak9-simulera-slumpen",
       "titel": "Simulera slumpen",
       "mal": "Simulera ett slumpförsök och jämföra med beräknad sannolikhet."
+     },
+     {
+      "id": "matematik-ak9-risk-och-chans",
+      "titel": "Risk och chans",
+      "mal": "Bedöma en risk eller chans med hjälp av statistik och förklara vad siffrorna säger."
      }
     ]
    },

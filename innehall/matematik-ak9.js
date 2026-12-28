@@ -1577,13 +1577,98 @@ const R = {
       diagnose: raw => raw.startsWith('Sannolikheten är') ? `${k} · 1/2 = ${fmt(k / 2)}. Kan en sannolikhet bli ${k === 2 ? '1, alltså säker' : 'större än 1'}? Vad är motsatsen till minst en krona?` : 'Inte riktigt. Vilken händelse räknar multiplikationen ut: krona alla gånger eller minst en gång?' }); }
 };
 
+/* ---------- Ny del: Risk och chans (matematik-ak9-risk-och-chans) ---------- */
+/* Påhittade händelser i vardagen. Sjukdom, olyckor och spel om pengar är inte med. */
+const RHAND = [
+  { hel:['bussturer','bussturerna'], ut:'var försenade', bra:'var i tid', ej:'var inte i tid', risk:'att en busstur är försenad' },
+  { hel:['paket','paketen'], ut:'kom fram för sent', bra:'kom fram i tid', ej:'kom inte fram i tid', risk:'att ett paket kommer fram för sent' },
+  { hel:['glödlampor','lamporna'], ut:'slutade lysa det första året', bra:'lyste hela det första året', ej:'lyste inte hela året', risk:'att en lampa slutar lysa det första året' },
+  { hel:['böcker på biblioteket','böckerna'], ut:'lämnades tillbaka för sent', bra:'lämnades tillbaka i tid', ej:'lämnades inte tillbaka i tid', risk:'att en bok lämnas tillbaka för sent' },
+  { hel:['frön','fröna'], ut:'grodde aldrig', bra:'grodde', ej:'grodde inte', risk:'att ett frö inte gror' }
+];
+const RC = {
+  /* Spår 1 */
+  tillProcent(){ const h = pick(RHAND); let N, p; do { N = pick([200,250,400,500,1000,2000]); p = pick([0.5,1,1.5,2,2.5,3,4,6,8,12]); } while (!Number.isInteger(N * p / 100)); const k = N * p / 100;
+    return numQ({ instr:'Skriv svaret i procent, bara talet.', prompt:`${k} av ${numSp(N)} ${h.hel[0]} ${h.ut}. Hur stor är risken ${h.risk}, i procent?`, answer:p,
+      hints:['Hur många gånger hände det, och av hur många?', `Räkna ${k} : ${numSp(N)} och gör om till procent.`],
+      solution:`${k} : ${numSp(N)} = ${fmt(p / 100)} = ${fmt(p)} %.`,
+      wrongs:[[k, `${k} är antalet. Hur stor del av ${numSp(N)} är det?`], [p / 100, `${fmt(p / 100)} är rätt som decimaltal. Hur skriver du det i procent?`], [p * 10, 'Du är nära, men kontrollera steget från decimaltal till procent. Vad är 0,01 i procent?'], [100 - p, 'Det är chansen att det går bra. Hur stor är risken?']] }); },
+  perTusen(){ const h = pick(RHAND), r = rnd(2,9), t = rnd(3,20), N = 1000 * t, ans = r * t;
+    return numQ({ prompt:`Risken ${h.risk} är ${r} per 1 000. Ungefär hur många av ${numSp(N)} ${h.hel[0]} kan man räkna med att det gäller?`, answer:ans,
+      hints:[`Hur många grupper om 1 000 finns det i ${numSp(N)}?`, `Det finns ${t} grupper, och i varje händer det ungefär ${r} gånger.`],
+      solution:`${numSp(N)} : 1 000 = ${t}. ${t} · ${r} = ${ans}. Det är en uppskattning, inte ett exakt svar.`,
+      wrongs:[[r, `Så många är det av 1 000. Hur många blir det av ${numSp(N)}?`], [N * r / 100, `Du har räknat ${r} procent. Vad betyder ${r} per 1 000?`], [t, 'Så många grupper om 1 000 finns det. Hur många gånger händer det i varje grupp?']] }); },
+  storst(){ const namn3 = shuffle(['Rabatt i kafeterian','Solsken på lördag','En ledig plats vid fönstret','Tåget har en cafévagn']).slice(0,3); let p; do { p = [5 * rnd(1,8), rnd(3,45), rnd(20,450) / 10]; } while (Math.min(Math.abs(p[0] - p[1]), Math.abs(p[1] - p[2]), Math.abs(p[0] - p[2])) < 2);
+    const f = [`${p[0] / 5} av 20`, `${p[1]} %`, `${Math.round(p[2] * 10)} av 1 000`], i = p.indexOf(Math.max(...p));
+    return choiceQ({ instr:'Välj det som är mest sannolikt.', prompt:`Här är tre påhittade chanser. ${namn3.map((n, j) => `${n}: ${f[j]}.`).join(' ')} Vilket är mest sannolikt?`, options:namn3, answer:namn3[i],
+      hints:['Talen är skrivna på olika sätt. Vilken form kan alla få, så att de går att jämföra?', `Gör om till procent. ${f[0]} är ${p[0] / 5} : 20, och ${f[2]} är ${Math.round(p[2] * 10)} : 1 000.`],
+      solution:`${namn3[0]}: ${p[0]} %. ${namn3[1]}: ${p[1]} %. ${namn3[2]}: ${fmt(p[2])} %. Störst är ${fmt(p[i])} %.`,
+      diagnose: () => 'Inte riktigt. Gör om alla tre till procent först. Vilket tal blir störst?' }); },
+  prognos(){ const p = pick([10,20,40,70,80,90]), k = p / 10, R = `När prognosen ser ut så brukar det regna ungefär ${k} av 10 gånger`;
+    const w = [[`Det regnar ${p} % av tiden`, 'Siffran säger inget om hur länge det regnar. Vad säger den om hur ofta det händer?'], [p < 50 ? 'Det regnar inte' : 'Det regnar säkert', `${p} % är varken 0 % eller 100 %. Kan man vara säker då?`], [`Det regnar i ${p} % av landet`, 'Prognosen gäller en plats och en tid. Vad säger den om hur ofta det händer?']];
+    return choiceQ({ instr:'Välj den förklaring som stämmer.', prompt:`Prognosen för klockan 16 visar ${p} % sannolikhet för regn. Vad betyder det?`, options:[R, ...w.map(x => x[0])], answer:R,
+      hints:['En sannolikhet säger hur ofta något brukar hända. Kan den säga säkert vad som händer i dag?', `Tänk dig tio dagar med samma prognos. Hur många av dem är ${p} %?`],
+      solution:`${R}. Det kan regna, och det kan vara torrt. Siffran säger hur sannolikt det är.`, diagnose: raw => (w.find(x => x[0] === raw) || [0, null])[1] }); },
+
+  /* Spår 2 */
+  motsatt(){ const h = pick(RHAND); let N, p; do { N = pick([200,400,500,800,1200,2000]); p = pick([91.5,92.5,94,95.5,96,97.5,98.5]); } while (!Number.isInteger(N * (100 - p) / 100)); const ans = N * (100 - p) / 100;
+    return numQ({ prompt:`${fmt(p)} % av ${numSp(N)} ${h.hel[0]} ${h.bra}. Hur många ${h.ej}?`, answer:ans,
+      hints:['Hur många procent är kvar till 100 %?', `100 − ${fmt(p)} = ${fmt(100 - p)}. Räkna ${fmt(100 - p)} % av ${numSp(N)}.`],
+      solution:`100 % − ${fmt(p)} % = ${fmt(100 - p)} %. ${fmt((100 - p) / 100)} · ${numSp(N)} = ${ans}.`,
+      wrongs:[[N * p / 100, `Så många ${h.bra}. Hur många ${h.ej}?`], [100 - p, `${fmt(100 - p)} % är andelen. Hur många är det av ${numSp(N)}?`], [ans * 10, `Kontrollera var decimaltecknet hamnar. Vad är 1 % av ${numSp(N)}?`]] }); },
+  procentenheter(){ const h = pick(RHAND); let a, b, rel; do { a = pick([4,5,8,10,12,16,20,25]); b = rnd(2, a - 1); rel = (a - b) / a * 100; } while (!Number.isInteger(rel) || rel === a - b || rel < 10); const enh = Math.random() < .5, ans = enh ? a - b : rel;
+    return numQ({ instr:'Skriv bara talet.', prompt:`Risken ${h.risk} minskade från ${a} % till ${b} %. Hur många ${enh ? 'procentenheter' : 'procent'} minskade risken?`, answer:ans,
+      hints:[enh ? 'Procentenheter är skillnaden mellan två procenttal. Vilka två tal ska du jämföra?' : 'Minskningen ska jämföras med startvärdet. Vilket är startvärdet?', enh ? `Räkna ${a} − ${b}.` : `Skillnaden är ${a} − ${b} = ${a - b}. Räkna ${a - b} : ${a}.`],
+      solution:enh ? `${a} − ${b} = ${st(a - b, 'procentenhet', 'procentenheter')}. Jämfört med startvärdet är det en minskning med ${rel} %.` : `${a} − ${b} = ${a - b}. ${a - b} : ${a} = ${fmt(rel / 100)} = ${rel} %. Skillnaden är också ${st(a - b, 'procentenhet', 'procentenheter')}.`,
+      wrongs:[[enh ? rel : a - b, enh ? 'Så många procent minskade risken, jämfört med startvärdet. Vad är skillnaden mellan procenttalen?' : `Det är skillnaden i procentenheter. Hur stor del av ${a} är den?`], [b, `Så stor är risken nu. Hur mycket har den ändrats?`], ...(enh ? [] : [[Math.round((a - b) / b * 1000) / 10, `Du delade med ${b}. Vilket är startvärdet?`]])] }); },
+  jamfor(){ const n = shuffle(['linje 1','linje 2','linje 5','linje 7']).slice(0,2); const mal = pick([0,1,2]); let A, B, a, b;
+    do { A = 50 * rnd(3,12); B = 50 * rnd(3,12); a = rnd(6,40); b = rnd(6,40); } while (A === B || a === b || (mal === 2 ? a * B !== b * A : mal === 0 ? !(a / A > b / B + .01 && a < b) : !(b / B > a / A + .01 && b < a)));
+    const lk = x => near(x * 1000, Math.round(x * 1000)) ? '=' : '≈', opt = [cap(n[0]), cap(n[1]), 'Risken är lika stor'], pr = x => fmt(Math.round(x * 1000) / 10);
+    return choiceQ({ instr:'Välj det svar som stämmer.', prompt:`På ${n[0]} var ${a} av ${A} bussturer försenade. På ${n[1]} var ${b} av ${B} försenade. På vilken linje är risken störst att bussen är försenad?`, options:opt, answer:opt[mal],
+      hints:['Antalet turer är olika. Räcker det att jämföra hur många som var försenade?', `Räkna andelen för varje linje: ${a} : ${A} och ${b} : ${B}.`],
+      solution:`${cap(n[0])}: ${a} : ${A} ${lk(a / A)} ${pr(a / A)} %. ${cap(n[1])}: ${b} : ${B} ${lk(b / B)} ${pr(b / B)} %. ${mal === 2 ? 'Risken är lika stor, fast antalet är olika.' : `Risken är störst på ${n[mal]}, fast färre turer var försenade där.`}`,
+      diagnose: () => 'Inte riktigt. Jämför andelar i stället för antal. Hur stor del av turerna var försenade på varje linje?' }); },
+  gangerStorre(){ const h = pick(RHAND), a = rnd(2,9), g = rnd(2,8), b = a * g; const [N1, N2, fak] = pick([[1000,10000,10],[1000,1000,1],[100,1000,10]]); const stor = `${b} av ${numSp(N1)}`, liten = `${a} av ${numSp(N2)}`, ans = g * fak; if (b >= N1) return RC.gangerStorre();
+    return numQ({ prompt:`Risken ${h.risk} var ${stor} förra året. I år är den ${liten}. Hur många gånger större var risken förra året?`, answer:ans,
+      hints:['Är det samma antal i botten i båda? Vad behöver du göra innan du jämför?', fak === 1 ? `Räkna ${b} : ${a}.` : `${stor} är lika mycket som ${b * fak} av ${numSp(N2)}. Jämför med ${a}.`],
+      solution:fak === 1 ? `${b} : ${a} = ${g}. Risken var ${g} gånger så stor förra året.` : `${stor} = ${b * fak} av ${numSp(N2)}. ${b * fak} : ${a} = ${ans}. Risken var ${ans} gånger så stor förra året.`,
+      wrongs:[[fak === 1 ? b - a : g, fak === 1 ? 'Det är skillnaden. Hur många gånger större är det?' : `Du jämförde ${b} med ${a}. Men är det av lika många?`], [b * fak - a, 'Det är skillnaden. Hur många gånger större är det?']] }); },
+
+  /* Spår 3 */
+  baklanges(){ const h = pick(RHAND); let f, p, v; do { f = pick([4,5,8,10,12,15,20,25,30,40]); p = pick([10,20,25,30,40,60]); v = f * (100 - p) / 100; } while (!Number.isInteger(v * 10) || v === f);
+    return numQ({ instr:'Svara per 1 000, bara talet.', prompt:`Risken ${h.risk} har minskat med ${p} %. Nu är den ${fmt(v)} per 1 000. Hur stor var den före minskningen, per 1 000?`, answer:f,
+      hints:['Vilket värde räknas procenten av, det gamla eller det nya?', `Det nya värdet är ${100 - p} % av det gamla. Räkna ${fmt(v)} : ${fmt((100 - p) / 100)}.`],
+      solution:`${100 - p} % av det gamla värdet är ${fmt(v)}. ${fmt(v)} : ${fmt((100 - p) / 100)} = ${f} per 1 000. Kontroll: ${fmt((100 - p) / 100)} · ${f} = ${fmt(v)}.`,
+      wrongs:[[v * (100 + p) / 100, `Du lade till ${p} % av det nya värdet. Vilket värde räknades procenten av?`], [v * (100 - p) / 100, 'Då blir det ännu mindre. Var risken större eller mindre förut?']] }); },
+  badaGar(){ const [s1, s2] = pick([['bussen kommer i tid','det är ledigt i cykelstallet'],['paketet kommer i tid','grannen är hemma och kan ta emot det'],['det blir uppehåll på lördagen','det blir uppehåll på söndagen']]), a = 10 * rnd(5,9), b = 10 * rnd(5,9), ans = a * b / 100;
+    return numQ({ instr:'Skriv svaret i procent, bara talet.', prompt:`Chansen att ${s1} är ${a} %. Chansen att ${s2} är ${b} %. Räkna med att händelserna inte påverkar varandra. Hur stor är chansen att båda händer?`, answer:ans,
+      hints:['Blir chansen att båda händer större eller mindre än chansen för en av dem?', `Räkna ${fmt(a / 100)} · ${fmt(b / 100)}.`],
+      solution:`${fmt(a / 100)} · ${fmt(b / 100)} = ${fmt(ans / 100)} = ${fmt(ans)} %.`,
+      wrongs:[[a + b, 'En chans kan inte vara mer än 100 %. Hur räknar du ut att båda händer?'], [(a + b) / 2, 'Det är medelvärdet. Kan chansen att båda händer vara större än chansen för en av dem?'], [100 - ans, 'Det är risken att minst en av dem inte händer. Hur stor är chansen att båda händer?'], [ans / 100, `${fmt(ans / 100)} är rätt som decimaltal. Hur skriver du det i procent?`]] }); },
+  minstEn(){ const [e, n, vad] = pick([['ett paket','två paket','kommer fram för sent'],['en lampa','två lampor','slutar lysa det första året'],['ett frö','två frön','inte gror']]), p = pick([10,20,30,40,50]), q = 100 - p, ans = 100 - q * q / 100;
+    return numQ({ instr:'Skriv svaret i procent, bara talet.', prompt:`Risken att ${e} ${vad} är ${p} %. Du har ${n}, och de påverkar inte varandra. Hur stor är risken att minst ${e.startsWith('en') ? 'en' : 'ett'} av de två ${vad}?`, answer:ans,
+      hints:['Vad är motsatsen till minst en? Är den enklare att räkna ut?', `Chansen att det går bra båda gångerna är ${fmt(q / 100)} · ${fmt(q / 100)} = ${fmt(q * q / 10000)}. Vad är kvar till 1?`],
+      solution:`Går bra båda gångerna: ${fmt(q / 100)} · ${fmt(q / 100)} = ${fmt(q * q / 10000)}. Minst en: 1 − ${fmt(q * q / 10000)} = ${fmt(ans / 100)} = ${fmt(ans)} %.`,
+      wrongs:[[2 * p, `Då räknas fallet när det händer båda gångerna två gånger. Hur stor är chansen att det inte händer någon gång?`], [p * p / 100, 'Det är risken att det händer båda gångerna. Vad betyder minst en?'], [q * q / 100, 'Det är chansen att det går bra båda gångerna. Vad är kvar till 100 %?']] }); },
+  rubrik(){ const a = rnd(1,4), N = pick([20000,50000,100000]), g = 3, f = pick([
+      [`En nyhet säger: ”Tre gånger så vanligt att vykort försvinner!” Risken har gått från ${a} till ${a * g} av ${numSp(N)}. Vad stämmer bäst?`, 'Nyheten är sann, men det är fortfarande mycket ovanligt', ['Nyheten är falsk','De flesta vykort försvinner nu','Risken har ökat med 300 procentenheter'], `${a * g} är ${g} gånger så mycket som ${a}. Men ${a * g} av ${numSp(N)} är bara ${fmt(a * g / N * 100)} %.`],
+      ['På en fröpåse står det: ”Våra frön gror 20 % oftare!” Vad behöver du veta först för att bedöma siffran?', 'Hur ofta andra frön gror', ['Vilken färg blommorna får','Hur stor påsen är','Hur många som har köpt påsen'], '20 % oftare än vad? Man behöver veta startvärdet, och helst vem som har räknat och när.'],
+      ['Under ett år var 95 % av ett bussbolags turer i tid. Vad säger siffran om din buss i morgon?', 'Den är troligen i tid, men det är inte säkert', ['Den är säkert i tid','Den blir 5 % försenad','Siffran säger att var femte buss är sen'], 'Statistiken gäller många turer. Den säger vad som är sannolikt, men lovar ingenting om en enda tur.'],
+      [`Stad A hade 60 borttappade nycklar till hittegodset och stad B hade 30. Stad A har 40 000 invånare och stad B har 10 000. Vad stämmer?`, 'Antalet är störst i A, men andelen är störst i B', ['Både antalet och andelen är störst i A','Andelen är lika stor i båda','Man kan bara jämföra antalet'], 'A: 60 : 40 000 = 0,0015. B: 30 : 10 000 = 0,003. Räknat per invånare är det dubbelt så många i B.']]);
+    return choiceQ({ instr:'Välj det svar som stämmer bäst.', prompt:f[0], options:[f[1], ...f[2]], answer:f[1],
+      hints:['Vad säger siffran, och vad säger den inte? Jämfört med vad?', 'Skilj på hur stor en ändring är och hur stor risken är. Skilj också på antal och andel.'],
+      solution:`${f[1]}. ${f[3]}`, diagnose: () => 'Inte riktigt. Titta på siffrorna i texten igen. Hur många gäller det, och av hur många?' }); }
+};
+
 omrade({
   arskurs:9, amne:'matematik', omrade:'sannolikhet-och-statistik', namn:'Sannolikhet och statistik',
   vadKanDu:[
     { del:'matematik-ak9-spridning', spar:1, uppgift:S.variationsbredd },
     { del:'matematik-ak9-simulera-slumpen', spar:1, uppgift:R.relFrekvens },
+    { del:'matematik-ak9-risk-och-chans', spar:1, uppgift:RC.tillProcent },
     { del:'matematik-ak9-spridning', spar:2, uppgift:S.kvartilavstand },
     { del:'matematik-ak9-simulera-slumpen', spar:2, uppgift:R.tvaTarningar },
+    { del:'matematik-ak9-risk-och-chans', spar:2, uppgift:RC.procentenheter },
     { del:'matematik-ak9-spridning', spar:3, uppgift:S.laggTill },
     { del:'matematik-ak9-simulera-slumpen', spar:3, uppgift:R.komplement }
   ],
@@ -1644,6 +1729,29 @@ omrade({
         1:[R.relFrekvens, R.enTarning, R.vantatAntal, R.simuleraSiffror],
         2:[R.tvaTarningar, R.valjSimulering, R.tolkaResultat, R.vantatMotUtfall],
         3:[R.komplement, R.aterlaggning, R.simMedel, R.hittaFelet]
+      }
+    },
+    'matematik-ak9-risk-och-chans':{
+      titel:'Risk och chans',
+      forklaring:[
+        'En [[risk]] och en [[chans]] är båda sannolikheter. Vi säger risk om det vi inte vill ska hända och chans om det vi hoppas på.',
+        'Med [[statistik]] kan man uppskatta sannolikheten: hur många gånger har det hänt, av hur många? 3 av 200 är 3 : 200 = 0,015 = 1,5 %.',
+        'Gör om till samma form innan du jämför, till exempel procent eller per 1 000. Jämför andelar, inte bara antal.',
+        'Från 10 % till 12 % är 2 [[procentenheter]], men risken har blivit 20 % större, eftersom 2 är 20 % av 10. Fråga alltid: hur stor var den från början?',
+        'Statistik gäller många fall. Den säger vad som är sannolikt, inte vad som säkert händer i ett enda fall.'
+      ],
+      exempel:{ titel:'Exempel: regnar det just nu?', steg:['SMHI skriver att sannolikheten för nederbörd vid en tidpunkt som man väljer på måfå i Sverige oftast är mellan 10 och 20 %.','Tänk dig att du tittar ut vid 60 olika tidpunkter under ett år.','10 % av 60 är 6, och 20 % av 60 är 12.','Du kan räkna med nederbörd ungefär 6 till 12 av gångerna. Det kan bli fler eller färre, för det är en uppskattning.'] },
+      ord:{
+        'risk':'Sannolikheten för något man inte vill ska hända.',
+        'chans':'Sannolikheten för något man hoppas på.',
+        'statistik':'Siffror som man har samlat in och ordnat.',
+        'procentenheter':'Skillnaden mellan två procenttal. Från 10 % till 12 % är 2 procentenheter.'
+      },
+      antal:8,
+      spar:{
+        1:[RC.tillProcent, RC.perTusen, RC.storst, RC.prognos],
+        2:[RC.motsatt, RC.procentenheter, RC.jamfor, RC.gangerStorre],
+        3:[RC.baklanges, RC.badaGar, RC.minstEn, RC.rubrik]
       }
     }
   }

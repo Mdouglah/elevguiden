@@ -1082,14 +1082,121 @@ const V = {
       wrongs:[[Math.round(dl / g), `Kontrollera: räcker saften till ${Math.round(dl / g)} hela glas?`],[dl, `Det är kannans volym i dl. Hur många glas på ${fmt(g)} dl blir det?`]] }); }
 };
 
+/* ---------- Ny del: Kongruens och konstruktion (matematik-ak8-kongruens-konstruktion) ---------- */
+/* Triangel med sidorna a = PQ, b = PR, c = QR (cm), vriden v grader, eventuellt spegelvänd. Tyngdpunkten hamnar i (x, y). */
+const kTri = (a, b, c, x, y, v, sp, sk) => { const X = (a * a + b * b - c * c) / (2 * a), Y = Math.sqrt(b * b - X * X), P = [[0,0],[a,0],[X,-Y]].map(([p, q]) => [(sp ? -p : p) * sk, q * sk]);
+  const gx = (P[0][0] + P[1][0] + P[2][0]) / 3, gy = (P[0][1] + P[1][1] + P[2][1]) / 3, w = v * Math.PI / 180;
+  return P.map(([p, q]) => [x + (p - gx) * Math.cos(w) - (q - gy) * Math.sin(w), y + (p - gx) * Math.sin(w) + (q - gy) * Math.cos(w)]); };
+const kPoly = (P, fyll) => `<polygon points="${P.map(p => p.map(r1).join(',')).join(' ')}" ${fyll ? 'style="fill:var(--n-terracotta-soft);fill-opacity:.35"' : 'fill="none"'} stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`;
+const KFORM = [[7,6,4],[9,8,4],[10,9,6],[9,7,5],[9,8,5],[10,8,6],[10,7,6],[9,6,5]];
+/* Två trianglar bredvid varandra med namn på hörnen. Den andra är vriden. */
+function kPar(s, namn1, namn2, vrid){
+  const sk = 88 / s[0], A = kTri(...s, 78, 80, 0, false, sk), B = kTri(...s, 222, 84, vrid, false, sk);
+  const lab = (P, n) => { const gx = (P[0][0] + P[1][0] + P[2][0]) / 3, gy = (P[0][1] + P[1][1] + P[2][1]) / 3; return P.map((p, i) => { const L = Math.hypot(p[0] - gx, p[1] - gy); return txt(p[0] + (p[0] - gx) / L * 13, p[1] + (p[1] - gy) / L * 13 + 5, n[i]); }).join(''); };
+  return svg(300, 170, `Två kongruenta trianglar, ${namn1.join('')} och ${namn2.join('')}. Den andra är vriden. Hörnet ${namn1[0]} motsvarar ${namn2[0]}, ${namn1[1]} motsvarar ${namn2[1]} och ${namn1[2]} motsvarar ${namn2[2]}.`, kPoly(A, true) + kPoly(B) + lab(A, namn1) + lab(B, namn2));
+}
+const VRID = [35,-30,150,180,-150];
+const KNAMN = [[['A','B','C'],['D','E','F']],[['K','L','M'],['P','Q','R']],[['A','B','C'],['P','Q','R']]];
+const KO = {
+  /* Spår 1 */
+  vilken(){ const s = pick(KFORM), ratt = rnd(0,2), sp = Math.random() < .5, stor = s.map(x => x * 1.5), annan = [s[0], s[1], s[2] === s[1] - 1 ? s[2] - 1.5 : s[2] + (s[2] + 2 < s[0] ? 2 : -1.5)];
+    const w = shuffle([stor, annan]), T = [0,1,2].map(i => i === ratt ? s : w.pop()), sk = 58 / s[0];
+    const cm = t => t.map(x => fmt(x)).join(', '), rad = i => `${i + 1}`, kx = [48,150,252];
+    const f = kPoly(kTri(...s, 150, 40, 0, false, sk), true) + txt(150, 76, `A: ${cm(s)} cm`, 'middle', 13) + T.map((t, i) => kPoly(kTri(...t, kx[i], 135, [70,-40,160][i], i === ratt && sp, sk * .85)) + txt(kx[i], 196, rad(i)) + txt(kx[i], 214, cm(t), 'middle', 12)).join('');
+    return cQ({ instr:'Välj den triangel som är kongruent med A.', prompt:'Under varje triangel står sidornas längder i cm. Vilken triangel är kongruent med triangel A?',
+      figure:svg(300, 220, `Triangel A har sidorna ${cm(s)} cm. ${T.map((t, i) => `Triangel ${i + 1} har sidorna ${cm(t)} cm`).join('. ')}. Trianglarna 1, 2 och 3 är vridna.`, f),
+      options:['Triangel 1','Triangel 2','Triangel 3'], answer:`Triangel ${ratt + 1}`,
+      hints:['Kongruent betyder samma form och samma storlek. Spelar det någon roll om triangeln är vriden?', 'Jämför sidorna. Alla tre ska vara lika långa som i A.'],
+      solution:`Triangel ${ratt + 1} har sidorna ${cm(s)} cm, precis som A. Den är bara vriden${sp ? ' och vänd' : ''}.`,
+      diagnose: raw => { const t = T[+raw.slice(-1) - 1]; return t === stor ? 'Den har samma form som A. Men är den lika stor?' : 'Jämför alla tre sidorna med A. Är alla lika långa?'; } }); },
+  motsvarande(){ const s = pick(KFORM), [n1, n2] = pick(KNAMN), i = rnd(0,2), sida = [[0,1,s[0]],[0,2,s[1]],[1,2,s[2]]], [a, b, ans] = sida[i];
+    return nQ({ instr:'Svara i cm, bara talet.', prompt:`Trianglarna ${n1.join('')} och ${n2.join('')} är kongruenta. ${sida.map(([p, q, L]) => `${n1[p]}${n1[q]} = ${L} cm`).join(', ')}. ${n1[0]} motsvarar ${n2[0]}, ${n1[1]} motsvarar ${n2[1]} och ${n1[2]} motsvarar ${n2[2]}. Hur lång är sidan ${n2[a]}${n2[b]}?`, answer:ans,
+      figure:kPar(s, n1, n2, pick(VRID)),
+      hints:[`Vilka hörn i den första triangeln motsvarar ${n2[a]} och ${n2[b]}?`, `${n2[a]} motsvarar ${n1[a]} och ${n2[b]} motsvarar ${n1[b]}. Vilken sida går mellan dem?`],
+      solution:`${n2[a]}${n2[b]} motsvarar ${n1[a]}${n1[b]}. I kongruenta trianglar är motsvarande sidor lika långa, så ${n2[a]}${n2[b]} = ${ans} cm.`,
+      wrongs:sida.filter((_, j) => j !== i).map(([p, q, L]) => [L, `Så lång är ${n1[p]}${n1[q]}. Vilka hörn motsvarar ${n2[a]} och ${n2[b]}?`]) }); },
+  nastaSteg(){ const [a, b, c] = pick(KFORM), f = pick([
+      [`Du har ritat sidan AB, ${a} cm. Vad gör du sedan?`, `Öppnar passaren ${b} cm och ritar en båge från A`, [`Ritar en ${b} cm lång linje från A åt vilket håll som helst`, `Mäter en vinkel på ${b} grader i A`, `Ritar en cirkel med radien ${a} cm mitt på AB`], `Bågen visar alla punkter som ligger ${b} cm från A.`],
+      [`Du har ritat sidan AB, ${a} cm, och en båge från A med radien ${b} cm. Vad gör du sedan?`, `Öppnar passaren ${c} cm och ritar en båge från B`, [`Öppnar passaren ${c} cm och ritar en båge från A`, `Drar en linje från B till bågens mitt`, `Öppnar passaren ${b} cm och ritar en båge från B`], `Det tredje hörnet ska ligga ${c} cm från B. Därför ska passaren stå i B.`],
+      [`Du har ritat AB, en båge från A med radien ${b} cm och en båge från B med radien ${c} cm. Var är det tredje hörnet?`, 'Där bågarna korsar varandra', ['Högst upp på bågen från A','Mitt emellan A och B','Där bågen från B möter sidan AB'], `Bara i korsningen är avståndet ${b} cm till A och ${c} cm till B på samma gång.`]]);
+    return cQ({ instr:'Välj det som stämmer.', prompt:`Du ska konstruera en triangel med sidorna ${a} cm, ${b} cm och ${c} cm. ${f[0]}`, options:[f[1], ...f[2]], answer:f[1],
+      hints:['Vad vet du om avståndet från det tredje hörnet till A och till B?', 'En båge med passaren visar alla punkter som ligger lika långt från passarens spets.'],
+      solution:`${f[1]}. ${f[3]}`, diagnose: () => 'Då är det inte säkert att alla tre sidorna får rätt längd. Hur visar du alla punkter som ligger på rätt avstånd?' }); },
+  lika(){ const a = rnd(3,9), b = a + rnd(1,4), JA = 'Ja, de är kongruenta', NEJ = 'Nej, de är inte kongruenta', f = pick([
+      [`Två kvadrater har båda sidan ${a} cm.`, JA, 'Samma form och lika långa sidor ger samma storlek.'],
+      [`En cirkel har radien ${a} cm. En annan cirkel har diametern ${2 * a} cm.`, JA, `Diametern ${2 * a} cm ger radien ${a} cm, så cirklarna är lika stora.`],
+      [`En cirkel har radien ${a} cm. En annan cirkel har diametern ${a} cm.`, NEJ, `Diametern ${a} cm ger radien ${fmt(a / 2)} cm. Cirklarna är olika stora.`],
+      [`En kvadrat har sidan ${a} cm och en annan har sidan ${b} cm.`, NEJ, 'Formen är samma, men storleken är olika.'],
+      [`En rektangel är ${a} cm bred och ${b} cm hög. En annan är ${b} cm bred och ${a} cm hög.`, JA, 'Vrider man den ena ett kvarts varv täcker den precis den andra.'],
+      [`En rektangel har sidorna ${a} cm och ${b} cm. En annan har sidorna ${2 * a} cm och ${2 * b} cm.`, NEJ, 'Den andra är en förstoring. Formen är samma, men inte storleken.']]);
+    return cQ({ instr:'Välj det svar som stämmer.', prompt:`${f[0]} Är figurerna kongruenta?`, options:[JA, NEJ], answer:f[1],
+      hints:['Tänk dig att du klipper ut den ena figuren. Kan den precis täcka den andra?', 'Kongruent betyder samma form och samma storlek. Man får vrida och vända.'],
+      solution:`${f[1]}. ${f[2]}`, diagnose: () => 'Inte riktigt. Jämför både formen och storleken. Vilka mått har figurerna?' }); },
+
+  /* Spår 2 */
+  garDet(){ const ok = () => { for (;;) { const t = [rnd(3,12), rnd(3,12), rnd(3,12)].sort((x, y) => x - y); if (t[0] + t[1] > t[2] + 0 && t[0] !== t[2]) return t; } }, ej = lika => { for (;;) { const x = rnd(2,6), y = rnd(x,8); const z = x + y + (lika ? 0 : rnd(1,4)); if (z <= 14) return [x, y, z]; } };
+    const r = ok(), sk = t => shuffle(t).map(x => `${x} cm`).join(', '), R = sk(r), W = [ej(true), ej(false), ej(false)], ws = []; W.forEach(t => { let q = sk(t); while (ws.includes(q)) q = sk(ej(false)); ws.push(q); });
+    return cQ({ instr:'Välj de sidor som kan bilda en triangel.', prompt:'Vilka tre sidor går att bygga en triangel av?', options:[R, ...ws], answer:R,
+      hints:['Tänk att den längsta sidan ligger ner. Når de två andra sidorna ihop ovanför den?', 'De två kortaste sidorna måste tillsammans vara längre än den längsta.'],
+      solution:`${R}. ${r[0]} + ${r[1]} = ${r[0] + r[1]}, och det är mer än ${r[2]}.`,
+      diagnose: raw => { const t = raw.split(', ').map(x => parseInt(x)).sort((x, y) => x - y); return `De två kortaste är ${t[0]} cm och ${t[1]} cm. Räcker de tillsammans över ${t[2]} cm så att det blir en triangel?`; } }); },
+  vinkel(){ let a, b, c; do { a = rnd(30,85); b = rnd(30,85); c = 180 - a - b; } while (a === b || c === a || c === b || c < 25 || c > 110); const [n1, n2] = pick(KNAMN);
+    return nQ({ instr:'Svara i grader, bara talet.', prompt:`Trianglarna ${n1.join('')} och ${n2.join('')} är kongruenta. ${n1[0]} motsvarar ${n2[0]}, ${n1[1]} motsvarar ${n2[1]} och ${n1[2]} motsvarar ${n2[2]}. Vinkeln ${n1[0]} är ${a}° och vinkeln ${n2[1]} är ${b}°. Hur stor är vinkeln ${n2[2]}?`, answer:c,
+      hints:[`Vinkeln ${n1[0]} finns i den ena triangeln och ${n2[1]} i den andra. Vilken vinkel motsvarar ${n1[0]}?`, `Vinkeln ${n2[0]} är också ${a}°. Vinkelsumman är 180°.`],
+      solution:`Vinkeln ${n2[0]} motsvarar ${n1[0]} och är ${a}°. 180° − ${a}° − ${b}° = ${c}°.`,
+      wrongs:[[a, `Så stor är vinkeln ${n2[0]}. Vad är vinkelsumman i en triangel?`], [b, `Så stor är vinkeln ${n2[1]}. Hur mycket är kvar till 180°?`], [180 - a, `Du har dragit bort en vinkel. Vilken vinkel i samma triangel känner du också till?`], [a + b, 'Det är de två vinklarna tillsammans. Hur mycket är kvar till 180°?']] }); },
+  omkrets(){ const s = shuffle(pick(KFORM)), [n1, n2] = pick(KNAMN), P = s[0] + s[1] + s[2];
+    return nQ({ instr:'Svara i cm, bara talet.', prompt:`Trianglarna ${n1.join('')} och ${n2.join('')} är kongruenta. ${n1[0]} motsvarar ${n2[0]}, ${n1[1]} motsvarar ${n2[1]} och ${n1[2]} motsvarar ${n2[2]}. ${n1[0]}${n1[1]} = ${s[0]} cm och ${n2[1]}${n2[2]} = ${s[1]} cm. Omkretsen av triangeln ${n1.join('')} är ${P} cm. Hur lång är sidan ${n2[0]}${n2[2]}?`, answer:s[2],
+      hints:['Vad vet du om omkretsen av två kongruenta trianglar?', `Den andra triangeln har också omkretsen ${P} cm, och ${n2[0]}${n2[1]} är ${s[0]} cm.`],
+      solution:`${n2[0]}${n2[1]} = ${s[0]} cm och omkretsen är ${P} cm i båda. ${P} − ${s[0]} − ${s[1]} = ${s[2]} cm.`,
+      wrongs:[[P - s[0], `Du har dragit bort en sida. Vilken sida känner du till mer?`], [P - s[1], `Du har dragit bort en sida. Vilken sida känner du till mer?`], [s[0] + s[1], 'Det är två av sidorna tillsammans. Hur mycket är kvar av omkretsen?']] }); },
+  racker(){ const a = rnd(5,9), b = a + rnd(1,2), v = pick([40,50,70]), R = pick([[`Alla tre sidorna är lika långa i båda: ${a}, ${b} och ${b + 2} cm`, 'Tre lika långa sidor ger alltid samma triangel.'], [`Två sidor är ${a} cm och ${b} cm i båda, och vinkeln mellan dem är ${v}°`, 'Vinkeln mellan sidorna bestämmer var den tredje sidan hamnar.'], [`En sida är ${b} cm i båda, och vinklarna i dess ändar är ${v}° och 60°`, 'Sidan och de två vinklarna bestämmer var linjerna möts.']]);
+    const w = shuffle([[`Alla vinklar är lika i båda: ${v}°, 60° och ${120 - v}°`, 'Lika vinklar ger samma form. Kan den ena ändå vara större?'], [`Båda har omkretsen ${3 * b} cm`, 'Kan två trianglar ha samma omkrets men olika sidor?'], [`Båda har arean ${2 * b} cm²`, 'Kan två trianglar ha samma area men olika form?'], [`Båda har en sida som är ${a} cm`, 'En sida är lika. Vad vet du om de två andra?']]).slice(0,3);
+    return cQ({ instr:'Välj det som räcker.', prompt:'Vad räcker för att vara säker på att två trianglar är kongruenta?', options:[R[0], ...w.map(x => x[0])], answer:R[0],
+      hints:['Pröva varje alternativ. Kan du tänka dig två olika trianglar som båda stämmer?', 'Måtten måste bestämma både formen och storleken.'],
+      solution:`${R[0]}. ${R[1]}`, diagnose: raw => (w.find(x => x[0] === raw) || [0, null])[1] }); },
+
+  /* Spår 3 */
+  tredjeSidan(){ let a, b; do { a = rnd(4,14); b = rnd(4,14); } while (a <= b + 1); const storst = Math.random() < .5, ans = storst ? a + b - 1 : a - b + 1;
+    return nQ({ instr:'Svara i cm, bara talet.', prompt:`Två sidor i en triangel är ${a} cm och ${b} cm. Den tredje sidan är ett helt antal centimeter. Vilken är den ${storst ? 'längsta' : 'kortaste'} längd den kan ha?`, answer:ans,
+      hints:[storst ? 'Vad händer om den tredje sidan är lika lång som de två andra tillsammans?' : `Sidan ${a} cm är längre än ${b} cm. Hur mycket måste den tredje sidan minst hjälpa till med?`, storst ? `Den tredje sidan måste vara kortare än ${a} + ${b}.` : `${b} plus den tredje sidan måste vara mer än ${a}.`],
+      solution:storst ? `Sidan måste vara kortare än ${a} + ${b} = ${a + b} cm. Det längsta hela antalet är ${ans} cm.` : `Sidan måste vara längre än ${a} − ${b} = ${a - b} cm. Det kortaste hela antalet är ${ans} cm.`,
+      wrongs:[[storst ? a + b : a - b, 'Då ligger alla tre sidorna på en rak linje. Blir det en triangel?'], [storst ? a - 1 : 1, storst ? 'Den tredje sidan får vara den längsta. Vad begränsar den då?' : `Pröva: når ${b} cm och 1 cm tillsammans över ${a} cm?`]] }); },
+  hurManga(){ const a = rnd(5,9), b = a + rnd(1,3), v = pick([35,50,65]), f = pick([
+      [`Sidorna är ${a} cm, ${b} cm och ${b + 1} cm`, 'Exakt en', 'Tre sidor som går ihop ger alltid samma triangel, vriden eller vänd.'],
+      [`Vinklarna är ${v}°, 60° och ${120 - v}°`, 'Många olika', 'Vinklarna bestämmer formen, men triangeln kan vara hur stor som helst.'],
+      [`Sidorna är ${a} cm, ${b} cm och ${a + b + 2} cm`, 'Ingen', `${a} + ${b} = ${a + b} cm är kortare än ${a + b + 2} cm, så sidorna når inte ihop.`],
+      [`Vinklarna är ${v}°, 90° och 90°`, 'Ingen', `${v}° + 90° + 90° = ${v + 180}°, men vinkelsumman i en triangel är 180°.`],
+      [`Två sidor är ${a} cm och ${b} cm, och vinkeln mellan dem är ${v}°`, 'Exakt en', 'Sidorna och vinkeln mellan dem bestämmer var den tredje sidan hamnar.'],
+      [`Två sidor är ${a} cm och ${b} cm`, 'Många olika', 'Vinkeln mellan sidorna är inte bestämd, så den tredje sidan kan bli olika lång.']]);
+    return cQ({ instr:'Välj det svar som stämmer. Trianglar som är kongruenta räknas som samma.', prompt:`${f[0]}. Hur många olika trianglar finns det med de måtten?`, options:['Ingen','Exakt en','Många olika'], answer:f[1],
+      hints:['Tänk dig att du konstruerar triangeln. Kan du välja något själv på vägen?', 'Kontrollera först att den går att bygga: sidorna ska nå ihop, och vinkelsumman ska vara 180°.'],
+      solution:`${f[1]}. ${f[2]}`, diagnose: () => 'Inte riktigt. Går den att bygga? Och är både formen och storleken bestämda?' }); },
+  ekvation(){ let k, m, x, L; do { k = rnd(2,5); m = rnd(1,9); x = rnd(2,9); L = k * x + m; } while (L > 40); const [n1, n2] = pick(KNAMN), [p, q] = pick([[0,1],[0,2],[1,2]]);
+    return nQ({ prompt:`Trianglarna ${n1.join('')} och ${n2.join('')} är kongruenta. ${n1[0]} motsvarar ${n2[0]}, ${n1[1]} motsvarar ${n2[1]} och ${n1[2]} motsvarar ${n2[2]}. ${n1[p]}${n1[q]} = ${k}x + ${m} cm och ${n2[p]}${n2[q]} = ${L} cm. Vad är x?`, answer:x,
+      hints:['Vilka två sidor motsvarar varandra? Vad vet du om deras längder?', `Lös ekvationen ${k}x + ${m} = ${L}.`],
+      solution:`Motsvarande sidor är lika långa: ${k}x + ${m} = ${L}. ${k}x = ${L - m}, så x = ${x}.`,
+      wrongs:[[L - m, `Så mycket är ${k}x. Vad är då x?`], [L, 'Det är sidans längd. Vad ska x vara för att uttrycket ska bli så stort?'], [(L + m) / k, `Du lade till ${m}. Vad behöver du göra för att få bort ${m} från vänstra sidan?`]] }); },
+  felsok(){ const f = pick([
+      ['Liam konstruerar en triangel med sidorna 9, 7 och 6 cm. Liam ritar AB = 9 cm och sedan två bågar från A, med radierna 7 cm och 6 cm. Bågarna korsar aldrig varandra. Vad är felet?', 'Den ena bågen ska ritas från B', ['Bågarna ska ha samma radie','AB ska vara den kortaste sidan','En triangel kan inte ha de sidorna'], 'Två bågar från samma punkt med olika radie möts aldrig. En båge ska ritas från A och en från B.'],
+      ['Hiba säger: ”De här trianglarna är inte kongruenta, för den ena är spegelvänd.” Alla sidor är lika långa. Vad stämmer?', 'De är kongruenta, för man får vända på figuren', ['Hiba har rätt, en spegelvänd figur är aldrig kongruent','De är kongruenta bara om vinklarna är 60°','Det går inte att veta utan gradskiva'], 'Kongruent betyder samma form och samma storlek. Att figuren är vänd spelar ingen roll.'],
+      ['Omar säger: ”Alla rektanglar med omkretsen 20 cm är kongruenta.” Vilket exempel visar att det inte stämmer?', '4 cm · 6 cm och 3 cm · 7 cm', ['5 cm · 5 cm och 5 cm · 5 cm','4 cm · 6 cm och 6 cm · 4 cm','2 cm · 5 cm och 4 cm · 6 cm'], 'Båda har omkretsen 20 cm, men sidorna är olika långa.'],
+      ['Maja säger: ”En diagonal delar en rektangel i två kongruenta trianglar.” Varför stämmer det?', 'Trianglarna har tre lika långa sidor: längden, bredden och diagonalen', ['Alla trianglar med en rät vinkel är kongruenta','Diagonalen är alltid lika lång som längden','Trianglarna har samma omkrets, och det räcker alltid'], 'Rektangelns motsatta sidor är lika långa och diagonalen är gemensam. Tre lika sidor räcker.']]);
+    return cQ({ instr:'Välj det svar som stämmer.', prompt:f[0], options:[f[1], ...f[2]], answer:f[1],
+      hints:['Gör en liten skiss. Vad vet du säkert om sidorna?', 'Kongruent betyder samma form och samma storlek, och tre lika långa sidor räcker för att en triangel ska vara bestämd.'],
+      solution:`${f[1]}. ${f[3]}`, diagnose: () => 'Inte riktigt. Gör en skiss och kontrollera med måtten i uppgiften. Stämmer påståendet då?' }); }
+};
+
 omrade({
   arskurs:8, amne:'matematik', omrade:'geometri', namn:'Geometri',
   /* "Vad kan du redan?": korta frågor i ordning, från det första spåret till det tredje. */
   vadKanDu:[
     { del:'matematik-ak8-pythagoras', spar:1, uppgift:Y.hypotenusa },
     { del:'matematik-ak8-volym-prisma-cylinder', spar:1, uppgift:V.prismaBV },
+    { del:'matematik-ak8-kongruens-konstruktion', spar:1, uppgift:KO.vilken },
     { del:'matematik-ak8-pythagoras', spar:2, uppgift:Y.katet },
     { del:'matematik-ak8-volym-prisma-cylinder', spar:2, uppgift:V.cylinderD },
+    { del:'matematik-ak8-kongruens-konstruktion', spar:2, uppgift:KO.vinkel },
     { del:'matematik-ak8-pythagoras', spar:3, uppgift:Y.arRatvinklig },
     { del:'matematik-ak8-volym-prisma-cylinder', spar:3, uppgift:V.dubbla }
   ],
@@ -1149,6 +1256,27 @@ omrade({
         1:[V.prismaBV, V.ratblock, V.cylinderR, V.akvarium],
         2:[V.triangelPrisma, V.cylinderD, V.tunna, V.vilkenBurk],
         3:[V.hojd, V.dubbla, V.hus, V.glas]
+      }
+    },
+    'matematik-ak8-kongruens-konstruktion':{
+      titel:'Kongruens och konstruktion',
+      forklaring:[
+        'Två figurer är [[kongruenta]] om de har samma form och samma storlek. Man får vrida och vända den ena så att den precis täcker den andra.',
+        'I kongruenta figurer är [[motsvarande sidor]] lika långa och motsvarande vinklar lika stora.',
+        'Att [[konstruera]] är att rita noggrant med linjal, passare och gradskiva. Passarens båge visar alla punkter som ligger lika långt från spetsen.',
+        'Tre sidor räcker för att bestämma en triangel, om de två kortaste tillsammans är längre än den längsta. Tre vinklar räcker inte: de ger samma form, men storleken kan vara olika.'
+      ],
+      exempel:{ titel:'Exempel: konstruera en triangel med sidorna 10 cm, 9 cm och 4 cm', steg:['Kontrollera att det går: 9 + 4 = 13, och det är mer än 10.','Rita sidan AB, 10 cm, med linjal.','Öppna passaren 9 cm. Sätt spetsen i A och rita en båge.','Öppna passaren 4 cm. Sätt spetsen i B och rita en båge som korsar den första.','Dra linjer från A och B till korsningen. Alla som gör likadant får en kongruent triangel.'] },
+      ord:{
+        'kongruenta':'Med samma form och samma storlek.',
+        'motsvarande sidor':'Sidor som sitter på samma plats i två figurer.',
+        'konstruera':'Rita noggrant med passare, linjal och gradskiva.'
+      },
+      antal:8,
+      spar:{
+        1:[KO.vilken, KO.motsvarande, KO.nastaSteg, KO.lika],
+        2:[KO.garDet, KO.vinkel, KO.omkrets, KO.racker],
+        3:[KO.tredjeSidan, KO.hurManga, KO.ekvation, KO.felsok]
       }
     }
   }
@@ -1461,13 +1589,103 @@ const K = {
       wrongs:[[n - 1, `Pröva: ${n - 1} · ${n - 2} : 2 = ${(n - 1) * (n - 2) / 2}. Blir det ${M}?`], [n + 1, `Pröva: ${n + 1} · ${n} : 2 = ${(n + 1) * n / 2}. Blir det ${M}?`]] }); }
 };
 
+/* ---------- Ny del: Gör en egen undersökning (matematik-ak8-egen-undersokning) ---------- */
+const EPLATS = [
+  { plats:'Biblioteket', best:'biblioteket', vem:'besökare', fraga:'Vilken ny aktivitet vill besökarna ha?', val:['spelkväll','skrivarkurs','filmvisning'] },
+  { plats:'Simhallen', best:'simhallen', vem:'medlemmar', fraga:'Vilken öppettid passar medlemmarna bäst?', val:['morgon','eftermiddag','kväll'] },
+  { plats:'Musikskolan', best:'musikskolan', vem:'elever', fraga:'Vilket instrument vill eleverna prova?', val:['trummor','piano','gitarr'] },
+  { plats:'Fritidsgården', best:'fritidsgården', vem:'medlemmar', fraga:'Vad ska fritidsgården köpa in?', val:['brädspel','målarfärg','en högtalare'] }
+];
+const EU = {
+  /* Spår 1 */
+  begrepp(){ const p = pick(EPLATS), n = 10 * rnd(3,9), b = rnd(3,12), s = n - b, N = 100 * rnd(3,9), vad = pick(['populationen','urvalet','bortfallet']);
+    const o = { populationen:`Alla ${N} ${p.vem}`, urvalet:`De ${n} som lottas fram`, bortfallet:`De ${b} som inte svarar` };
+    return choiceQ({ instr:'Välj det svar som stämmer.', prompt:`${p.plats} har ${N} ${p.vem}. ${n} av dem lottas fram och får en enkät. ${s} svarar. Vad är ${vad}?`, options:[...Object.values(o), `De ${s} som svarar`], answer:o[vad],
+      hints:['Vilka vill man veta något om? Vilka får frågan? Vilka hör man aldrig något från?', { populationen:'Populationen är hela gruppen som undersökningen handlar om.', urvalet:'Urvalet är den del av gruppen som väljs ut för att få frågan.', bortfallet:'Bortfallet är de som är utvalda men som man inte får något svar från.' }[vad]],
+      solution:`${cap(vad)} är ${o[vad].charAt(0).toLowerCase() + o[vad].slice(1)}. ${vad === 'bortfallet' ? `${n} − ${s} = ${b}.` : ''}`.trim(),
+      diagnose: () => 'Inte riktigt. Dela upp det i tre grupper: alla, de som får enkäten och de som svarar. Vilken grupp frågar uppgiften om?' }); },
+  bortfallAntal(){ const p = pick(EPLATS), n = 5 * rnd(6,30), b = rnd(3, Math.floor(n * .4)), s = n - b;
+    return numQ({ prompt:`${p.plats} lottar fram ${n} ${p.vem} som får en enkät. ${s} svarar. Hur stort är bortfallet?`, answer:b,
+      hints:['Vilka räknas som bortfall: de som svarar eller de som inte svarar?', `Räkna ${n} − ${s}.`],
+      solution:`${n} − ${s} = ${b}. Bortfallet är ${b} ${p.vem}.`, wrongs:[[s, 'Så många svarade. Hur många svarade inte?'], [n, 'Så många fick enkäten. Hur många av dem svarade inte?']] }); },
+  andelSvar(){ const p = pick(EPLATS); let s, pr; do { s = pick([20,40,50,60,80,120,150,200]); pr = 5 * rnd(2,13); } while ((s * pr) % 100); const k = s * pr / 100, n = s + 10 * rnd(1,4), val = pick(p.val);
+    return numQ({ instr:'Skriv svaret i procent, bara talet.', prompt:`${p.plats} frågar: ”${p.fraga}” ${n} får enkäten och ${s} svarar. ${k} av dem väljer ${val}. Hur stor andel av svaren är det, i procent?`, answer:pr,
+      hints:['Andelen räknas av svaren. Vilket tal är alla svar?', `Räkna ${k} : ${s} och gör om till procent.`],
+      solution:`${k} : ${s} = ${fmt(pr / 100)} = ${pr} %.`,
+      wrongs:[[k, `${k} är antalet. Hur stor del av de ${s} svaren är det?`], [k / n * 100, `Du delade med ${n}. Så många fick enkäten, men hur många svarade?`], [Math.round(k / n * 100), `Delade du med ${n}? Så många fick enkäten, men hur många svarade?`], [pr / 100, `${fmt(pr / 100)} är rätt som decimaltal. Hur skriver du det i procent?`]] }); },
+  rattvistUrval(){ const f = pick([
+      { m:'en stad vill veta vad alla som bor där tycker om bussarna', r:['Lotta fram 500 personer ur en lista över alla som bor i staden','Dra 500 namn på måfå ur en lista över alla invånare'], w:['Fråga 500 personer som väntar vid en busshållplats','Fråga 500 personer som tar bilen till jobbet','Låta den som vill svara på stadens webbsida','Fråga alla som jobbar på bussbolaget'] },
+      { m:'en idrottsförening vill veta vilken tid medlemmarna helst vill träna', r:['Lotta fram 50 namn ur listan över alla medlemmar','Lotta lika stor del av medlemmarna ur varje lag'], w:['Fråga dem som är på träningen på måndag morgon','Fråga alla i det äldsta laget','Fråga tränarnas egna vänner','Fråga de 50 som svarar först på ett meddelande'] },
+      { m:'en matbutik vill veta vad kunderna tycker om sortimentet', r:['Fråga var tjugonde kund som går ut, under hela veckan','Lotta fram kunder ur listan över alla som handlar där'], w:['Fråga alla som handlar på måndag klockan nio','Fråga dem som just har köpt fisk','Fråga dem som har skrivit klagomål','Fråga dem som jobbar i butiken'] }]);
+    const ans = pick(f.r);
+    return choiceQ({ instr:'Välj det sätt som ger det mest rättvisa urvalet.', prompt:`${cap(f.m)}. Hur ska de välja vilka som får svara?`, options:[ans, ...shuffle(f.w).slice(0,3)], answer:ans,
+      hints:['Vem kan aldrig komma med på varje sätt?', 'I ett rättvist urval har alla i gruppen ungefär samma chans att komma med.'],
+      solution:`${ans}. Då har alla ungefär samma chans att komma med. På de andra sätten blir några alltid utan.`,
+      diagnose: () => 'Då är det många som aldrig kan komma med. På vilket sätt har alla ungefär samma chans?' }); },
+
+  /* Spår 2 */
+  bortfallProcent(){ const p = pick(EPLATS); let n, pr; do { n = pick([20,40,50,60,80,120,150,200,250,300]); pr = pick([5,10,15,20,25,30,35,40,45]); } while ((n * pr) % 100); const b = n * pr / 100, s = n - b;
+    return numQ({ instr:'Skriv svaret i procent, bara talet.', prompt:`${p.plats} skickar en enkät till ${n} ${p.vem}. ${s} svarar. Hur stort är bortfallet i procent?`, answer:pr,
+      hints:['Hur många svarade inte? Vilket tal är det hela när du räknar procent av dem som fick enkäten?', `${n} − ${s} = ${b}. Räkna ${b} : ${n}.`],
+      solution:`${n} − ${s} = ${b}. ${b} : ${n} = ${fmt(pr / 100)} = ${pr} %.`,
+      wrongs:[[b, `${b} är antalet som inte svarade. Hur många procent av ${n} är det?`], [100 - pr, 'Så stor andel svarade. Hur stor andel svarade inte?'], [Math.round(b / s * 1000) / 10, `Du delade med ${s}. Hur många fick enkäten?`], [Math.round(b / s * 100), `Delade du med ${s}? Hur många fick enkäten?`]] }); },
+  uppskatta(){ const p = pick(EPLATS); let s, pr, N; do { s = pick([40,50,60,80,100]); pr = 5 * rnd(3,13); N = 100 * rnd(4,15); } while ((s * pr) % 100 || (N * pr) % 100); const k = s * pr / 100, ans = N * pr / 100, val = pick(p.val);
+    return numQ({ prompt:`${p.plats} har ${numSp(N)} ${p.vem}. ${s} lottas fram, och alla svarar. ${k} av dem väljer ${val}. Ungefär hur många av alla ${numSp(N)} skulle välja ${val}, om urvalet liknar hela gruppen?`, answer:ans,
+      hints:[`Hur stor andel av de ${s} valde ${val}?`, `${k} : ${s} = ${fmt(pr / 100)}. Ta samma andel av ${numSp(N)}.`],
+      solution:`${k} : ${s} = ${fmt(pr / 100)} = ${pr} %. ${fmt(pr / 100)} · ${numSp(N)} = ${numSp(ans)} ${p.vem}. Det är en uppskattning.`,
+      wrongs:[[k, `Så många var det i urvalet. Hur många blir det om hela gruppen på ${numSp(N)} svarar likadant?`], [pr, `${pr} % är andelen. Hur många ${p.vem} är det av ${numSp(N)}?`], [N - s + k, 'Räkna med andelen i stället. Hur stor del av urvalet valde det?']] }); },
+  neutral(){ const f = pick([
+      ['Vilken dag passar dig bäst för träning?', ['Är inte lördagar den bästa dagen att träna på?','Visst vill du slippa träna på söndagar?','Hur trött är du på de dåliga tiderna?']],
+      ['Vad tycker du om bibliotekets öppettider?', ['Håller du med om att biblioteket stänger alldeles för tidigt?','Visst borde biblioteket ha öppet längre?','Hur mycket stör det dig att biblioteket stänger så tidigt?']],
+      ['Vilken musik ska spelas på festen?', ['Ska vi spela bra musik eller gamla låtar på festen?','Du vill väl också ha popmusik på festen?','Varför är popmusik bäst på en fest?']],
+      ['Hur nöjd är du med simhallens omklädningsrum?', ['Hur smutsigt tycker du att det är i omklädningsrummet?','Visst behöver omklädningsrummet byggas om?','Tycker du som alla andra att omklädningsrummet är för litet?']]]);
+    return choiceQ({ instr:'Välj den fråga som är neutral.', prompt:'Vilken fråga passar bäst i en rättvis undersökning?', options:[f[0], ...f[1]], answer:f[0],
+      hints:['Läs varje fråga. Hör man vilket svar den som frågar hoppas på?', 'En neutral fråga nämner inget svar som bättre än ett annat.'],
+      solution:`”${f[0]}” är neutral. De andra är ledande: de puffar mot ett visst svar.`,
+      diagnose: () => 'Den frågan är ledande. Vilket ord i den visar vad den som frågar själv tycker?' }); },
+  alternativ(){ const a = rnd(1,3), v = pick([['Hur många böcker läste du i somras?','böcker'],['Hur många gånger var du på simhallen förra året?','gånger'],['Hur många konserter gick du på förra året?','konserter']]);
+    const ratt = `0 / 1–${a + 1} / ${a + 2}–${2 * a + 4} / fler än ${2 * a + 4}`, krock = `0 / 1–${a + 2} / ${a + 2}–${2 * a + 4} / fler än ${2 * a + 4}`, utan0 = `1–${a + 1} / ${a + 2}–${2 * a + 4} / fler än ${2 * a + 4}`, lucka = `0 / 1–${a + 1} / ${a + 4}–${2 * a + 5} / fler än ${2 * a + 5}`;
+    return choiceQ({ instr:'Välj de svarsalternativ som fungerar för alla.', prompt:`Frågan är: ”${v[0]}” Vilka svarsalternativ passar bäst?`, options:[ratt, krock, utan0, lucka], answer:ratt,
+      hints:['Prova med några tal, till exempel 0 och talen vid gränserna. Finns det exakt ett alternativ för varje?', 'Alternativen ska täcka alla svar och inte gå in i varandra.'],
+      solution:`${ratt}. Varje antal hör till exakt ett alternativ.`,
+      diagnose: raw => raw === krock ? `Var ska den som svarar ${a + 2} sätta sitt kryss?` : raw === utan0 ? 'Var ska den som svarar 0 sätta sitt kryss?' : `Var ska den som svarar ${a + 2} sätta sitt kryss?` }); },
+
+  /* Spår 3 */
+  bortfallGrans(){ const p = pick(EPLATS); let n, s, k, mn, mx; do { n = pick([50,100,200]); s = n - n / 50 * rnd(5,20); k = Math.round(s * rnd(45,75) / 100); mn = k / n * 100; mx = (k + n - s) / n * 100; } while (!Number.isInteger(mn) || !Number.isInteger(mx)); const hog = Math.random() < .5, b = n - s, ans = hog ? mx : mn;
+    return numQ({ instr:'Skriv svaret i procent, bara talet.', prompt:`${p.plats} frågar ${n} ${p.vem} om avgiften ska höjas för att få längre öppettider. ${s} svarar, och ${k} av dem säger ja. Tänk dig att alla i bortfallet också hade svarat, och att alla de hade sagt ${hog ? 'ja' : 'nej'}. Hur stor andel av de ${n} hade då sagt ja?`, answer:ans,
+      hints:['Hur stort är bortfallet? Vad händer med antalet ja, och vad är det hela nu?', `Bortfallet är ${n} − ${s} = ${b}. Antalet ja blir ${hog ? `${k} + ${b} = ${k + b}` : `fortfarande ${k}`}. Dela med ${n}.`],
+      solution:`Bortfallet är ${n} − ${s} = ${b}. ${hog ? `${k} + ${b} = ${k + b} ja.` : `Antalet ja är kvar, ${k}.`} ${hog ? k + b : k} : ${n} = ${fmt(ans / 100)} = ${ans} %. Bland dem som svarade var andelen ungefär ${Math.round(k / s * 100)} %, så bortfallet kan ändra resultatet.`,
+      wrongs:[[Math.round(k / s * 100), `Det är andelen bland de ${s} som svarade. Vad är det hela om alla ${n} svarar?`], [hog ? mn : mx, `Vad svarar bortfallet i uppgiften, ja eller nej?`], [hog ? k + b : k, `Det är antalet ja. Hur många procent av ${n} är det?`]] }); },
+  fordela(){ const [A, B, vad] = pick([['barn','vuxna','En simklubb'],['nybörjare','vana spelare','En schackförening'],['sångare','dansare','En teaterskola']]); let T, pA, u; do { T = 20 * rnd(10,40); pA = 5 * rnd(3,8); u = pick([20,40,60,80]); } while ((T * pA) % 100 || (u * pA) % 100); const nA = T * pA / 100, nB = T - nA, ans = u * pA / 100;
+    return numQ({ prompt:`${vad} har ${nA} ${A} och ${nB} ${B}. ${u} personer ska lottas fram, och urvalet ska ha samma fördelning som föreningen. Hur många ${A} ska lottas fram?`, answer:ans,
+      hints:[`Hur många är de tillsammans? Hur stor andel är ${A}?`, `${nA} av ${T} är ${pA} %. Hur många är ${pA} % av ${u}?`],
+      solution:`Tillsammans: ${nA} + ${nB} = ${T}. Andelen ${A}: ${nA} : ${T} = ${fmt(pA / 100)}. ${fmt(pA / 100)} · ${u} = ${ans} ${A}.`,
+      wrongs:[[u / 2, 'Då blir grupperna lika stora i urvalet. Är de lika stora i föreningen?'], [u - ans, `Så många ${B} ska lottas fram. Hur många blir ${A}?`], [pA, `${pA} % är andelen. Hur många personer är det av ${u}?`]] }); },
+  delaUt(){ const p = pick(EPLATS); let s, pr, n; do { pr = pick([10,20,25,40]); n = 20 * rnd(3,20); s = n * (100 - pr) / 100; } while (!Number.isInteger(s) || s % 5); const fel = s * (100 + pr) / 100;
+    return numQ({ prompt:`${p.plats} vill få in ${s} svar på en enkät. Bortfallet brukar vara ${pr} %. Hur många måste få enkäten?`, answer:n,
+      hints:['Hur stor andel brukar svara? Vad är det hela som du söker?', `${100 - pr} % av dem som får enkäten ska vara ${s}. Räkna ${s} : ${fmt((100 - pr) / 100)}.`],
+      solution:`${100 - pr} % svarar. ${s} : ${fmt((100 - pr) / 100)} = ${n}. Kontroll: ${fmt((100 - pr) / 100)} · ${n} = ${s}.`,
+      wrongs:[[fel, `Du lade till ${pr} % av ${s}. Men bortfallet räknas av dem som får enkäten. Prova: blir det ${s} svar kvar?`], [s * (100 - pr) / 100, `Då är det färre än ${s} som får enkäten. Kan du få in ${s} svar då?`], [s, 'Alla svarar inte. Hur många svar får du då in?']] }); },
+  slutsats(){ const f = pick([
+      ['80 lottade medlemmar i en simklubb fick en enkät. 76 svarade, och 57 av dem ville ha fler kvällstider.', 'De flesta i simklubben vill troligen ha fler kvällstider', ['De flesta som bor i staden vill ha fler kvällstider','Exakt 57 personer i hela simklubben vill ha fler kvällstider','Alla som simmar vill träna på kvällen'], 'Urvalet är lottat bland klubbens medlemmar och bortfallet är litet. Resultatet säger något om klubben, men inget säkert om andra.'],
+      ['En radiokanal bad lyssnarna rösta på sommarens bästa låt. 4 000 lyssnare valde själva att rösta, och 3 200 röstade på samma låt.', 'De flesta av dem som röstade valde den låten', ['80 % av alla i landet tycker bäst om den låten','De flesta som lyssnar på kanalen tycker säkert bäst om den låten','Resultatet gäller alla, eftersom så många röstade'], 'De som röstade har själva valt att göra det. Då vet vi bara något om just dem, hur många de än är.'],
+      ['200 lottade besökare på ett museum fick en enkät. 60 svarade, och 48 av dem var nöjda.', 'Bortfallet är så stort att vi inte vet vad de flesta av de 200 tyckte', ['80 % av alla besökare var nöjda','De 140 som inte svarade var missnöjda','Ingen av de 200 var missnöjd'], '140 av 200 svarade inte, det är 70 %. Vi vet inte vad de tyckte, varken att de var nöjda eller missnöjda.'],
+      ['Åtta kompisar i ett innebandylag frågade varandra om den bästa sporten. Sju svarade innebandy.', 'Innebandy är populärt bland de åtta kompisarna', ['Innebandy är den populäraste sporten i skolan','Sju av åtta ungdomar gillar innebandy bäst','Undersökningen visar att fotboll är på väg bort'], 'De åtta är inte lottade och spelar i samma lag. Vi vet bara något om just dem.']]);
+    return choiceQ({ instr:'Välj den slutsats som undersökningen räcker till.', prompt:f[0] + ' Vilken slutsats kan man dra?', options:[f[1], ...f[2]], answer:f[1],
+      hints:['Vilka fick frågan, och hur valdes de ut? Hur många svarade inte?', 'En slutsats får bara gälla den grupp som urvalet verkligen liknar.'],
+      solution:`${f[1]}. ${f[3]}`,
+      diagnose: () => 'Den slutsatsen säger mer än undersökningen visar. Vilka vet vi egentligen något om?' }); }
+};
+
 omrade({
   arskurs:8, amne:'matematik', omrade:'sannolikhet-och-statistik', namn:'Sannolikhet och statistik',
   vadKanDu:[
     { del:'matematik-ak8-diagram-som-vilseleder', spar:1, uppgift:D.lasAvSkillnad },
     { del:'matematik-ak8-kombinationer', spar:1, uppgift:K.koderUtan },
+    { del:'matematik-ak8-egen-undersokning', spar:1, uppgift:EU.andelSvar },
     { del:'matematik-ak8-diagram-som-vilseleder', spar:2, uppgift:D.andelJamfor },
     { del:'matematik-ak8-kombinationer', spar:2, uppgift:K.treSteg },
+    { del:'matematik-ak8-egen-undersokning', spar:2, uppgift:EU.bortfallProcent },
     { del:'matematik-ak8-diagram-som-vilseleder', spar:3, uppgift:D.axelStart },
     { del:'matematik-ak8-kombinationer', spar:3, uppgift:K.grupper }
   ],
@@ -1503,6 +1721,28 @@ omrade({
           2:'Diagrammet vilseleder eftersom y-axeln börjar på 400. Aprilstapeln blir 20 hög och marsstapeln 10, så det ser ut som en fördubbling. Egentligen ökade lånen med 420 − 410 = 10 böcker, och 10 : 410 ≈ 0,024, alltså ungefär 2 %. En ärligare rubrik är: ”Lånen ökade med ungefär 2 % i april.” Ritar man y-axeln från 0 ser staplarna nästan lika höga ut.',
           3:'Siffrorna är sanna, men bilden överdriver. Eftersom y-axeln börjar på 400 jämför ögat höjderna 10 och 20, inte 410 och 420. Det ser ut som en ökning med 100 %, men den verkliga ökningen är 10 : 410 ≈ 2 %. Rubriken ”Lånen exploderar” förstärker det felaktiga intrycket. En ärligare rubrik är ”Lånen ökade något i april”. Det kan ibland vara rimligt att börja axeln ovanför 0, till exempel för temperatur, men då ska det synas tydligt och rubriken ska inte överdriva.'
         }
+      }
+    },
+    'matematik-ak8-egen-undersokning':{
+      titel:'Gör en egen undersökning',
+      forklaring:[
+        'Alla man vill veta något om kallas [[population]]. Ofta hinner man bara fråga en del av dem. Den delen kallas [[urval]].',
+        'Urvalet blir rättvist när alla har ungefär samma chans att komma med. Därför är det bra att lotta. Frågar man bara dem som står närmast blir resultatet ofta snett.',
+        'De som är utvalda men inte svarar kallas [[bortfall]]. Är bortfallet stort vet man mindre om vad alla tycker.',
+        'Frågan ska vara neutral. En [[ledande fråga]] puffar mot ett visst svar. Svarsalternativen ska täcka alla svar och inte gå in i varandra. Samla in svaren utan namn.'
+      ],
+      exempel:{ titel:'Exempel: en cykelklubb med 300 medlemmar', steg:['Klubben lottar fram 70 medlemmar. De är urvalet. Alla 300 är populationen.','63 svarar. Bortfallet är 70 − 63 = 7 medlemmar. 7 : 70 = 0,1 = 10 %.','36 av de 63 vill ha en vårtur. 36 : 63 ≈ 0,57, alltså ungefär 57 % av svaren.','Klubben skriver: ”Av 70 lottade svarade 63. Ungefär 57 % av dem vill ha en vårtur.” Då ser alla hur undersökningen gjordes.'] },
+      ord:{
+        'population':'Alla som man vill veta något om.',
+        'urval':'Den del av populationen som får frågan.',
+        'bortfall':'De som är utvalda men inte svarar.',
+        'ledande fråga':'En fråga som puffar mot ett visst svar.'
+      },
+      antal:8,
+      spar:{
+        1:[EU.begrepp, EU.bortfallAntal, EU.andelSvar, EU.rattvistUrval],
+        2:[EU.bortfallProcent, EU.uppskatta, EU.neutral, EU.alternativ],
+        3:[EU.bortfallGrans, EU.fordela, EU.delaUt, EU.slutsats]
       }
     },
     'matematik-ak8-kombinationer':{
