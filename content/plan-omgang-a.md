@@ -49,4 +49,4 @@ Efter A5: jämför matematik samt svenska och engelska åk 7–9 med Lgr22. Visa
 - **De fem texterna om 15-årsgränsen:** publicerade 2026-12-27 tillsammans med A1.
 - **A1: KLAR och publicerad 2026-12-27** (Lektionsguiden 81f8b80, Elevguiden 068da55). Källorna står i `content/status.md`.
 - **A2: KLAR och publicerad 2026-12-28** (*Sömn, stress och beroende* åk 8 och *Frisk och sjuk* åk 5). Källorna står i `content/status.md`.
-- **A3:** *Migration, integration och segregation* (åk 9) publicerad 2026-12-28. Kvar: *Arbetsliv* (åk 9) och *Varför har vi lagar?* (åk 5).
+- **A3:** *Migration, integration och segregation* (åk 9) publicerad 2026-12-28. *Arbetsliv* (åk 9) och *Varför har vi lagar?* (åk 5) publicerade 2026-12-28. **A3 klar.** Nästa: A4.

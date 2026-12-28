@@ -347,11 +347,128 @@ const K3 = [
     'Om många barn berättar om samma problem kan en lag eller regel behöva ändras. Regeringen föreslår lagar, och riksdagen beslutar om dem.')
 ];
 
+const VL = 'samhallskunskap-ak5-varfor-lagar';
+const L1 = [
+  V('Vilket av det här är en lag i Sverige, alltså något som gäller i hela landet?', 'Man får inte köra bil när man är full.',
+    [['Man ska ta av sig mössan vid matbordet.','Gäller det i hela landet, eller bestämmer varje familj?'],['Den som är yngst i spelet får börja.','Vilka är det som följer den regeln?']],
+    ['Vad gäller för alla, var de än bor?','Vilken regel kan rädda liv i trafiken?'],
+    'Lagen om alkohol och bilkörning gäller alla i Sverige. Den skyddar både den som kör och andra i trafiken. De andra är regler som en familj eller några vänner kan bestämma själva.'),
+  T('Folket i Sverige röstar fram 349 personer. De beslutar om landets lagar. Vad kallas de tillsammans?', 'riksdagen', ['riksdag','riksdan','en riksdag','rikdagen','riksdagen i sverige'],
+    [['regeringen','Regeringen kommer ofta med förslag. Vilka röstar om dem?'],['polisen','Polisen ser till att lagar följs. Vilka beslutar om dem?'],['kungen','Kungen bestämmer inte om lagar. Vilka har folket valt?']],
+    ['De arbetar i ett stort hus i Stockholm.','Ordet börjar på riks-.'],
+    'Det är riksdagen. Regeringen skriver de flesta förslagen, men riksdagen röstar och beslutar.', 'Vilka väljer folket vart fjärde år för att besluta om lagar?'),
+  V('Alla bilar måste ha bromsar som fungerar. Vilket är det viktigaste skälet till den regeln?', 'Att skydda människor',
+    [['Att bilar ska se likadana ut','Syns det på en bil om bromsarna fungerar?'],['Att fler ska köpa bil','Hjälper regeln affären, eller hjälper den dem som går över gatan?']],
+    ['Vad kan hända om bromsarna inte fungerar?','Tänk på den som går över gatan.'],
+    'Regeln skyddar den som sitter i bilen och alla runt omkring. Många lagar finns just för att skydda människor.'),
+  V('Vem tar emot en anmälan när någon har fått sin moped stulen?', 'Polisen',
+    [['Domstolen','Domstolen kommer in senare. Vem börjar ta reda på vad som har hänt?'],['Kommunen','Kommunen sköter till exempel skolor och parker. Vem arbetar med brott?']],
+    ['Vem tar reda på vad som har hänt?','Vem kan man ringa på telefonnummer 114 14?'],
+    'Man anmäler till polisen, som sedan utreder. På 114 14 når man polisen när det inte är bråttom. Vid fara ringer man 112.'),
+  T('En person har kört för fort. Straffet blir att betala pengar till staten. Vad kallas straffet?', 'böter', ['bot','boter','böterna','en bot','böte','penningböter'],
+    [['skatt','Skatt betalar man utan att ha gjort något fel. Vad kallas det när det är ett straff?'],['skadestånd','De pengarna går till den som har blivit utsatt. Vad heter straffet där pengarna går till staten?']],
+    ['Ordet börjar på bö-.','Det är ett vanligare straff än fängelse.'],
+    'Straffet heter böter. Hur mycket man ska betala beror på vad man har gjort och ibland på vad man tjänar.', 'Vad kallas ett straff där man betalar pengar? Ordet börjar på bö-.'),
+  V('Hanna hittar en plånbok på en bänk i parken. Vad ska Hanna göra?', 'Lämna den till polisen eller till ägaren',
+    [['Ta hand om pengarna och lämna resten','Vems är pengarna?'],['Ta den, för den som hittar något får behålla det','Slutar plånboken att vara någons bara för att den ligger på en bänk?']],
+    ['Vem saknar plånboken?','Vad skulle du själv vilja att den som hittade din sak gjorde?'],
+    'Den som hittar något ska lämna det till ägaren eller polisen. Om ägaren får tillbaka sin sak kan den som hittade den ofta få hittelön.'),
+  V('I skolans ordningsregler står det: ”Vi springer inte i matsalen.” Varför är det inte en lag?', 'Regeln gäller bara på den skolan.',
+    [['Regeln är inte viktig för någon.','Vad kan hända om många springer med varm mat?'],['Regeln står på ett papper.','Skrivs inte lagar också ner?']],
+    ['Var gäller regeln, och var gäller den inte?','Vilka har bestämt den?'],
+    'Skolans regler gäller på skolan, och en lag gäller i hela landet. Båda är till för att det ska fungera när många är tillsammans.'),
+  O('Någon har krossat fönstret i en butik. Ordna det som händer.', ['Domstolen bestämmer om någon ska dömas.','Butikens ägare anmäler till polisen.','Polisen tar reda på vad som har hänt.'], 'BCA',
+    ['Hur får polisen veta att något har hänt?','Vad behöver domstolen veta för att kunna bestämma?'],
+    'Ägaren anmäler (B), polisen utreder (C) och domstolen bestämmer (A). Alla brott leder inte till en rättegång. Ibland går det inte att ta reda på vem som gjorde det.', 'Vad måste hända före rättegången för att domstolen ska veta vad som har hänt?'),
+  N('I Sverige kom det en regel om bilbälte i framsätet 1975. År 1986 kom regeln för vuxna i baksätet. Hur många år senare var det?', 11,
+    [[9,'Räkna uppåt från 1975. Hur långt är det till 1986?'],[10,'Du är nära. Vilket år är det tio år efter 1975?'],[12,'Räkna uppåt från 1975. Gick du ett steg för långt?']],
+    ['Börja på 1975. Vilket år är det tio år senare?','Tio år senare är det 1985. Hur mycket är kvar till 1986?'],
+    '1986 − 1975 = 11. Regler kan ändras när man lär sig mer. När man såg att bältet räddade liv i framsätet blev det dags för baksätet.')
+];
+const L2 = [
+  V('Två grannar vill båda ha äpplena från ett träd som står mitt emellan deras tomter. Vad kan lagar hjälpa till med här?', 'Att lösa bråket så att det blir rättvist',
+    [['Att ge äpplena till den som ropar högst','Får den som är tystare då samma chans?'],['Att bestämma vilka äpplen som smakar bäst','Är det smaken de är oense om?']],
+    ['Vad är de två oense om?','Hur kan man bestämma så att samma sak gäller för båda?'],
+    'När det finns en lag kan man titta efter vad som gäller. Då behöver inte den starkaste eller den som skriker mest vinna.'),
+  V('Isak, 10 år, cyklar till skolan. I Sverige måste den som är under 15 år ha cykelhjälm. Isaks syster Klara är 16 år. Vad gäller för dem?', 'Isak måste ha hjälm, men Klara får välja.',
+    [['Båda måste ha hjälm, för de är syskon.','Handlar regeln om familjen eller om åldern?'],['Ingen måste ha hjälm på väg till skolan.','Säger regeln något om vart man cyklar?']],
+    ['Vilken ålder står i regeln?','Är 16 mer eller mindre än 15?'],
+    'Regeln gäller den som är under 15 år. Hjälmen skyddar huvudet lika bra på en 16-åring, så det är klokt att ha den ändå. Barn får inte böter om de glömmer hjälmen.'),
+  V('Vad är skillnaden mellan böter och skadestånd?', 'Böter går till staten, och skadestånd går till den som är utsatt.',
+    [['Böter går till den som är utsatt, och skadestånd går till polisen.','Vilket av orden innehåller ordet skada? Vem har fått skadan?'],['Det finns ingen skillnad, för båda orden betyder att betala skatt.','Betalar alla det här, eller bara den som har gjort något?']],
+    ['Titta på ordet skadestånd. Vem har fått en skada?','Vilket av dem är ett straff?'],
+    'Böter är ett straff. Skadestånd ska ersätta det som har gått sönder eller blivit fel. Samma person kan behöva betala båda.'),
+  N('En domstol bestämmer att Alex ska betala 40 dagsböter på 50 kronor. Då betalar Alex 50 kronor 40 gånger om. Hur många kronor blir det?', 2000,
+    [[90,'Du har lagt ihop talen. Vad blir 50 kronor 40 gånger om?'],[200,'Kontrollera nollorna. Vad är 40 gånger 5, och vad är 40 gånger 50?'],[20000,'Kontrollera nollorna. Vad är 40 gånger 50?']],
+    ['Vilket räknesätt passar till ”40 gånger om”?','4 · 5 är 20. Hur många nollor ska du sätta till?'],
+    '40 · 50 = 2 000 kronor. Summan för varje dag beror på hur mycket man tjänar. Då känns straffet ungefär lika mycket för den som är rik och den som inte är det.'),
+  V('Nova är 9 år och har tagit godis i en affär utan att betala. Vad händer troligen?', 'Vuxna pratar med Nova om vad som har hänt.',
+    [['En domstol dömer Nova till fängelse.','Kan ett barn på 9 år dömas till straff?'],['Ingen gör någonting, för Nova är ett barn.','Bryr sig de vuxna om att Nova har gjort fel?']],
+    ['Vad behöver ett barn som har gjort fel?','Skilj på att få ett straff och att få hjälp att göra rätt.'],
+    'Den som är 9 år kan inte dömas till straff. Men det är ändå fel att ta något. Affären kan ringa hem, och ibland pratar socialtjänsten med familjen. Den vill hjälpa och inte straffa.'),
+  V('Stölden påverkar också någon som varken stal kassan eller blev av med den. Hur?', 'Morfar vågar inte gå ut på kvällen.',
+    [['Kiosken måste köpa en ny kassa.','Vem blev av med kassan?'],['Den som stal får betala böter.','Var den personen där när det hände?']],
+    ['Vilka personer finns i texten? Vem har inget med kiosken att göra?','Leta efter någon som känner något när den hör vad som har hänt.'],
+    'Ett brott kan göra även andra oroliga. Därför säger man att brott påverkar hela samhället, inte bara den som blir utsatt.',
+    TEXT('Kassan i kiosken (skriven för övningen)', 'En natt stjäl någon kassan i en kiosk. Kiosken måste köpa en ny. Polisen hittar personen, som får böter.', 'Morfar läser om det i tidningen. – Jag går inte ut på kvällen längre, säger morfar.')),
+  O('En ny lag blir till. Ordna det som händer.', ['Riksdagen röstar och säger ja.','Regeringen lämnar ett förslag till riksdagen.','Lagen börjar gälla för alla.','Politiker i riksdagen läser och diskuterar förslaget.'], 'BDAC',
+    ['Vad behövs innan någon kan diskutera?','Kan lagen börja gälla innan någon har röstat?'],
+    'Regeringen lämnar ett förslag (B), det diskuteras (D), riksdagen röstar (A) och lagen börjar gälla (C). Det tar ofta lång tid, för många ska få säga vad de tycker.', 'Vad måste politikerna ha framför sig för att kunna diskutera? När kan de rösta?'),
+  T('I Sverige gäller samma lagar för en minister som för en bagare. Vilket ord saknas? ”Alla är ___ inför lagen.”', 'lika', ['jämlika','likadana','lika värda','likvärdiga','lika.'],
+    [['samma','Du tänker rätt. Vilket ord passar i meningen ”Alla är … inför lagen”?'],['olika','Det är tvärtom. Vad blir det om du tar bort början av ordet?']],
+    ['Ordet har fyra bokstäver.','Vad är motsatsen till olika?'],
+    'Alla är lika inför lagen. Det betyder att den som är rik, känd eller har makt ska dömas på samma sätt som andra.', 'Vad är motsatsen till olika?'),
+  V('En stad har en regel: ”Alla måste åka tåg till jobbet.” Tågen går bara i ena halvan av staden. Vad är problemet med regeln?', 'En del människor kan inte följa den.',
+    [['Den gäller bara för några få människor i staden.','Vilka säger regeln att den gäller för?'],['Den säger inte vad man ska göra.','Vad står det att man måste göra?']],
+    ['Hur gör den som bor där det inte går några tåg?','Är regeln rättvis för båda halvorna av staden?'],
+    'En bra regel ska gå att följa. Annars gör människor fel fast de vill göra rätt. Därför frågar man många innan en ny lag blir till.')
+];
+const L3 = [
+  V('I en stad får man spela musik i parken hela natten i juni. Den 1 juli börjar en ny lag gälla: ingen hög musik efter klockan 23. Tuva spelade hög musik en natt i juni. Kan Tuva straffas?', 'Nej, för då var det inte förbjudet.',
+    [['Ja, för nu är det förbjudet.','Vad gällde den natten när Tuva spelade?'],['Ja, för Tuva borde ha gissat att det skulle komma en ny lag.','Kan man följa en lag som inte finns än?']],
+    ['Jämför dagen när Tuva spelade med dagen när lagen började gälla.','Vad kunde Tuva veta i juni?'],
+    'Ingen får straffas för något som inte var brottsligt när det gjordes. Så står det i regeringsformen, en av Sveriges grundlagar. Annars skulle man aldrig kunna vara trygg.'),
+  V('Vad är Edda och Frank oense om?', 'Hur man bäst får folk att sluta köra för fort',
+    [['Om det är farligt att köra för fort','Vad säger båda om farten vid skolan?'],['Om barn ska få gå själva till skolan','Säger någon av dem något om det?']],
+    ['Vad vill båda uppnå?','Titta på vad de föreslår. Vad är det som är olika?'],
+    'Båda vill att bilarna ska köra långsammare. Edda tror på högre böter och Frank på att bygga om vägen. Det finns ofta flera sätt att lösa ett problem.',
+    TEXT('Två röster (skrivna för övningen)', 'Edda: ”Bilarna kör för fort vid skolan. Det är farligt. Höj böterna!”', 'Frank: ”Bilarna kör för fort vid skolan. Det är farligt. Bygg ett gupp på vägen!”')),
+  V('Tabellen visar hur många som körde för fort på en väg. Den 1 maj kom en ny fartkamera. Vad kan man säga säkert?', 'Färre körde för fort efter den 1 maj.',
+    [['Kameran är det enda som fick folk att sakta ner.','Kan något annat ha hänt samtidigt, till exempel ett vägarbete?'],['Ingen kör för fort där längre.','Vilket tal står det vid juni?']],
+    ['Vad står det i tabellen, och vad är en gissning?','Jämför talen före och efter den 1 maj.'],
+    'Tabellen visar att det blev färre, från 80 till 25. Kameran är en trolig orsak, men tabellen kan inte bevisa det. Man kan jämföra med en väg som inte har någon kamera.',
+    TABELL('Bilar som körde för fort på en dag (påhittade siffror)', ['Månad','Antal bilar'], [['Mars','80'],['April','76'],['Maj','31'],['Juni','25']])),
+  V('En lag säger: ”Det är förbjudet att störa.” Varför är den lagen inte bra skriven?', 'Man vet inte vad som räknas som att störa.',
+    [['Den är för kort, för lagar måste vara långa.','Är det längden som gör att man förstår en lag?'],['Den borde bara gälla dem som stör ofta.','Vet man då vad som är förbjudet?']],
+    ['Stör den som skrattar? Den som borrar i väggen?','Kan två personer tolka lagen på olika sätt?'],
+    'En lag behöver vara tydlig, så att alla kan veta vad som gäller. Bättre är till exempel: ”Det är förbjudet att spela hög musik ute efter klockan 23.”'),
+  V('I ett påhittat land skriver kungen alla lagar själv. Lagarna gäller inte kungen. Vad är det största problemet för folket?', 'Kungen kan göra fel utan att någon kan stoppa det.',
+    [['Kungen får mycket att göra och blir trött.','Vem är det mest synd om: kungen eller den som inte får vara med och bestämma?'],['Kungen måste lära sig att skriva långa och krångliga texter.','Är det folkets problem eller kungens?']],
+    ['Vad händer om kungen tar något från en bonde?','Vem kan säga nej till kungen?'],
+    'När den som har makt slipper följa lagen kan andra inte känna sig trygga. I Sverige måste alla följa lagarna, också statsministern och kungen. Undantaget är att kungen inte kan åtalas så länge den är kung.'),
+  N('En skola har 200 elever. Före den nya cykelbanan kom 90 med cykel. Efteråt är det 60 procent som cyklar. Hur många fler elever är det som cyklar nu?', 30,
+    [[120,'Så många cyklar nu. Hur många fler är det än förut?'],[60,'Det är procenten. Hur många elever är 60 procent av 200?'],[210,'Du har lagt ihop talen. Hur stor är skillnaden?']],
+    ['Räkna först ut 60 procent av 200.','10 procent av 200 är 20. Hur mycket är 60 procent?'],
+    '60 procent av 200 är 120, och 120 − 90 = 30. Man kan få folk att göra något på flera sätt. Ibland hjälper en lag, och ibland räcker det att göra det enklare att välja rätt.'),
+  T('Förr fick man röka på restauranger i Sverige. År 2005 blev det förbjudet. Vilket ord passar? ”En lag behöver inte vara likadan för alltid. När samhället får ny kunskap kan riksdagen ___ den.”', 'ändra', ['ändra på','andra','ändrar','förändra','byta','byta ut','uppdatera','göra om'],
+    [['bryta','Den som bryter mot en lag gör fel. Vad gör riksdagen när den vill att lagen ska bli annorlunda?'],['följa','Alla ska följa lagen. Vad gör riksdagen när lagen behöver bli annorlunda?']],
+    ['Vad gör man med en text som behöver bli annorlunda?','Ordet börjar på bokstaven ä.'],
+    'Riksdagen kan ändra lagar. När man visste mer om hur farlig röken är för dem som arbetar på restauranger ändrades lagen.', 'Vad gjorde riksdagen med lagen 2005, så att den blev annorlunda?'),
+  O('Så här kan ett bråk växa när det inte finns några lagar. Exemplet är påhittat. Ordna händelserna.', ['Till slut vågar ingen på gatan prata med sina grannar.','Beata målar grannens staket grönt utan att fråga.','Grannen blir arg och klipper ner Beatas buskar.','Fler på gatan väljer sida och börjar hämnas på varandra.'], 'BCDA',
+    ['Vad är det allra första som händer?','Varför klipper grannen ner buskarna?'],
+    'Beata målar (B), grannen hämnas (C), fler blir indragna (D) och till slut vågar ingen prata (A). Med lagar kan någon utanför bråket avgöra vad som gäller. Då slutar det tidigare.', 'Vad gör en granne arg i början? Och hur många är med i bråket på slutet?'),
+  V('En person på 30 år och ett barn på 10 år har båda målat på en vägg som inte är deras. Bara den vuxna kan få ett straff. Vad är det bästa skälet till skillnaden?', 'Barn förstår inte alltid vad det de gör leder till.',
+    [['Det är billigare att tvätta bort det barnet har målat.','Beror kostnaden på vem som har målat?'],['Barn får göra vad de vill tills de fyller 18 år.','Är det tillåtet för barnet att måla på väggen?']],
+    ['Vad kan en vuxen som ett barn fortfarande håller på att lära sig?','Vad hjälper ett barn mest: straff eller stöd?'],
+    'Det är lika fel att måla på väggen, men ett barn kan inte ta lika stort ansvar som en vuxen. Vuxna och socialtjänsten ska hjälpa barnet att göra rätt. Familjen kan ändå få betala för skadan.')
+];
+
 omrade({ arskurs:5, amne:'samhallskunskap', omrade:'rattigheter-och-rattsskipning', namn:'Rättigheter och rättsskipning',
   vadKanDu:[
-    { del:'samhallskunskap-ak5-barnkonventionen', spar:1, uppgift:K1[1] }, { del:'samhallskunskap-ak5-barnkonventionen', spar:1, uppgift:K1[4] },
-    { del:'samhallskunskap-ak5-barnkonventionen', spar:2, uppgift:K2[2] }, { del:'samhallskunskap-ak5-barnkonventionen', spar:2, uppgift:K2[3] },
-    { del:'samhallskunskap-ak5-barnkonventionen', spar:3, uppgift:K3[3] }, { del:'samhallskunskap-ak5-barnkonventionen', spar:3, uppgift:K3[5] }
+    { del:'samhallskunskap-ak5-barnkonventionen', spar:1, uppgift:K1[1] }, { del:VL, spar:1, uppgift:L1[0] },
+    { del:'samhallskunskap-ak5-barnkonventionen', spar:1, uppgift:K1[4] }, { del:VL, spar:1, uppgift:L1[3] },
+    { del:'samhallskunskap-ak5-barnkonventionen', spar:2, uppgift:K2[2] }, { del:VL, spar:2, uppgift:L2[2] },
+    { del:'samhallskunskap-ak5-barnkonventionen', spar:3, uppgift:K3[3] }, { del:VL, spar:3, uppgift:L3[3] }
   ],
   delar:{
     'samhallskunskap-ak5-barnkonventionen': {
@@ -381,6 +498,33 @@ omrade({ arskurs:5, amne:'samhallskunskap', omrade:'rattigheter-och-rattsskipnin
           3:'Kommunen bör fråga barn tidigt, för de har rätt att säga sin mening. Det räcker inte att fråga några få, för då hörs bara de som vågar prata. Kommunen kan ha en enkät i alla skolor. Den ska också tänka på barnets bästa. Om barnen vill ha öppet till midnatt kan de vuxna säga nej, men då ska de förklara varför. Efteråt ska barnen få veta vad deras svar ledde till. De vuxna i kommunen har ansvaret, inte barnen.'
         }
       }
+    },
+    [VL]: {
+      titel:'Varför har vi lagar?',
+      forklaring:[
+        'En [[lag]] är en regel som [[riksdagen]] har beslutat. Den gäller alla i hela landet. Andra regler gäller bara på en viss plats, till exempel skolans ordningsregler.',
+        'Vi har lagar av flera skäl. De skyddar människor. De gör att samma sak gäller för alla. De hjälper oss också att lösa bråk, så att det inte är den starkaste som bestämmer.',
+        'Den som bryter mot en lag begår ett [[brott]] och kan få ett [[straff]], till exempel [[böter]] eller fängelse. Polisen tar reda på vad som har hänt. En [[domstol]] bestämmer om någon ska [[dömas|döma]]. Den utsatta kan få [[skadestånd]].',
+        'Den som är under 15 år får nästan aldrig straff. Om ett barn har begått ett brott kan [[socialtjänsten]] hjälpa barnet och familjen.',
+        'Ett brott påverkar många, till exempel den som blir utsatt, familjen och andra som blir oroliga. Har du varit med om något? Berätta för en vuxen som du litar på eller ring Bris på 116 111.'
+      ],
+      exempel:{ titel:'Exempel: Varför finns den här regeln?', steg:[
+        'I Sverige måste den som cyklar i mörker ha lampa på cykeln.',
+        'Fråga först: Vad kan hända utan regeln? Bilister ser inte den som cyklar.',
+        'Fråga sedan: Vem skyddas? Den som cyklar, men också de som går eller kör på samma väg.',
+        'Fråga till sist: Vad händer om någon bryter mot den? En vuxen kan få böter.',
+        'Slutsats: Regeln finns för att skydda människor.'] },
+      ord:{ 'lag':'En regel som riksdagen har beslutat och som gäller alla i landet.', 'riksdagen':'De som folket har valt för att besluta om lagar.', 'brott':'Något som är förbjudet i lagen.', 'straff':'Det en domstol kan bestämma när någon har begått ett brott, till exempel böter.', 'böter':'Ett straff där man ska betala pengar till staten.', 'domstol':'En plats där det bestäms om någon har begått ett brott och vad straffet blir.', 'döma':'När en domstol bestämmer att någon har begått ett brott och vad straffet blir.', 'skyldig':'Den som har gjort det som är förbjudet.', 'skadestånd':'Pengar till den som har blivit utsatt.', 'socialtjänsten':'De i kommunen som ska hjälpa barn och familjer.',
+        'regeringen':'De som styr landet och föreslår nya lagar.', 'minister':'En person som är med i regeringen.', 'hittelön':'En belöning till den som lämnar tillbaka något.', 'dagsböter':'Böter där summan beror på hur mycket man tjänar.', 'anmäla':'Att berätta för polisen om ett brott.', 'grundlag':'De viktigaste lagarna i ett land.', 'åtala':'Att låta en domstol pröva om någon har begått ett brott.' },
+      antal:8, spar:{ 1:L1, 2:L2, 3:L3 },
+      skriv:{
+        uppgift:'I det påhittade landet Solien säljs leksaker som går sönder så att små barn kan sätta delar i halsen. Där finns ingen lag om leksaker. Skriv ett förslag till en lag. Förklara varför den behövs, vem den skyddar och vad som ska hända om någon bryter mot den. Skriv 4–7 meningar.',
+        checklista:['Jag skriver tydligt vad lagen säger.','Jag förklarar varför lagen behövs och vem den skyddar.','Jag skriver vad som händer om någon bryter mot den.','Jag har skrivit 4–7 meningar.'],
+        exempel:'Min lag säger att … Den behövs för att … Den skyddar … Den som bryter mot lagen …',
+        modell:{
+          1:'Min lag säger att leksaker för små barn inte får ha lösa smådelar. Den behövs för att barn kan sätta delarna i halsen. Lagen skyddar de minsta barnen. Den som säljer farliga leksaker ska betala böter.',
+          2:'Min lag säger att alla leksaker ska provas innan de säljs. De får inte gå sönder i små bitar. Lagen behövs för att föräldrar inte kan se i affären om en leksak håller. Den skyddar små barn, som gärna stoppar saker i munnen. Lagen gäller alla affärer, både stora och små. Den som bryter mot lagen får böter och måste ta tillbaka leksakerna.',
+          3:'Min lag säger att leksaker för barn under tre år ska vara hela och utan lösa smådelar. Den är tydlig, för den säger vilka leksaker och vilken ålder det gäller. Lagen skyddar små barn, som inte själva förstår faran. Den är också bra för affärer som gör rätt, för då gäller samma sak för alla. Den som bryter mot lagen ska betala böter. Har ett barn blivit skadat ska familjen få skadestånd. Någon måste också kontrollera leksakerna, annars hjälper inte lagen.' } }
     }
   }
 });

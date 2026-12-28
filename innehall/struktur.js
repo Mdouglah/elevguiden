@@ -1296,6 +1296,11 @@ const STRUKTUR = {
       "id": "samhallskunskap-ak5-barnkonventionen",
       "titel": "Barnkonventionen",
       "mal": "Vad barnkonventionen är och ge exempel på barns rättigheter."
+     },
+     {
+      "id": "samhallskunskap-ak5-varfor-lagar",
+      "titel": "Varför har vi lagar?",
+      "mal": "Förklara varför ett samhälle behöver lagar och vad som kan hända när någon bryter mot dem."
      }
     ]
    },
@@ -3938,6 +3943,11 @@ const STRUKTUR = {
       "id": "samhallskunskap-ak9-samhallsekonomi",
       "titel": "Samhällsekonomins kretslopp",
       "mal": "Hur hushåll, företag, banker och staten hänger ihop i samhällsekonomin."
+     },
+     {
+      "id": "samhallskunskap-ak9-arbetsliv",
+      "titel": "Arbetsliv och rättigheter på jobbet",
+      "mal": "Förklara vad som gäller på ett jobb och hur löner och villkor bestäms."
      }
     ]
    },
