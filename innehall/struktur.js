@@ -1827,6 +1827,11 @@ const STRUKTUR = {
       "id": "biologi-ak6-naturens-kretslopp",
       "titel": "Naturens kretslopp",
       "mal": "Hur materia går runt i naturen."
+     },
+     {
+      "id": "biologi-ak6-livets-utveckling",
+      "titel": "Livets utveckling",
+      "mal": "Beskriva hur livet har förändrats och vad fossil och likheter mellan arter kan visa."
      }
     ]
    },
@@ -3740,6 +3745,11 @@ const STRUKTUR = {
       "id": "biologi-ak9-manniskan-och-ekosystemen",
       "titel": "Människan och ekosystemen",
       "mal": "Resonera om hur människan påverkar ekosystem och vad som kan göras."
+     },
+     {
+      "id": "biologi-ak9-genteknik",
+      "titel": "Genteknik",
+      "mal": "Förklara några gentekniska metoder och väga möjligheter mot risker."
      }
     ]
    },

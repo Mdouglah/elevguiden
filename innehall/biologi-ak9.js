@@ -532,14 +532,133 @@ const E3 = [
 ];
 
 const EK = 'biologi-ak9-manniskan-och-ekosystemen';
+/* ---------- Ny del: Genteknik. Fakta: Gentekniknämnden, Jordbruksverket, Nobelprize.org, EMA, lag (2006:351) ---------- */
+const GK = 'biologi-ak9-genteknik';
+const D1 = [
+  V('Vilket är ett exempel på genteknik?', 'En gen från en bakterie sätts in i en bomullsplanta.',
+    [['Två hundraser korsas för att få valpar med tjock päls.','Ändrade någon direkt i DNA, eller valde man bara föräldrar?'],['En odlare ger tomaterna mer ljus, vatten och näring.','Ändras plantornas gener av ljus och vatten?']],
+    ['I vilket exempel arbetar någon direkt med generna?','Korsning och skötsel har människor hållit på med i tusentals år.'],
+    'Vid genteknik arbetar man direkt med DNA i ett laboratorium. Vid korsning väljer man föräldrar, och slumpen avgör vilka gener ungarna får.'),
+  T('Personer med diabetes typ 1 behöver ett ämne som sänker blodsockret. I dag gör förändrade bakterier eller jästceller ämnet i stora tankar. Vad heter ämnet?', 'insulin', ['insulinet','insuline','insolin','human insulin','humaninsulin'],
+    [['socker','Socker höjer blodsockret. Vad heter ämnet som sänker det?'],['penicillin','Penicillin används mot bakterier. Vilket ämne sänker blodsockret?']],
+    ['Kroppen gör det normalt i bukspottkörteln.','Ordet börjar på ins-.'],
+    'Ämnet heter insulin. Tidigare togs det från grisar och kor. Nu gör förändrade celler insulin som är likadant som, eller mycket likt, det kroppen själv gör.', 'Vilket ämne i kroppen sänker blodsockret? Det börjar på ins-.'),
+  V('Gensaxen har två delar: en guide och ett protein som klipper. En forskare byter ut guiden men behåller proteinet. Vad ändras?', 'Platsen där DNA klipps',
+    [['Hur vasst proteinet är','Vilken av delarna är det som klipper?'],['Hur många celler djuret har','Vad är guidens uppgift?']],
+    ['Vad gör en guide på ett museum eller en resa?','Den ena delen hittar och den andra klipper.'],
+    'Guiden bestämmer var saxen ska klippa. Därför kan samma sax användas till många olika gener. Det är en stor anledning till att metoden blev så vanlig.'),
+  V('En museivårdare vill veta om ett gammalt skinn kommer från en varg eller en hund. Vad behöver göras med provets DNA?', 'Läsa av det och jämföra',
+    [['Klippa i det och ändra det','Vill vårdaren veta något eller förändra något?'],['Flytta det till en bakterie','Behöver man göra något nytt för att få svaret?']],
+    ['Ska något förändras?','Vad måste man jämföra för att se vilket djur det är?'],
+    'Man läser DNA från skinnet och jämför med DNA från vargar och hundar. Då ändras ingenting. Att läsa DNA är också genteknik.'),
+  O('Ordna hur bakterier kan göra ett läkemedel åt människor.', ['Bakterierna blir många i en stor tank och gör ämnet.','Genen för ämnet sätts in i bakterier.','Ämnet renas och blir läkemedel.','Forskare tar fram människans gen för ämnet.'], 'DBAC',
+    ['Vad måste man ha innan man kan sätta in det i bakterierna?','Vad måste göras innan en patient kan få läkemedlet?'],
+    'Forskarna tar fram genen (D) och sätter in den i bakterier (B). Bakterierna blir fler och gör ämnet (A). Till sist renas det (C), så att inga bakterier följer med.', 'Vad behöver forskarna ha allra först? Och vad är det sista innan läkemedlet är klart?'),
+  V('En häst har klonats. Det nya fölet har samma gener som den första hästen. Kommer fölet att bli likadant på alla sätt?', 'Nej, miljön och träningen påverkar också.',
+    [['Ja, för generna bestämmer allt hos ett djur.','Blir enäggstvillingar likadana i allt de gör?'],['Nej, för en klon får alltid helt andra gener.','Vad står det i frågan om fölets gener?']],
+    ['Tänk på enäggstvillingar. De har nästan samma gener.','Vad mer än gener påverkar hur ett djur blir?'],
+    'Fölet får samma gener, men mat, träning och händelser i livet blir andra. Därför kan det springa olika fort och bete sig på ett eget sätt.'),
+  N('En odlare testar DNA hos 250 små plantor. 12 procent av dem har en gen som skyddar mot mögel. Hur många plantor är det?', 30,
+    [[12,'Det är procenten. Hur många plantor är 12 procent av 250?'],[300,'Så många plantor finns inte ens. Kontrollera var kommat ska vara.'],[25,'Det är 10 procent. Hur mycket är 2 procent till?']],
+    ['Hur mycket är 10 procent av 250?','10 procent är 25. Hur mycket är 2 procent?'],
+    '10 procent av 250 är 25 och 2 procent är 5. Det blir 25 + 5 = 30 plantor. Tack vare testet behöver odlaren inte vänta på mögel för att välja rätt.'),
+  V('Vad betyder det att en växt är genetiskt modifierad?', 'Dess gener har ändrats med genteknik.',
+    [['Den innehåller gener, till skillnad från andra växter.','Finns det någon levande växt som saknar gener?'],['Den har odlats helt utan jord och solljus.','Handlar ordet genetiskt om odlingen eller om DNA?']],
+    ['Modifiera betyder ändra.','Vad är det som är ändrat, enligt ordet genetiskt?'],
+    'Modifiera betyder ändra. Alla växter har gener, även de som växer vilt. Skillnaden är att någon har ändrat i dem med genteknik. Förkortningen är GMO.'),
+  V('Var kommer CRISPR, alltså gensaxen, från början ifrån?', 'Från bakteriers eget skydd mot virus',
+    [['Från en fabrik som gör operationssaxar','Är gensaxen gjord av metall?'],['Från en gen som bara finns hos människor','Vilka mycket små organismer studerade forskarna?']],
+    ['Forskarna hittade den i naturen.','Vilka små organismer kan också angripas av virus?'],
+    'Bakterier kan klippa sönder DNA från virus som angriper dem. Forskare lärde sig att styra saxen till andra platser. Emmanuelle Charpentier och Jennifer Doudna fick Nobelpriset för det.')
+];
+const D2 = [
+  V('En potatissort har fått en gen från en vild potatis. Sorten tål bladmögel bättre. Vilken möjlighet ger det?', 'Odlaren kan använda mindre medel mot mögel.',
+    [['Odlaren behöver aldrig mer vattna sin åker.','Vad är det sorten tål: torka eller mögel?'],['Odlaren kan vara säker på att inget går fel.','Kan en enda egenskap skydda mot allt?']],
+    ['Vad brukar odlare göra när möglet kommer?','Vilken egenskap har potatisen fått?'],
+    'Bladmögel är en vanlig sjukdom på potatis, och många åkrar sprutas flera gånger per år. Tål sorten möglet räcker det med mindre. Möglet kan dock förändras, så att skyddet blir sämre.'),
+  V('En majs gör ett gift som dödar vissa insekter. Den odlas på samma fält i många år. Efter en tid hjälper giftet sämre. Vad är den bästa förklaringen?', 'Insekter som tålde giftet överlevde och fick ungar.',
+    [['Insekterna tränade sig på att äta giftig majs.','Kan en insekt träna upp en egenskap och låta den gå i arv?'],['Majsen blev trött på att göra samma gift.','Kan en växt bli trött så som en människa?']],
+    ['Alla insekter i en art är inte likadana.','Vilka insekter var kvar och fick ungar?'],
+    'Det är naturligt urval. Några få insekter tålde giftet från början, och de fick flest ungar. Därför brukar odlare också så vanlig majs i närheten, så att insekter som inte tål giftet finns kvar.'),
+  V('En patient har en lungsjukdom. Läkare ändrar en gen i cellerna i patientens lungor. Senare får patienten ett barn. Vad gäller för ändringen?', 'Barnet ärver den inte.',
+    [['Barnet ärver den helt säkert.','Vilka celler blir till ett barn?'],['Barnet ärver den om det är en pojke.','Finns ändringen i de celler som barnet blir till av?']],
+    ['I vilka celler finns ändringen?','Vilka celler förs vidare till ett barn?'],
+    'Bara äggceller och spermier förs vidare till ett barn. Ändringen finns i lungorna och stannar hos patienten. Därför är frågorna större när någon vill ändra i ett befruktat ägg.'),
+  T('Forskare tar DNA från en hudcell hos en katt. De sätter in det i ett ägg utan eget DNA. En ny katt föds med samma gener som den första. Vad kallas metoden?', 'kloning', ['kloningen','klona','klonning','klon','kloninng','att klona'],
+    [['avel','Vid avel väljer man två föräldrar. Här kommer alla gener från en enda katt. Vad heter det?'],['korsning','Vid korsning blandas gener från två djur. Här kommer de från ett. Vad heter det?']],
+    ['Metoden användes för att få fram fåret Dolly.','Ordet börjar på klo-.'],
+    'Metoden heter kloning. Den lyckas ofta först efter många försök, och en del djur blir sjuka. Därför handlar frågorna mycket om hur djuren mår.', 'Vad heter det när man gör en ny individ med samma gener? Det börjar på klo-.'),
+  V('Gensaxen kan ibland klippa på en plats som liknar den rätta. Vad är klokast att göra innan cellerna används i en behandling?', 'Undersöka cellernas DNA efter klippet',
+    [['Klippa en gång till på samma sätt','Hjälper det att upprepa om man inte vet vad som hände?'],['Använda dem direkt, för fel är ovanliga','Vad kan hända om en viktig gen blev skadad?']],
+    ['Hur kan man upptäcka ett klipp på fel plats?','Vilken annan genteknisk metod visar hur DNA ser ut?'],
+    'Man läser av cellernas DNA och letar efter ändringar på fel ställen. Celler med farliga fel används inte. Flera metoder behövs alltså tillsammans.'),
+  N('En ny behandling kostar 20 miljoner kronor en gång. Den vanliga vården kostar 500 000 kronor per år. Efter hur många år har den vanliga vården kostat lika mycket? (Talen är påhittade.)', 40,
+    [[4,'Kontrollera nollorna. Hur mycket kostar den vanliga vården på 10 år?'],[400,'Kontrollera nollorna. Hur mycket kostar den vanliga vården på 2 år?'],[20,'Så många miljoner är det. Hur många år räcker en miljon till?']],
+    ['Hur många år räcker en miljon kronor till?','En miljon räcker i 2 år. Hur länge räcker 20 miljoner?'],
+    '20 000 000 delat med 500 000 är 40 år. Men priset visar inte hur mycket en behandling betyder för den som är sjuk. Därför väger man in mer än pengar.'),
+  V('I EU gäller nya regler från sommaren 2028. Tabellen visar tre växter. Vilken av dem måste även då följa de stränga GMO-reglerna?', 'Växt 1',
+    [['Växt 2','Kunde ändringen i växt 2 ha uppstått av sig själv? Vad betyder det för reglerna?'],['Växt 3','Har någon använt genteknik på växt 3?']],
+    ['Vilken ändring hade aldrig kunnat uppstå genom att korsa två växter?','Reglerna blir mildare bara för små ändringar som liknar dem som sker i naturen.'],
+    'Växt 1 har fått en gen från en helt annan art, och då gäller GMO-reglerna. Växt 2 ska i stort sett behandlas som en vanlig växt, men en myndighet måste först kontrollera den. Växt 3 är framtagen med vanlig korsning.',
+    TABELL('Tre växter (påhittade)', ['Växt','Så har den fått sin egenskap'], [['1','en gen från en bakterie har satts in'],['2','gensaxen har gjort en liten ändring, som också kan uppstå naturligt'],['3','två sorter har korsats']])),
+  V('Robin gör ett DNA-test. Svaret säger: ”Du har högre risk än de flesta att få sjukdomen.” Vad betyder det?', 'Risken är större, men det är inte säkert att Robin blir sjuk.',
+    [['Robin har redan sjukdomen men har inte märkt något än.','Visar testet hur Robin mår i dag eller vad som kan hända?'],['Robin kommer helt säkert att bli sjuk någon gång i livet.','Betyder högre risk samma sak som säkert?']],
+    ['Vad betyder ordet risk?','Vad mer än gener kan påverka om man blir sjuk?'],
+    'En risk är en chans att något händer, inte ett säkert besked. För många sjukdomar spelar flera gener och miljön roll. Därför bör en läkare förklara sådana svar.'),
+  V('Tabellen visar skörden för två sorters majs. När lönar det sig mest att odla sort B?', 'År med många skadliga insekter',
+    [['År med få skadliga insekter','Vilken sort gav störst skörd när insekterna var få?'],['Alla år, för den ger alltid mest','Jämför talen i kolumnen för få insekter.']],
+    ['Jämför A och B i en kolumn i taget.','Hur stor är skillnaden när insekterna är många?'],
+    'Med många insekter ger sort B 8 ton och sort A bara 5. Med få insekter ger A lite mer. En egenskap är alltså bra i en miljö men inte i alla. Fröna kan också kosta olika mycket.',
+    TABELL('Skörd i ton per hektar (påhittade tal)', ['Sort','Få insekter','Många insekter'], [['A: vanlig','9','5'],['B: tål insekter','8,5','8']]))
+];
+const D3 = [
+  V('Tre personer pratar om en ny gröda. Vilket påstående går att undersöka med ett försök?', '”Fälten med grödan behövde sprutas färre gånger.”',
+    [['”Människan borde låta naturen vara i fred.”','Kan man mäta vad någon borde göra?'],['”Det är viktigare med billig mat än med valfrihet.”','Är det ett resultat eller en åsikt om vad som är viktigast?']],
+    ['Vilket påstående går att räkna eller mäta?','Ord som borde och viktigare visar ofta en värdering.'],
+    'Antalet sprutningar går att räkna och jämföra. De två andra är värderingar. De är viktiga i samtalet, men ett försök kan inte avgöra vem som har rätt.'),
+  V('Noor säger: ”Det är onaturligt, alltså är det farligt.” Vad är problemet med argumentet?', 'Naturligt eller inte säger inget om hur farligt något är.',
+    [['Allt som människan gör är naturligt och därför helt ofarligt.','Finns det något som människan har gjort som är farligt?'],['Allt som finns i naturen är farligt och måste undvikas.','Är blåbär och källvatten farliga?']],
+    ['Kan du komma på något naturligt som är farligt?','Kan du komma på något onaturligt som hjälper människor?'],
+    'Flugsvamp är naturlig och giftig. Glasögon är onaturliga och till hjälp. Vill Noor visa att något är farligt behövs undersökningar av just den saken.'),
+  O('Ordna hur en ny genbehandling brukar prövas innan den får användas.', ['En liten grupp patienter får behandlingen.','Behandlingen testas på celler i laboratorium.','En myndighet granskar resultaten och säger ja eller nej.','Fler patienter får behandlingen och följs länge.'], 'BADC',
+    ['Var kan man börja utan att någon människa tar en risk?','Vad måste myndigheten ha för att kunna säga ja eller nej?'],
+    'Man börjar med celler (B), sedan en liten grupp (A) och därefter fler patienter (D). Till sist granskar myndigheten resultaten (C). Varje steg minskar risken för nästa. För ovanliga sjukdomar kan grupperna vara små hela vägen.', 'Var är risken för människor minst? Och när finns det resultat att granska?'),
+  N('Gensaxen lyckas ändra 40 procent av cellerna. En behandling kräver 60 miljoner ändrade celler. Hur många miljoner celler måste man börja med?', 150,
+    [[24,'Du har räknat ut 40 procent av 60. Är 60 hela mängden eller bara en del?'],[100,'Vad blir 40 procent av 100? Räcker det till 60?'],[84,'Du har lagt till 40 procent. Pröva: vad blir 40 procent av 84?']],
+    ['60 miljoner är 40 procent av det man söker. Hur mycket är 10 procent?','10 procent är 15 miljoner. Hur mycket är 100 procent?'],
+    '40 procent är 60 miljoner, så 10 procent är 15 miljoner och 100 procent är 150 miljoner. Kontroll: 40 procent av 150 är 60.'),
+  V('Elis har ett syskon, Tove, med samma biologiska föräldrar. Elis vill skicka sitt DNA till ett företag på nätet. Tove säger: ”Det angår mig också.” Vad menar Tove?', 'Svaret säger också något om släktingarnas gener.',
+    [['Tove måste enligt lag betala hälften av vad testet kostar.','Handlar det om pengar eller om vad testet visar?'],['Syskon har exakt samma gener, så svaret gäller båda helt.','Får alla syskon precis samma gener från föräldrarna?']],
+    ['Hur mycket av generna delar syskon ungefär?','Vad kan företaget få veta om personer som inte har sagt ja?'],
+    'Syskon med samma biologiska föräldrar delar ungefär hälften av de gener som skiljer människor åt. Testet kan därför visa något om Tove, som inte har fått välja. Man bör också fråga vad företaget får göra med uppgifterna.'),
+  V('I en film vill föräldrar ändra ett befruktat ägg så att barnet blir bra på musik. Ingen i filmen är sjuk. Vilket är det starkaste argumentet emot?', 'Barnet kan inte säga ja och måste leva med riskerna.',
+    [['Barnet kanske hellre vill spela fotboll än spela piano.','Är det den största risken med att ändra i ett ägg?'],['Föräldrar får aldrig fatta några beslut om sina barn.','Bestämmer föräldrar aldrig något för ett litet barn?']],
+    ['Vem tar risken, och vem får bestämma?','Jämför nyttan med risken när ingen är sjuk.'],
+    'Det finns ingen sjukdom att behandla, så nyttan är liten jämfört med risken. Barnet kan inte tacka nej, och ändringen kan ärvas vidare. Hur musikalisk man blir beror dessutom på många gener och på övning. I Sverige är sådana ändringar förbjudna.'),
+  V('Ett företag har patent på en ny vetesort. Odlare måste köpa nya frön varje år och får inte spara egna. Vilken fråga väcker det främst?', 'Vem ska ha makten över fröna till vår mat?',
+    [['Hur mycket vatten och näring behöver den nya vetesorten?','Handlar patent om odlingen eller om vem som får använda något?'],['Är brödet från vetesorten farligare att äta än annat bröd?','Säger ett patent något om hur farligt något är?']],
+    ['Vad betyder det att ha patent på något?','Vem vinner på regeln, och vem blir beroende av någon annan?'],
+    'Patent gör att företaget kan tjäna pengar på sitt arbete och ta fram fler sorter. Men odlare kan bli beroende av företaget. Frågan handlar om makt och rättvisa, inte om ifall grödan är farlig.'),
+  T('En ögonsjukdom beror på en gen som inte fungerar. Läkare för in en fungerande gen i ögats celler. Vad kallas det att behandla en sjukdom med gener? Ordet är sammansatt av två delar.', 'genterapi', ['genterapin','gen terapi','gen-terapi','genterapier','gentherapi','genterapie'],
+    [['operation','En operation kan vara en del av det. Vad heter det när själva genen är behandlingen?'],['medicin','Medicin är ett bredare ord. Vad heter det när genen är behandlingen?']],
+    ['Den ena delen är det som ändras i cellerna.','Den andra delen är ett annat ord för behandling och börjar på t.'],
+    'Det kallas genterapi. Gen är det som förs in eller ändras, och terapi betyder behandling. Målet är att hjälpa en patient, och ändringen ska inte gå i arv.', 'Sätt ihop gen med ett annat ord för behandling. Vad blir det?'),
+  V('Forskare vill sprida en gen som gör att en myggart nästan försvinner. Myggan sprider malaria. Vad behöver man främst undersöka i naturen först?', 'Vilka djur och växter som är beroende av myggan',
+    [['Hur man får genen att sprida sig ännu snabbare i naturen','Vad behöver man veta innan man sprider något som inte går att ta tillbaka?'],['Om myggan biter mest på dagen eller mest på natten','Visar det vad som händer med andra arter när myggan försvinner?']],
+    ['Vad händer i en näringsväv när en art försvinner?','Vem äter myggor, och vad gör myggorna mer än att bita?'],
+    'Malaria dödar hundratusentals människor varje år, så nyttan kan bli stor. Men andra djur kan äta myggan, och en gen som har spridits är nästan omöjlig att ta tillbaka. Därför prövar forskare mycket försiktigt.')
+];
+
 omrade({ arskurs:'9', amne:'biologi', omrade:'natur-och-miljo', namn:'Natur och miljö',
   vadKanDu:[
     { del:EK, spar:1, uppgift:E1[0] },
+    { del:GK, spar:1, uppgift:D1[0] },
     { del:EK, spar:1, uppgift:E1[4] },
+    { del:GK, spar:1, uppgift:D1[2] },
     { del:EK, spar:2, uppgift:E2[2] },
-    { del:EK, spar:2, uppgift:E2[6] },
+    { del:GK, spar:2, uppgift:D2[2] },
     { del:EK, spar:3, uppgift:E3[1] },
-    { del:EK, spar:3, uppgift:E3[7] }
+    { del:GK, spar:3, uppgift:D3[0] }
   ],
   delar:{
     [EK]:{
@@ -583,6 +702,50 @@ omrade({ arskurs:'9', amne:'biologi', omrade:'natur-och-miljo', namn:'Natur och 
           2:'Dammen i ån är en målkonflikt, för både el och lax är viktiga. I dag når laxen inte sina lekplatser. Därför läggs ingen rom där, och det blir färre unga laxar i ån. Om dammen rivs kan laxen komma tillbaka. Samtidigt försvinner elen till ungefär hundra hus och en plats som många tycker om. Jag föreslår att kommunen river dammen, för elen går att få från andra håll. Laxen har däremot ingen annan väg.',
           3:'Frågan om dammen handlar om vad vi tycker är viktigast, inte bara om fakta. När vägen är stängd kan laxen inte leka högre upp, och då blir unga laxar och djuren som äter dem färre. En rivning skulle öppna hela ån. Den skulle också ta bort elen till hundra hus och livsmiljön för fåglarna vid det lugna vattnet. En fiskväg är en kompromiss, men bara en del av laxarna hittar den. Jag föreslår ändå att kommunen börjar med en fiskväg och räknar laxarna i fem år. Är de fortfarande få bör dammen rivas. Då bygger beslutet på hur det faktiskt går i vår å.'
         } }
+    },
+    [GK]: {
+      titel:'Genteknik',
+      forklaring:[
+        '[[Genteknik]] är metoder för att läsa, flytta eller ändra [[DNA|dna]]. Med ett DNA-test läser man utan att ändra. Man kan också flytta en [[gen]] från en art till en annan. Därför kan bakterier i dag göra insulin som människor behöver. En organism vars gener har ändrats med genteknik kallas [[GMO|gmo]].',
+        'Med [[gensaxen|gensax]] CRISPR-Cas9 kan forskare klippa på en bestämd plats i DNA. En guide hittar platsen och ett protein klipper. När cellen lagar klippet kan genen stängas av eller ändras. Vid [[kloning]] får ett nytt djur samma gener som ett annat.',
+        'Genteknik ger möjligheter: nya läkemedel, [[genterapi]] mot allvarliga sjukdomar och växter som tål sjukdomar. Men det finns också risker. Klippet kan hamna fel, nya egenskaper kan spridas i naturen och behandlingar kan bli så dyra att inte alla får dem.',
+        'En viktig fråga är om ändringen kan [[ärvas|ärftlig]]. Ändras en patients blodceller stannar ändringen hos patienten. Ändras ett befruktat ägg som blir ett barn kan ändringen föras vidare till kommande generationer. Att göra så är förbjudet i Sverige.',
+        'Fakta kan visa vad som händer. Men vad som är rätt handlar också om [[värderingar|värdering]]. Därför kan två personer känna till samma fakta och ändå tycka olika.'
+      ],
+      exempel:{ titel:'Exempel: Väga för och emot (växter som tål torka)', steg:[
+        'Fråga: Ska forskare få ta fram vete som tål torka med hjälp av gensaxen?',
+        'Fakta: Torka blir vanligare på många platser, och då minskar skörden.',
+        'Möjlighet: Mer mat från samma åker, också torra år.',
+        'Risk: Egenskapen kan spridas till vilda växter, om de kan korsas med vetet.',
+        'Värdering: En person tycker att maten är viktigast. En annan vill vara mer försiktig.',
+        'Slutsats med skäl: Jag säger ja, om man först undersöker på små fält om egenskapen sprids.'
+      ] },
+      ord:{
+        'genteknik':'Metoder för att läsa, flytta eller ändra gener.',
+        'dna':'Molekylen som bär arvsanlagen.',
+        'gen':'En del av DNA som påverkar en egenskap.',
+        'gmo':'En organism vars gener har ändrats med genteknik.',
+        'gensax':'Ett verktyg som klipper DNA på en bestämd plats. Kallas också CRISPR-Cas9.',
+        'kloning':'Att göra en ny individ med samma gener som en annan.',
+        'genterapi':'Att behandla en sjukdom med hjälp av gener.',
+        'ärftlig':'Kan föras vidare från föräldrar till barn.',
+        'värdering':'Vad någon tycker är bra, rätt eller viktigt.',
+        'patent':'En rätt att ensam få använda eller sälja en uppfinning under en viss tid.',
+        'protein':'Ett ämne som cellen bygger och som har en viss uppgift.',
+        'gröda':'En växt som man odlar.'
+      },
+      antal:8,
+      spar:{ 1:D1, 2:D2, 3:D3 },
+      skriv:{
+        uppgift:'Almsjukan är en svampsjukdom som har dödat många almar i Sverige. Tänk dig att forskare vill ändra en gen hos almen med gensaxen, så att trädet tål sjukdomen. Skriv en insändare om vad du tycker. Förklara metoden kort, ta upp en möjlighet och en risk och ge skäl för din åsikt. Skriv 7–9 meningar.',
+        checklista:['Jag förklarar kort vad gensaxen gör.','Jag tar upp minst en möjlighet och en risk.','Jag skriver vad jag tycker och ger skäl.','Jag har skrivit 7–9 meningar.'],
+        exempel:'Många almar dör av almsjukan. Med gensaxen kan forskare … En möjlighet är … En risk är … Jag tycker …',
+        modell:{
+          1:'Många almar dör av almsjukan. Med gensaxen kan forskare klippa i trädets DNA. Då kan en gen ändras så att almen tål sjukdomen. En möjlighet är att almarna finns kvar i våra parker. En risk är att något annat också ändras i trädet. Jag tycker att forskarna ska få försöka. Skälet är att många fåglar och insekter lever i almar. Men de ska börja med få träd.',
+          2:'Almsjukan har dödat många almar i Sverige. Nu kan gensaxen kanske hjälpa. En guide hittar rätt plats i trädets DNA, och ett protein klipper där så att en gen ändras. Möjligheten är stor, för almen är viktig för många insekter och lavar. Men ett träd lever länge och sprider sina frön med vinden. Om något blir fel kan det spridas i skogen. Därför tycker jag att vi ska vänta med att plantera ut träden. Först ska forskarna följa dem i många år på en plats där fröna inte kan spridas.',
+          3:'Ska vi rädda almen med en gensax? Forskare kan klippa på en bestämd plats i trädets DNA, så att en gen ändras och trädet kanske tål almsjukan. Det vore en stor vinst, eftersom flera hotade arter är beroende av almen. En risk är att de ändrade träden sprider sig och att vi inte kan ta tillbaka dem. Någon säger säkert att människan inte ska lägga sig i naturen. Men naturen är redan påverkad, för det var handel med virke som spred sjukdomen mellan länder. Att inte göra något är också ett val. Jag säger ja, om försöken görs stegvis och om resultaten är öppna för alla. Då kan vi avbryta i tid om något går fel.'
+        }
+      }
     }
   }
 });
