@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-28 (**omgång A5 klar och därmed hela omgång A, 485 delar. Nästa: jämför matematik samt svenska och engelska åk 7–9 med Lgr22 och visa luckorna för Mustafa, före omgång B**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
+**Senast uppdaterad:** 2026-12-28 (**omgång A5 klar och därmed hela omgång A, 485 delar. Jämförelsen av matematik, svenska och engelska åk 7–9 med Lgr22 är klar: `content/kursplan-ma-sv-en.md`. Upplägg för omgång D (20 ämnen): `content/plan-omgang-d.md`, väntar på Mustafas godkännande. Inget är byggt**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står

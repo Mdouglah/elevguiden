@@ -2997,6 +2997,11 @@ const STRUKTUR = {
       "id": "matematik-ak8-rakna-med-brak",
       "titel": "Räkna med bråk",
       "mal": "Addera, subtrahera och multiplicera bråk."
+     },
+     {
+      "id": "matematik-ak8-dividera-brak",
+      "titel": "Dividera bråk",
+      "mal": "Dividera med bråk och förklara varför svaret kan bli större."
      }
     ]
    },
@@ -3061,6 +3066,11 @@ const STRUKTUR = {
       "id": "matematik-ak8-forandringsfaktor",
       "titel": "Förändringsfaktor",
       "mal": "Använda förändringsfaktor vid procentuell förändring."
+     },
+     {
+      "id": "matematik-ak8-harledda-enheter",
+      "titel": "Fart, kilopris och andra jämförelser",
+      "mal": "Räkna med enheter som km/h och kr/kg och använda dem för att jämföra."
      }
     ]
    },
@@ -3668,6 +3678,11 @@ const STRUKTUR = {
       "id": "matematik-ak9-sammansatta-figurer",
       "titel": "Sammansatta figurer",
       "mal": "Beräkna area och omkrets av sammansatta figurer."
+     },
+     {
+      "id": "matematik-ak9-pyramid-kon-klot",
+      "titel": "Pyramid, kon och klot",
+      "mal": "Beräkna volym av pyramid, kon och klot och begränsningsarea av enkla kroppar."
      }
     ]
    },

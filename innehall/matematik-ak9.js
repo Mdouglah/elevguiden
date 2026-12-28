@@ -1043,14 +1043,103 @@ const S = {
       wrongs:[[fel, `Det är ${namn}s svar. Vilken linje ligger inne i figuren?`],[fel - m.right, 'Skarven kom med i båda omkretsarna. Hur många gånger ska den dras bort?']] }); }
 };
 
+/* ---------- Ny del: Pyramid, kon och klot (matematik-ak9-pyramid-kon-klot) ---------- */
+/* Kon, pyramid och klot. Måtten skrivs bredvid figuren. */
+const spetsFig = (typ, bas, h) => { const kon = typ === 'kon', x = 130, yb = 138, yt = 28;
+  const t = (kon ? `<path d="M65,${yb} L${x},${yt} L195,${yb} A65,15 0 0 1 65,${yb}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M65,${yb} A65,15 0 0 1 195,${yb}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>` + (bas.startsWith('d') ? lin([65,yb], [195,yb], 1.5) : lin([x,yb], [195,yb], 1.5))
+    : `<path d="M60,${yb} L155,158 L205,125 L${x},${yt} Z M155,158 L${x},${yt}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>` + lin([60,yb], [108,112], 1.5, true) + lin([108,112], [205,125], 1.5, true) + lin([108,112], [x,yt], 1.5, true))
+    + lin([x,yt], [x,yb - 4], 1.5, true) + txt(215, 80, `h = ${h}`, 'start') + txt(kon ? x : 100, 178, bas);
+  return svg(300, 186, `${kon ? 'En kon' : 'En pyramid med kvadratisk basyta'}. ${kon ? (bas.startsWith('d') ? 'Diametern' : 'Radien') : 'Sidan i basytan'} är ${bas.replace(/^[drs] = /, '')} och höjden är ${h}.`, t); };
+const klotFig = matt => svg(300, 176, `Ett klot. ${matt.startsWith('d') ? 'Diametern' : 'Radien'} är ${matt.replace(/^[dr] = /, '')}.`, `<circle cx="150" cy="90" r="68" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M82,90 A68,17 0 0 0 218,90" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M82,90 A68,17 0 0 1 218,90" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>` + (matt.startsWith('d') ? lin([82,90], [218,90], 2) : lin([150,90], [218,90], 2)) + `<circle cx="150" cy="90" r="3" fill="currentColor"/>` + txt(226, 95, matt, 'start', 13));
+/* Med pi: samma hjälp när eleven har avrundat sitt svar till en decimal */
+const pQ = o => nQ({ ...o, wrongs:o.wrongs.flatMap(([v, t]) => [[v, t], [Math.round((v + 1e-9) * 10) / 10, t]]) });
+const KK = {
+  /* Spår 1 */
+  spetsBV(){ let B, h; do { B = rnd(8,60); h = rnd(4,15); } while (B * h % 3); const V = B * h / 3, typ = pick(['pyramid','kon']);
+    return nQ({ instr:'Svara i cm³, bara talet.', prompt:`En ${typ} har basytan ${B} cm² och höjden ${h} cm. Vad är volymen?`, answer:V,
+      hints:[`En ${typ} har en spets. Hur stor del av ett prisma eller en cylinder med samma basyta och höjd rymmer den?`, `Räkna ${B} · ${h} och dela sedan med 3.`],
+      solution:`V = B · h : 3 = ${B} · ${h} : 3 = ${B * h} : 3 = ${V} cm³.`, wrongs:[[B * h, 'Det är volymen av hela prismat eller cylindern. Hur många sådana spetsiga kroppar ryms i den?']] }); },
+  konICylinder(){ const V = 3 * rnd(15,200), upp = Math.random() < 0.5, par = pick([['kon','cylinder'],['pyramid','rätblock']]), be = par[1] === 'rätblock' ? 'Ett' : 'En', best = par[1] === 'rätblock' ? 'rätblocket' : 'cylindern', p = par[0] === 'kon' ? 'konen' : 'pyramiden';
+    return nQ({ instr:'Svara i cm³, bara talet.', prompt:`${be} ${par[1]} och en ${par[0]} har samma basyta och samma höjd. ${upp ? `${cap(p)} har volymen ${V / 3} cm³. Vad är ${best === 'cylindern' ? 'cylinderns' : 'rätblockets'} volym?` : `${cap(best)} har volymen ${V} cm³. Vad är ${p === 'konen' ? 'konens' : 'pyramidens'} volym?`}`, answer:upp ? V : V / 3,
+      hints:[`Vilken av kropparna rymmer mest? Hur många gånger mer?`, `${cap(p)} rymmer en tredjedel av ${best}.`],
+      solution:upp ? `Tre lika stora ${par[0] === 'kon' ? 'konor' : 'pyramider'} fyller ${best}. 3 · ${V / 3} = ${V} cm³.` : `${cap(p)} rymmer en tredjedel: ${V} : 3 = ${V / 3} cm³.`,
+      wrongs:[[upp ? V / 9 : V * 3, `Vilken kropp är störst, ${p} eller ${best}? Blir ditt svar rimligt?`],[upp ? V * 2 / 3 : V / 2, 'Hur många fulla behövs för att fylla den större kroppen? Det är fler än två.']] }); },
+  konR(){ let r, h; do { r = rnd(2,6); h = rnd(4,15); } while ((r * r * h) % 3); const V = pi(r * r * h / 3);
+    return pQ({ instr:PI_INSTR('cm³'), prompt:`En kon har radien ${r} cm och höjden ${h} cm. Vad är volymen?`, figure:spetsFig('kon', `r = ${r} cm`, `${h} cm`), answer:V,
+      hints:['Vilken form har basytan? Börja med att räkna ut dess area.', `Basytan är 3,14 · ${r} · ${r} = ${fmt(pi(r * r))} cm². Gånga med höjden ${h} och dela med 3.`],
+      solution:`B = 3,14 · ${r} · ${r} = ${fmt(pi(r * r))} cm². V = ${fmt(pi(r * r))} · ${h} : 3 = ${fmt(V)} cm³.`,
+      wrongs:[[pi(r * r * h), 'Det är volymen av en cylinder med samma mått. Vad skiljer en kon från en cylinder?'],[pi(r * h / 3), `Du har gångrat med ${r} en gång. Hur räknar du ut arean av en cirkel?`]] }); },
+  lada(){ let a, b, c; do { a = rnd(4,12); b = rnd(2,8); c = rnd(2,8); } while (a <= b || b === c || a === c || 2 * (a * b + a * c + b * c) === a * b * c); const A = 2 * (a * b + a * c + b * c);
+    return nQ({ instr:'Svara i cm², bara talet.', prompt:`En ask är ${a} cm lång, ${b} cm bred och ${c} cm hög. Hur stor är begränsningsarean, alltså hela ytan utanpå?`, answer:A,
+      hints:['Hur många sidor har asken? Vilka är lika stora?', `Sidorna är två och två lika: ${a} · ${b}, ${a} · ${c} och ${b} · ${c}.`],
+      solution:`${a} · ${b} = ${a * b}, ${a} · ${c} = ${a * c} och ${b} · ${c} = ${b * c}. Summan är ${A / 2}, och det finns två av varje: 2 · ${A / 2} = ${A} cm².`,
+      wrongs:[[A / 2, 'Du har räknat tre sidor. Hur många har asken?'],[a * b * c, 'Det är volymen. Vad frågar uppgiften efter, det som ryms inuti eller ytan utanpå?']] }); },
+
+  /* Spår 2 */
+  pyrKvadrat(){ let s, h; do { s = rnd(4,15); h = rnd(4,15); } while (s * s * h % 3 || s * s * h / 3 > 900); const V = s * s * h / 3;
+    return nQ({ instr:'Svara i cm³, bara talet.', prompt:`En pyramid har en kvadratisk basyta med sidan ${s} cm. Höjden är ${h} cm. Vad är volymen?`, figure:spetsFig('pyramid', `s = ${s} cm`, `${h} cm`), answer:V,
+      hints:['Vad är arean av kvadraten i botten? Vad gör du sedan, när kroppen har en spets?', `B = ${s} · ${s} = ${s * s} cm². Räkna ${s * s} · ${h} : 3.`],
+      solution:`B = ${s} · ${s} = ${s * s} cm². V = ${s * s} · ${h} : 3 = ${V} cm³.`,
+      wrongs:[[s * s * h, 'Det är volymen av ett rätblock med samma basyta och höjd. Hur stor del av det är en pyramid?'],[s * h / 3, `Du har gångrat med ${s} en gång. Hur räknar du ut arean av kvadraten?`]] }); },
+  klotV(){ const r = pick([3,6,9,1.5]), dia = Math.random() < 0.6, V = pi(4 * r * r * r / 3), m = dia ? `d = ${fmt(2 * r)} cm` : `r = ${fmt(r)} cm`, R = fmt(r);
+    return pQ({ instr:PI_INSTR('cm³'), prompt:`Ett klot har ${dia ? `diametern ${fmt(2 * r)}` : `radien ${R}`} cm. Vad är volymen?`, figure:klotFig(m), answer:V,
+      hints:[dia ? 'Formeln för klotets volym använder radien. Vad är radien här?' : 'Vilken formel gäller för klotets volym? Hur många gånger ska radien gångras?', `Räkna 4 · 3,14 · ${R} · ${R} · ${R} och dela med 3.`],
+      solution:`${dia ? `Radien är ${fmt(2 * r)} : 2 = ${R} cm. ` : ''}V = 4 · 3,14 · ${R} · ${R} · ${R} : 3 = ${fmt(V)} cm³.`,
+      wrongs:[[pi(4 * r * r), 'Du har räknat med radien två gånger. Vilken formel gäller för volymen?'],[pi(4 * 8 * r * r * r / 3), 'Har du använt diametern i stället för radien?'],[pi(4 * r * r * r), 'Titta på slutet av formeln. Vad ska du göra till sist?']] }); },
+  yta(){ if (Math.random() < 0.5) { const r = rnd(2,10), A = pi(4 * r * r);
+      return pQ({ instr:PI_INSTR('cm²'), prompt:`Ett klot har radien ${r} cm. Hur stor är begränsningsarean?`, figure:klotFig(`r = ${r} cm`), answer:A,
+        hints:['Begränsningsarea är ytan utanpå. Vilken av klotets formler ger en area?', `Räkna 4 · 3,14 · ${r} · ${r}.`],
+        solution:`4 · 3,14 · ${r} · ${r} = ${fmt(A)} cm².`, wrongs:[[pi(r * r), 'Det är arean av en cirkel. Hur många sådana cirklar blir klotets yta?'],...(r === 3 ? [] : [[Math.round(4 * 3.14 * r * r * r / 3 * 10) / 10, 'Det är volymen. Vilken formel gäller för ytan utanpå?']])] }); }
+    let r, h; do { r = rnd(2,6); h = rnd(4,15); } while (r === h); const A = pi(2 * r * r + 2 * r * h);
+    return pQ({ instr:PI_INSTR('cm²'), prompt:`En cylinder har radien ${r} cm och höjden ${h} cm. Hur stor är hela begränsningsarean, med botten och lock?`, answer:A,
+      hints:['Vilka delar består ytan av om du klipper upp cylindern och viker ut den?', `Två cirklar: 2 · 3,14 · ${r} · ${r} = ${fmt(pi(2 * r * r))}. Sidan är en rektangel: 2 · 3,14 · ${r} · ${h}.`],
+      solution:`Två cirklar: 2 · 3,14 · ${r} · ${r} = ${fmt(pi(2 * r * r))} cm². Sidan: 2 · 3,14 · ${r} · ${h} = ${fmt(pi(2 * r * h))} cm². Tillsammans ${fmt(A)} cm².`,
+      wrongs:[[pi(2 * r * h), 'Det är bara den rundade sidan. Vilka fler ytor har cylindern?'],[pi(r * r + 2 * r * h), 'Du har räknat en cirkel. Hur många cirklar har cylindern?'],[pi(r * r * h), 'Det är volymen. Vad frågar uppgiften efter?']] }); },
+  rymmerMest(){ let r, h, B, k, V, W; do { r = rnd(3,6); h = 3 * rnd(3,7); B = rnd(20,80); k = rnd(5,12); V = pi(r * r * h / 3); W = B * k; } while ((r === 5 && h === 18) || Math.abs(V - W) < 0.04 * V || Math.abs(V - W) > 0.45 * V);
+    const O = ['Bägaren','Lådan','De rymmer lika mycket'], ratt = V > W ? O[0] : O[1];
+    return cQ({ instr:'Välj det som stämmer. Använd π ≈ 3,14.', prompt:`En bägare har formen av en kon med radien ${r} cm och höjden ${h} cm. En låda är ett rätblock med basytan ${B} cm² och höjden ${k} cm. Vilken rymmer mest?`, options:O, answer:ratt,
+      hints:['Vilken av kropparna har en spets? Vad betyder det för formeln?', `Bägaren: 3,14 · ${r} · ${r} · ${h} : 3. Lådan: ${B} · ${k}.`],
+      solution:`Bägaren: 3,14 · ${r} · ${r} · ${h} : 3 = ${fmt(V)} cm³. Lådan: ${B} · ${k} = ${W} cm³. ${ratt} rymmer mest.`,
+      diagnose: () => 'Räkna ut båda volymerna. Har du delat med 3 för den som har en spets, och bara för den?' }); },
+
+  /* Spår 3 */
+  baklanges(){ if (Math.random() < 0.5) { const s = rnd(3,10), h = 3 * rnd(2,6), V = s * s * h / 3;
+      return nQ({ instr:'Svara i cm, bara talet.', prompt:`En pyramid har en kvadratisk basyta med sidan ${s} cm. Volymen är ${V} cm³. Hur hög är den?`, answer:h,
+        hints:['Hur mycket skulle ett rätblock med samma basyta och höjd rymma?', `B · h = 3 · ${V} = ${3 * V}, och B = ${s * s}. Vad är h?`],
+        solution:`3 · ${V} = ${3 * V}. B = ${s} · ${s} = ${s * s} cm². h = ${3 * V} : ${s * s} = ${h} cm.`, wrongs:[[h / 3, 'Du har delat volymen med basytan. Vad gör trean i formeln?']] }); }
+    const r = pick([2,3,4,5,10,20]), A = pi(4 * r * r);
+    return nQ({ instr:'Använd π ≈ 3,14. Svara i cm, bara talet.', prompt:`Ett klot har begränsningsarean ${fmt(A)} cm². Hur stor är radien?`, answer:r,
+      hints:['Vilken formel ger klotets begränsningsarea? Vilken del av den känner du inte till?', `r · r = ${fmt(A)} : 12,56 = ${r * r}. Vilket tal gånger sig självt blir det?`],
+      solution:`4 · 3,14 = 12,56. r · r = ${fmt(A)} : 12,56 = ${r * r}, så r = ${r} cm.`, wrongs:[[r * r, 'Det är r · r. Vilket tal gånger sig självt ger det?'],[2 * r, 'Är det diametern du har räknat ut? Vad är radien?']] }); },
+  skalning(){ const k = pick([2,3,4]), [text, e, varfor] = pick([['Radien i ett klot blir K gånger så stor. Hur många gånger större blir volymen?',3,'Radien står tre gånger i formeln för volymen'],['Radien i ett klot blir K gånger så stor. Hur många gånger större blir begränsningsarean?',2,'Radien står två gånger i formeln för begränsningsarean'],['Radien i en kon blir K gånger så stor, men höjden är samma. Hur många gånger större blir volymen?',2,'Radien står två gånger i formeln för konens volym'],['Höjden i en pyramid blir K gånger så stor, men basytan är samma. Hur många gånger större blir volymen?',1,'Höjden står en gång i formeln för volymen']]), ans = k ** e;
+    return nQ({ prompt:text.replace('K', k).replace('gånger större', 'gånger så stor'), answer:ans,
+      hints:['Hur många gånger står måttet i formeln?', `Pröva med måttet 1 cm och sedan ${k} cm. Jämför svaren.`],
+      solution:`${varfor}. ${e === 1 ? `Därför blir den ${k} gånger så stor.` : `Därför blir den ${Array(e).fill(k).join(' · ')} = ${ans} gånger så stor.`}`,
+      wrongs:[[k, 'Räkna hur många gånger måttet står i formeln. Vad händer varje gång?'],[k * e, 'Ska faktorerna läggas ihop eller gångras med varandra?'],[k ** 3, 'Räkna en gång till hur många gånger måttet står i formeln.'],[k ** 2, 'Räkna en gång till hur många gånger måttet står i formeln.']] }); },
+  glass(){ const r = pick([3,3,6]), h = r === 3 ? rnd(8,14) : rnd(12,20), K1 = pi(r * r * h / 3), H = pi(2 * r * r * r / 3), V = avr(K1 + H), sak = pick(['En leksak','En träfigur','En godisform']);
+    return pQ({ instr:PI_INSTR('cm³'), prompt:`${sak} är en kon med ett halvklot ovanpå. Båda har radien ${r} cm, och konen är ${h} cm hög. Vad är hela volymen?`, answer:V,
+      hints:['Vilka två volymer ska du räkna ut? Hur stor del av ett klot är ett halvklot?', `Konen: 3,14 · ${r} · ${r} · ${h} : 3 = ${fmt(K1)}. Halvklotet är hälften av 4 · 3,14 · ${r} · ${r} · ${r} : 3.`],
+      solution:`Konen: 3,14 · ${r} · ${r} · ${h} : 3 = ${fmt(K1)} cm³. Halvklotet: 4 · 3,14 · ${r} · ${r} · ${r} : 3 : 2 = ${fmt(H)} cm³. Tillsammans ${fmt(V)} cm³.`,
+      wrongs:[[avr(K1 + 2 * H), 'Du har räknat med ett helt klot. Hur mycket av klotet finns med?'],[K1, 'Det är bara konen. Vad sitter ovanpå?'],[avr(3 * K1 + H), 'Har du delat med 3 för konen?']] }); },
+  granska(){ const t = rnd(0,3), O = ['Diametern är använd som radie','Trean är glömd','Det är arean som är uträknad, inte volymen','Allt stämmer'], N = pick(NAMN), kon = t === 1 || (t !== 2 && Math.random() < 0.5), r = 2 * rnd(2,4), h = 3 * rnd(3,5), rr = t === 0 ? 2 * r : r;
+    const vad = kon ? `en kon med diametern ${2 * r} cm och höjden ${h} cm` : `ett klot med diametern ${2 * r} cm`, slut = x => Math.round(x * 10) / 10, ca = x => near(slut(x), x) ? '=' : '≈', v = (x) => `${ca(x)} ${fmt(slut(x))}`;
+    const rad = kon ? `3,14 · ${rr} · ${rr} · ${h}${t === 1 ? '' : ' : 3'} ${v(3.14 * rr * rr * h / (t === 1 ? 1 : 3))} cm³` : t === 2 ? `4 · 3,14 · ${r} · ${r} ${v(4 * 3.14 * r * r)} cm³` : `4 · 3,14 · ${rr} · ${rr} · ${rr} : 3 ${v(4 * 3.14 * rr ** 3 / 3)} cm³`;
+    const rr2 = kon ? `3,14 · ${r} · ${r} · ${h} : 3 ${v(3.14 * r * r * h / 3)} cm³` : `4 · 3,14 · ${r} · ${r} · ${r} : 3 ${v(4 * 3.14 * r ** 3 / 3)} cm³`;
+    return cQ({ instr:'Granska uträkningen. Välj det som stämmer.', prompt:`${N} ska räkna ut volymen av ${vad}. ${N} skriver: V = ${rad}. Vad stämmer?`, options:O, answer:O[t],
+      hints:['Vilken formel gäller? Jämför den med uträkningen, del för del.', `Radien är hälften av diametern. Vad är hälften av ${2 * r}?`],
+      solution:`${O[t]}. Radien är ${r} cm. Volymen är ${rr2}.`, diagnose: () => 'Jämför uträkningen med formeln. Stämmer radien, antalet gånger den står där och slutet?' }); }
+};
+
 omrade({
   arskurs:9, amne:'matematik', omrade:'geometri', namn:'Geometri',
   /* "Vad kan du redan?": korta frågor i ordning, från det första spåret till det tredje. */
   vadKanDu:[
     { del:'matematik-ak9-likformighet', spar:1, uppgift:L.forstora },
     { del:'matematik-ak9-sammansatta-figurer', spar:1, uppgift:S.lForm },
+    { del:'matematik-ak9-pyramid-kon-klot', spar:1, uppgift:KK.spetsBV },
     { del:'matematik-ak9-likformighet', spar:2, uppgift:L.okandSida },
     { del:'matematik-ak9-sammansatta-figurer', spar:2, uppgift:S.dammen },
+    { del:'matematik-ak9-pyramid-kon-klot', spar:2, uppgift:KK.pyrKvadrat },
     { del:'matematik-ak9-likformighet', spar:3, uppgift:L.topp },
     { del:'matematik-ak9-sammansatta-figurer', spar:3, uppgift:S.granska }
   ],
@@ -1099,6 +1188,39 @@ omrade({
         1:[S.lForm, S.rektHalv, S.tForm, S.rum],
         2:[S.dammen, S.banan, S.saknade, S.pytFigur],
         3:[S.fonster, S.randigt, S.sammaArea, S.granska]
+      }
+    },
+    'matematik-ak9-pyramid-kon-klot':{
+      titel:'Pyramid, kon och klot',
+      forklaring:[
+        'En [[pyramid]] och en [[kon]] har en [[basyta]] och en spets. De rymmer en tredjedel så mycket som ett prisma eller en cylinder med samma basyta och samma höjd: V = B · h : 3.',
+        'Konens basyta är en cirkel: B = 3,14 · r · r. Höjden mäts rakt upp till spetsen, inte längs den sneda sidan.',
+        'Ett [[klot]] är helt runt, som en boll. Volymen är V = 4 · 3,14 · r · r · r : 3. Vi räknar med π ≈ 3,14.',
+        '[[Begränsningsarean]] är hela ytan utanpå en kropp. Lägg ihop arean av alla sidor. För ett klot är den 4 · 3,14 · r · r.'
+      ],
+      exempel:{ titel:'Exempel: en kon med diametern 8 cm och höjden 6 cm', steg:['Radien är hälften av diametern: 8 : 2 = 4 cm.','Basytan: B = 3,14 · 4 · 4 = 50,24 cm².','Volymen: V = 50,24 · 6 : 3 = 100,48 cm³, ungefär 1 dl.','En cylinder med samma mått rymmer tre gånger så mycket: 301,44 cm³.'] },
+      ord:{
+        'pyramid':'En kropp med en månghörning i botten och en spets.',
+        'kon':'En kropp med en cirkel i botten och en spets, som en strut.',
+        'basyta':'Ytan i botten på en kropp.',
+        'klot':'En helt rund kropp, som en boll.',
+        'begränsningsarean':'Hela ytan utanpå en kropp, till exempel i cm².'
+      },
+      antal:8,
+      spar:{
+        1:[KK.spetsBV, KK.konICylinder, KK.konR, KK.lada],
+        2:[KK.pyrKvadrat, KK.klotV, KK.yta, KK.rymmerMest],
+        3:[KK.baklanges, KK.skalning, KK.glass, KK.granska]
+      },
+      skriv:{
+        uppgift:'Nora säger: ”En kon är spetsig, så den måste rymma hälften av en cylinder med samma basyta och höjd.” Skriv till Nora och förklara vad som stämmer. Beskriv ett försök som visar det och ta med ett exempel med siffror.',
+        checklista:['Har du skrivit hur stor del av cylindern som konen rymmer?','Har du beskrivit ett försök som visar det?','Har du räknat ett exempel med samma basyta och höjd?','Har du skrivit hela meningar?'],
+        exempel:'Du kan börja så här: ”Hej Nora! Det ser ut som hälften, men …”',
+        modell:{
+          1:'Hej Nora! Det ser ut som hälften, men konen rymmer en tredjedel. Du kan fylla en kon med ris och hälla i cylindern. Då behövs tre konor. Om basytan är 10 cm² och höjden 6 cm rymmer cylindern 60 cm³ och konen 20 cm³.',
+          2:'Hej Nora! Från sidan ser konen ut som en halv cylinder, men den smalnar av åt alla håll. Därför rymmer den bara en tredjedel. Bygg en kon och en cylinder med samma basyta och höjd, fyll konen med ris och häll över. Cylindern blir full efter tre konor. Ett exempel: med basytan 24 cm² och höjden 10 cm rymmer cylindern 24 · 10 = 240 cm³ och konen 240 : 3 = 80 cm³.',
+          3:'Hej Nora! Från sidan är konen en triangel och cylindern en rektangel, och en sådan triangel är hälften av rektangeln. Men en volym har tre mått. Halvvägs upp är konens radie hälften så stor, och då är cirkeln där bara en fjärdedel av basytan. Därför blir volymen mindre än hälften. Ett försök med ris visar att tre konor fyller cylindern. Med radien 3 cm och höjden 20 cm rymmer cylindern 3,14 · 3 · 3 · 20 = 565,2 cm³ och konen 565,2 : 3 = 188,4 cm³.'
+        }
       }
     }
   }

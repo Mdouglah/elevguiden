@@ -266,14 +266,100 @@ const B = {
       solution:`Kvar är 1 − ${c}/${d} = ${d - c}/${d} av ${sak[1]}. ${d - c}/${d} · ${a}/${b} = ${a * (d - c)}/${b * d}${s.d !== b * d ? ` = ${s.n}/${s.d}` : ''} liter. Du kan också räkna ${c}/${d} · ${a}/${b} och dra bort det från ${a}/${b}.` }); }
 };
 
+/* ---------- Ny del: Dividera bråk (matematik-ak8-dividera-brak) ---------- */
+/* Svaret kan bli större än 1. Eleven skriver då ett enda bråk, till exempel 5/4. */
+const DIV_INSTR = 'Skriv svaret som ett enda bråk, till exempel 2/3 eller 5/4. Förkorta så långt det går.';
+/* Ett bråk mellan 0 och 1 som inte går att förkorta */
+const akta = (d1, d2) => { let n, d; do { d = rnd(d1, d2); n = rnd(1, d - 1); } while (gcd(n, d) !== 1); return { n, d }; };
+const vis = x => x.d === 1 ? `${x.n}` : `${x.n}/${x.d}`;
+/* Uträkningen a/b · d/c med förkortning */
+const invSteg = (a, c) => { const s = fr(a.n * c.d, a.d * c.n), ra = `${a.n * c.d}/${a.d * c.n}`; return `${vis(a)} : ${vis(c)} = ${vis(a)} · ${c.d}/${c.n} = ${ra}${vis(s) !== ra ? ` = ${vis(s)}` : ''}`; };
+const DB = {
+  /* Spår 1 */
+  rymsStam(){ const N = rnd(2,6), d = pick([2,3,4,5,6,8].filter(x => x !== N)), DEL = { 2:'halvor', 3:'tredjedelar', 4:'fjärdedelar', 5:'femtedelar', 6:'sjättedelar', 8:'åttondelar' }[d];
+    return numQ({ prompt:pick([`Räkna ut ${N} : 1/${d}.`, `Hur många ${DEL} ryms i ${N} hela?`]), answer:N * d,
+      hints:[`Hur många ${DEL} ryms i 1 hel?`, `I 1 hel ryms ${d}. Hur många blir det i ${N} hela?`],
+      solution:`I 1 hel ryms ${d} ${DEL}. I ${N} hela ryms ${N} · ${d} = ${N * d}. Alltså är ${N} : 1/${d} = ${N * d}.`,
+      wrongs:[[N / d, `Det är ${N} gånger 1/${d}. Här är frågan hur många ${DEL} som ryms. Hur många ryms i 1 hel?`],[d, `Så många ryms i 1 hel. Hur många hela är det?`]] }); },
+  sammaDel(){ let d, k, b; do { d = pick([5,6,7,8,9,10,12]); b = rnd(1,4); k = rnd(2,5); } while (b * k >= d || gcd(b, d) !== 1 || gcd(b * k, d) !== 1);
+    return numQ({ prompt:`Räkna ut ${b * k}/${d} : ${b}/${d}.`, answer:k,
+      hints:['Bitarna är lika stora i båda bråken. Behöver du då bry dig om nämnaren?', `Hur många gånger ryms ${st(b, 'bit', 'bitar')} i ${b * k} bitar?`],
+      solution:`Nämnarna är lika, så det räcker att dela täljarna: ${b * k} : ${b} = ${k}. Det ryms ${k} gånger.`,
+      wrongs:[[k / d, `Du har räknat rätt med täljarna. Ska nämnaren vara kvar när frågan är hur många gånger det ryms?`]] }); },
+  delaHeltal(){ const a = akta(3,8), n = rnd(2,5), s = fr(a.n, a.d * n);
+    return fracQ({ instr:BRAK_INSTR, prompt:`Räkna ut ${vis(a)} : ${n}.`, answer:s,
+      hints:[`Att dela med ${n} är att ta 1/${n} av talet. Hur skriver du det med gånger?`, `Räkna ${vis(a)} · 1/${n}.`],
+      solution:`${vis(a)} : ${n} = ${vis(a)} · 1/${n} = ${a.n}/${a.d * n}${s.d !== a.d * n ? ` = ${vis(s)}` : ''}. Varje bit delas i ${n} lika delar.` }); },
+  vandRatt(){ let a, c; do { a = akta(3,9); c = akta(3,9); } while (vis(a) === vis(c) || c.n === 1 || a.n === 1);
+    const m = (x, y) => `${x} · ${y}`, inv = x => `${x.d}/${x.n}`, ratt = m(vis(a), inv(c)), f1 = m(inv(a), vis(c)), f2 = m(inv(a), inv(c)), f3 = m(vis(a), vis(c));
+    return choiceQ({ instr:'Välj rätt multiplikation. Du behöver inte räkna ut svaret.', prompt:`Vilken multiplikation ger samma svar som ${vis(a)} : ${vis(c)}?`, options:[ratt, f1, f2, f3], answer:ratt,
+      hints:['Vilket av bråken delar du med? Det är det som ska inverteras.', 'Det första bråket ändras inte. I det andra byter täljaren och nämnaren plats.'],
+      solution:`Du delar med ${vis(c)}. Inverterat blir det ${inv(c)}. Alltså ${vis(a)} : ${vis(c)} = ${ratt}.`,
+      diagnose: raw => raw === f1 ? 'Här är det första bråket inverterat. Vilket bråk är det du delar med?' : raw === f2 ? 'Här är båda bråken inverterade. Vilket av dem ska vara som det är?' : raw === f3 ? 'Här är inget bråk inverterat. Vad händer med bråket du delar med?' : null }); },
+
+  /* Spår 2 */
+  brakBrak(){ let a, c, s; do { a = akta(2,9); c = akta(2,9); s = fr(a.n * c.d, a.d * c.n); } while (s.d === 1 || s.d > 40 || c.n === 1 || a.d === c.d);
+    return fracQ({ instr:DIV_INSTR, prompt:`Räkna ut ${vis(a)} : ${vis(c)}.`, answer:s,
+      hints:['Vilket räknesätt kan du byta till, och vad händer då med det andra bråket?', `Räkna ${vis(a)} · ${c.d}/${c.n}. Förkorta sedan.`],
+      solution:`${invSteg(a, c)}.` }); },
+  heltalBrak(){ let c, k; do { c = akta(3,8); k = rnd(1,4); } while (c.n === 1 || c.n * k > 12); const N = c.n * k, ans = c.d * k;
+    return numQ({ prompt:`Räkna ut ${N} : ${vis(c)}.`, answer:ans,
+      hints:[`Blir svaret större eller mindre än ${N}? Jämför ${vis(c)} med 1.`, `Räkna ${N} · ${c.d}/${c.n}.`],
+      solution:`${N} : ${vis(c)} = ${N} · ${c.d}/${c.n} = ${N * c.d}/${c.n} = ${ans}.`,
+      wrongs:[[N * c.n / c.d, `Du har räknat ${N} gånger ${vis(c)}. Vad händer med bråket när du delar?`],[N * c.d, `Du har gångrat med ${c.d}. Vad ska du göra med ${c.n}?`]] }); },
+  problemRyms(){ const [c, sorter] = pick([[{ n:2, d:7 }, ['balja lera','skål','kg','kräver']], [{ n:2, d:5 }, ['kastrull soppa','skål','liter','rymmer']], [{ n:3, d:8 }, ['rulle band','rosett','meter','behöver']], [{ n:3, d:4 }, ['rulle tyg','kudde','meter','behöver']], [{ n:2, d:3 }, ['påse jord','kruka','liter','rymmer']]]), k = rnd(1,3), N = c.n * k, ans = c.d * k;
+    const [hel, del, enh, verb] = sorter, plural = { 'glas':'glas', 'skål':'skålar', 'rosett':'rosetter', 'kudde':'kuddar', 'kruka':'krukor' }[del], art = del === 'glas' ? 'Ett' : 'En';
+    return numQ({ prompt:`En ${hel} är på ${N} ${enh}. ${art} ${del} ${verb} ${vis(c)} ${enh}. Hur många ${plural} räcker det till?`, answer:ans,
+      hints:[`Hur många gånger ryms ${vis(c)} i ${N}? Vilket räknesätt svarar på det?`, `Räkna ${N} : ${vis(c)}, alltså ${N} · ${c.d}/${c.n}.`],
+      solution:`${N} : ${vis(c)} = ${N} · ${c.d}/${c.n} = ${N * c.d}/${c.n} = ${ans}. Det räcker till ${ans} ${plural}.`,
+      wrongs:[[N * c.n / c.d, `Du har räknat gånger. Det räcker till fler än ${N}, för varje del är mindre än 1 ${enh}. Vilket räknesätt passar?`]] }); },
+  storreMindre(){ const a = akta(3,9), t = rnd(0,2), x = t === 0 ? vis(akta(3,9)) : t === 1 ? vis(pick([{ n:3, d:2 },{ n:5, d:4 },{ n:4, d:3 },{ n:7, d:5 },{ n:2, d:1 },{ n:3, d:1 }])) : (k => `${k}/${k}`)(rnd(2,6));
+    const o = [`Större än ${vis(a)}`, `Mindre än ${vis(a)}`, `Lika med ${vis(a)}`], ratt = o[t];
+    return choiceQ({ instr:'Välj det som stämmer. Du behöver inte räkna ut svaret.', prompt:`Blir ${vis(a)} : ${x} större än, mindre än eller lika med ${vis(a)}?`, options:o, answer:ratt,
+      hints:[`Är ${x} större än, mindre än eller lika med 1?`, 'Tänk på 6 : 2, 6 : 1 och 6 : 1/2. Vad händer med svaret när talet du delar med blir mindre?'],
+      solution:t === 0 ? `${x} är mindre än 1. Då ryms det fler gånger, och svaret blir större än ${vis(a)}.` : t === 1 ? `${x} är större än 1. Då blir svaret mindre än ${vis(a)}.` : `${x} är lika med 1. Att dela med 1 ändrar inte talet.`,
+      diagnose: () => `Jämför ${x} med 1. Ryms ett sådant tal fler eller färre gånger än en hel?` }); },
+
+  /* Spår 3 */
+  saknat(){ if (Math.random() < 0.5) { let c, k; do { c = akta(3,8); k = rnd(1,3); } while (c.n === 1); const x = c.n * k, s = c.d * k;
+      return numQ({ prompt:`Vilket tal fattas? ___ : ${vis(c)} = ${s}`, answer:x,
+        hints:[`Om något delat med ${vis(c)} blir ${s}, hur räknar du baklänges?`, `Räkna ${s} · ${vis(c)}.`],
+        solution:`Räkna baklänges: ${s} · ${vis(c)} = ${s * c.n}/${c.d} = ${x}. Kontroll: ${x} : ${vis(c)} = ${x} · ${c.d}/${c.n} = ${s}.`,
+        wrongs:[[s * c.d / c.n, `Du har delat ${s} med ${vis(c)}. Vilket räknesätt är motsatsen till delat?`]] }); }
+    const N = rnd(2,6); let c; do { c = akta(3,8); } while (N * c.d % c.n === 0 && c.n !== 1); const s = fr(N * c.d, c.n);
+    return fracQ({ instr:BRAK_INSTR, prompt:`Vilket bråk fattas? ${N} : ___ = ${vis(s)}`, answer:c,
+      hints:[`Tänk på 6 : ___ = 3. Hur räknar du ut talet som fattas där?`, `Räkna ${N} : ${vis(s)}.`],
+      solution:`${ekv(`${N} : ${vis(s)}`, `${N} · ${s.d}/${s.n}`, `${N * s.d}/${s.n}`, vis(c))}. Kontroll: ${N} : ${vis(c)} = ${N} · ${c.d}/${c.n} = ${vis(s)}.` }); },
+  helaFranDel(){ let c, k; do { c = akta(3,8); k = rnd(2,6); } while (c.n === 1); const x = c.n * k, hel = c.d * k, [sak, det, enh] = pick([['En regntunna','regntunnan','liter'],['En hink','hinken','liter'],['Ett akvarium','akvariet','liter']].filter((_, i) => i !== 1 || hel <= 12));
+    return numQ({ prompt:`${sak} är fylld till ${vis(c)} när det är ${x} ${enh} vatten i. Hur många ${enh} rymmer hela ${det}?`.replace('Ett akvarium är fylld', 'Ett akvarium är fyllt'), answer:hel,
+      hints:[`${x} ${enh} är ${vis(c)} av det hela. Blir svaret större eller mindre än ${x}?`, `Räkna ${x} : ${vis(c)}, eller ta först reda på hur mycket 1/${c.d} är.`],
+      solution:`${x} : ${vis(c)} = ${x} · ${c.d}/${c.n} = ${x * c.d}/${c.n} = ${hel} ${enh}. Du kan också tänka: 1/${c.d} är ${x} : ${c.n} = ${k}, och ${c.d} · ${k} = ${hel}.`,
+      wrongs:[[x * c.n / c.d, `Du har räknat ${vis(c)} av ${x}. Men ${x} ${enh} är redan delen. Hur mycket är det hela?`],[k, `Det är 1/${c.d}. Hur många sådana delar är hela ${det}?`]] }); },
+  hittaFelet(){ const typ = rnd(0,3), namn = pick(NAMN); let a, c, s; do { a = akta(3,8); c = akta(3,8); s = fr(a.n * c.d, a.d * c.n); } while (a.n === 1 || c.n === 1 || vis(a) === vis(c) || s.d === 1);
+    const O = ['Fel bråk är inverterat','Inget bråk är inverterat','Multiplikationen är felräknad','Allt stämmer'], inv = x => `${x.d}/${x.n}`;
+    const rad = typ === 0 ? `${inv(a)} · ${vis(c)} = ${a.d * c.n}/${a.n * c.d}` : typ === 1 ? `${vis(a)} · ${vis(c)} = ${a.n * c.n}/${a.d * c.d}` : typ === 2 ? `${vis(a)} · ${inv(c)} = ${a.n * c.d}/${a.d + c.n}` : `${vis(a)} · ${inv(c)} = ${a.n * c.d}/${a.d * c.n}`;
+    return choiceQ({ instr:'Välj det som stämmer om uträkningen. Svaret behöver inte vara förkortat.', prompt:`${namn} räknar ${vis(a)} : ${vis(c)} så här: ${rad}. Vad stämmer?`, options:O, answer:O[typ],
+      hints:['Kontrollera ett steg i taget. Vilket bråk delar man med?', 'Titta först på om rätt bråk är inverterat. Räkna sedan om täljare gånger täljare och nämnare gånger nämnare.'],
+      solution:`${O[typ]}. ${typ === 3 ? 'Uträkningen är' : 'Så här ska det vara:'} ${vis(a)} : ${vis(c)} = ${vis(a)} · ${inv(c)} = ${a.n * c.d}/${a.d * c.n}.`,
+      diagnose: raw => raw === O[3] ? 'Räkna om varje steg. Är rätt bråk inverterat, och stämmer multiplikationen?' : raw === O[2] ? 'Räkna täljare gånger täljare och nämnare gånger nämnare en gång till. Blir det inte så som det står?' : 'Jämför bråken i uppgiften med bråken i multiplikationen. Vilket har ändrats?' }); },
+  blandad(){ let c, h, a, t, k; do { c = pick([{ n:3, d:8 },{ n:3, d:4 },{ n:2, d:3 },{ n:1, d:4 },{ n:3, d:5 },{ n:5, d:6 },{ n:1, d:6 },{ n:5, d:8 },{ n:2, d:5 }]); k = rnd(2,9); t = fr(c.n * k, c.d); h = Math.floor(t.n / t.d); a = t.n - h * t.d; } while (t.d === 1 || h < 1 || h > 4 || (c.d === 8 && k === 6));
+    const lang = `${h} ${a}/${t.d}`, sak = pick([['Ett snöre','det','Det klipps'],['Ett rep','det','Det klipps'],['En list','den','Den sågas']]);
+    return numQ({ prompt:`${sak[0]} är ${lang} m. ${sak[2]} i bitar som är ${vis(c)} m. Hur många bitar blir det?`, answer:k,
+      hints:[`Hur skriver du ${lang} som ett enda bråk?`, `${lang} = ${t.n}/${t.d}. Räkna ${t.n}/${t.d} : ${vis(c)}.`],
+      solution:`${lang} = ${t.n}/${t.d}. ${t.n}/${t.d} : ${vis(c)} = ${t.n}/${t.d} · ${c.d}/${c.n} = ${t.n * c.d}/${t.d * c.n} = ${k} bitar.`,
+      wrongs:[[a * c.d / (t.d * c.n), `Du har bara räknat med ${a}/${t.d}. Vad gör du med ${h} hela?`]] }); }
+};
+
 omrade({
   arskurs:8, amne:'matematik', omrade:'taluppfattning-och-tals-anvandning', namn:'Taluppfattning och tals användning',
   /* "Vad kan du redan?": korta frågor i ordning, från det första spåret till det tredje. */
   vadKanDu:[
     { del:'matematik-ak8-potenser', spar:1, uppgift:P.raknaUt },
     { del:'matematik-ak8-rakna-med-brak', spar:1, uppgift:B.sammaNamnare },
+    { del:'matematik-ak8-dividera-brak', spar:1, uppgift:DB.rymsStam },
     { del:'matematik-ak8-potenser', spar:2, uppgift:P.ordning },
     { del:'matematik-ak8-rakna-med-brak', spar:2, uppgift:B.gemensamNamnare },
+    { del:'matematik-ak8-dividera-brak', spar:2, uppgift:DB.brakBrak },
     { del:'matematik-ak8-potenser', spar:3, uppgift:P.multLag },
     { del:'matematik-ak8-rakna-med-brak', spar:3, uppgift:B.saknat }
   ],
@@ -333,6 +419,28 @@ omrade({
           2:'Hej Anna! Du lade ihop både täljarna och nämnarna. Men nämnaren visar hur stora bitarna är, och halvor och fjärdedelar är olika stora. Därför gör man först nämnarna lika: 1/2 = 2/4. Sedan lägger man ihop täljarna: 2/4 + 1/4 = 3/4. Ditt svar 2/6 är dessutom mindre än 1/2, och det kan inte stämma när man lägger till något.',
           3:'Hej Anna! Ditt svar 2/6 är lika med 1/3, och det är mindre än 1/2 som du började med. Det kan inte stämma när man lägger till 1/4. Felet är att du lade ihop nämnarna. Nämnaren visar storleken på bitarna, och man kan bara räkna ihop bitar av samma storlek. Förläng 1/2 till 2/4. Då blir det 2/4 + 1/4 = 3/4. På bråkväggen syns det också: en halv och en fjärdedel täcker tre fjärdedelar.'
         }
+      }
+    },
+    'matematik-ak8-dividera-brak':{
+      titel:'Dividera bråk',
+      forklaring:[
+        'Att [[dividera]] kan betyda ”hur många gånger ryms det?”. I 4 hela ryms 8 halvor, så 4 : 1/2 = 8. [[Kvoten]] blir större än 4, eftersom varje bit är mindre än 1 hel.',
+        'Du räknar ut det genom att gånga med det [[inverterade bråket]]. Då har täljaren och nämnaren bytt plats: 4 : 4/5 = 4 · 5/4 = 20/4 = 5. Bara bråket du delar med ska inverteras.',
+        'Ett [[heltal]] går också att invertera. 4 blir 1/4, så 2/3 : 4 = 2/3 · 1/4 = 2/12 = 1/6.',
+        'Kontrollera om svaret är rimligt. Delar du med ett tal mellan 0 och 1 blir svaret större än talet du började med. Delar du med ett tal större än 1 blir det mindre.'
+      ],
+      exempel:{ titel:'Exempel: 3/5 : 2/7', steg:['Du delar med 2/7. Det är mindre än 1, så svaret ska bli större än 3/5.','Invertera 2/7. Det blir 7/2.','3/5 · 7/2 = 21/10.','21/10 är 2 1/10. Det är större än 3/5, så svaret är rimligt.'] },
+      ord:{
+        'dividera':'Dela, eller ta reda på hur många gånger ett tal ryms i ett annat.',
+        'kvoten':'Svaret i en division. I 12 : 3 = 4 är kvoten 4.',
+        'inverterade bråket':'Bråket där täljaren och nämnaren har bytt plats. 2/3 blir 3/2.',
+        'heltal':'Ett tal utan bråkdel, till exempel 1, 2 och 3.'
+      },
+      antal:8,
+      spar:{
+        1:[DB.rymsStam, DB.sammaDel, DB.delaHeltal, DB.vandRatt],
+        2:[DB.brakBrak, DB.heltalBrak, DB.problemRyms, DB.storreMindre],
+        3:[DB.saknat, DB.helaFranDel, DB.hittaFelet, DB.blandad]
       }
     }
   }
@@ -1695,13 +1803,92 @@ const FF = {
       wrongs:[[0, 'Den andra förändringen räknas på ett annat värde än den första. Vad blir faktorerna gånger varandra?']] }); }
 };
 
+/* ---------- Ny del: Fart, kilopris och andra jämförelser (matematik-ak8-harledda-enheter) ---------- */
+const NAMNE = ['Amira','Noah','Sara','Liam','Hiba','Omar','Maja','Leo','Nora','Adam','Lea','Mira'];
+const r2e = x => Math.round(x * 100) / 100;
+const kr = x => numSp(x);
+/* Varor med rimliga kilopriser i kr/kg */
+const VAROR = [['äpplen',20,40],['potatis',10,20],['ris',20,40],['morötter',12,24],['bananer',20,32],['pasta',18,36]];
+const tim = x => x === 1 ? '1 timme' : `${fmt(x)} timmar`;
+const HE = {
+  /* Spår 1 */
+  kilopris(){ const [v, a, b] = pick(VAROR), p = rnd(a, b), n = rnd(2,6), T = p * n;
+    return numQ({ instr:'Svara i kr/kg, bara talet.', prompt:`${n} kg ${v} kostar ${kr(T)} kr. Vad är priset per kilo?`, answer:p,
+      hints:['Vad ska du ha ett av, enligt enheten kr/kg?', `Dela priset med antalet kilo: ${kr(T)} : ${n}.`],
+      solution:`${kr(T)} : ${n} = ${p}. Priset är ${p} kr/kg.`, wrongs:[[T * n, `Du har gångrat. Ska 1 kg kosta mer eller mindre än ${n} kg?`]] }); },
+  fartHel(){ const [vem, lo, hi] = pick([['En cyklist cyklar',12,24],['En bil kör',50,90],['Ett tåg kör',90,180],['En båt kör',10,30]]), v = rnd(lo, hi), h = rnd(2,5), s = v * h;
+    return numQ({ instr:'Svara i km/h, bara talet.', prompt:`${vem} ${s} km på ${h} timmar. Vad är medelfarten?`, answer:v,
+      hints:['Vad betyder km/h? Hur långt kommer man på en timme?', `Dela sträckan med tiden: ${s} : ${h}.`],
+      solution:`${s} : ${h} = ${v}. Medelfarten är ${v} km/h.`, wrongs:[[s * h, `Kommer man längre på 1 timme än på ${h} timmar? Vilket räknesätt passar?`]] }); },
+  msTillKmh(){ const m = pick([2,3,4,5,6,8,10,15,20,25,30]), ans = r2e(m * 3.6);
+    return numQ({ instr:'Svara i km/h, bara talet.', prompt:`Hur många km/h är ${m} m/s?`, answer:ans,
+      hints:['Blir talet större eller mindre när du går från m/s till km/h?', `1 m/s är 3,6 km/h. Räkna ${m} · 3,6.`],
+      solution:`1 m/s = 3,6 km/h. ${m} · 3,6 = ${fmt(ans)} km/h.`, wrongs:[[r2e(m / 3.6), 'Du har delat med 3,6. Ska talet i km/h bli större eller mindre än talet i m/s?']] }); },
+  billigast(){ const [v, a, b] = pick(VAROR); let p, q, n, m; const lika = Math.random() < 0.15; do { p = rnd(a, b); q = lika ? p : rnd(a, b); n = rnd(2,3); m = rnd(4,6); } while (!lika && p === q);
+    const O = ['Påse A','Påse B','Lika'], ratt = p < q ? O[0] : q < p ? O[1] : O[2];
+    return choiceQ({ instr:'Välj det som stämmer.', prompt:`Påse A har ${n} kg ${v} och kostar ${p * n} kr. Påse B har ${m} kg ${v} och kostar ${q * m} kr. Vilken har lägst jämförpris?`, options:O, answer:ratt,
+      hints:['Vad behöver du veta om båda påsarna innan du kan jämföra dem?', `Räkna ut vad 1 kg kostar i varje påse: ${p * n} : ${n} och ${q * m} : ${m}.`],
+      solution:`Påse A: ${p * n} : ${n} = ${p} kr/kg. Påse B: ${q * m} : ${m} = ${q} kr/kg. ${ratt === 'Lika' ? 'Jämförpriset är lika.' : `${ratt} har lägst jämförpris.`}`,
+      diagnose: () => `Räkna ut vad 1 kg kostar i varje påse. Vad blir ${p * n} : ${n} och ${q * m} : ${m}?` }); },
+
+  /* Spår 2 */
+  kmhTillMs(){ const m = pick([5,10,15,20,25,30,35,12.5,7.5]), k = r2e(m * 3.6);
+    return numQ({ instr:'Svara i m/s, bara talet.', prompt:`Hur många m/s är ${fmt(k)} km/h?`, answer:m,
+      hints:['Är talet i m/s större eller mindre än talet i km/h för samma fart?', `Dela med 3,6: ${fmt(k)} : 3,6.`],
+      solution:`${fmt(k)} : 3,6 = ${fmt(m)} m/s. Kontroll: ${fmt(m)} · 3,6 = ${fmt(k)}.`, wrongs:[[r2e(k * 3.6), 'Du har gångrat med 3,6. Vilket tal ska vara störst, det i km/h eller det i m/s?']] }); },
+  minuter(){ const [min, tim] = pick([[15,0.25],[30,0.5],[45,0.75],[20,null],[10,null],[90,1.5]]), g = 60 / min; const v = pick([12,15,18,24,30,36,48,60].filter(x => Number.isInteger(x / g) || (tim && Number.isInteger(x * tim * 2)))), s = r2e(v / g), vem = v <= 24 ? pick(['En cyklist cyklar','En cykelgrupp cyklar','En elev cyklar']) : pick(['En buss kör','En bil kör']);
+    return numQ({ instr:'Svara i km/h, bara talet.', prompt:`${vem} ${fmt(s)} km på ${min} minuter. Vad är medelfarten?`, answer:v,
+      hints:[`Enheten är km per timme. Hur många minuter är en timme, och hur lång del av den är ${min} minuter?`, Number.isInteger(g) ? `På en timme ryms ${min} minuter ${g} gånger. Räkna ${g} · ${fmt(s)}.` : `${min} minuter är ${fmt(tim)} timmar. Räkna ${fmt(s)} : ${fmt(tim)}.`],
+      solution:Number.isInteger(g) ? `På en timme ryms ${min} minuter ${g} gånger. ${g} · ${fmt(s)} = ${v} km/h.` : `${min} minuter är ${fmt(tim)} timmar. ${fmt(s)} : ${fmt(tim)} = ${v} km/h.`,
+      wrongs:[[r2e(s / min), 'Det är km per minut. Hur långt blir det på en hel timme?'],[r2e(s / (min / 100)), `${min} minuter är inte 0,${min} timmar. Hur stor del av 60 minuter är det?`],[s, 'Så långt är sträckan. Hur långt blir det på en hel timme?']] }); },
+  gram(){ const [v, a, b] = pick([['nötter',100,200],['ost',100,160],['kex',50,100],['russin',60,120],['te',300,500]]), g = v === 'te' ? pick([50,100,200]) : pick([200,250,400,500]); let p; do { p = 5 * rnd(a / 5, b / 5); } while (!Number.isInteger(p * g / 1000)); const T = p * g / 1000;
+    return numQ({ instr:'Svara i kr/kg, bara talet.', prompt:`${g} g ${v} kostar ${T} kr. Vad är jämförpriset?`, answer:p,
+      hints:[`Hur många gram är 1 kg? Hur många gånger ryms ${g} g i det?`, `${g} g ryms ${fmt(1000 / g)} gånger i 1 000 g. Räkna ${fmt(1000 / g)} · ${T}.`],
+      solution:`${g} g = ${fmt(g / 1000)} kg. ${T} : ${fmt(g / 1000)} = ${p} kr/kg. Du kan också räkna ${fmt(1000 / g)} · ${T} = ${p}.`,
+      wrongs:[[r2e(T * g / 1000), `Du har gångrat med ${fmt(g / 1000)}. Ska ett helt kilo kosta mer eller mindre än ${T} kr?`]] }); },
+  snabbast(){ let m, k, d; do { m = rnd(4,20); k = 2 * rnd(8,36); d = r2e(m * 3.6) - k; } while (Math.abs(d) < 2 || Math.abs(d) > 14);
+    const A = `${m} m/s`, B = `${k} km/h`, L = 'De är lika snabba', ratt = d > 0 ? A : B;
+    return choiceQ({ instr:'Välj det som stämmer.', prompt:`Vilken fart är högst: ${A} eller ${B}?`, options:[A, B, L], answer:ratt,
+      hints:['Går det att jämföra talen direkt? Vad måste vara lika?', `Räkna om ${m} m/s till km/h: ${m} · 3,6.`],
+      solution:`${m} · 3,6 = ${fmt(r2e(m * 3.6))} km/h. Det är ${d > 0 ? 'mer' : 'mindre'} än ${k} km/h, så ${ratt} är högst.`,
+      diagnose: () => `Räkna om till samma enhet först. Vad är ${m} m/s i km/h?` }); },
+
+  /* Spår 3 */
+  medelfart(){ const [v1, v2, s] = pick([[30,15,15],[20,30,30],[60,40,60],[60,120,60],[12,6,6],[15,10,15],[20,5,10],[60,90,90],[80,120,120]]), t = s / v1 + s / v2, ans = r2e(2 * s / t), N = pick(NAMNE), vem = Math.max(v1, v2) <= 30 ? `${N} cyklar` : 'En buss kör', bil = Math.max(v1, v2) > 90 ? 'Ett tåg kör' : vem;
+    return numQ({ instr:'Svara i km/h, bara talet.', prompt:`${bil} ${s} km i farten ${v1} km/h och sedan samma väg tillbaka i ${v2} km/h. Vad är medelfarten för hela resan?`, answer:ans,
+      hints:['Medelfart är hela sträckan delad med hela tiden. Hur lång tid tar resan dit, och hur lång tid tar resan tillbaka?', `Dit: ${s} : ${v1} = ${tim(s / v1)}. Tillbaka: ${s} : ${v2} = ${tim(s / v2)}. Hur lång är hela sträckan?`],
+      solution:`Dit tar det ${tim(s / v1)} och tillbaka ${tim(s / v2)}. Hela resan är ${2 * s} km på ${tim(t)}. ${2 * s} : ${fmt(t)} = ${fmt(ans)} km/h. Det är lägre än ${fmt((v1 + v2) / 2)}, eftersom resan i den lägre farten tar längre tid.`,
+      wrongs:[[(v1 + v2) / 2, 'Det är medelvärdet av farterna. Tar resan dit och resan tillbaka lika lång tid?'],[r2e(s / t), 'Du har bara räknat med en väg. Hur lång är hela sträckan?']] }); },
+  sekunder(){ const m = pick([5,10,15,20,25]), k = m * 3.6, t = rnd(4,20), s = m * t, vem = m <= 5 ? 'En cyklist cyklar' : m <= 10 ? 'En moped kör' : 'En bil kör';
+    return numQ({ instr:'Svara i sekunder, bara talet.', prompt:`${vem} ${fmt(k)} km/h. Hur många sekunder tar det att komma ${s} m?`, answer:t,
+      hints:['Sträckan är i meter och svaret ska vara i sekunder. Vilken enhet för farten passar då?', `${fmt(k)} km/h är ${fmt(k)} : 3,6 = ${m} m/s. Hur många sekunder tar ${s} m?`],
+      solution:`${fmt(k)} : 3,6 = ${m} m/s. ${s} : ${m} = ${t} sekunder.`, wrongs:[[r2e(s / k), 'Du har delat meter med km/h. Vad blir farten i m/s?']] }); },
+  kampanj(){ const v = pick([['juice','liter','flaska',2,'flaskor'],['yoghurt','kg','burk',1,'burkar'],['müsli','kg','påse',1,'påsar'],['flytande tvål','liter','flaska',1,'flaskor']]); let p, n, x, A, B; do { p = rnd(20,45); n = 3; x = 5 * rnd(10,24); A = r2e(x / n / v[3]); B = p; } while (x % (n * v[3]) !== 0 || Math.abs(A - B) < 2 || Math.abs(A - B) > 9 || x >= 3 * v[3] * 60);
+    const O = ['Erbjudandet','Storpacket','Lika'], ratt = A < B ? O[0] : O[1], stor = pick([4,5]);
+    return choiceQ({ instr:'Välj det som stämmer.', prompt:`Erbjudandet är 3 ${v[4]} ${v[0]} för ${x} kr. Varje ${v[2]} är på ${v[3]} ${v[1]}. Storpacket är på ${stor} ${v[1]} och kostar ${stor * p} kr. Vilket köp har lägst jämförpris?`, options:O, answer:ratt,
+      hints:[`Hur mycket får du i varje köp, räknat i ${v[1]}?`, `Erbjudandet är ${3 * v[3]} ${v[1]} för ${x} kr. Storpacket är ${stor} ${v[1]} för ${stor * p} kr. Vad kostar 1 ${v[1]}?`],
+      solution:`Erbjudandet: ${x} : ${3 * v[3]} = ${fmt(A)} kr/${v[1]}. Storpacket: ${stor * p} : ${stor} = ${p} kr/${v[1]}. ${ratt} har lägst jämförpris.`,
+      diagnose: () => `Räkna ut vad 1 ${v[1]} kostar i varje köp. Hur många ${v[1]} får du för ${x} kr?` }); },
+  granska(){ const t = rnd(0,3), N = pick(NAMNE), m = pick([5,10,15,20,25]), k = m * 3.6, km = pick([12,15,18,24]);
+    const O = ['Räknesättet är fel','Tiden är fel omräknad','Talen är delade åt fel håll','Allt stämmer'];
+    const F = [[`${N} räknar om ${k} km/h till m/s: ${k} · 3,6 = ${fmt(r2e(k * 3.6))} m/s.`, `Från km/h till m/s ska man dela: ${k} : 3,6 = ${m} m/s.`],
+      [`${N} cyklar ${fmt(km / 4)} km på 15 minuter och räknar: ${fmt(km / 4)} : 0,15 = ${fmt(r2e(km / 4 / 0.15))} km/h.`, `15 minuter är 0,25 timmar. ${fmt(km / 4)} : 0,25 = ${km} km/h.`],
+      [`${N} köper 4 kg äpplen för ${4 * (km + 8)} kr och räknar: 4 : ${4 * (km + 8)}. ${N} säger att svaret är priset i kr/kg.`, `Priset ska delas med vikten: ${4 * (km + 8)} : 4 = ${km + 8} kr/kg.`],
+      pick([[`${N} räknar om ${m} m/s till km/h: ${m} · 3,6 = ${k} km/h.`, `Från m/s till km/h gångrar man med 3,6. ${m} · 3,6 = ${k}.`],[`${N} cyklar ${km / 2} km på 30 minuter och räknar: ${km / 2} : 0,5 = ${km} km/h.`, `30 minuter är 0,5 timmar, och ${km / 2} : 0,5 = ${km}.`]])][t];
+    return choiceQ({ instr:'Granska uträkningen. Välj det som stämmer.', prompt:F[0], options:O, answer:O[t],
+      hints:['Läs enheten i svaret högt. Vad ska delas med vad?', 'Kontrollera i tur och ordning: är rätt sak delad, är tiden rätt omräknad och passar räknesättet?'],
+      solution:`${O[t]}. ${F[1]}`, diagnose: () => 'Räkna om uppgiften själv. Får du samma sak i varje steg?' }); }
+};
+
 omrade({
   arskurs:8, amne:'matematik', omrade:'samband-och-forandring', namn:'Samband och förändring',
   vadKanDu:[
     { del:'matematik-ak8-funktioner', spar:1, uppgift:F.kostnad },
     { del:'matematik-ak8-forandringsfaktor', spar:1, uppgift:FF.skrivFaktor },
+    { del:'matematik-ak8-harledda-enheter', spar:1, uppgift:HE.fartHel },
     { del:'matematik-ak8-funktioner', spar:2, uppgift:F.startFranTabell },
     { del:'matematik-ak8-forandringsfaktor', spar:2, uppgift:FF.flerAr },
+    { del:'matematik-ak8-harledda-enheter', spar:2, uppgift:HE.kmhTillMs },
     { del:'matematik-ak8-funktioner', spar:3, uppgift:F.likaKostnad },
     { del:'matematik-ak8-forandringsfaktor', spar:3, uppgift:FF.tillbaka }
   ],
@@ -1759,6 +1946,29 @@ omrade({
         1:[FF.skrivFaktor, FF.nyttVarde, FF.tolka, FF.vilkenUtrakning],
         2:[FF.flerAr, FF.hittaFaktor, FF.tvaGanger, FF.helaFaktor],
         3:[FF.narPasserar, FF.baklanges, FF.tillbaka, FF.hojSank]
+      }
+    },
+    'matematik-ak8-harledda-enheter':{
+      titel:'Fart, kilopris och andra jämförelser',
+      forklaring:[
+        'En [[härledd enhet]] är två enheter som hör ihop genom en division. Strecket läses ”[[per]]”: 80 km/h är 80 km per timme och 30 kr/kg är 30 kr per kilo.',
+        'Enheten visar hur du räknar. [[Fart]] i km/h är sträckan i km delad med tiden i timmar. [[Jämförpris]] i kr/kg är priset i kr delat med vikten i kg.',
+        'För att jämföra måste enheterna vara lika. 1 m/s är 3,6 km/h. Gånga med 3,6 från m/s till km/h och dela med 3,6 från km/h till m/s.',
+        '[[Medelfart]] är hela sträckan delad med hela tiden. Tänk på att 30 minuter är 0,5 timmar, inte 0,30.'
+      ],
+      exempel:{ titel:'Exempel: vad är snabbast, 7 m/s eller 24 km/h?', steg:['Enheterna är olika. Räkna om 7 m/s till km/h.','7 · 3,6 = 25,2 km/h.','25,2 km/h är mer än 24 km/h.','7 m/s är snabbast.'] },
+      ord:{
+        'härledd enhet':'En enhet som är bildad av andra enheter, till exempel km/h.',
+        'per':'För varje. 20 kr per kilo är 20 kr för varje kilo.',
+        'fart':'Hur långt något kommer på en viss tid.',
+        'jämförpris':'Vad 1 kg eller 1 liter av en vara kostar.',
+        'medelfart':'Hela sträckan delad med hela tiden.'
+      },
+      antal:8,
+      spar:{
+        1:[HE.kilopris, HE.fartHel, HE.msTillKmh, HE.billigast],
+        2:[HE.kmhTillMs, HE.minuter, HE.gram, HE.snabbast],
+        3:[HE.medelfart, HE.sekunder, HE.kampanj, HE.granska]
       }
     }
   }
