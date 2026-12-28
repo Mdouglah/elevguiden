@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-28 (**omgång A5 klar och därmed hela omgång A, 485 delar. Jämförelsen av matematik, svenska och engelska åk 7–9 med Lgr22 är klar: `content/kursplan-ma-sv-en.md`. Upplägg för omgång D (20 ämnen): `content/plan-omgang-d.md`, väntar på Mustafas godkännande. Inget är byggt**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
+**Senast uppdaterad:** 2026-12-28 (**omgång A5 klar och därmed hela omgång A, 485 delar. Jämförelsen av matematik, svenska och engelska åk 7–9 med Lgr22 är klar: `content/kursplan-ma-sv-en.md`. Upplägg för omgång D (20 ämnen) är godkänt: `content/plan-omgang-d.md`. D1 är byggd och publicerad: 809 lektioner och 488 delar. STANNA före D2 och vänta på Mustafas ja**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -426,6 +426,14 @@ Hela uppdraget står i `content/plan-fem-delar.md`. En del i taget. Vänta på M
   - Källor (2026-12-28), Genteknik: Gentekniknämnden, Jordbruksverket, lag (2006:351), Nobelprize.org, EMA (Casgevy), TLV, National Library of Medicine, FDA, genome.gov, SLU Artdatabanken (alm), Wikipedia (He Jiankui).
   - Bara lästa som sökutdrag: dinosaurier 230 miljoner år och djur 600 miljoner år, SGU om ortoceratit, Svalbardsskogen, TLV:s pris för Casgevy, FDA om insulin 1982, SLU om almen.
   - Kan bli gammalt: EU:s nya växtregler (gäller från sommaren 2028) och rådet till regionerna att vänta med Casgevy. Kontrollera våren 2028.
+
+### Omgång D (från 2026-12-28, se `content/plan-omgang-d.md`)
+- **D1: matematik KLART** (publicerat 2026-12-28): Dividera bråk (åk 8), Fart, kilopris och andra jämförelser (åk 8) och Pyramid, kon och klot (åk 9). Tre lektioner i Lektionsguiden och tre delar i Elevguiden med 12 uppgiftsfunktioner var. Samma id: `matematik-ak8-dividera-brak`, `matematik-ak8-harledda-enheter`, `matematik-ak9-pyramid-kon-klot`.
+  - Skrivuppgift bara i Pyramid, kon och klot (högst en per område, och de två andra områdena hade redan en).
+  - Kontroll: uträkningarna i lektionerna räknade om med dator, varje uppgiftsfunktion körd 1 500 gånger. Ingen separat granskare den här gången, texterna är genomlästa av den som skrev dem.
+  - Källor (2026-12-28, sökutdrag): SMHI, Hur långt bort är blixten?; prisinformationslagen (2004:347); Wikipedia, Great Pyramid of Giza (mått). Priser och farter i uppgifterna är exempel.
+  - Kan bli gammalt: Konsumentverkets nya föreskrifter om prisinformation (KOVFS 2026:2) gäller från 1 februari 2027. Kontrollera då ordet jämförpris och förklaringen.
+  - Mallen till konen och cylindern är inte provskriven på papper. Den ska skrivas ut i 100 %.
 
 ### Jämförelse mellan Lektionsguiden och Elevguiden (2026-12-27)
 794 lektioner (256 i F–3, 90 praktiska i åk 4–9, 448 övriga i åk 4–9) och 473 delar (448 med samma id som en lektion, 25 egna). Ingen lektion i åk 4–9 utanför de praktiska ämnena saknar del. Luckorna mot Lgr22 är märkta "fyll nu" (30 delar, tre omgångar A–C; upplägget för omgång A är godkänt 2026-12-27, se `content/plan-omgang-a.md`) eller "vänta" i `content/plan-remiss-2028.md` avsnitt 6. **Bygg inget förrän Mustafa har svarat.**
