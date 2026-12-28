@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-28 (**omgång A3 klar, 481 delar. Nästa: A4, Kolonisation och slavhandel (åk 7) och Revolutioner och nya idéer (åk 7)**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
+**Senast uppdaterad:** 2026-12-28 (**omgång A4 klar, 483 delar. Nästa: A5, Livets utveckling (åk 6) och Genteknik (åk 9)**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -415,6 +415,11 @@ Hela uppdraget står i `content/plan-fem-delar.md`. En del i taget. Vänta på M
   - Källor (2026-12-28): Arbetsmiljöverket (minderåriga), Medlingsinstitutet, Ekonomifakta (kollektivavtal), Riksdagen (semesterlagen, lagen om anställningsskydd, arbetstidslagen, arbetsmiljölagen, föräldrabalken, regeringsformen, brottsbalken, skadeståndslagen, trafikförordningen), DO, Sveriges Domstolar, Polisen, prop. 1985/86:62 om bilbälte (utdrag).
   - Rökförbudet på restauranger 2005 (Elevguiden åk 5, uppgift 3.7): riksdagens betänkande 2003/04:SOU8 (sökutdrag).
   - **Ses över varje år:** Arbetsmiljöverkets regler för minderåriga, andelen med kollektivavtal, böterna för cykel och åldern för straff (14 år för vissa allvarliga brott, tillfällig regel till 2031-09-10).
+- **A4: Kolonisation och slavhandel och Revolutioner och nya idéer (historia åk 7) KLART** (publicerat 2026-12-28): två lektioner i Lektionsguiden och två delar i Elevguiden med 27 övningar och en skrivuppgift var. Samma id: `historia-ak7-kolonisation-slavhandel` och `historia-ak7-revolutioner`.
+  - Två granskare som inte skrivit texten (fakta och facit, språk och ton) gick igenom båda före publicering.
+  - Källor (2026-12-28): Forum för levande historia, SlaveVoyages, Royal Museums Greenwich, Sveriges Historia, FN, Office of the Historian (USA), National Archives (USA), Conseil constitutionnel, Château de Versailles, revolution.chnm.org (Olympe de Gouges), SO-rummet, Wikipedia (Equiano).
+  - Museum of the American Revolution (kvinnors rösträtt i New Jersey till 1807) är bara läst som sökutdrag. Antalet protestlistor 1792 (519) kommer från Royal Museums Greenwich.
+  - Antalet förslavade är uppskattningar från SlaveVoyages: 12,5 miljoner ombord och 10,7 miljoner som kom fram.
 
 ### Jämförelse mellan Lektionsguiden och Elevguiden (2026-12-27)
 794 lektioner (256 i F–3, 90 praktiska i åk 4–9, 448 övriga i åk 4–9) och 473 delar (448 med samma id som en lektion, 25 egna). Ingen lektion i åk 4–9 utanför de praktiska ämnena saknar del. Luckorna mot Lgr22 är märkta "fyll nu" (30 delar, tre omgångar A–C; upplägget för omgång A är godkänt 2026-12-27, se `content/plan-omgang-a.md`) eller "vänta" i `content/plan-remiss-2028.md` avsnitt 6. **Bygg inget förrän Mustafa har svarat.**

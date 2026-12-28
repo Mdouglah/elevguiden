@@ -2599,6 +2599,16 @@ const STRUKTUR = {
       "id": "historia-ak7-de-forsta-civilisationerna",
       "titel": "De första civilisationerna",
       "mal": "Förklara varför de första städerna och staterna växte fram vid floder."
+     },
+     {
+      "id": "historia-ak7-kolonisation-slavhandel",
+      "titel": "Kolonisation och slavhandel",
+      "mal": "Förklara hur slavhandeln över Atlanten fungerade och vilka följder den fick."
+     },
+     {
+      "id": "historia-ak7-revolutioner",
+      "titel": "Revolutioner och nya idéer",
+      "mal": "Förklara orsaker till revolutionerna i Amerika och Frankrike och vilka idéer de spred."
      }
     ]
    },
