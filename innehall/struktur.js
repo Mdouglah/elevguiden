@@ -3909,6 +3909,17 @@ const STRUKTUR = {
   ],
   "samhallskunskap": [
    {
+    "id": "individer-och-gemenskaper",
+    "namn": "Individer och gemenskaper",
+    "delar": [
+     {
+      "id": "samhallskunskap-ak9-migration-integration",
+      "titel": "Migration, integration och segregation",
+      "mal": "Förklara migration, integration och segregation och resonera om orsaker, följder och olika åsikter."
+     }
+    ]
+   },
+   {
     "id": "rattigheter-och-rattsskipning",
     "namn": "Rättigheter och rättsskipning",
     "delar": [
@@ -3938,17 +3949,6 @@ const STRUKTUR = {
       "id": "samhallskunskap-ak9-granska-samhallsfraga",
       "titel": "Granska en samhällsfråga",
       "mal": "Undersöka en samhällsfråga ur flera perspektiv och ta ställning med argument."
-     }
-    ]
-   },
-   {
-    "id": "individer-och-gemenskaper",
-    "namn": "Individer och gemenskaper",
-    "delar": [
-     {
-      "id": "samhallskunskap-ak9-migration-integration",
-      "titel": "Migration, integration och segregation",
-      "mal": "Förklara migration, integration och segregation och resonera om orsaker, följder och olika åsikter."
      }
     ]
    }
