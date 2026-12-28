@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-28 (**omgång A5 klar och därmed hela omgång A, 485 delar. Jämförelsen av matematik, svenska och engelska åk 7–9 med Lgr22 är klar: `content/kursplan-ma-sv-en.md`. Upplägg för omgång D (20 ämnen) är godkänt: `content/plan-omgang-d.md`. D1 är byggd och publicerad: 809 lektioner och 488 delar. STANNA före D2 och vänta på Mustafas ja**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
+**Senast uppdaterad:** 2026-12-28 (**omgång A5 klar och därmed hela omgång A, 485 delar. Jämförelsen av matematik, svenska och engelska åk 7–9 med Lgr22 är klar: `content/kursplan-ma-sv-en.md`. Upplägg för omgång D (20 ämnen) är godkänt: `content/plan-omgang-d.md`. D1 och ämnena i D2 är byggda och publicerade: 812 lektioner och 491 delar. Momentet i Vinkelsumman väntar på Mustafas ja (`content/forslag-vinkelsumman.md`). STANNA före D3 och vänta på Mustafas ja**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -434,6 +434,13 @@ Hela uppdraget står i `content/plan-fem-delar.md`. En del i taget. Vänta på M
   - Källor (2026-12-28, sökutdrag): SMHI, Hur långt bort är blixten?; prisinformationslagen (2004:347); Wikipedia, Great Pyramid of Giza (mått). Priser och farter i uppgifterna är exempel.
   - Kan bli gammalt: Konsumentverkets nya föreskrifter om prisinformation (KOVFS 2026:2) gäller från 1 februari 2027. Kontrollera då ordet jämförpris och förklaringen.
   - Mallen till konen och cylindern är inte provskriven på papper. Den ska skrivas ut i 100 %.
+- **D2: matematik, ämnena KLARA** (publicerat 2026-12-28): Gör en egen undersökning (åk 8), Kongruens och konstruktion (åk 8) och Risk och chans (åk 9). Tre lektioner och tre delar med 12 uppgiftsfunktioner var. Samma id: `matematik-ak8-egen-undersokning`, `matematik-ak8-kongruens-konstruktion`, `matematik-ak9-risk-och-chans`.
+  - **Väntar:** momentet i Vinkelsumman. Gammal och ny text finns i `content/forslag-vinkelsumman.md`. Inget är ändrat i lektionen.
+  - Ingen skrivuppgift, eftersom alla tre områdena redan hade en.
+  - Kontroll: uträkningarna omräknade med dator, uppgifterna körda minst 1 500 gånger per sort. Ingen separat granskare.
+  - Källor (2026-12-28): Trafikanalys (tågens punktlighet 2025), SMHI (sannolikhet för nederbörd), SCB (bortfall). SITA:s siffror om väskor är lästa i nyhetsartiklar, inte i SITA:s egen rapport.
+  - Kan bli gammalt: siffrorna om tåg och väskor gäller 2025. Byt dem när nya kommer.
+  - Mallen för konstruktion är inte provskriven på papper.
 
 ### Jämförelse mellan Lektionsguiden och Elevguiden (2026-12-27)
 794 lektioner (256 i F–3, 90 praktiska i åk 4–9, 448 övriga i åk 4–9) och 473 delar (448 med samma id som en lektion, 25 egna). Ingen lektion i åk 4–9 utanför de praktiska ämnena saknar del. Luckorna mot Lgr22 är märkta "fyll nu" (30 delar, tre omgångar A–C; upplägget för omgång A är godkänt 2026-12-27, se `content/plan-omgang-a.md`) eller "vänta" i `content/plan-remiss-2028.md` avsnitt 6. **Bygg inget förrän Mustafa har svarat.**
