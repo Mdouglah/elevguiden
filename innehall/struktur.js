@@ -2218,6 +2218,11 @@ const STRUKTUR = {
       "id": "engelska-ak7-english-in-the-world",
       "titel": "English around the world",
       "mal": "Berätta var engelska talas och varför det är ett världsspråk."
+     },
+     {
+      "id": "engelska-ak7-friends-and-feelings",
+      "titel": "Friends and feelings",
+      "mal": "Prata och skriva om vänskap och känslor och ge ett vänligt råd."
      }
     ]
    },

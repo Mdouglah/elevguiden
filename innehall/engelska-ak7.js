@@ -292,14 +292,142 @@ const W3 = [
     '”Pyjamas” kom till engelskan från hindi och urdu, och är från början persiska. I amerikansk engelska stavas det ”pajamas”.')
 ];
 
+/* ---------- Ny del: Friends and feelings (engelska-ak7-friends-and-feelings) ---------- */
+const BREV = FIG.lastext('Dear Robin', [
+  'Last week my friend Tim lent me his headphones. I dropped them, and now one side doesn’t work. Tim doesn’t know. Every time he smiles at me, I feel guilty. What should I do? Sasha',
+  'Dear Sasha, I understand that you feel nervous. It’s hard to tell someone bad news. But it was an accident. You could tell him today and say that you are sorry. Maybe you could fix them together. I think you will feel relieved afterwards. Robin'], 'en');
+const TEATER = FIG.lastext('A busy friend', [
+  'My best friend has joined the drama club. She loves it, and I’m happy for her. But now she is busy three days a week. We haven’t had an argument. I just feel a bit lonely. Is that silly? Alex',
+  'It isn’t silly at all. You can be happy for a friend and miss her at the same time. Why don’t you tell her? She may not know how you feel. And if the feeling doesn’t go away, talk to an adult you trust. Robin'], 'en');
+
+const FF1 = [
+  V('Mika is going to sing for 200 people tomorrow. How does Mika feel?', 'nervous',
+    [['bored','”Bored” betyder uttråkad. Hur kan det kännas före en stor konsert?'],['relieved','”Relieved” betyder lättad, när något är över. Är konserten över?']],
+    ['Vad kan man känna i magen före en konsert?','Ordet liknar det svenska ordet.'],
+    '”Nervous” betyder nervös. Konserten har inte varit än.'),
+  V('How does Sasha feel when Tim smiles?', 'guilty',
+    [['angry','Vem har gjort sönder hörlurarna? Är Sasha arg på Tim?'],['proud','”Proud” betyder stolt. Vad har hänt med hörlurarna?']],
+    ['Läs meningen som börjar med ”Every time”.','Ordet betyder att man har dåligt samvete.'],
+    'Sasha skriver: ”I feel guilty.” Det betyder att ha dåligt samvete.', { ...LAS, figure:BREV }),
+  V('Your friend says: ‘I lost my favourite cap.’ What is a kind answer?', 'Oh no, that sounds sad.',
+    [['So what? It’s only a cap.','Hur låter det för den som är ledsen?'],['You always lose things.','Hjälper det kompisen just nu?']],
+    ['Börja med att visa att du förstår.','Leta efter svaret som handlar om känslan.'],
+    '”That sounds sad” visar att du har lyssnat och förstår.'),
+  S('You ___ talk to a teacher. (Du skulle kunna …)', 'could', [],
+    [['can','Det går också att säga. Men vilket ord betyder ”skulle kunna”?'],['must','”Must” betyder måste. Då låter det som en order. Vilket ord ger ett förslag?']],
+    ['Vilket ord betyder ”skulle kunna”?','Det liknar ”would” och börjar på c.'],
+    '”You could” betyder ”du skulle kunna” och är ett vänligt sätt att ge ett råd.'),
+  V('What does Noor want to do?', 'Send a birthday card',
+    [['Buy a new phone','Lyssna efter vad Noor säger efter ”Maybe”.'],['Forget about it','Hur känner sig Noor? Vill Noor låta bli att göra något?']],
+    ['Lyssna efter vad Noor glömde.','Efter ”Maybe I could” kommer Noors idé.'],
+    'Noor glömde en födelsedag och säger: ”Maybe I could send a card today.”',
+    { ...LYSSNA, audio:'Oh no! It was my cousin’s birthday yesterday, and I forgot. I feel guilty. Maybe I could send a card today.' }),
+  V('Which advice sounds kindest?', 'Maybe you could try again tomorrow.',
+    [['You must try again tomorrow.','Vilket ord gör att det låter som en order?'],['Try again tomorrow!','Det är kort och bestämt. Vilket svar låter mer som ett förslag?']],
+    ['Vilket råd låter kompisen välja själv?','Orden ”maybe” och ”could” gör rådet mjukare.'],
+    '”Maybe you could …” är ett förslag. Då får den andra välja.'),
+  V('She feels ___ because her friend moved to another town.', 'sad',
+    [['sadly','Efter ”feel” beskriver ordet personen, inte hur något görs. Hur ser ordet ut då?'],['sadness','Det är namnet på känslan. Vilket ord beskriver hur hon är?']],
+    ['Efter ”feel” står ett ord som beskriver personen.','Jämför med ”I feel happy”.'],
+    'Efter ”feel” står ett adjektiv: ”She feels sad.”', LUCKA),
+  V('Eva found her lost keys. How does she feel?', 'relieved',
+    [['disappointed','”Disappointed” betyder besviken. Gick det bra eller dåligt?'],['lonely','”Lonely” betyder ensam. Handlar det om det här?']],
+    ['Eva var orolig, men nu är det över.','Ordet betyder lättad.'],
+    '”Relieved” betyder lättad: glad för att oron är över.'),
+  V('What does ‘advice’ mean?', 'råd',
+    [['annons','Det ordet liknar ”advert”. Vad ger Robin i sina svar?'],['äventyr','Det heter ”adventure”. Vad ger Robin i sina svar?']],
+    ['Vad ger Robin till dem som skriver?','”You could talk to her” är ett exempel på det.'],
+    '”Advice” betyder råd. Man säger ”some advice”, inte ”an advice”.', { optLang:'sv' })
+];
+
+const FF2 = [
+  V('Why doesn’t Sasha tell Tim right away?', 'It is hard to give bad news.',
+    [['Tim is on holiday.','Står det något om det? När ler Tim mot Sasha?'],['Sasha thinks it is funny.','Vilka ord visar hur Sasha känner sig?']],
+    ['Läs början av Robins svar.','Leta efter ”It’s hard to …”.'],
+    'Robin skriver: ”It’s hard to tell someone bad news.” Sasha är nervös och har dåligt samvete.', { ...LAS, figure:BREV }),
+  V('She should ___ to him today.', 'talk',
+    [['to talk','Efter ”should” behövs inget litet ord före verbet. Vilket kan du ta bort?'],['talks','Efter ”should” får verbet inget -s, även om det är ”she”. Hur ser det ut då?']],
+    ['Vad händer med verbet efter should och could?','Verbet står som i ordlistan, utan to och utan -s.'],
+    '”She should talk to him.” Efter should och could står verbet i sin enklaste form.', LUCKA),
+  V('What does ‘Why don’t you call her?’ mean?', 'Ring henne, det är ett förslag.',
+    [['Berätta varför du inte ringde henne.','Så kan det se ut ord för ord. Men hur används frasen när man ger råd?'],['Du får inte ringa henne.','Finns det något förbud i meningen?']],
+    ['Tänk på när man säger det: någon behöver hjälp.','”Why don’t you …?” är ett vänligt sätt att föreslå något.'],
+    '”Why don’t you …?” är oftast ett förslag, som svenskans ”Du kan väl …”.', { optLang:'sv' }),
+  V('What is Alex’s problem?', 'Alex misses a friend who is busy.',
+    [['Alex and the friend had an argument.','Läs meningen med ”argument”. Vad står det precis före?'],['Alex doesn’t like the drama club.','Vad säger Alex om att kompisen har börjat i klubben?']],
+    ['Vad är det som har ändrats för Alex?','Kompisen är upptagen tre dagar i veckan.'],
+    'Alex är glad för kompisens skull men känner sig lite ensam. De har inte bråkat.', { ...LAS, figure:TEATER }),
+  S('How about ___ (ask) her if she is OK?', 'asking', [],
+    [['ask','Nästan! Efter ”How about” får verbet en ändelse. Vilken?'],['to ask','Efter ”How about” används inte ”to”. Vilken ändelse får verbet i stället?']],
+    ['Vad händer med verbet efter ”How about”?','Det får -ing.'],
+    '”How about asking her …?” är ett förslag. Efter ”How about” får verbet -ing.', { instr:'Skriv verbet i rätt form.' }),
+  V('What should come first when a friend tells you about a problem?', 'I understand that you feel sad.',
+    [['You should have told him yesterday.','Hjälper det att höra vad man borde ha gjort?'],['Let’s talk about something else.','Får kompisen berätta klart då?']],
+    ['Först visar man att man har lyssnat.','Vilken mening handlar om hur kompisen känner sig?'],
+    'Visa först att du förstår. Efter det orkar man oftare lyssna på ett råd.'),
+  V('What is Ravi happy about?', 'Somebody sat down next to him.',
+    [['He knows everybody at his new school.','Hur många känner Ravi? Lyssna på början.'],['He is going back to his old school.','Säger Ravi det? Lyssna efter ”today”.']],
+    ['Lyssna efter vad som hände på lunchen.','Ravi säger ”but today”. Vad kommer sedan?'],
+    'Ravi säger: ”But today a boy sat down next to me at lunch.”',
+    { ...LYSSNA, audio:'I started at a new school last week. I don’t know many people, so I feel a bit lonely. But today a boy sat down next to me at lunch. We talked about football.' }),
+  V('‘Just stop worrying!’ How can you say it in a kinder way?', 'I can see that you are worried. Do you want to talk?',
+    [['You worry too much.','Handlar meningen om hur du kan hjälpa?'],['Everybody worries. It’s nothing.','Känner sig kompisen förstådd då?']],
+    ['Ett vänligt svar visar att man har sett känslan.','Kan man också fråga något?'],
+    'Du visar att du har sett känslan och frågar i stället för att säga åt någon.'),
+  V('Which sentence is right?', 'Can I give you some advice?',
+    [['Can I give you an advice?','”Advice” går inte att räkna på engelska. Vad passar i stället för ”an”?'],['Can I give you some advices?','”Some” är bra. Men finns det en form med -s?']],
+    ['”Advice” fungerar som ”water”: man säger inte ”a water” om vatten i allmänhet.','Välj ”some” och ingen ändelse.'],
+    'Man säger ”some advice” eller ”a piece of advice”. Ordet har ingen form med -s.', { instr:'Välj den mening som är rätt.' })
+];
+
+const FF3 = [
+  V('Robin says that Alex can feel two things at the same time. Which two?', 'Happy for the friend and lonely',
+    [['Angry and jealous','Använder Alex eller Robin de orden? Leta efter känsloorden i texten.'],['Proud and relieved','Finns de orden i texten? Vad skriver Alex om sig själv?']],
+    ['Leta efter känsloorden i Alex brev.','Robin skriver: ”You can be happy for a friend and miss her.”'],
+    'Alex är glad för kompisens skull och känner sig samtidigt ensam. Båda känslorna får finnas.', { ...LAS, figure:TEATER }),
+  V('Which advice is strongest, almost like an order?', 'You must tell her.',
+    [['You should tell her.','Det är ett tydligt råd. Finns det ett ord som är ännu starkare?'],['You could tell her.','Det är ett förslag. Vilket ord betyder ”måste”?']],
+    ['Ordna orden: could, should, must.','Vilket ord betyder ”måste”?'],
+    '”Must” är starkast, ”should” är ett tydligt råd och ”could” är ett förslag.'),
+  V('‘He was alone in the library, but he wasn’t lonely.’ What does it mean?', 'Ingen annan var där, men det kändes bra.',
+    [['Han kände sig ensam bland många människor.','Då skulle orden byta plats. Vilket av orden är en känsla?'],['Han ville inte vara i biblioteket.','Säger meningen något om det? Vad betyder ”wasn’t lonely”?']],
+    ['Ett av orden är en känsla. Vilket?','”Alone” betyder utan andra. ”Lonely” betyder att det känns ensamt.'],
+    '”Alone” betyder att ingen annan är där. ”Lonely” är en känsla.', { optLang:'sv' }),
+  V('Kim’s friends forgot to ask her to the cinema. Which answer both shows understanding and gives advice?', 'That sounds sad. Maybe you could tell Jo how you feel.',
+    [['That sounds sad. I’m sorry.','Början är bra. Finns det något råd?'],['You could tell Jo how you feel.','Rådet är bra. Vad saknas före rådet?']],
+    ['Du söker ett svar med två delar.','Del ett: jag förstår. Del två: ett förslag.'],
+    'Första meningen visar förståelse. Den andra ger ett förslag med ”maybe” och ”could”.'),
+  V('Why does Robin write ‘She may not know how you feel’?', 'To show that the friend may not have done it on purpose',
+    [['To say that the friend is a bad friend','Låter Robin arg på kompisen? Vad betyder ”may not know”?'],['To tell Alex to stop feeling lonely','Vad säger Robin om känslan i början av svaret?']],
+    ['Vad betyder ”may not know”?','Kanske vet hon inte. Hur ändrar det bilden av kompisen?'],
+    'Robin visar att det kan finnas en annan förklaring. Kompisen kanske inte har märkt något.', { ...LAS, figure:TEATER }),
+  S('He looked ___ (disappoint) when the match was cancelled.', 'disappointed', [],
+    [['disappointing','Så beskriver man matchen eller nyheten. Hur beskriver man den som känner det?'],['disappoint','Det är verbet. Vilken ändelse får ordet när det beskriver en person?']],
+    ['Beskriver ordet personen eller matchen?','Känslan får -ed. Det som orsakar känslan får -ing.'],
+    '”He looked disappointed.” Med -ed beskriver man hur någon känner sig. ”The news was disappointing” beskriver nyheten.', { instr:'Skriv ordet i rätt form.' }),
+  V('What does Billie decide to do?', 'Go to both parties',
+    [['Stay at home','Det tänker Billie först. Vad säger Billie efter ”But then”?'],['Choose the best party','Väljer Billie en av festerna? Lyssna efter tiderna.']],
+    ['Lyssna efter vad Billies syster föreslår.','Billie säger två tider: fem och sju.'],
+    'Billie säger: ”I can go to Max’s party at five and to Lo’s party at seven.”',
+    { ...LYSSNA, audio:'Two friends asked me to different parties on the same evening. First I wanted to stay at home. But then my sister said: Why don’t you go to both? So I can go to Max’s party at five and to Lo’s party at seven.' }),
+  V('A friend tells you about something that sounds dangerous. What is the best thing to say?', 'I’m glad you told me. Let’s talk to an adult together.',
+    [['I promise I won’t tell anyone.','Vad händer om kompisen behöver hjälp av en vuxen?'],['Maybe you could wait and see.','Passar det när något är farligt? Vem kan hjälpa på riktigt?']],
+    ['Ska en kompis behöva lösa något farligt själv?','Visa att du bryr dig och ta hjälp av någon vuxen.'],
+    'När något är farligt räcker inte ett råd från en kompis. Då behövs en vuxen, och ni kan gå tillsammans.'),
+  V('Which sentence gives a reason for the advice?', 'You could tell him today, because he will find out anyway.',
+    [['You could tell him today, or maybe tomorrow.','Här finns två förslag. Får du veta varför?'],['You could tell him today, and you could call him.','Här finns två förslag. Vilket ord brukar visa ett skäl?']],
+    ['Vilket litet ord betyder ”eftersom”?','Leta efter ”because”.'],
+    '”Because” visar skälet: han får veta det ändå.')
+];
+
 omrade({ arskurs:'7', amne:'engelska', omrade:'kommunikationens-innehall', namn:'Kommunikationens innehåll',
   vadKanDu:[
     { del:'engelska-ak7-life-online', spar:1, uppgift:L1[1] },
     { del:'engelska-ak7-english-in-the-world', spar:1, uppgift:W1[4] },
-    { del:'engelska-ak7-life-online', spar:1, uppgift:L1[2] },
-    { del:'engelska-ak7-english-in-the-world', spar:2, uppgift:W2[0] },
+    { del:'engelska-ak7-friends-and-feelings', spar:1, uppgift:FF1[5] },
     { del:'engelska-ak7-life-online', spar:2, uppgift:L2[4] },
     { del:'engelska-ak7-english-in-the-world', spar:2, uppgift:W2[2] },
+    { del:'engelska-ak7-friends-and-feelings', spar:2, uppgift:FF2[1] },
     { del:'engelska-ak7-life-online', spar:3, uppgift:L3[5] },
     { del:'engelska-ak7-english-in-the-world', spar:3, uppgift:W3[5] }
   ],
@@ -378,6 +506,40 @@ omrade({ arskurs:'7', amne:'engelska', omrade:'kommunikationens-innehall', namn:
       1:'Most people in Australia speak English as their first language. In Sweden, we learn English at school. English is a world language because Britain had many colonies. Another reason is American films and music. I use English when I play games.',
       2:'English is the first language of most people in Ireland. In India, it is an official language, but most people speak other languages at home. English is a world language because Britain had an empire with colonies on many continents. The people there often had no choice. Another reason is the USA. American films, music and companies spread English in the 1900s. Today people from different countries often use English when they meet.',
       3:'English has different roles in different countries. In New Zealand, it is the first language of most people. In Nigeria, it is an official language, but people speak hundreds of other languages too. English spread mainly because Britain built an empire and used its own language in the colonies. Later, the USA became powerful, and its films and companies took English even further. Today a pupil in Sweden and a pupil in Japan can understand each other because they both study English. That is useful, but I think we should also protect smaller languages, because a language carries people’s stories.'
+    }
+  }
+},
+'engelska-ak7-friends-and-feelings': {
+  titel:'Friends and feelings',
+  forklaring:[
+    'När någon berättar om ett problem kan du göra tre saker: lyssna, visa att du förstår och ge ett [[råd|advice]].',
+    'Visa att du förstår: ”That sounds hard.” ”I understand that you feel sad.” Efter feel, look och sound står ett [[adjektiv]]: nervous, [[lonely]], [[guilty]], disappointed, [[relieved]].',
+    'Ge ett vänligt råd: ”You could talk to her.” ”Maybe you should tell him.” ”Why don’t you ask?” Efter could och should står verbet utan to och utan -s.',
+    'Must är starkare och kan låta som en order. Och en kompis behöver inte lösa allt. Om något är allvarligt är det bäst att prata med en vuxen.'
+  ],
+  exempel:{ titel:'Exempel: Svara på ett brev', steg:[
+    'Brevet: ”I forgot my friend’s concert. She looked sad. Milo”',
+    'Hur känner sig Milo? Troligen guilty.',
+    'Visa att du förstår: ”I understand that you feel guilty.”',
+    'Ge ett råd: ”You could say sorry and ask how it was.”',
+    'Avsluta vänligt: ”I’m sure she will be happy that you asked.”'] },
+  ord:{
+    'advice':'Råd. På engelska säger man some advice, inte an advice.',
+    'adjektiv':'Ord som beskriver, till exempel sad, happy och nervous.',
+    'lonely':'Ensam, som en känsla. Alone betyder bara att ingen annan är där.',
+    'guilty':'Att ha dåligt samvete.',
+    'relieved':'Lättad, alltså glad för att oron är över.'
+  },
+  antal:8,
+  spar:{ 1:FF1, 2:FF2, 3:FF3 },
+  skriv:{ lang:'en',
+    uppgift:'Svara på det här brevet på engelska med 5–8 meningar. Kim är en påhittad person.\n\nDear Robin, My friends went to the cinema on Saturday, and nobody asked me. I saw their photos. Jo says that they forgot. I feel sad. Kim',
+    checklista:['Har du skrivit 5–8 meningar?','Visar du först att du förstår hur Kim känner sig?','Ger du minst ett råd med could, should eller Why don’t you …?','Står verbet utan to och utan -s efter could och should?','Slutar brevet vänligt?'],
+    exempel:'Dear Kim, That sounds hard. I understand that …',
+    modell:{
+      1:'Dear Kim,\nThat sounds hard. I understand that you feel sad. You could talk to Jo. Maybe you could say that you want to come next time. I hope you feel better soon.\nRobin',
+      2:'Dear Kim,\nThat sounds sad. It hurts to see photos when you were not there. Maybe Jo really forgot, but you can still tell her how you feel. You could say: ‘I felt left out on Saturday.’ Why don’t you also ask them to do something next weekend? I think Jo will be glad that you told her.\nRobin',
+      3:'Dear Kim,\nI’m sorry that you had to find out from a photo. It is easy to understand that you feel sad. There are two things you could do. You could talk to Jo alone, because it is often easier than talking to a whole group. She may not know how much it hurt. You could also plan something yourself and ask them to join you. If it happens again and again, talk to an adult you trust. You haven’t done anything wrong, and you don’t have to solve this alone.\nRobin'
     }
   }
 }
@@ -588,7 +750,11 @@ const S1 = [
     accept:['Thursdays','on Thursday','on Thursdays','every Thursday'],
     diagnose: raw => /tuesday/i.test(raw) ? '”Tuesday” och ”Thursday” liknar varandra. Hur börjar ordet i novellen?' : 'Titta på det som Leo säger till Maya. Vilken veckodag nämns?',
     hints:['Vem berättar om träningen, och när på dagen gör den personen det?','Veckodagar skrivs med stor bokstav på engelska och slutar på ”day”.'],
-    solution:'Leo säger: ”We have football training on Thursdays.” Thursday är torsdag.' })
+    solution:'Leo säger: ”We have football training on Thursdays.” Thursday är torsdag.' }),
+  V('The story says: “Maya hesitated for a second.” How could a film show this?', 'Maya stops and looks at the girls before she nods.',
+    [['Maya runs away from the school.','Vad gör Maya efter en sekund? Läs meningen efter.'],['Maya laughs and kicks the ball again.','Är Maya säker direkt? Vad betyder ”for a second”?']],
+    ['”Hesitated” betyder tvekade. Hur ser det ut när någon tvekar?','Leta efter svaret där det kommer en kort paus först.'],
+    'En kort paus och en blick visar att Maya tvekar. Det behövs inga ord.', N)
 ];
 
 const S2 = [
@@ -628,7 +794,11 @@ const S2 = [
   V('Omar is thoughtful. Which words are the best evidence?', '“Please tell her that the shoes are safe”',
     [['“Omar opened his rucksack to find his phone”','Tänker Omar på någon annan just då?'],['“His heart sank. This was not his bag!”','Vems problem tänker Omar på där: sitt eget eller någon annans?']],
     ['Vad betyder det att vara omtänksam?','”Thoughtful” betyder omtänksam. Var tänker Omar på hur någon annan mår?'],
-    'Omar vill lugna ett barn som gråter, fast Omars egen telefon är borta. Det visar omtanke.', { ...R, instr:'Välj det bästa belägget.' })
+    'Omar vill lugna ett barn som gråter, fast Omars egen telefon är borta. Det visar omtanke.', { ...R, instr:'Välj det bästa belägget.' }),
+  V('The story says: “His heart sank.” How could a film show this?', 'Omar stares into the bag, and his smile disappears.',
+    [['Omar’s heart falls on the floor.','Händer det på riktigt, eller är det ett sätt att beskriva en känsla?'],['Omar dances with the ballet shoes.','Är Omar glad över det som ligger i väskan?']],
+    ['”His heart sank” är ett bildligt uttryck. Vilken känsla beskriver det?','Hur ändras ett ansikte när man upptäcker att något har blivit fel?'],
+    'Uttrycket betyder att Omar blev besviken och orolig. I en film syns det i ansiktet.', R)
 ];
 
 const S3 = [
@@ -667,7 +837,11 @@ const S3 = [
   V('Alma tells the story in the first person. Which beginning fits?', 'My ballet shoes were gone, and I had a show the next day.',
     [['I looked in the bag on the bus and found two tiny shoes.','Vem är det som är på bussen och hittar skorna?'],['Alma was at the sports hall, and she could not stop crying.','Vilket pronomen använder en berättare i första person?']],
     ['Var är Alma, och vad saknar Alma?','”First person” betyder att berättaren säger ”I”. Kontrollera sedan att det är Almas upplevelse.'],
-    'Alma säger ”I” och ”my” och berättar det som Alma själv vet: att skorna är borta. På bussen är det Omar som sitter.', { ...R, instr:'Läs novellen och byt perspektiv.' })
+    'Alma säger ”I” och ”my” och berättar det som Alma själv vet: att skorna är borta. På bussen är det Omar som sitter.', { ...R, instr:'Läs novellen och byt perspektiv.' }),
+  V('The narrator thinks: “For a moment I wanted to blame the torch.” How could a film show this without words?', 'The narrator stares at the torch, looks at the others and then looks down.',
+    [['The narrator laughs and dances behind the curtain.','Vad har precis gått fel? Passar det med ett skratt?'],['A voice says: “I wanted to blame the torch.”','Då berättar någon det med ord. Vad kan vi se i stället?']],
+    ['I en film kan vi inte läsa tankar. Vad kan ögonen visa?','Leta efter svaret där blicken först går till ficklampan.'],
+    'Blicken på ficklampan visar tanken att skylla på den. Blicken ner i golvet visar att berättaren ångrar sig.', S)
 ];
 
 omrade({
@@ -710,7 +884,8 @@ omrade({
     'En novell heter ”short story” på engelska. Den har en [[setting]], alltså var och när den utspelar sig, och några [[characters]], personerna i novellen.',
     'Det som händer kallas [[plot]]. Ofta finns det ett [[problem]] som ska lösas, och i slutet, [[ending]], får vi veta hur det går.',
     'När du förklarar något om novellen visar du det med ord ur texten. Det kallas [[evidence]].',
-    'Du behöver inte kunna alla ord. Läs vidare och gissa med hjälp av orden runt omkring.'
+    'Du behöver inte kunna alla ord. Läs vidare och gissa med hjälp av orden runt omkring.',
+    'En berättelse kan också bli film. I novellen kan du få läsa vad en person tänker. I filmen måste du se eller höra det: en blick, en paus eller ett ljud.'
   ],
   exempel:{ titel:'Exempel: En berättelsekarta', steg:[
     'Text: ”It was early morning at the lake. Liam wanted to go fishing with his aunt, but the boat was full of water. They took a bucket each and worked for an hour. At last they could go.”',

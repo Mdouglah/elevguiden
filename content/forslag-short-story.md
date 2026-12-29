@@ -1,6 +1,6 @@
 # Förslag: samma berättelse som film (Reading a short story, engelska åk 7)
 
-**Status:** förslag 2026-12-29. **Inget är ändrat** i någon av apparna. Mustafa läser först.
+**Status:** infört och publicerat 2026-12-29 efter Mustafas ja. Arbetsordningen på tavlan fick också en rad om momentet.
 
 ## Varför
 

@@ -1,6 +1,6 @@
 # Läs och godkänn: Friends and feelings (engelska åk 7)
 
-**Status:** färdigbyggd och kontrollerad 2026-12-29, men **inte publicerad**. Den väntar på att Mustafa läser den.
+**Status:** publicerad 2026-12-29 efter Mustafas ja.
 
 Alla personer, brev och kort är påhittade.
 

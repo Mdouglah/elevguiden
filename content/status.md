@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-29 (**omgång A5 klar och därmed hela omgång A, 485 delar. Jämförelsen av matematik, svenska och engelska åk 7–9 med Lgr22 är klar: `content/kursplan-ma-sv-en.md`. Upplägg för omgång D (20 ämnen) är godkänt: `content/plan-omgang-d.md`. D1–D4 och två ämnen i D5 är publicerade: 822 lektioner och 501 delar. Friends and feelings och momentet i Reading a short story väntar på att Mustafa läser. STANNA före D6**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
+**Senast uppdaterad:** 2026-12-29 (**omgång A5 klar och därmed hela omgång A, 485 delar. Jämförelsen av matematik, svenska och engelska åk 7–9 med Lgr22 är klar: `content/kursplan-ma-sv-en.md`. Upplägg för omgång D (20 ämnen) är godkänt: `content/plan-omgang-d.md`. D1–D5 är byggda och publicerade: 823 lektioner och 502 delar. STANNA före D6**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -452,9 +452,9 @@ Hela uppdraget står i `content/plan-fem-delar.md`. En del i taget. Vänta på M
   - ”Vad kan du redan?” i Läsa och skriva åk 7 samt Språkbruk och Texter åk 8 har fortfarande åtta frågor. Några äldre har bytts ut.
   - Källor (2026-12-29): Wikisource, Svenskt kvinnobiografiskt lexikon, Litteraturbanken, nobelprize.org, astridlindgren.com, lex.dk (Ibsen), Wikipedia (Achebe, barnaga), National Library of New Zealand (genrer), Novellix lärarhandledning och Texas A&M University (drama).
   - Kontroll: ingen separat granskare.
-- **D5: engelska, två av tre ämnen** (publicerat 2026-12-29): `engelska-ak7-right-now` och `engelska-ak8-say-it-clearly`, med 27 uppgifter och en skrivuppgift var. Frågorna med ljud fungerar också som text när enheten saknar engelsk röst.
-  - `engelska-ak7-friends-and-feelings` är färdig men **inte publicerad**. Läsversion: `content/forslag-friends-and-feelings.md`. Filerna ligger i `content/vantar-friends-and-feelings/` (lektion, bilder, uppgifter, del). Vid ja: lägg json och svg i LektionsGuiden, för in delen efter English around the world, två frågor i "Vad kan du redan?" (FF1[5], FF2[1]), en rad i plan-engelska.md och bygg strukturen.
-  - Momentet i Reading a short story är bara ett förslag: `content/forslag-short-story.md`.
+- **D5: engelska KLART** (publicerat 2026-12-29): `engelska-ak7-friends-and-feelings`, `engelska-ak7-right-now` och `engelska-ak8-say-it-clearly`, med 27 uppgifter och en skrivuppgift var. Frågorna med ljud fungerar också som text när enheten saknar engelsk röst.
+  - Friends and feelings publicerades efter Mustafas ja. Läsversion: `content/forslag-friends-and-feelings.md`. Mappen `content/vantar-friends-and-feelings/` är kopior och behövs inte längre.
+  - Momentet om film i Reading a short story är infört (version 1.3), och delen i Elevguiden har nu 30 frågor. Underlag: `content/forslag-short-story.md`.
 
 ### Jämförelse mellan Lektionsguiden och Elevguiden (2026-12-27)
 794 lektioner (256 i F–3, 90 praktiska i åk 4–9, 448 övriga i åk 4–9) och 473 delar (448 med samma id som en lektion, 25 egna). Ingen lektion i åk 4–9 utanför de praktiska ämnena saknar del. Luckorna mot Lgr22 är märkta "fyll nu" (30 delar, tre omgångar A–C; upplägget för omgång A är godkänt 2026-12-27, se `content/plan-omgang-a.md`) eller "vänta" i `content/plan-remiss-2028.md` avsnitt 6. **Bygg inget förrän Mustafa har svarat.**
