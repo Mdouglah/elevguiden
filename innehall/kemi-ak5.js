@@ -165,6 +165,128 @@ const K3 = [
 const TRI = (v, h, u) => { const s = t => t === '?' ? ' stroke-dasharray="6 4"' : ''; const n = t => t === '?' ? 'ett frågetecken' : t;
   return { figure:`<svg viewBox="0 0 300 180" role="img" aria-label="Brandtriangeln, en triangel med ett ord vid varje sida. Vänster sida: ${n(v)}. Höger sida: ${n(h)}. Undre sidan: ${n(u)}."><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="146" y1="24" x2="74" y2="141"${s(v)}/><line x1="154" y1="24" x2="226" y2="141"${s(h)}/><line x1="80" y1="148" x2="220" y2="148"${s(u)}/></g><text x="98" y="82" text-anchor="end">${v}</text><text x="202" y="82">${h}</text><text x="150" y="170" text-anchor="middle">${u}</text></svg>` }; };
 
+/* ---------- Fast, flytande och gas (kemi-ak5-fast-flytande-gas) ---------- */
+/* FORMER(['fast', 'gas', …], ['A', 'B', …]): rutor med partiklar */
+const FORMER = (sorter, namn) => { const w = 84, x0 = (300 - sorter.length * w - (sorter.length - 1) * 14) / 2;
+  const P = { fast:[0,1,2].flatMap(j => [0,1,2,3,4].map(i => [14 + i * 14, 48 + j * 14])), 'flytande':[[10,77],[24,75],[38,78],[52,75],[66,77],[76,66],[17,63],[31,62],[45,64],[60,62],[9,51],[24,49],[38,50],[53,48],[70,51]], gas:[[16,18],[62,12],[40,42],[72,56],[14,68]] };
+  const TXT = { fast:'partiklar tätt ihop i raka rader', 'flytande':'partiklar tätt ihop utan ordning', gas:'några få partiklar långt från varandra' };
+  return { figure:`<svg viewBox="0 0 300 114" role="img" aria-label="${sorter.map((s, i) => `Ruta ${namn[i]}: ${TXT[s]}`).join('. ')}." style="font-size:14px">${sorter.map((s, i) => { const x = x0 + i * (w + 14); return `<text x="${x + w / 2}" y="16" text-anchor="middle" style="font-weight:700">${namn[i]}</text><rect x="${x}" y="24" width="${w}" height="86" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>${P[s].map(([a, b]) => `<circle cx="${x + a}" cy="${24 + b}" r="6" fill="currentColor"/>`).join('')}`; }).join('')}</svg>` }; };
+
+const P1 = [
+  V('Rutan visar partiklarna i ett ämne. Vilket ämne kan det vara?', 'Heliumet i en ballong',
+    [['Locket på en burk','Hur sitter partiklarna i ett lock av metall: tätt eller långt isär?'],['Saften i en kanna','Partiklarna i en vätska är nära varandra. Är de det i rutan?']],
+    ['Är partiklarna i rutan nära varandra eller långt isär?','Bestäm först om rutan visar fast, flytande eller gas. Leta sedan efter en sak som har den formen.'],
+    'Partiklarna är få och långt isär. Så är det i en gas, till exempel helium.', FORMER(['gas'],['A'])),
+  V('En tegelsten ligger på marken. Hur rör sig partiklarna inuti den?', 'De skakar på sina platser',
+    [['De står helt stilla','Stenen är stilla. Men är partiklarna inuti det?'],['De glider runt varandra','Skulle stenen behålla sin form om partiklarna bytte plats hela tiden?']],
+    ['Kan partiklarna i ett fast ämne byta plats med varandra?','Partiklar rör sig alltid lite, även när saken ligger stilla.'],
+    'I ett fast ämne har partiklarna bestämda platser. Där skakar de hela tiden, fast det inte syns.'),
+  T('Partiklarna i ett fast ämne skakar fram och tillbaka på samma plats. Vad gör de? Skriv ett annat ord för det. (Ordet börjar på v.)', 'vibrerar', ['vibrera','de vibrerar'],
+    [['vaggar','Det är nästan samma rörelse. Vilket ord används om en mobil med ljudet av?']],
+    ['Vad gör en mobil som ligger på ett bord när ljudet är av och någon ringer?','Mobilen surrar och skakar. Vilket ord använder man i mobilens inställningar?'],
+    'De vibrerar. Ju varmare det blir, desto mer vibrerar de.', 'Tänk på en mobil med ljudet av. Vad gör den när någon ringer?'),
+  V('Honung tar samma form som burken den hälls i. Vad säger det om partiklarna i honung?', 'De kan byta plats med varandra',
+    [['De sitter fast på sina platser','Skulle honungen då kunna rinna ut i hela burken?'],['De är långt från varandra','Så är det i en gas. Är honung en gas?']],
+    ['Är honung fast, flytande eller gas?','Tänk på vad partiklarna måste kunna göra för att honungen ska rinna.'],
+    'Honung är flytande. Partiklarna är tätt ihop, men de kan glida runt varandra. Därför kan honung rinna.'),
+  V('En klick smör smälter i en varm stekpanna. Vad händer med partiklarna i smöret?', 'De lossnar från sina platser',
+    [['De blir mjuka, precis som smöret','Smöret blir mjukt. Men ändras själva partiklarna?'],['De försvinner, en efter en','Finns smöret kvar i pannan när det har smält?']],
+    ['Vad skiljer partiklarna i ett fast ämne från dem i ett flytande?','När det blir varmt rör sig partiklarna mer. Vad kan de göra då som de inte kunde förut?'],
+    'Partiklarna är likadana hela tiden. I värmen rör de sig mer, lossnar från sina platser och glider runt varandra.'),
+  N('Hur många av sakerna är gaser?', 2,
+    [[3,'Titta på varje rad igen. Är någon av dem flytande eller fast?'],[1,'Det finns en till. Vad är det i bubblor?']],
+    ['Vad är det som finns i en bubbla?','Fråga vid varje sak: Kan den spridas i hela rummet?'],
+    'Luften i cykeldäcket och bubblorna i läsken är gaser. Mjölk och regnvatten är flytande. Ett suddgummi är fast.', RADER('Luften i ett cykeldäck','Mjölken i ett paket','Bubblorna i läsk','Ett suddgummi','Regnvattnet i en hink')),
+  V('Var är partiklarna tätast ihop?', 'I en spik av järn',
+    [['I luften i en fotboll','Bollen är hårt pumpad. Men vilken form har luften?'],['I vattenånga från en kopp te','Vattenånga är en gas. Hur långt är det mellan partiklarna i en gas?']],
+    ['Vilken av sakerna är fast?','Jämför formerna: I vilken form är partiklarna långt isär?'],
+    'Spiken är fast, och där sitter partiklarna tätt. Luft och vattenånga är gaser. Där är det långt mellan partiklarna.'),
+  O('En isglass tas ut ur frysen och läggs sedan tillbaka. Ordna det som händer. Börja i frysen.',
+    ['Partiklarna lossnar och glider runt varandra.','I frysen sitter partiklarna på bestämda platser.','I solen rör sig partiklarna mer och mer på sina platser.','Det blir kallt igen, och partiklarna får nya bestämda platser.'], 'BCAD',
+    ['Vad händer med partiklarnas rörelse när glassen blir varm?','Glassen är först fast, sedan flytande och till sist fast igen.'],
+    'Glassen är fast (B). Solen värmer, och partiklarna rör sig mer (C). Glassen smälter när de lossnar (A). I kylan stelnar den igen (D).', 'Vad måste hända i solen innan partiklarna kan lossna?'),
+  V('I kemin används ofta en modell. Vad är en modell?', 'En förenklad bild av något',
+    [['En exakt kopia av något','Är partiklarna i en bild exakt som i verkligheten?'],['Ett foto genom ett mikroskop','Är prickarna i rutorna fotograferade eller ritade?']],
+    ['Ser riktiga partiklar ut som ritade prickar?','Tänk på en karta. Den visar det viktiga, men inte allt.'],
+    'En modell är en förenklad bild. Den visar det som är viktigt, så att vi kan förstå något som är för litet att se.')
+];
+const P2 = [
+  V('Ett cykeldäck är redan fullt av luft. Ändå går det att pumpa in mer luft. Varför?', 'Det är långt mellan partiklarna i luften',
+    [['Partiklarna i luften blir mindre','Ändrar partiklar storlek när de kommer närmare varandra?'],['Luften består inte av några partiklar','Vad är det som pumpen trycker in i däcket?']],
+    ['Vad finns det plats för mellan partiklarna i en gas?','Jämför med ett glas som är fullt av vatten. Går det att hälla i mer där?'],
+    'I en gas är det långt mellan partiklarna. Därför kan fler få plats, och alla kommer lite närmare varandra.'),
+  V('Elias ritar partiklarna i en gas som röda prickar. Sedan målar Elias blått mellan prickarna och säger att det är luft. Vad borde Elias ändra?', 'Mellan prickarna finns ingenting',
+    [['Mellan prickarna finns vatten','Är gasen blöt? Vad är det egentligen prickarna visar?'],['Mellan prickarna finns fler gaser','Då hade det också varit partiklar. Vad finns mellan dem?']],
+    ['Luft är en gas. Vad består den själv av?','Om allt är byggt av partiklar, vad finns då där det inte är några partiklar?'],
+    'Luft är också partiklar. Mellan partiklarna i en gas är det tomt.'),
+  V('Rutorna visar samma ämne vid tre temperaturer. Ruta 1 är kallast. Vad har hänt mellan ruta 1 och ruta 2?', 'Ämnet har smält',
+    [['Ämnet har frusit','Blev det varmare eller kallare?'],['Ämnet har avdunstat','Då blir ämnet en gas. Är partiklarna i ruta 2 långt isär?']],
+    ['Vilken form visar ruta 1, och vilken visar ruta 2?','Titta på ordningen. Är partiklarna kvar i raka rader?'],
+    'Ruta 1 är fast och ruta 2 är flytande. När något går från fast till flytande smälter det.', FORMER(['fast','flytande','gas'],['1','2','3'])),
+  V('Torr sand går att hälla ur en hink. Är sand flytande?', 'Nej, varje sandkorn behåller sin form',
+    [['Ja, allt som går att hälla är flytande','Titta på ett enda korn. Rinner det ut på bordet?'],['Ja, partiklarna i kornen glider runt varandra','Vad hade då hänt med formen på ett korn?']],
+    ['Vad händer med ett enda sandkorn om du lägger det på ett bord?','Skilj på kornet, som du kan se, och partiklarna, som är mycket mindre.'],
+    'Varje sandkorn är fast och har en egen form. Hinken innehåller många små fasta bitar som kan rulla över varandra.'),
+  T('En chokladbit har smält i solen. I kylen blir den hård igen. Vad gör chokladen när den går från flytande till fast? (Ordet börjar på s.)', 'stelnar', ['stelna','stelnat','stelning','den stelnar'],
+    [['smälter','Då går den från fast till flytande. Nu är det tvärtom. Vad heter det?']],
+    ['Vad händer med stearin som har runnit ner på en ljusstake?','Ordet liknar ”stel”.'],
+    'Chokladen stelnar. Partiklarna får bestämda platser igen.', 'Vilket ord betyder att något blir stelt?'),
+  V('En droppe färg läggs försiktigt i ett glas med stilla vatten. Ingen rör om. Efter en stund är allt vatten färgat. Varför?', 'Partiklarna i vattnet rör sig hela tiden',
+    [['Partiklarna i färgen växer i vattnet','Ändrar partiklar storlek?'],['Partiklarna i vattnet står still och suger åt sig färgen','Hur skulle färgen då komma till andra sidan av glaset?']],
+    ['Vattnet ser stilla ut. Är partiklarna det?','I en vätska glider partiklarna runt varandra. Vad händer då med färgens partiklar?'],
+    'Vattnets partiklar rör sig hela tiden och knuffar på färgens partiklar. Till slut finns färgen överallt.'),
+  V('En klass flyttade tre ämnen från en liten till en stor burk med lock. I vilket ämne far partiklarna omkring fritt?', 'Ämne C',
+    [['Ämne A','Kan partiklar som far omkring fritt behålla en form?'],['Ämne B','Partiklarna i B kan byta plats. Men sprider de sig i hela burken?']],
+    ['Vilket ämne använder all plats som finns?','Bestäm om varje ämne är fast, flytande eller gas.'],
+    'Ämne C fyller hela den stora burken. Det gör bara en gas. Ämne A är fast och ämne B är flytande.', TABELL('I den stora burken', ['Ämne','Så blev det'], [['A','samma form som förut'],['B','täcker botten på burken'],['C','fyller hela burken']])),
+  V('En snöboll smälter i en burk med tätt lock. Burken vägs före och efter. Vad visar vågen efteråt?', 'Lika mycket, för partiklarna är lika många',
+    [['Mindre, för vatten är tunnare än snö','Har några partiklar lämnat burken?'],['Mer, för partiklarna har svällt i värmen','Blir partiklarna större när något smälter?']],
+    ['Kan något komma in i burken eller ut ur den?','Räkna partiklarna i tanken: hur många fanns det före och efter?'],
+    'Locket är tätt, så alla partiklar är kvar. De är lika många och väger lika mycket. Det är bara formen som har ändrats.'),
+  V('En nyckel behåller sin form i alla fickor. Saft gör inte det. Vilken förklaring är bäst?', 'Nyckelns partiklar har bestämda platser',
+    [['Nyckelns partiklar är hårdare än saftens','Är det partiklarna som är hårda, eller hur de sitter ihop?'],['Nyckelns partiklar rör sig inte alls','Partiklar vibrerar alltid. Vad är det nyckelns partiklar inte kan göra?']],
+    ['Vad kan partiklarna i saft göra som partiklarna i nyckeln inte kan?','Tänk på hur partiklarna sitter, inte på hur de känns.'],
+    'I nyckeln vibrerar partiklarna på bestämda platser. I saften kan de byta plats, så saften får samma form som glaset.')
+];
+const P3 = [
+  V('Vatten i en gryta kokar och blir vattenånga. Vem har den bästa förklaringen?', 'Omar',
+    [['Hiba','Ångan tar större plats. Men beror det på partiklarnas storlek?'],['Maja','Vart tog vattnet vägen? Finns vattenånga till, fast den inte syns?']],
+    ['Vad ändras, och vad är likadant, när ett ämne blir en gas?','Pröva varje mening: Säger den något om partiklarnas storlek, antal eller avstånd?'],
+    'Omar har rätt. Partiklarna är lika stora och lika många, men de är mycket längre isär i ångan.', TEXT('Tre förklaringar', 'Hiba: Partiklarna blir större. Därför tar ångan så stor plats.', 'Omar: Partiklarna är lika stora som förut, men de kommer längre isär.', 'Maja: Partiklarna försvinner. Därför syns inte ångan.')),
+  V('En tepåse färgar varmt vatten snabbare än kallt vatten. Hur kan det förklaras?', 'Partiklarna rör sig snabbare när det är varmt',
+    [['Partiklarna är fler när det är varmt','Kommer det till nytt vatten när det blir varmare?'],['Partiklarna är mindre när det är varmt','Ändrar partiklar storlek med temperaturen?']],
+    ['Vad händer med partiklarnas rörelse när något värms?','Färgen sprids för att partiklar knuffar på varandra. När går det fort?'],
+    'I varmt vatten rör sig partiklarna snabbare. Då sprids färgen och smaken från teet snabbare.'),
+  V('En lång järnräls är några millimeter längre en het sommardag än en kall vinterdag. Hur kan det förklaras?', 'Partiklarna vibrerar mer och kommer lite längre isär',
+    [['Partiklarna sväller i värmen och blir lite större än förut','Är det partiklarna eller avståndet mellan dem som ändras?'],['Partiklarna blir fler i värmen, så att rälsen växer','Varifrån skulle de nya partiklarna komma?']],
+    ['Vad gör partiklarna i ett fast ämne mer av när det blir varmt?','Tänk dig personer som står i rad och gungar mer och mer. Hur mycket plats behöver raden då?'],
+    'I värmen vibrerar partiklarna mer. Då behöver de lite mer plats, och hela rälsen blir lite längre.'),
+  V('En klass visar en gas med kulor som rullar på en bricka. Vad visar den modellen dåligt?', 'Att partiklar rör sig åt alla håll, även uppåt',
+    [['Att partiklar i en gas kan krocka och byta håll','Vad händer när två kulor rullar mot varandra?'],['Att det finns tomma mellanrum mellan partiklarna','Titta mellan kulorna på brickan. Vad finns där?']],
+    ['Vart kan kulorna på brickan inte ta vägen?','Jämför brickan med ett helt rum.'],
+    'Kulorna rullar bara längs brickan. I en riktig gas far partiklarna åt alla håll, också uppåt. Krockar och mellanrum visar modellen bra.'),
+  N('Sara ritar 24 partiklar i en behållare med gas. Behållaren trycks ihop till halva storleken utan att något läcker. Sedan släpps 6 partiklar ut. Hur många partiklar ska Sara rita nu?', 18,
+    [[6,'Blir partiklarna färre av att behållaren trycks ihop?'],[12,'Halva platsen betyder inte halva antalet. Vad hände när inget läckte?'],[30,'Kom partiklar in eller ut?']],
+    ['Vad händer med antalet partiklar när en tät behållare trycks ihop?','Räkna bara de partiklar som lämnar behållaren.'],
+    'När behållaren trycks ihop kommer partiklarna närmare varandra, men de är fortfarande 24. Sedan släpps 6 ut: 24 − 6 = 18.'),
+  V('Tandkräm ligger kvar på borsten men går att klämma ur tuben. Sara undrar om den är fast eller flytande. Vilket svar är bäst?', 'Modellen är förenklad, så allt passar inte in',
+    [['Den är fast, eftersom den inte rinner av borsten','Hur kan den då komma ut genom det lilla hålet?'],['Den är flytande, eftersom den går att klämma ut','Vad borde då hända när den ligger på borsten?']],
+    ['Vilka egenskaper har tandkräm från fast form, och vilka från flytande?','Fundera på vad en modell är. Visar den allt som finns?'],
+    'Tandkräm är en blandning av små fasta korn och vätska. Den beter sig lite som båda. En enkel modell med tre former räcker inte till allt.'),
+  V('Två likadana flaskor med kork är fulla. Den ena är full av vatten, den andra av luft. Vilken väger mest, och varför?', 'Den med vatten, för där finns fler partiklar',
+    [['Den med luft, för luften fyller hela flaskan','Båda är fulla. I vilken är det långt mellan partiklarna?'],['De väger lika, för flaskorna är lika stora','Lika stora flaskor kan innehålla olika många partiklar. Var är det trängst?']],
+    ['I vilken av flaskorna är partiklarna tätt ihop?','Jämför hur många partiklar som får plats när de är nära varandra och när de är långt isär.'],
+    'I vattnet är partiklarna tätt ihop. Därför får det plats väldigt många fler än i luften, och flaskan med vatten väger mest.'),
+  V('I ett rum är det 30 grader. I vilka av ämnena sitter partiklarna på bestämda platser?', 'Choklad och bivax',
+    [['Is och kokosfett','De smälter vid 0 och 25 grader. Vilken form har de när det är 30 grader?'],['Bara is','Vad händer med is i ett varmt rum?']],
+    ['Vilken form har ett ämne när det är varmare än den temperatur där det smälter?','Jämför varje tal i tabellen med 30.'],
+    'Choklad och bivax smälter först när det är varmare än 30 grader. De är fasta, så partiklarna har bestämda platser. Is och kokosfett har redan smält.', TABELL('Här smälter ämnena (ungefär)', ['Ämne','Grader'], [['is','0'],['kokosfett','25'],['choklad','34'],['bivax','62']])),
+  V('Liam säger: ”Luften i rummet är stilla, så partiklarna i den står still.” Vad visar tydligast att det inte stämmer?', 'Doften från en blomma sprids i hela rummet',
+    [['Luften går inte att se mot en vit vägg','Säger det något om hur partiklarna rör sig?'],['Rummet är lika varmt på kvällen som på morgonen','Vad är det Liam påstår? Handlar det om temperatur?']],
+    ['Vad skulle hända med en doft om partiklarna stod still?','Leta efter något som har flyttat sig utan att någon hjälpte till.'],
+    'Doften är partiklar från blomman. Att de når hela rummet visar att partiklar rör sig, även när luften känns stilla.')
+];
+
 /* ---------- Del 2: Vad behövs för att det ska brinna? (kemi-ak5-forbranning) ---------- */
 const FORBUD = TEXT('Utflykten till sjön', 'Det är juli, och det har inte regnat på flera veckor. Gräset är gult och torrt. Fritidsgården ska åka på utflykt till en sjö. Ledaren Amira brukar grilla korv med gruppen.', 'På morgonen läser Amira på kommunens webbplats. Där står det: ”Skärpt eldningsförbud. Det är förbjudet att elda och grilla i naturen, också på färdiga grillplatser. Även en liten gnista kan starta en brand i det torra gräset.”', 'Amira berättar för gruppen. ”Ingen korv i dag”, säger Noah och suckar. ”Inte grillad i alla fall”, svarar Amira. ”Vi får hitta på något annat som är gott.”', 'Gruppen gör en ny plan. En timme senare sitter alla på bussen.');
 
@@ -416,10 +538,10 @@ const S3 = [
 omrade({ arskurs:'5', amne:'kemi', omrade:'kemin-i-naturen-i-samhallet-och-i-manniskokroppen', namn:'Kemin i naturen, i samhället och i människokroppen',
   vadKanDu:[
     { del:'kemi-ak5-vattnets-kretslopp', spar:1, uppgift:K1[0] },
+    { del:'kemi-ak5-fast-flytande-gas', spar:1, uppgift:P1[3] },
     { del:'kemi-ak5-forbranning', spar:1, uppgift:F1[0] },
     { del:'kemi-ak5-farosymboler', spar:1, uppgift:S1[1] },
-    { del:'kemi-ak5-vattnets-kretslopp', spar:2, uppgift:K2[1] },
-    { del:'kemi-ak5-forbranning', spar:2, uppgift:F2[0] },
+    { del:'kemi-ak5-fast-flytande-gas', spar:2, uppgift:P2[6] },
     { del:'kemi-ak5-farosymboler', spar:2, uppgift:S2[3] },
     { del:'kemi-ak5-vattnets-kretslopp', spar:3, uppgift:K3[2] },
     { del:'kemi-ak5-forbranning', spar:3, uppgift:F3[1] }
@@ -459,6 +581,40 @@ omrade({ arskurs:'5', amne:'kemi', omrade:'kemin-i-naturen-i-samhallet-och-i-man
       1:'Vattnet är inte borta. Det har blivit vattenånga i luften. Högt upp är det kallt, och då blir ångan till små droppar i ett moln. När dropparna är stora faller de som regn. Så kan vattnet komma tillbaka.',
       2:'Solen värmde vattnet på skolgården, så att det avdunstade. Nu är det vattenånga, en gas som inte syns. En del av vattnet kan också ha sjunkit ner i marken. Högt upp i luften kyls ångan av och kondenserar till små droppar. Då bildas ett moln. När det regnar kommer vattnet ner igen, men kanske på en annan plats.',
       3:'Vattnet finns kvar, men det har bytt form och plats. En del har avdunstat och blivit osynlig vattenånga. En annan del har sjunkit ner i marken och blivit grundvatten. Ångan stiger, kyls av och kondenserar till droppar eller iskristaller, och det är dem vi ser som moln. När dropparna har blivit stora faller de som nederbörd. Vattnet kan alltså komma tillbaka, men det kan ta lång tid och det kan regna någon helt annanstans. Det kallas ett kretslopp, eftersom samma vatten går runt.'
+    }
+  }
+},
+'kemi-ak5-fast-flytande-gas': {
+  titel:'Fast, flytande och gas',
+  forklaring:[
+    'Allt är byggt av mycket små [[partiklar|partikel]]. De är så små att vi inte kan se dem. Därför använder vi en [[modell]], till exempel prickar i en ruta.',
+    'I ett [[fast]] ämne är partiklarna tätt ihop på bestämda platser. De [[vibrerar|vibrera]] hela tiden. Därför behåller en sten sin form.',
+    'I ett [[flytande]] ämne är partiklarna också tätt ihop, men de glider runt varandra. Därför rinner vatten.',
+    'I en [[gas]] är partiklarna långt isär. De far omkring åt alla håll, och mellan dem finns ingenting. När ett ämne byter form är partiklarna likadana. Det är avståndet och rörelsen som ändras.'
+  ],
+  exempel:{ titel:'Exempel: Vattenpölen som fryser', steg:[
+    'En pöl på skolgården är flytande. Partiklarna är tätt ihop och glider runt varandra.',
+    'På kvällen blir det kallt. Partiklarna rör sig långsammare.',
+    'När det är 0 grader eller kallare får partiklarna bestämda platser. Pölen stelnar till is.',
+    'Partiklarna vibrerar fortfarande. De är samma sort som förut.'] },
+  ord:{
+    'partikel':'En av de mycket små delar som allt är byggt av.',
+    'modell':'En förenklad bild som hjälper oss att förstå något.',
+    'fast':'Har en egen form, som is och sten.',
+    'flytande':'Rinner och får samma form som glaset, som vatten.',
+    'gas':'Sprider sig i hela rummet, som luft.',
+    'vibrera':'Skaka fram och tillbaka på samma plats.'
+  },
+  antal:8,
+  spar:{ 1:P1, 2:P2, 3:P3 },
+  skriv:{
+    uppgift:'Du häller saft i en glassform och ställer den i frysen. Nästa dag har du en isglass.\n\nFörklara med ordet partiklar vad som har hänt. Skriv 4–7 meningar.',
+    checklista:['Jag har skrivit hur partiklarna rör sig i saften.','Jag har skrivit hur partiklarna rör sig i glassen.','Jag har skrivit något som är likadant före och efter.','Jag har skrivit 4–7 meningar.'],
+    exempel:'Saften är flytande. Partiklarna i den …',
+    modell:{
+      1:'Saften är flytande. Partiklarna är tätt ihop och glider runt varandra. I frysen blir det kallt. Då får partiklarna bestämda platser. De är samma partiklar som förut.',
+      2:'När saften är flytande är partiklarna tätt ihop, men de kan glida runt varandra. Därför får saften samma form som glassformen. I frysen blir det kallt, och partiklarna rör sig långsammare. Till slut får de bestämda platser. Då har saften stelnat till is. Partiklarna är lika många och lika stora som förut.',
+      3:'Saft och isglass består av samma partiklar, men partiklarna rör sig på olika sätt. I saften är de tätt ihop och glider runt varandra, så saften rinner. I frysen rör de sig långsammare och långsammare. När de får bestämda platser har saften stelnat. Partiklarna står inte still i glassen, för de vibrerar fortfarande. De har inte heller blivit hårdare. Det är sättet de sitter ihop på som gör glassen hård.'
     }
   }
 },

@@ -170,6 +170,129 @@ const T3 = [
     'Skidåkaren väger lika mycket, så kraften är densamma. Arean blir hälften så stor. Till exempel: 600 : 3 000 = 0,2 N/cm² på två skidor och 600 : 1 500 = 0,4 N/cm² på en. Trycket blir dubbelt så stort.')
 ];
 
+/* ---------- Densitet och partiklar ---------- */
+/* Mätglas med streck för var 10:e ml. glas: [[namn, ml], …] */
+const MATGLAS = (glas, text) => SVG(196, text, glas.map(([n, ml], i) => { const x = 40 + i * 140, Y = v => 168 - v * 1.6; let s = `<text x="${x + 45}" y="16" text-anchor="middle" style="font-weight:700">${n}</text><rect x="${x + 26}" y="${Y(ml)}" width="38" height="${168 - Y(ml)}" style="fill:var(--n-terracotta-soft);fill-opacity:.35"/><polyline points="${x + 26},24 ${x + 26},168 ${x + 64},168 ${x + 64},24" fill="none" stroke="currentColor" stroke-width="2"/><line x1="${x + 26}" y1="${Y(ml)}" x2="${x + 64}" y2="${Y(ml)}" stroke="currentColor" stroke-width="2.5"/>`;
+  for (let v = 10; v <= 80; v += 10) s += `<line x1="${x + 64}" y1="${Y(v)}" x2="${x + (v % 20 ? 56 : 50)}" y2="${Y(v)}" stroke="currentColor" stroke-width="1.5"/>` + (v % 20 ? '' : `<text x="${x + 70}" y="${Y(v) + 5}">${v}</text>`);
+  return s; }).join('') + '<text x="150" y="190" text-anchor="middle">Strecken visar ml</text>');
+/* Två lika stora rutor med olika många likadana partiklar */
+const TATHET = SVG(150, 'Två lika stora rutor med likadana partiklar. I ruta A finns 20 partiklar tätt ihop. I ruta B finns 9 partiklar med mellanrum.', [['A', 20, 5, 22, 28], ['B', 9, 3, 38, 38]].map(([n, antal, per, dx, dy], i) => { const x = 14 + i * 146; return `<text x="${x + 63}" y="16" text-anchor="middle" style="font-weight:700">${n}</text><rect x="${x}" y="24" width="126" height="118" fill="none" stroke="currentColor" stroke-width="1.5"/>` + Array.from({ length:antal }, (_, k) => `<circle cx="${x + 63 + (k % per - (per - 1) / 2) * dx}" cy="${83 + (Math.floor(k / per) - (antal / per - 1) / 2) * dy}" r="9" fill="currentColor"/>`).join(''); }).join(''));
+
+const D1 = [
+  N('En bit betong har massan 46 g och volymen 20 cm³. Vilken densitet har betongen, i g/cm³?', 2.3,
+    [[920,'Du har multiplicerat. Vad ska massan delas med?'],[26,'Du har räknat ut skillnaden. Vilket räknesätt visar tecknet i g/cm³?'],[0.43,'Du har delat volymen med massan. Vilket av talen ska stå först?']],
+    ['Vad betyder g/cm³: gram gånger eller gram per kubikcentimeter?','Densitet = massa : volym. Sätt in 46 och 20.'],
+    'Densitet = massa : volym = 46 : 20 = 2,3 g/cm³.'),
+  V('En boll har densiteten 0,3 g/cm³. Vatten har densiteten 1,0 g/cm³. Vad händer när bollen släpps i vattnet?', 'Den flyter, för 0,3 är lägre än 1,0',
+    [['Den sjunker, för 0,3 är lägre än 1,0','Tänk på kork, som också har låg densitet. Vad gör den i vatten?'],['Den stannar mitt i, för båda har en densitet','Det händer bara när talen är lika. Är de det?']],
+    ['Vilket av talen är störst?','Ett ämne med lägre densitet hamnar ovanför ett med högre densitet.'],
+    'Bollen har lägre densitet än vattnet. Då flyter den.'),
+  V('Glas har densiteten 2,5 g/cm³. Vad betyder det?', '1 cm³ glas har massan 2,5 g',
+    [['1 g glas har volymen 2,5 cm³','Vad står före strecket i g/cm³, och vad står efter?'],['Allt glas har massan 2,5 g','Har en fönsterruta och en glaspärla samma massa?']],
+    ['Hur läser man enheten g/cm³ med ord?','Enheten läses ”gram per kubikcentimeter”. Tänk på en liten kub med sidan 1 cm.'],
+    'Densiteten säger hur stor massa varje kubikcentimeter har. En kub av glas med sidan 1 cm har massan 2,5 g.'),
+  N('En glaskula sänks ner i ett mätglas. Bilden visar vattnet före och efter. Vilken volym har kulan, i cm³? (1 ml = 1 cm³)', 20,
+    [[60,'Så högt står vattnet efteråt. Hur mycket har det stigit?'],[40,'Så högt stod vattnet från början. Vad har kulan ändrat?'],[100,'Du har lagt ihop. Vilken skillnad gör kulan?']],
+    ['Varför stiger vattnet när kulan läggs i?','Läs av båda mätglasen. Jämför talen.'],
+    'Vattnet stiger från 40 ml till 60 ml. 60 − 40 = 20 ml, alltså 20 cm³.', MATGLAS([['Före', 40], ['Efter', 60]], 'Två mätglas med streck för var tionde milliliter. Före: vattnet når till strecket för 40. Efter: vattnet når till strecket för 60.')),
+  V('Rutorna är lika stora, och alla partiklar är av samma sort. I vilken ruta har ämnet högst densitet?', 'I ruta A',
+    [['I ruta B','Hur många partiklar finns i B jämfört med i A?'],['Lika hög i båda','Partiklarna är likadana. Men är det lika många på samma plats?']],
+    ['Vad är det som skiljer rutorna?','Varje partikel har samma massa. I vilken ruta blir den sammanlagda massan störst?'],
+    'I ruta A är partiklarna tätare packade. Då blir massan större på samma volym, och densiteten högre.', TATHET),
+  V('En träkloss och en järnkloss är exakt lika stora kuber. Vad är lika för dem?', 'Volymen',
+    [['Massan','Vilken kloss känns tyngst i handen? Är massan då lika?'],['Densiteten','Den ena flyter och den andra sjunker. Vad säger det om densiteten?']],
+    ['Vad betyder det att två saker är lika stora?','Vilket av orden handlar om hur stor plats något tar?'],
+    'Lika stora saker tar lika stor plats. De har samma volym, men järnklossen har mycket större massa.'),
+  V('En stor stock flyter i en sjö. Ett gruskorn som faller i sjön sjunker. Varför?', 'Stocken har lägre densitet än vattnet',
+    [['Stocken väger mindre än gruskornet','Vilken av dem skulle du orka bära?'],['Stocken är större än gruskornet','En stor sten är också stor. Flyter den?']],
+    ['Är det massan eller densiteten som avgör om något flyter?','Jämför varje sak med vattnet, inte med varandra.'],
+    'Trä har lägre densitet än vatten och grus har högre. Stockens stora massa spelar ingen roll, för den har också stor volym.'),
+  O('En grupp ska ta reda på densiteten hos en metallbit. De börjar vid vågen. Ordna stegen.',
+    ['Läsa av vattnet i mätglaset utan metallbiten.','Dela massan med volymen.','Väga metallbiten när den är torr.','Sänka ner metallbiten och läsa av vattnet igen.'], 'CADB',
+    ['Vilka två värden behövs innan man kan räkna?','Volymen är skillnaden mellan två avläsningar. Vilken kommer först?'],
+    'Först vägs biten (C). Sedan läses vattnet av före (A) och efter (D). Till sist räknar gruppen ut massa : volym (B).', 'Vad måste man veta om vattnet innan metallbiten läggs i?'),
+  N('Hur många av materialen i tabellen flyter i vatten? Vatten har densiteten 1,0 g/cm³.', 3,
+    [[2,'Du räknar troligen dem som sjunker. Vad gör ett material med lägre densitet än 1,0?'],[1,'Kork flyter bäst, men är den ensam om att ha lägre densitet än 1,0?'],[5,'Jämför varje tal med 1,0. Är alla lägre?']],
+    ['Vad gäller för densiteten hos något som flyter?','Gå igenom raderna en i taget och jämför med 1,0.'],
+    'Kork (0,2), ek (0,7) och paraffin (0,9) har lägre densitet än vatten och flyter. Nylon och tegel sjunker.', TABELL('Densitet, ungefär', ['Material','g/cm³'], [['kork','0,2'],['nylon','1,15'],['ek','0,7'],['tegel','1,8'],['paraffin','0,9']]))
+];
+const D2 = [
+  N('Ett rätblock av granit har måtten 2 cm, 3 cm och 5 cm. Det väger 81 g. Vilken densitet har graniten, i g/cm³?', 2.7,
+    [[8.1,'Du har delat med 10, summan av måtten. Hur räknar man ut volymen av ett rätblock?'],[2430,'Du har multiplicerat massan med volymen. Vad ska massan delas med?'],[30,'Det är volymen. Vad är nästa steg?']],
+    ['Vilken volym har blocket?','Multiplicera de tre måtten med varandra. Dela sedan massan med det talet.'],
+    'Volymen är 2 · 3 · 5 = 30 cm³. Densiteten är 81 : 30 = 2,7 g/cm³.'),
+  N('Silver har densiteten 10,5 g/cm³. En silverring har volymen 0,4 cm³. Vilken massa har ringen, i gram?', 4.2,
+    [[26.25,'Du har delat. Hur stor massa har 1 cm³ silver? Blir det mer eller mindre för 0,4 cm³?'],[10.9,'Du har lagt ihop. Vad säger densiteten om varje kubikcentimeter?'],[42,'Kontrollera decimalen. Kan 0,4 cm³ ha större massa än 1 cm³?']],
+    ['Hur stor massa har 1 cm³ silver?','Ringen är mindre än 1 cm³. Massa = densitet · volym.'],
+    'Massa = densitet · volym = 10,5 · 0,4 = 4,2 g.'),
+  O('Tre vätskor som inte blandar sig hälls försiktigt i ett glas, och en plastkula släpps i. Ordna dem nerifrån och upp.',
+    ['rapsolja, 0,92 g/cm³','sirap, 1,4 g/cm³','vatten, 1,0 g/cm³','plastkulan, 1,2 g/cm³'], 'BDCA',
+    ['Var hamnar det som har högst densitet?','Skriv talen i storleksordning. Kulan lägger sig mellan två av vätskorna.'],
+    'Högst densitet hamnar underst: sirap (1,4), kulan (1,2), vatten (1,0) och överst rapsolja (0,92).', 'Jämför talen två och två. Vilket av dem är störst?'),
+  V('En badring ligger högt i vattnet. När luften har gått ur sjunker den djupare. Vad är det som ändras?', 'Volymen minskar mycket, men massan nästan inte alls',
+    [['Massan ökar mycket, men volymen nästan inte alls','Kommer något in i ringen när luften går ut?'],['Luften som drog ringen uppåt finns inte längre kvar','Luft drar inte. Vad händer med massa : volym när ringen blir platt?']],
+    ['Vad händer med ringens storlek när luften går ut?','Luften i ringen väger mycket lite. Vad händer då med densiteten?'],
+    'Ringen har nästan samma massa som förut men mycket mindre volym. Då blir densiteten högre, och ringen ligger djupare.'),
+  V('Vatten och vattenånga består av samma partiklar. Ändå har vattenånga mycket lägre densitet. Varför?', 'Partiklarna är mycket längre isär',
+    [['Partiklarna har mycket mindre massa','Ändras partiklarnas massa när vatten blir ånga?'],['Partiklarna är mycket större','Är det storleken på partiklarna eller avståndet som ändras?']],
+    ['Hur ligger partiklarna i en gas jämfört med i en vätska?','Tänk på hur många partiklar som får plats i 1 cm³ av varje.'],
+    'I ångan är partiklarna långt isär. Då ryms det få av dem i varje kubikcentimeter, och densiteten blir låg.'),
+  V('En klass har mätt tre bitar. Två av dem kan vara av samma material. Vilka?', 'A och C',
+    [['A och B','Räkna ut massa : volym för båda. Blir det samma tal?'],['B och C','De har nästan samma massa. Men är det massan man ska jämföra?']],
+    ['Vad är lika för två bitar av samma material, fast de är olika stora?','Räkna ut densiteten för varje bit och jämför.'],
+    'A: 30 : 12 = 2,5. B: 45 : 15 = 3,0. C: 50 : 20 = 2,5. A och C har samma densitet.', TABELL('Mätvärden', ['Bit','Massa (g)','Volym (cm³)'], [['A','30','12'],['B','45','15'],['C','50','20']])),
+  V('Luften i en luftballong värms, och ballongen stiger. Varför?', 'Den varma luften har lägre densitet än luften utanför',
+    [['Den varma luften har ingen massa, och därför stiger den','Består varm luft av partiklar? Har partiklar massa?'],['Den varma luften har mindre partiklar än luften utanför','Ändrar partiklar storlek när de värms?']],
+    ['Vad händer med avståndet mellan partiklarna när luft värms?','Jämför 1 m³ varm luft med 1 m³ kall luft. Var finns flest partiklar?'],
+    'I varm luft är partiklarna längre isär. En kubikmeter varm luft har därför mindre massa än en kubikmeter kall. Ballongen flyter i den kallare luften.'),
+  V('En ubåt släpper in vatten i sina tankar och sjunker. Skrovet är lika stort hela tiden. Vad har hänt med ubåtens densitet?', 'Den har ökat, för massan har ökat',
+    [['Den har ökat, för volymen har minskat','Ändras skrovets storlek? Vad är det som har tillkommit?'],['Den har minskat, för vatten har låg densitet','Vad fanns i tankarna innan? Väger vatten mer eller mindre än det?']],
+    ['Vad fanns i tankarna före vattnet?','Densitet = massa : volym. Vilket av de två värdena ändras?'],
+    'Vattnet tar luftens plats i tankarna. Ubåten får större massa men samma volym, så densiteten ökar.'),
+  N('1 g/cm³ är lika mycket som 1 000 kg/m³. Furu har densiteten 520 kg/m³. Hur mycket är det i g/cm³?', 0.52,
+    [[5.2,'Det skulle betyda att furu sjunker. Vad ska talet delas med?'],[520000,'Du har multiplicerat. Är 520 kg/m³ mer eller mindre än 1 g/cm³?'],[52,'Kontrollera decimalen. 1 000 kg/m³ är 1 g/cm³. Är 520 mer eller mindre?']],
+    ['Är 520 mer eller mindre än 1 000?','Dela talet med 1 000.'],
+    '520 : 1 000 = 0,52. Furu har densiteten 0,52 g/cm³ och flyter i vatten.')
+];
+const D3 = [
+  V('Ett armband säljs som rent silver. Det har massan 17,8 g och volymen 2 cm³. Rent silver har densiteten 10,5 g/cm³. Vad visar mätningen?', 'Armbandet är inte av rent silver',
+    [['Armbandet är av rent silver','Räkna ut massa : volym. Blir det 10,5?'],['Det går inte att säga något utan att smälta det','Vad kan du räkna ut av de två mätvärdena?']],
+    ['Vilken densitet har armbandet?','Räkna ut 17,8 : 2 och jämför med silver.'],
+    '17,8 : 2 = 8,9 g/cm³. Det är lägre än 10,5, så armbandet kan inte vara av rent silver. Koppar har till exempel densiteten 8,9–9,0.'),
+  N('En tät plastlåda har volymen 500 cm³ och väger 150 g när den är tom. Hur många gram kan man lägga i lådan innan hela lådan har samma densitet som vatten, 1,0 g/cm³?', 350,
+    [[500,'Så stor får hela massan vara. Men vad väger lådan själv?'],[650,'Du har lagt ihop. Vad ska dras av från hela massan?']],
+    ['Hur stor massa har 500 cm³ vatten?','Lådan och innehållet får tillsammans ha den massan. Lådan står redan för en del av den.'],
+    'För att få densiteten 1,0 g/cm³ ska hela massan vara 500 g. Lådan väger 150 g. 500 − 150 = 350 g.'),
+  V('Omar mäter volymen med vatten först och väger sedan stenen när den är blöt. Hur påverkar det densiteten som Omar räknar ut?', 'Den blir för hög, för massan blir för stor',
+    [['Den blir för låg, för volymen blir för stor','Volymen mättes först. Vad är det som blir fel när stenen är blöt?'],['Den blir rätt, för vatten har densiteten 1,0','Räknas vattnet på stenen med när den vägs?']],
+    ['Vilket av de två mätvärdena påverkas av vattnet på stenen?','Sätt in ett lite för stort tal i den delen av massa : volym. Vad händer med svaret?'],
+    'Vattnet på stenen vägs med, så massan blir för stor. Volymen är rätt. Då blir massa : volym för högt.'),
+  V('En kloss med densiteten 0,5 g/cm³ flyter i vatten med hälften under ytan. En kloss med 0,25 har en fjärdedel under ytan. Is har densiteten 0,9. Hur stor del av en isbit är under ytan?', 'Ungefär nio tiondelar',
+    [['Ungefär en tiondel','Så stor del syns. Hur stor del är då under ytan?'],['Ungefär hälften','Det gäller för 0,5. Är 0,9 högre eller lägre?']],
+    ['Vilket mönster ser du mellan densiteten och delen under ytan?','Skriv 0,5 och 0,25 som bråk. Gör samma sak med 0,9.'],
+    'Delen under ytan är lika stor som densiteten jämfört med vattnets. 0,9 är nio tiondelar. Därför syns bara en liten del av ett isberg.'),
+  V('En natriumatom har drygt 3 gånger så stor massa som en litiumatom. Ändå är natriums densitet bara knappt 2 gånger så hög. Vad kan man säga om atomerna?', 'Det finns färre natriumatomer i varje cm³',
+    [['Det finns fler natriumatomer i varje cm³','Då hade densiteten blivit mer än 3 gånger så hög. Blev den det?'],['Det finns lika många av båda i varje cm³','Då hade densiteten blivit drygt 3 gånger så hög. Vad blev den?']],
+    ['Hur hög hade natriums densitet varit om atomerna var lika många i varje cm³?','Densiteten beror på två saker: atomernas massa och hur tätt de är packade.'],
+    'Med lika många atomer i varje cm³ hade densiteten blivit drygt 3 gånger så hög. Den är lägre, alltså är natriumatomerna glesare packade.', TABELL('Två metaller', ['Metall','Atomens massa (u)','g/cm³'], [['litium','7','0,53'],['natrium','23','0,97']])),
+  V('Liam säger: ”Alla tunga saker sjunker.” Vilket exempel visar tydligast att det inte stämmer?', 'Ett isflak på flera ton flyter',
+    [['En liten spik sjunker direkt','Är spiken tung? Handlar Liams påstående om den?'],['Ett ankare på 100 kg sjunker','Passar det med det Liam säger, eller säger det emot?']],
+    ['Vad måste ett exempel ha för att säga emot Liam?','Leta efter något som är tungt men inte sjunker.'],
+    'Isflaket är tungt men flyter, eftersom is har lägre densitet än vatten. Det räcker med ett sådant exempel för att visa att regeln inte stämmer.'),
+  V('Sötvatten har högst densitet när det är 4 grader. En sjö är täckt av is. Vattnet i sjön är mellan 0 och 4 grader. Var är vattnet varmast?', 'Vid botten',
+    [['Precis under isen','Isen är 0 grader. Vilket vatten hamnar överst: det med högre eller lägre densitet?'],['Lika varmt överallt','Vatten med olika densitet lägger sig i lager. Var hamnar det med högst densitet?']],
+    ['Vilket vatten har högst densitet, det som är 0 grader eller det som är 4 grader?','Tänk på hur vätskor med olika densitet lägger sig i ett glas.'],
+    'Vattnet som är 4 grader har högst densitet och hamnar vid botten. Därför kan fiskar klara vintern där.'),
+  N('En isbit väger 450 g. Is har densiteten 0,9 g/cm³ och vatten 1,0 g/cm³. Hur många cm³ mindre plats tar isen när den har smält?', 50,
+    [[45,'Du har räknat ut 10 procent av 450. Vilken volym hade isen från början?'],[500,'Det är isens volym. Vilken volym har vattnet?'],[450,'Det är vattnets volym. Hur stor var isens?'],[405,'Du har multiplicerat. Volym = massa : densitet.']],
+    ['Vad händer med massan när isen smälter?','Räkna ut volymen två gånger med volym = massa : densitet, först för is och sedan för vatten.'],
+    'Isens volym är 450 : 0,9 = 500 cm³. Vattnets volym är 450 : 1,0 = 450 cm³. Skillnaden är 50 cm³.'),
+  O('Fyra bitar har mätts. Ordna dem efter densitet, den lägsta först.',
+    ['30 g och 20 cm³','24 g och 30 cm³','60 g och 25 cm³','12 g och 10 cm³'], 'BDAC',
+    ['Räcker det att jämföra massorna?','Räkna ut massa : volym för varje bit.'],
+    'B: 24 : 30 = 0,8. D: 12 : 10 = 1,2. A: 30 : 20 = 1,5. C: 60 : 25 = 2,4.', 'Räkna ut massa : volym för varje rad. Vilket av talen är minst?')
+];
+
 /* ---------- Del 2: Värme och temperatur ---------- */
 const V1 = [
   V('En termometer i en skål soppa visar 60 °C. Vad berättar siffran?', 'Hur varm soppan är',
@@ -400,13 +523,13 @@ omrade({
   arskurs:'7', amne:'fysik', omrade:'fysiken-i-naturen-och-samhallet', namn:'Fysiken i naturen och samhället',
   vadKanDu:[
     { del:'fysik-ak7-tryck', spar:1, uppgift:T1[0] },
+    { del:'fysik-ak7-densitet', spar:1, uppgift:D1[6] },
     { del:'fysik-ak7-varme-och-temperatur', spar:1, uppgift:V1[1] },
     { del:'fysik-ak7-fart-och-rorelse', spar:1, uppgift:F1[0] },
     { del:'fysik-ak7-tryck', spar:2, uppgift:T2[1] },
-    { del:'fysik-ak7-varme-och-temperatur', spar:2, uppgift:V2[1] },
-    { del:'fysik-ak7-fart-och-rorelse', spar:2, uppgift:F2[4] },
+    { del:'fysik-ak7-densitet', spar:2, uppgift:D2[4] },
     { del:'fysik-ak7-varme-och-temperatur', spar:3, uppgift:V3[2] },
-    { del:'fysik-ak7-fart-och-rorelse', spar:3, uppgift:F3[0] },
+    { del:'fysik-ak7-fart-och-rorelse', spar:3, uppgift:F3[0] }
   ],
   delar:{
     'fysik-ak7-tryck': {
@@ -426,6 +549,24 @@ omrade({
           1:'Grävmaskinen trycker på marken med stor kraft. Kraften är lika stor med och utan skivor. Utan skivor är det bara banden som ligger mot gräset. Skivorna är bredare, så arean blir större. Då delas kraften på en större yta. Trycket mot gräset blir mindre, och maskinen sjunker inte.',
           2:'Tryck räknas ut med formeln tryck = kraft : area. Grävmaskinen väger lika mycket hela tiden, så kraften mot marken är nästan densamma med och utan skivor. Utan skivor verkar kraften bara på ytan under banden. Då blir trycket så stort att den mjuka gräsmattan ger efter. Skivorna är hårda och sprider ut kraften på en större area. Varje kvadratcentimeter gräs får då ta emot mindre kraft. Eftersom trycket blir mindre sjunker maskinen inte ner.',
           3:'Om marken håller beror inte bara på hur stor kraften är, utan på hur stort trycket är. Tryck = kraft : area. Kraften från grävmaskinen är nästan lika stor med och utan skivor, eftersom skivorna väger lite jämfört med maskinen. Det som ändras är arean. Om skivorna gör arean fyra gånger så stor blir trycket bara en fjärdedel. Till exempel blir 40 kPa då 10 kPa, och det klarar gräsmattan bättre. Skivorna måste vara hårda, för mjuka skivor skulle böja sig så att kraften bara hamnade mitt under banden.' } },
+    },
+    'fysik-ak7-densitet': {
+      titel:'Densitet och partiklar',
+      forklaring:[
+        '[[Densitet]] är hur stor [[massa]] något har för varje bit av sin [[volym]]. Formeln är: densitet = massa : volym. Enheten är ofta g/cm³. Vatten har densiteten 1,0 g/cm³.',
+        'Densiteten beror på två saker: hur stor massa varje [[partikel]] har och hur tätt partiklarna är packade. En liten och en stor bit av samma ämne har samma densitet.',
+        'Ett föremål med lägre densitet än vatten flyter. Har det högre densitet sjunker det. Det är alltså inte massan som avgör, utan massan jämfört med volymen.',
+        'Volymen hos en ojämn sak går att mäta med vatten i ett [[mätglas]]. Vattnet stiger lika mycket som sakens volym. 1 ml = 1 cm³.'],
+      exempel:{ titel:'Exempel: Tvålen i badkaret', steg:['En tvål väger 96 g. När den trycks ner i ett mätglas stiger vattnet från 300 ml till 420 ml.','Volymen är 420 − 300 = 120 ml, alltså 120 cm³.','Densitet = massa : volym = 96 : 120 = 0,8 g/cm³.','0,8 är lägre än vattnets 1,0. Tvålen flyter.'] },
+      ord:{ 'densitet':'Massan för en viss volym. Densitet = massa : volym. Mäts till exempel i g/cm³.', 'massa':'Hur mycket materia en sak består av. Mäts i gram eller kilogram.', 'volym':'Hur stor plats något tar. Mäts till exempel i cm³ eller liter.', 'partikel':'En av de mycket små delar som allt är byggt av, till exempel en atom.', 'mätglas':'Ett smalt glas med streck som visar volymen.' },
+      antal:8, spar:{ 1:D1, 2:D2, 3:D3 },
+      skriv:{ uppgift:'En apelsin med skal flyter i vatten. När den är skalad sjunker den, fast den väger mindre. I skalet finns många små håligheter med luft.\n\nFörklara med fysik hur det kan bli så. Skriv 6–8 meningar.',
+        checklista:['Jag använder orden massa, volym och densitet.','Jag jämför apelsinen med vattnet, både med och utan skal.','Jag förklarar vad luften i skalet betyder.','Jag har skrivit 6–8 meningar.'],
+        exempel:'Det är densiteten som avgör om apelsinen flyter. Med skal …',
+        modell:{
+          1:'Det är densiteten som avgör om apelsinen flyter. Densitet är massa delat med volym. Skalet har mycket luft i sig. Därför ökar volymen mycket men massan bara lite. Med skal har apelsinen lägre densitet än vatten, och den flyter. Utan skal är densiteten högre än vattnets. Då sjunker apelsinen.',
+          2:'Om något flyter beror på densiteten, inte på hur mycket det väger. Densitet = massa : volym. I apelsinens skal finns små håligheter med luft. Luften har mycket liten massa men tar plats. Med skal får apelsinen därför stor volym jämfört med massan, och densiteten blir lägre än 1,0 g/cm³. När skalet tas bort minskar både massan och volymen, men volymen minskar mest. Densiteten blir högre än vattnets, och apelsinen sjunker.',
+          3:'Det verkar konstigt att apelsinen sjunker när den väger mindre. Men det är inte massan som avgör, utan massan jämfört med volymen. Skalet är fullt av luft, och i luft är partiklarna långt isär. Varje kubikcentimeter skal har därför liten massa. Tillsammans med skalet får hela apelsinen en densitet under 1,0 g/cm³, och den flyter. Fruktköttet består mest av vatten med socker löst i, så dess densitet är lite högre än rent vattens. Utan skalet är det bara fruktköttet som räknas, och då sjunker apelsinen. En flytväst fungerar på samma sätt som skalet.' } },
     },
     'fysik-ak7-varme-och-temperatur': {
       titel:'Värme och temperatur',

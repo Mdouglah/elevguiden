@@ -1160,6 +1160,11 @@ const STRUKTUR = {
       "mal": "Hur vattnet går runt i ett kretslopp och vilka former vatten kan ha."
      },
      {
+      "id": "kemi-ak5-fast-flytande-gas",
+      "titel": "Fast, flytande och gas",
+      "mal": "Förklara med en enkel modell av partiklar vad som skiljer fast, flytande och gas."
+     },
+     {
       "id": "kemi-ak5-forbranning",
       "titel": "Vad behövs för att det ska brinna?",
       "mal": "Vad som behövs för att det ska brinna och hur man släcker en brand."
@@ -2518,6 +2523,11 @@ const STRUKTUR = {
       "mal": "Vad tryck är och hur vi räknar ut det med kraft och area."
      },
      {
+      "id": "fysik-ak7-densitet",
+      "titel": "Densitet och partiklar",
+      "mal": "Räkna ut densitet och förklara med partiklar varför något flyter eller sjunker."
+     },
+     {
       "id": "fysik-ak7-varme-och-temperatur",
       "titel": "Värme och temperatur",
       "mal": "Skillnaden mellan värme och temperatur och hur värme sprids."
@@ -3249,6 +3259,11 @@ const STRUKTUR = {
       "id": "kemi-ak8-kolforeningar",
       "titel": "Kolföreningar och bränslen",
       "mal": "Beskriva några kolföreningar och vad som händer när bränslen förbränns."
+     },
+     {
+      "id": "kemi-ak8-kolhydrater-proteiner-fetter",
+      "titel": "Kolhydrater, proteiner och fetter",
+      "mal": "Hur kolhydrater, proteiner och fetter är uppbyggda och vad kroppen använder dem till."
      }
     ]
    },
