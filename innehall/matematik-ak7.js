@@ -647,6 +647,16 @@ function fyrFig(lbl, label){
   t += `<text x="296" y="170" text-anchor="end" style="font-size:11px">Inte ritad i rätt storlek</text>`;
   return svg(300, 175, label, t);
 }
+/* Två parallella linjer och en sned linje. a: vinkeln nere till höger om den sneda linjen, i grader.
+   nere, uppe: texter i de två lika stora vinklarna (Z). y: text i vinkeln bredvid, längs den övre linjen. */
+function zFig({ a, nere, uppe, y=null, label }){
+  const y1 = 45, y2 = 135, k = 1 / Math.tan(a * D2R), dx = 90 * k, P = [150 + dx / 2, y1], Q = [150 - dx / 2, y2], ut = 24;
+  const pil = Y => `<polyline points="262,${Y - 5} 268,${Y} 262,${Y + 5}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let t = linje([15, y1], [285, y1]) + linje([15, y2], [285, y2]) + pil(y1) + pil(y2) + linje([P[0] + ut * k, y1 - ut], [Q[0] - ut * k, y2 + ut]);
+  t += vinkelText(Q, [285, y2], P, a, nere) + vinkelText(P, [15, y1], Q, a, uppe);
+  if (y) { const m = (180 - a) / 2 * D2R; t += vinkelText(P, Q, [285, y1], 180 - a, '') + txt(P[0] + 34 * Math.cos(m), y1 + 34 * Math.sin(m) + 5, y); }
+  return svg(300, 170, label, t);
+}
 /* Regelbunden månghörning med n hörn */
 function mangFig(n, namn){
   const cx = 150, cy = 88, R = 75, P = Array.from({ length: n }, (_, i) => [cx + R * Math.cos(-Math.PI / 2 + 2 * Math.PI * i / n), cy + R * Math.sin(-Math.PI / 2 + 2 * Math.PI * i / n)]);
@@ -701,6 +711,12 @@ const V = {
       hints:['Hur många grader är de två lika vinklarna tillsammans?', `${g(a)} + ${g(a)} = ${g(2 * a)}. Hur mycket fattas till 180°?`],
       solution:`x = 180° − ${g(a)} − ${g(a)} = ${g(ans)}`,
       wrongs:[[180 - a, `Det finns två vinklar som är ${g(a)}. Har du dragit bort båda?`],[2 * a, 'Det är de två vinklarna tillsammans. Hur mycket fattas till 180°?']] }); },
+  zVinkel(){ const a = rnd(38,80), nere = Math.random() < 0.5;
+    return numQ({ instr:GRAD_INSTR, prompt:`Linjerna är parallella. En av vinklarna är ${g(a)}. Hur stor är vinkeln x? Mät inte.`, answer:a,
+      figure:zFig({ a, nere:nere ? g(a) : 'x', uppe:nere ? 'x' : g(a), label:`Två parallella linjer och en sned linje som korsar båda. Två vinklar ligger som i bokstaven Z. Vinkeln vid den ${nere ? 'nedre' : 'övre'} linjen är ${g(a)}. Vinkeln vid den ${nere ? 'övre' : 'nedre'} linjen är x.` }),
+      hints:['Följ linjerna med fingret från den ena vinkeln till den andra. Vilken bokstav liknar det?', 'Vinklarna ligger i de två hörnen av ett Z. Vad vet du om de vinklarna när linjerna är parallella?'],
+      solution:`Linjerna är parallella, så vinklarna i Z:ets två hörn är lika stora. x = ${g(a)}`,
+      wrongs:[[180 - a, `Så stor är vinkeln bredvid, längs den raka linjen. Vilken vinkel ligger i Z:ets andra hörn?`],[90 - a, 'Det finns ingen rät vinkel här. Vad gäller för vinklarna i Z:ets två hörn?']] }); },
 
   /* Spår 2 */
   basvinkel(){ const t = 2 * rnd(10,70), ans = (180 - t) / 2;
@@ -729,6 +745,12 @@ const V = {
       hints:['Hur stor är en rät vinkel, och hur stor är en trubbig vinkel?', 'En rät vinkel är 90°. En trubbig vinkel är mer än 90°. Får vinklarna plats inom 180°?'],
       solution:fall[2],
       diagnose: () => 'Pröva med tal. Blir vinklarna exakt 180° tillsammans, med något kvar till varje vinkel?' }); },
+  zBredvid(){ let a; do { a = rnd(38,80); } while (a === 60); const ans = 180 - a;
+    return numQ({ instr:GRAD_INSTR, prompt:`Linjerna är parallella. Vinkeln vid den nedre linjen är ${g(a)}. Hur stor är vinkeln y? Mät inte.`, answer:ans,
+      figure:zFig({ a, nere:g(a), uppe:'x', y:'y', label:`Två parallella linjer och en sned linje som korsar båda. Vinkeln vid den nedre linjen är ${g(a)}. Vid den övre linjen ligger vinklarna x och y bredvid varandra. x och ${g(a)} ligger som i bokstaven Z.` }),
+      hints:['Vilken av vinklarna vid den övre linjen är lika stor som den du känner till?', `x = ${g(a)}, eftersom linjerna är parallella. x och y ligger bredvid varandra på en rak linje. Hur många grader blir de tillsammans?`],
+      solution:`x = ${g(a)}, eftersom linjerna är parallella. x och y bildar en rak vinkel. y = 180° − ${g(a)} = ${g(ans)}`,
+      wrongs:[[a, 'Det är vinkel x. Hur stor är y, som ligger bredvid x på den raka linjen?'],[90 - a, 'En rak linje är inte 90°. Hur många grader är en rak vinkel?'],[360 - a, 'Ett helt varv är 360°. Hur många grader är en rak linje?']] }); },
 
   /* Spår 3 */
   nHorn(){ if (Math.random() < 0.6) { const n = rnd(5,10), namn = HORN[n], ans = (n - 2) * 180;
@@ -747,7 +769,8 @@ const V = {
       hints:['Vid C ligger tre vinklar längs den raka streckade linjen. Hur många grader blir de tillsammans?', `Vinkeln till höger om x, mellan linjen och sidan BC, är lika stor som vinkel B, alltså ${g(b)}, eftersom linjerna är parallella. 180° − ${g(a)} − ${g(b)} = ?`],
       solution:`Längs den raka linjen blir vinklarna vid C 180° tillsammans. Den högra vinkeln är lika stor som B, ${g(b)}. x = 180° − ${g(a)} − ${g(b)} = ${g(ans)}. Den vänstra vinkeln är lika stor som vinkel A. Därför blir A + B + C alltid 180°.`,
       wrongs:[[180 - a, `Det är bara vinkeln ${g(a)} som är borttagen. Vilken vinkel vid C är lika stor som B?`],[180 - b, `Vinkeln ${g(a)} ligger också längs linjen. Har du dragit bort den?`]] }); },
-  forhallande(){ if (Math.random() < 0.5) { let B; do { B = rnd(20,45); } while (180 - 3 * B < 40); const C = 180 - 3 * B, w = [[2 * B, 'Det är vinkel A. Vilken vinkel frågas det efter?'],[180 - C, 'Det är vinkel A och B tillsammans. Hur många x är det?']];
+  /* De två varianterna räknas som två uppgifter: med x och 2x, och likbent med basvinkeln x */
+  forhallande(dubbel){ if (dubbel) { let B; do { B = rnd(20,45); } while (180 - 3 * B < 40); const C = 180 - 3 * B, w = [[2 * B, 'Det är vinkel A. Vilken vinkel frågas det efter?'],[180 - C, 'Det är vinkel A och B tillsammans. Hur många x är det?']];
       if (Number.isInteger((180 - C) / 2)) w.push([(180 - C) / 2, 'Vinkel A och B är inte lika stora. A är 2x och B är x. Hur många x är det tillsammans?']);
       return numQ({ instr:GRAD_INSTR, prompt:`Vinkel A är dubbelt så stor som vinkel B. Vinkel C är ${g(C)}. Hur stor är vinkel B?`, answer:B,
         figure:triFig({ A:2 * B, B, lbl:['2x', 'x', g(C)], label:`En triangel ABC. Vinkel A är 2x, vinkel B är x och vinkel C är ${g(C)}.` }),
@@ -874,7 +897,8 @@ omrade({
         'En [[vinkel]] mäts i grader (°), till exempel med en [[gradskiva]]. Alla vinklarna i en figur tillsammans kallas [[vinkelsumma]].',
         'Vinklarna i en triangel blir alltid 180° tillsammans. Om du river av de tre hörnen och lägger dem i rad bildar de en [[rak vinkel]].',
         'Vet du två vinklar kan du räkna ut den tredje: 180° minus de två andra. I en [[likbent]] triangel är de två basvinklarna lika stora.',
-        'En [[fyrhörning]] kan delas i två trianglar med en [[diagonal]]. Därför är vinkelsumman i en fyrhörning 2 · 180° = 360°.'
+        'En [[fyrhörning]] kan delas i två trianglar med en [[diagonal]]. Därför är vinkelsumman i en fyrhörning 2 · 180° = 360°.',
+        '[[Parallella]] linjer möts aldrig. När en sned linje korsar två parallella linjer bildas vinklar som är lika stora. Titta efter bokstaven Z: vinklarna i Z:ets två hörn är lika stora.'
       ],
       exempel:{ titel:'Exempel: vinklarna är 72° och 33°', steg:['Vinkelsumman i en triangel är 180°.','72° + 33° = 105°.','180° − 105° = 75°.','Den tredje vinkeln är 75°. Kontroll: 72° + 33° + 75° = 180°.'] },
       ord:{
@@ -884,13 +908,14 @@ omrade({
         'rak vinkel':'En vinkel som är en rak linje. Den är 180°.',
         'likbent':'En triangel med två lika långa sidor. Vinklarna vid basen är lika stora.',
         'fyrhörning':'En figur med fyra sidor och fyra hörn.',
-        'diagonal':'En sträcka mellan två hörn som inte ligger bredvid varandra.'
+        'diagonal':'En sträcka mellan två hörn som inte ligger bredvid varandra.',
+        'parallella':'Linjer som aldrig möts, till exempel de två långsidorna på en linjal.'
       },
       antal:8,
       spar:{
-        1:[V.tredje, V.ratvinklig, V.vilkaVinklar, V.tvaLika],
-        2:[V.basvinkel, V.toppvinkel, V.fyrhorning, V.kanFinnas],
-        3:[V.nHorn, V.parallell, V.forhallande, V.yttervinkel]
+        1:[V.tredje, V.ratvinklig, V.vilkaVinklar, V.tvaLika, V.zVinkel],
+        2:[V.basvinkel, V.toppvinkel, V.fyrhorning, V.kanFinnas, V.zBredvid],
+        3:[V.nHorn, V.parallell, () => V.forhallande(true), () => V.forhallande(false), V.yttervinkel]
       },
       skriv:{
         uppgift:'Förklara varför en triangel inte kan ha två räta vinklar. Använd vinkelsumman i din förklaring.',
