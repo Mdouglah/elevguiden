@@ -1131,6 +1131,11 @@ const STRUKTUR = {
       "mal": "Hur ljud färdas genom luft, vatten och fasta material."
      },
      {
+      "id": "fysik-ak5-varmt-och-kallt",
+      "titel": "Varmt och kallt",
+      "mal": "Hur värme flyttar sig och hur man håller något varmt eller kallt."
+     },
+     {
       "id": "fysik-ak5-dag-natt-arstider",
       "titel": "Dag, natt och årstider",
       "mal": "Varför det blir dag och natt och varför vi har årstider."
@@ -1874,6 +1879,11 @@ const STRUKTUR = {
       "mal": "Energi finns i olika former och att den byter form men aldrig försvinner."
      },
      {
+      "id": "fysik-ak6-energikallor",
+      "titel": "Var kommer energin ifrån?",
+      "mal": "Varifrån energin kommer och hur olika energikällor påverkar miljön."
+     },
+     {
       "id": "fysik-ak6-solsystemet",
       "titel": "Solsystemet",
       "mal": "Hur solsystemet är uppbyggt och hur stora planeterna är och hur långt ifrån varandra de ligger."
@@ -2099,6 +2109,11 @@ const STRUKTUR = {
       "id": "teknik-ak6-fackverk",
       "titel": "Starka konstruktioner",
       "mal": "Varför trianglar och balkar gör konstruktioner starka."
+     },
+     {
+      "id": "teknik-ak6-skal-och-armering",
+      "titel": "Skal och armering",
+      "mal": "Hur skal och armering gör en konstruktion hållfast."
      },
      {
       "id": "teknik-ak6-bygg-ett-larm",

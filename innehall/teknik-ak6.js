@@ -322,17 +322,131 @@ const L3 = [
     'Brevet skymmer ljuset så länge det ligger i lådan. Då märker sensorn att det finns post. Tyngden av ett brev är för liten, och luckan rör sig även när lådan töms.'),
 ];
 
+/* ---------- Skal och armering (teknik-ak6-skal-och-armering) ---------- */
+const BAGE = SVG(150, 'Ett tunt, böjt skal på marken. En vikt står på toppen.', `<path d="M60 130 Q60 45 150 45 Q240 45 240 130" fill="none" stroke="currentColor" stroke-width="6"/>` + YTA(130, 14, 40, 28) + LIN(30, 133, 270, 133, 2));
+const HOPP = SVG(160, 'En platta av betong sticker ut från en vägg till vänster. En person står längst ut till höger. Ovansidan är märkt A och undersidan B.', YTA(20, 40, 36, 110) + YTA(56, 74, 200, 20) + `<circle cx="236" cy="30" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/>` + LIN(236, 38, 236, 58, 3) + LIN(236, 58, 229, 73, 3) + LIN(236, 58, 243, 73, 3) + TXT(130, 66, 'A') + TXT(130, 112, 'B'));
+const SA1 = [
+  V('Vilket djur har ett hårt skal som skyddar det mjuka inuti?', 'En sköldpadda',
+    [['En daggmask','Hur känns en daggmask på utsidan?'],['En katt','Vad har katten ytterst på kroppen?']],
+    ['Vilket djur kan dra in huvudet och benen?','Tänk på ett djur med en hård, välvd rygg.'],
+    'Sköldpaddans skal är välvt och hårt. Formen gör att det tål mycket.'),
+  T('Ett runt tak ser ut som en halv boll. Vad kallas ett sådant tak?', 'kupol', ['en kupol','kupoltak','kupolen'],
+    [['tak','Ja, men det finns ett särskilt ord för den runda formen. Vilket?'],['båge','En båge är böjd åt ett håll. Vad kallas det när taket är runt åt alla håll?']],
+    ['Vilket ord i ordlistan är ett runt tak?','Ordet har fem bokstäver och börjar på ku.'],
+    'Taket kallas kupol. Den är ett skal, för den är tunn och böjd.', 'Titta i ordlistan. Vad kallas ett tak som ser ut som en halv boll?'),
+  V('Ett platt plåtark böjer sig när man håller i det. När samma plåt har pressats till en välvd bildörr är den styv. Vad har ändrats?', 'Formen',
+    [['Materialet','Är det en annan sorts plåt?'],['Tjockleken på hela plåten','Lägger man till mer plåt när man pressar den?']],
+    ['Vad står det att man har gjort med plåten?','Plåten är samma. Hur ser den ut nu?'],
+    'Plåten är samma, men den har blivit böjd. En böjd form kan göra ett tunt material styvt.'),
+  V('Två barn drar i var sin ände av ett gummiband. Vad händer med gummibandet?', 'Det dras isär',
+    [['Det trycks ihop','Rör sig barnens händer mot varandra eller från varandra?'],['Det vrids','Snurrar barnen på bandet?']],
+    ['Åt vilka håll drar barnen?','Händerna rör sig från varandra.'],
+    'Krafterna går åt var sitt håll, från varandra. Då dras bandet isär.'),
+  V('En pelare av betong står under ett tungt tak. Vad gör taket med pelaren?', 'Trycker ihop den',
+    [['Drar isär den','Åt vilket håll pressar taket?'],['Lyfter den','Är taket under eller ovanför pelaren?']],
+    ['Vad är över pelaren, och vad är under?','Taket pressar neråt och marken håller emot.'],
+    'Taket pressar uppifrån och marken håller emot. Pelaren trycks ihop, och det tål betong bra.'),
+  O('Ordna hur en balk av betong med stål i görs.', ['Den flytande betongen hälls i formen.','En form byggs av brädor.','Formen tas bort när betongen är hård.','Stängerna av stål läggs på plats i formen.'], 'BDAC',
+    ['Vad behövs innan man kan lägga i något?','Kan man lägga stålet på plats när betongen redan är hård?'],
+    'Först byggs formen (B). Stålet läggs i (D), betongen hälls över (A), och till sist tas formen bort (C).', 'Vad måste finnas allra först? Ska stålet i före eller efter betongen?'),
+  N('I varje balk ska det ligga 4 stänger av stål. Hur många stänger behövs till 7 balkar?', 28, [[11,'Du har lagt ihop talen. Hur många stänger blir det om varje balk får 4?'],[24,'Räkna fyrorna igen. Hur många balkar har du tagit med?']],
+    ['Hur många stänger behövs till två balkar?','Lägg till 4 för varje ny balk.'],
+    '7 · 4 = 28 stänger.'),
+  V('I betong lägger man stål som håller emot när den dras isär. Vilken sak är förstärkt på ett liknande sätt?', 'Ett bildäck med trådar inuti',
+    [['Ett glas med vatten i','Gör vattnet glaset starkare?'],['En bulle med socker på','Håller sockret ihop bullen?']],
+    ['I vilken sak ligger något starkt inuti ett annat material?','Leta efter tunna, starka trådar.'],
+    'I däcket ligger trådar inuti gummit. De håller emot när däcket dras och böjs, precis som stålet i betong.'),
+  V('Figuren visar ett skal med en vikt på toppen. Vart leder skalet lasten?', 'Längs sidorna till marken',
+    [['Rakt upp i luften','Åt vilket håll trycker vikten?'],['Ingenstans, den stannar på toppen','Vad är det som håller upp skalet?']],
+    ['Vad står skalet på?','Följ den böjda linjen med fingret från toppen.'],
+    'Lasten går från toppen, ner längs båda sidorna och vidare till marken.', BAGE)
+];
+
+const SA2 = [
+  V('Arvid har gjutit en platta av bara betong och lagt den över ett dike. Den sprack nertill när någon gick på mitten. Vad ska Arvid göra nästa gång?', 'Lägga in stål nära undersidan',
+    [['Måla plattan med tjock färg','Kan färg hålla emot när betongen dras isär?'],['Göra plattan längre men lika tjock','Böjs en längre platta mer eller mindre?']],
+    ['På vilken sida började sprickan?','Där betongen dras isär behövs något som håller emot.'],
+    'När någon går på mitten dras undersidan isär. Stål nära undersidan håller emot, så att plattan inte spricker.'),
+  T('En spricka i en betongbro släpper in vatten till stålet. Vad kan stålet göra då?', 'rosta', ['rostar','det rostar','rost','börja rosta'],
+    [['smälta','Stål smälter först när det är mycket hett. Vad händer med järn och stål i vatten?'],['spricka','Betongen kan spricka. Vad händer med stålet när det blir blött länge?']],
+    ['Vad händer med en gammal cykel som står ute i regnet?','Stålet får en brun yta. Vad kallas det?'],
+    'Stålet kan rosta. Då blir det svagare. Därför lagar man sprickor i broar.', 'Tänk på en cykel som har stått ute länge. Vad händer med metallen?'),
+  V('En hel läskburk av tunn plåt är stark. Med en stor buckla på sidan är den mycket svagare. Varför?', 'Bucklan har ändrat formen',
+    [['Bucklan syns tydligt','Har det med styrkan att göra?'],['All plåt i burken har bytt material','Är det inte samma plåt som förut?']],
+    ['Vad gör ett skal starkt, tjockleken eller formen?','Vid bucklan är plåten inte längre jämnt böjd.'],
+    'Den jämna, runda formen sprider lasten. Vid bucklan samlas kraften på ett ställe, och där viker sig plåten.'),
+  V('Stålet läggs några centimeter in i betongen och inte ytterst. Varför?', 'Betongen skyddar stålet',
+    [['Stålet blir snyggare','Kan man se stålet när balken är klar?'],['Stål kan bara ligga i mitten av en balk','Var i en balk gör stålet mest nytta?']],
+    ['Vad kan hända med stål som är ute i regn och snö?','Betongen ligger som ett täcke runt stålet.'],
+    'Betongen runt om hindrar vatten och salt från att nå stålet. Därför håller bron längre.'),
+  V('En klass har gjutit tre remsor av gips. Diagrammet visar hur många böcker de bar. Vilken slutsats passar bäst?', 'Nätet hjälper mest nertill',
+    [['Nätet hjälper inte alls','Jämför den första och den sista stapeln. Vad ser du?'],['Det spelar ingen roll var i gipset som nätet ligger','Är de två staplarna med nät lika långa?']],
+    ['Vilken stapel är längst?','Jämför remsan med nät uppe och remsan med nät nere.'],
+    'Med nät nere bar remsan 11 böcker, men med nät uppe bara 4. Gipset dras isär nertill, och där håller nätet emot.', STAPLAR('Så många böcker bar gipset', 'böcker', 12, 3, [['Utan nät',3],['Nät uppe',4],['Nät nere',11]])),
+  N('En platta utan stål bär 12 kilo. Med stål bär den fyra gånger så mycket. Hur många kilo mer bär den med stål?', 36, [[48,'Så mycket bär plattan med stål. Hur mycket mer är det än 12?'],[16,'Du har lagt ihop 12 och 4. Vad betyder ”fyra gånger så mycket”?']],
+    ['Hur mycket bär plattan med stål?','Räkna 4 · 12. Jämför sedan med 12.'],
+    '4 · 12 = 48 kilo. 48 − 12 = 36 kilo mer.'),
+  O('Det snöar på ett tunt, välvt tak. Ordna hur lasten går.', ['Marken tar emot lasten.','Snön lägger sig på toppen.','Lasten går ner längs takets sidor.','Snön trycker taket neråt.'], 'BDCA',
+    ['Vad händer allra först när det snöar?','Var slutar lasten sin väg?'],
+    'Snön lägger sig (B) och trycker neråt (D). Lasten går längs sidorna (C) och ner i marken (A).', 'Följ snöns tyngd uppifrån och ner. Vad kommer sist?'),
+  V('Ett ägg tål att man trycker med hela handflatan. Men det spricker genast mot kanten på en skål. Varför?', 'Kanten trycker på en liten punkt',
+    [['Skålen är kallare än handen','Är det värme eller kraft som knäcker ägget?'],['Ägget har ett mycket tjockare skal mot handen','Är inte skalet ungefär lika tunt runt hela ägget?']],
+    ['Hur stor del av ägget nuddar handen, och hur stor del nuddar kanten?','När kraften samlas på ett ställe hinner skalet inte sprida den.'],
+    'Handflatan sprider kraften över en stor yta. Kanten samlar den på en liten punkt, och där spricker skalet.'),
+  V('Förr blandade man halm i lera när man byggde husväggar. Vad gjorde halmen?', 'Höll ihop leran',
+    [['Gjorde leran blöt','Är halm blöt eller torr?'],['Gav djuren mat inne i väggen','Kan djur äta av en vägg som har torkat?']],
+    ['Vad händer ofta med lera när den torkar?','Tänk på vad stålet gör i betong.'],
+    'Lera får sprickor när den torkar. Halmstråna höll emot, ungefär som stålet i betong.')
+];
+
+const SA3 = [
+  V('Figuren visar en platta av betong som sitter fast i en vägg. En person står längst ut. Var ska stålet ligga?', 'Nära ovansidan, vid A',
+    [['Nära undersidan, vid B','Åt vilket håll böjs plattan? Vilken sida sträcks ut?'],['Bara i väggen','Vilken del är det som böjs?']],
+    ['Åt vilket håll vill plattan böja sig?','När yttersta delen går neråt sträcks den ena sidan ut. Vilken?'],
+    'Plattan böjs neråt längst ut. Då dras ovansidan isär, och där ska stålet ligga. I en balk på två stöd är det tvärtom.', HOPP),
+  V('En skola vill ha en lekplats på taket. Taket ska hålla i många år. Läs tabellen. Vilket tak passar?', 'Tak B',
+    [['Tak A','Kan barnen leka på det taket?'],['Tak C','Vad händer när taket utan stål dras isär?']],
+    ['Vilka tak går det att leka på?','Ta bort de tak som inte klarar kraven. Vilket är kvar?'],
+    'Tak A är välvt och går inte att leka på. Tak C kan spricka. Tak B behöver mest material men klarar kraven.', TABELL('Tre tak', ['Tak','Material','Kan man leka där?'], [['A: skal','40 ton','nej'],['B: platt med stål','90 ton','ja'],['C: platt utan stål','85 ton','ja, men kan spricka']])),
+  N('En balk är 6 meter lång. I den ska det ligga tre rader med stål från ände till ände. Varje stång är 2 meter. Hur många stänger behövs?', 9, [[3,'Så många behövs till en rad. Hur många rader är det?'],[18,'Du har räknat 6 · 3. Hur lång är varje stång?']],
+    ['Hur många stänger behövs till en rad?','6 / 2 ger antalet i en rad. Tänk sedan på alla rader.'],
+    '6 / 2 = 3 stänger i varje rad. 3 · 3 = 9 stänger.'),
+  V('En grupp jämför två plattor av gips. Den ena har nät och är 3 cm tjock. Den andra har inget nät och är 2 cm tjock. Den med nät bär mest. Visar testet att nätet hjälper?', 'Nej, två saker var olika',
+    [['Ja, den bar ju mest','Vad mer än nätet skiljer plattorna åt?'],['Nej, för nät kan aldrig göra gips starkare','Visar testet att det är omöjligt?']],
+    ['Vad skiljer mellan plattorna?','Tjockleken kan också göra en platta starkare.'],
+    'Både nätet och tjockleken var olika. Gruppen behöver två lika tjocka plattor för att veta vad som hjälpte.'),
+  V('En flygplanskropp är ett tunt skal av plåt. Inuti sitter ringar av metall. Vad gör ringarna?', 'De hindrar plåten från att buckla',
+    [['De gör planet tyngre, så att det flyger bättre','Vill man att ett flygplan ska vara tungt?'],['De håller värmen inne','Hur skulle en smal ring kunna göra det?']],
+    ['Vad händer med ett tunt skal om det tappar sin form?','Tänk på läskburken. Vad skulle hända om det satt en ring i den?'],
+    'Ett tunt skal är starkt så länge det har sin form. Ringarna håller plåten rund.'),
+  V('En ingenjör hittar små sprickor på undersidan av en betongbro, mitt emellan två stöd. Varför just där?', 'Där dras betongen isär',
+    [['Där är betongen äldst','Göts inte bron vid samma tid?'],['Där trycks betongen ihop hårdast av alla ställen','Vad händer med undersidan när bron böjs neråt?']],
+    ['Vad gör bilarnas tyngd med bron?','När bron böjs neråt blir undersidan lite längre.'],
+    'Bilarna böjer bron neråt. Då dras undersidan isär, och betong tål det dåligt. Små sprickor är vanliga, men de ska hållas under uppsikt.'),
+  T('Vad kallas det med ett ord när man lägger in stål i betong för att göra den starkare?', 'armering', ['armera','armerar','armeringen','armerad','armeringsjärn'],
+    [['gjutning','Då hälls betongen i en form. Vad kallas stålet inuti?'],['förstärkning','Ja, det är en förstärkning. Vilket särskilt ord används om betong?']],
+    ['Vilket ord finns i rubriken till den här delen?','Ordet börjar på arm.'],
+    'Det kallas armering. Betong med stål i kallas armerad betong.', 'Titta i ordlistan. Vad kallas stål som ligger i betong?'),
+  O('En klass vill veta om nät gör gips starkare. Ordna stegen.', ['Lägga på en vikt i taget.','Gjuta två lika stora plattor, en med nät och en utan.','Skriva hur mycket varje platta bar.','Låta plattorna hårdna.'], 'BDAC',
+    ['Vad måste finnas innan man kan testa?','Kan man lägga vikter på blött gips?'],
+    'Plattorna gjuts (B) och hårdnar (D). Sedan läggs vikterna på (A) och resultatet skrivs ner (C).', 'Vad görs allra först? Vad kan man göra först när testet är klart?'),
+  V('En balk ligger på två stöd. Oscar säger: ”Lägg stålet precis mitt emellan ovansidan och undersidan, så hjälper det överallt.” Vad är fel?', 'I mitten dras balken nästan inte isär',
+    [['Stål kan inte ligga i en balk','Vad har du läst om stål i betong?'],['Stålet ska alltid ligga utanpå balken så att det syns','Vad kan hända med stål i regn?']],
+    ['Vilken del trycks ihop, och vilken dras isär?','Mellan de två sidorna finns en del där nästan inget händer.'],
+    'Ovansidan trycks ihop och undersidan dras isär. I mitten händer nästan ingenting, så där gör stålet liten nytta.')
+];
+
 omrade({
   arskurs: 6, amne: 'teknik', omrade: 'tekniska-losningar', namn: 'Tekniska lösningar',
   vadKanDu: [
-    { del:'teknik-ak6-fackverk', spar:1, uppgift: F1[0] },
-    { del:'teknik-ak6-bygg-ett-larm', spar:1, uppgift: L1[0] },
-    { del:'teknik-ak6-fackverk', spar:1, uppgift: F1[2] },
-    { del:'teknik-ak6-bygg-ett-larm', spar:2, uppgift: L2[0] },
-    { del:'teknik-ak6-fackverk', spar:2, uppgift: F2[0] },
-    { del:'teknik-ak6-bygg-ett-larm', spar:2, uppgift: L2[8] },
-    { del:'teknik-ak6-fackverk', spar:3, uppgift: F3[3] },
-    { del:'teknik-ak6-bygg-ett-larm', spar:3, uppgift: L3[0] },
+    { del:'teknik-ak6-fackverk', spar:1, uppgift:F1[0] },
+    { del:'teknik-ak6-bygg-ett-larm', spar:1, uppgift:L1[0] },
+    { del:'teknik-ak6-skal-och-armering', spar:1, uppgift:SA1[2] },
+    { del:'teknik-ak6-fackverk', spar:2, uppgift:F2[0] },
+    { del:'teknik-ak6-bygg-ett-larm', spar:2, uppgift:L2[0] },
+    { del:'teknik-ak6-skal-och-armering', spar:2, uppgift:SA2[0] },
+    { del:'teknik-ak6-fackverk', spar:3, uppgift:F3[3] },
+    { del:'teknik-ak6-bygg-ett-larm', spar:3, uppgift:L3[0] }
   ],
   delar: {
     'teknik-ak6-fackverk': {
@@ -364,6 +478,32 @@ omrade({
           1: 'Tornet ska ha fyra ben av trä. Benen står brett isär på marken. Då välter tornet inte så snabbt. Mellan benen sitter sneda brädor. De bildar en triangel på varje sida. Människorna som går upp är en belastning. Därför måste golvet högst upp vara tjockt.',
           2: 'Utkikstornet ska ha fyra ben som står längre isär nertill än upptill. Då krävs det mycket för att tornet ska välta. Benen skruvas fast i betong i marken, så att vinden inte kan lyfta tornet. Mellan benen sitter sneda brädor. Varje sned bräda bildar en triangel, och därför kan tornet inte bli snett. Den största belastningen är människorna som står högst upp. Under golvet ligger därför kraftiga balkar som för tyngden ut till benen. En skylt visar hur många som får gå upp samtidigt.',
           3: 'Ett utkikstorn har två sorters belastning. Människorna trycker rakt neråt, och vinden trycker från sidan. Mot tyngden behövs fyra kraftiga ben och tjocka balkar under golvet. Mot vinden behövs något annat, för raka ben kan vika sig åt sidan. Därför sätter jag sneda brädor mellan benen, så att varje sida får en triangel på varje våning. Benen ska också stå brett isär och sitta fast i marken. Högst upp sätter jag ett räcke runt golvet. Det skyddar människorna och håller samtidigt ihop benen upptill. En nackdel är att tornet tar mer plats på marken. Det är ändå värt det, eftersom säkerheten är viktigast.'
+        }
+      }
+    },
+    'teknik-ak6-skal-och-armering': {
+      titel:'Skal och armering',
+      forklaring:[
+        'En konstruktion ska klara en [[last]]. När en balk böjs trycks ena sidan ihop, och den andra dras isär.',
+        '[[Betong]] tål att tryckas ihop, men den spricker när den dras isär. Därför gjuter man in stänger av stål där betongen dras isär. Det kallas [[armering]].',
+        'Ett [[skal]] är en tunn, böjd yta. Formen leder lasten längs skalet ner till marken. Därför kan ett tunt material bära mycket. En [[kupol]], ett ägg och ett båtskrov är skal.',
+        'Stålet i betongen måste skyddas från vatten. Och ett skal måste behålla sin form. En buckla gör det svagare.'
+      ],
+      exempel:{ titel:'Exempel: Var ska stålet ligga?', steg:[
+        'En trappa av betong har tjocka steg. Varje steg vilar på en vägg i båda ändar. Någon ställer sig mitt på.',
+        'Hur böjs steget? Mitten går lite neråt.',
+        'Vilken sida dras isär? Undersidan sträcks ut. Ovansidan trycks ihop.',
+        'Slutsats: Stålet ska ligga nära undersidan, men med betong runt om som skyddar det.'] },
+      ord:{ 'last':'Det som tynger en konstruktion, till exempel snö eller bilar.', 'betong':'Ett hårt material av cement, sand, sten och vatten.', 'armering':'Stål som ligger i betong och håller emot när den dras isär.', 'skal':'En tunn, böjd yta som bär sig själv.', 'kupol':'Ett runt tak som ser ut som en halv boll.', 'gjuta':'Att hälla ett flytande material i en form så att det blir hårt.', 'balk':'En lång del som bär, till exempel under ett golv.', 'gips':'Ett vitt pulver som blandas med vatten och blir hårt.' },
+      antal:8, spar:{ 1:SA1, 2:SA2, 3:SA3 },
+      skriv:{
+        uppgift:'En kompis säger: ”En stark konstruktion måste vara tjock.” Skriv ett svar. Förklara med ett exempel på ett skal och ett exempel på betong med stål i. Skriv 6–10 meningar.',
+        checklista:['Jag ger ett exempel på ett skal.','Jag förklarar varför formen gör skalet starkt.','Jag förklarar vad stålet i betongen gör.','Jag använder orden tryckas ihop eller dras isär.','Jag har skrivit 6–10 meningar.'],
+        exempel:'Det stämmer inte alltid. Ett ägg är tunt, men …',
+        modell:{
+          1:'Det stämmer inte alltid. Ett ägg har ett tunt skal. Skalet är böjt, så kraften sprids runt hela ägget. Betong kan också göras starkare utan att bli tjock. Man lägger stål i den. Stålet håller emot när betongen dras isär.',
+          2:'Jag håller inte med dig. En kupol är ett tunt tak, men den kan ändå bära snö. Det beror på formen. Lasten går längs den böjda ytan ner till väggarna. Betong är ett annat exempel. Den tål att tryckas ihop men spricker när den dras isär. Därför lägger man in stål, som kallas armering. Då kan en smal bro bära många bilar.',
+          3:'En tjock konstruktion kan vara stark, men det finns smartare sätt. Ett skal är tunt och böjt, till exempel ett båtskrov. Formen sprider lasten, så att ingen punkt får ta emot allt. Om skalet får en buckla blir det svagare, och det visar att formen är viktig. Betong blir stark på ett annat sätt. När en balk böjs trycks ovansidan ihop, och det klarar betongen. Undersidan dras isär, och där behövs stål. Om man bara gjorde balken tjockare skulle den bli tung och ändå kunna spricka. Rätt form eller rätt material på rätt plats är alltså ofta bättre än mer material.'
         }
       }
     },
