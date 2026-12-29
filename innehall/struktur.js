@@ -3983,6 +3983,11 @@ const STRUKTUR = {
       "id": "geografi-ak9-klimatforandringar",
       "titel": "Klimatförändringar",
       "mal": "Orsaker till och följder av klimatförändringar och värdera olika lösningar."
+     },
+     {
+      "id": "geografi-ak9-levnadsvillkor",
+      "titel": "Levnadsvillkor i världen",
+      "mal": "Jämföra levnadsvillkor med hjälp av statistik och förklara samband med utbildning, jämställdhet och resurser."
      }
     ]
    },

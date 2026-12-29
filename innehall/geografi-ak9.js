@@ -381,13 +381,127 @@ const S3 = [
     'Om alla släppte ut lika mycket skulle en tiondel av hushållen stå för en tiondel av utsläppen. Här är det ungefär fyra gånger så mycket. Därför kan samma åtgärd vara enkel för en grupp och jobbig för en annan. Hur ansvaret ska delas är en fråga som politiker och forskare diskuterar.')
 ];
 
+/* ---------- Levnadsvillkor i världen (geografi-ak9-levnadsvillkor) ---------- */
+/* Siffror: Världsbanken 2024, avrundade. Påhittade platser är märkta i frågan. */
+const L1 = [
+  V('Du vill jämföra hur friska människor är i två länder. Vilken indikator passar bäst?', 'Medellivslängd',
+    [['BNP per person','Mäter det pengar eller hälsa?'],['Landets yta','Säger storleken på landet något om hur friska människor är?']],
+    ['Vilken av siffrorna påverkas direkt av vård och sjukdomar?','Tänk på vad som händer med siffran om färre blir sjuka.'],
+    'Medellivslängden visar hur gamla människor blir i genomsnitt. Den påverkas av sjukdomar, vård, mat och vatten.'),
+  V('Tabellen visar två länder i östra Afrika. Vad visar den?', 'Rwanda har längre medellivslängd',
+    [['Kenya har både högst BNP och längst liv','Jämför talen i den sista kolumnen. Vilket är störst?'],['Rwanda har högre BNP per person','Jämför talen i den mellersta kolumnen.']],
+    ['Vad står det överst i varje kolumn?','Läs en kolumn i taget. Vilket land har det högsta talet i den?'],
+    'Kenya har högre BNP per person, men medellivslängden är längre i Rwanda. De två indikatorerna följs alltså inte alltid åt.', TABELL('Kenya och Rwanda 2024', ['Land','BNP per person','Medellivslängd'], [['Kenya','6 600 dollar','64 år'],['Rwanda','3 800 dollar','68 år']])),
+  N('I Etiopien dog ungefär 202 av 1 000 barn före fem års ålder år 1990. År 2024 var det ungefär 45. Med hur många av 1 000 har barnadödligheten minskat?', 157, [[247,'Du har lagt ihop talen. Hur räknar man ut en minskning?'],[163,'Kontrollera entalen. Hur långt är det från 45 till 202?']],
+    ['Vilket räknesätt visar skillnaden mellan två tal?','Räkna 202 − 45. Ta först bort 2, sedan 43.'],
+    '202 − 45 = 157. Det är 157 färre av 1 000 barn, en mycket stor förändring på 34 år.'),
+  T('I ett land får kvinnor och män samma lön, samma rätt att ärva och samma chans att studera. Vad kallas det när kvinnor och män har samma rättigheter och möjligheter?', 'jämställdhet', ['jämställt','jämställda','jämnställdhet','jamstalldhet'],
+    [['jämlikhet','Det gäller alla grupper i samhället. Vilket ord handlar just om kvinnor och män?'],['rättvisa','Det är ett bredare ord. Vilket ord handlar just om kvinnor och män?']],
+    ['Vilket ord i ordlistan handlar om kvinnor och män?','Ordet börjar på jäm och slutar på het.'],
+    'Jämställdhet är när kvinnor och män har samma rättigheter och möjligheter.', 'Titta i ordlistan. Vilket ord handlar om kvinnor och män?'),
+  N('Ett påhittat land har BNP på 600 miljarder dollar och 20 miljoner invånare. Hur stort är BNP per person i dollar?', 30000, [[30,'Du har räknat 600 : 20. Men det är miljarder delat med miljoner. Hur många miljoner är 600 miljarder?'],[12000,'Du har multiplicerat. Vad betyder ”per person”?']],
+    ['Vad gör man för att få fram ett värde per person?','600 miljarder är 600 000 miljoner. Dela det med 20 miljoner.'],
+    '600 000 miljoner : 20 miljoner = 30 000 dollar per person.'),
+  V('Ett land får in mer skatt än förut. Vilket sätt att använda pengarna förbättrar hälsan mest direkt?', 'Bygga vårdcentraler',
+    [['Byta landets flagga','Blir någon friskare av en ny flagga?'],['Flytta huvudstaden','Får fler tillgång till vård av att regeringen flyttar?']],
+    ['Vad behöver människor när de blir sjuka?','Leta efter det som gör att fler får vård i tid.'],
+    'Fler vårdcentraler gör att fler får hjälp i tid. Vad ett land gör med sina pengar är lika viktigt som hur mycket pengar det har.'),
+  V('I Brasilien är barnadödligheten 14 av 1 000. Vad betyder det?', 'Så många dör före fem års ålder',
+    [['Så många barn föds varje år i landet','Handlar ordet dödlighet om hur många som föds?'],['Så många barn är sjuka just nu','Mäter siffran hur många som är sjuka?']],
+    ['Vilka två ord är barnadödlighet byggt av?','Siffran räknas per 1 000 barn som föds. Vad är det man följer upp?'],
+    'Av 1 000 barn som föds dör ungefär 14 innan de har fyllt fem år.'),
+  O('Hur kan en flickas utbildning påverka nästa generation? Ordna stegen.', ['Hon får ett jobb med lön','En flicka går klart skolan','Familjen har råd med läkare och bra mat','Hennes barn är oftare friska'], 'BACD',
+    ['Vad kommer först i flickans liv?','Följ tiden: skolan, arbetet, familjens ekonomi och sedan barnens hälsa.'],
+    'Först går hon klart skolan (B). Sedan får hon ett jobb (A). Familjen har då råd med läkare och mat (C), och barnen är oftare friska (D).', 'Vad behöver hon oftast innan hon får jobbet? Vad kan lönen användas till?'),
+  V('Medellivslängden i ett land är 74 år. Vad får man inte veta av den siffran?', 'Skillnaderna inom landet',
+    [['Värdet för hela landet','Är 74 år ett tal för en person eller för alla?'],['Hur länge folk lever i snitt','Vad betyder ordet medel i medellivslängd?']],
+    ['Är alla i ett land lika friska?','Ett genomsnitt slår ihop alla. Vad försvinner då?'],
+    'Ett genomsnitt slår ihop hela landet. Det visar inte om vissa områden eller grupper har det mycket bättre eller sämre.')
+];
+
+const L2 = [
+  V('I Indien minskade barnadödligheten från 127 till 27 av 1 000 mellan 1990 och 2024. I Norge minskade den från 9 till 3. Varför kunde den inte minska lika mycket i Norge?', 'Norge låg redan lågt',
+    [['Norge har sämre vård','Vilket land har lägst barnadödlighet både 1990 och 2024?'],['Norge har fler invånare','Vilket land har störst befolkning? Och spelar det roll när man räknar per 1 000?']],
+    ['Hur högt var värdet i Norge år 1990?','Kan ett värde på 9 minska med 100?'],
+    'I Norge dog redan 1990 bara 9 av 1 000 barn. Där fanns inte så mycket kvar att minska.'),
+  V('I ett land stiger BNP per person tre år i rad. Ändå har de flesta familjer inte fått det bättre. Vad är en rimlig förklaring?', 'Vinsten har gått till få',
+    [['BNP mäter hur många som bor där','Vad står förkortningen för: folk eller produktion?'],['Alla har fått mer','Skulle familjerna då inte ha märkt något?']],
+    ['Säger BNP per person något om hur pengarna delas?','Genomsnittet stiger även om bara de rikaste får mer.'],
+    'BNP per person är ett genomsnitt. Det kan öka även om nästan hela ökningen går till en liten grupp.'),
+  N('I ett påhittat land sjönk barnadödligheten från 80 till 20 av 1 000. Hur många procent minskade den?', 75, [[60,'Det är minskningen i antal. Hur stor del är den av värdet från början?'],[25,'Det är den del som är kvar. Hur stor del har försvunnit?']],
+    ['Hur stor är minskningen jämfört med värdet från början?','Räkna först ut minskningen. Dela den sedan med 80.'],
+    '80 − 20 = 60. 60 : 80 = 0,75 = 75 %.'),
+  V('I många länder föds färre barn per kvinna när flickor går längre i skolan. Vad är en vanlig förklaring?', 'Fler väljer att få barn senare',
+    [['Skolan förbjuder giftermål','Är det ett förbud eller en möjlighet som utbildningen ger?'],['Skolor ligger långt från sjukhus','Har avståndet till sjukhus något med antalet barn att göra?']],
+    ['Vad kan en ung kvinna göra i stället om hon har en utbildning?','Tänk på hur jobb, egen inkomst och kunskap påverkar valen i livet.'],
+    'Med utbildning får fler egna pengar och större möjlighet att bestämma själva. Många väljer då att vänta med barn och får färre.'),
+  V('Ett land får nästan alla sina inkomster från olja. Priset på olja halveras. Vad är risken?', 'Pengarna räcker inte till vård',
+    [['Invånarna blir dubbelt så många','Vad har oljepriset med folkmängden att göra?'],['Oljan tar slut i marken','Är det mängden olja eller priset som har ändrats?']],
+    ['Vad betalar staten med sina inkomster?','Om inkomsterna halveras måste något bort. Vad drabbar människor direkt?'],
+    'När ett land lever på en enda vara blir det sårbart. Sjunker priset får staten mindre pengar till vård, skola och vägar.'),
+  T('FN har ett index som väger ihop tre saker: inkomst, utbildning och en sak till, som mäts med medellivslängd. Vilken?', 'hälsa', ['hälsan','god hälsa','folkhälsa','ett långt och friskt liv'],
+    [['ålder','Medellivslängd är måttet. Vad är det måttet säger något om?'],['rikedom','Det är samma sak som inkomst. Vad säger medellivslängden något om?']],
+    ['Vad säger det om människor i ett land att de lever länge?','Vad får man hjälp med på en vårdcentral?'],
+    'HDI väger ihop inkomst, utbildning och hälsa. Därför ger det en bredare bild än BNP.', 'Vad är bra i ett land där människor lever länge?'),
+  V('I ett land är medellivslängden 55 år. Betyder det att de flesta dör när de är ungefär 55?', 'Nej, många dör som små barn',
+    [['Ja, nästan alla gör det','Hur påverkas ett genomsnitt av att en del dör mycket unga?'],['Ja, men det gäller bara männen','Räknas medellivslängden bara på en grupp?']],
+    ['Hur blir genomsnittet om en person dör vid 1 år och en vid 79 år?','(1 + 79) : 2 = 40. Dog någon av dem vid 40 års ålder?'],
+    'Medellivslängden är ett genomsnitt. När barnadödligheten är hög dras den ner mycket, fast många vuxna blir betydligt äldre än 55.'),
+  O('Så här ändrades barnadödligheten (av 1 000) mellan 1990 och 2024. Ordna länderna efter hur mycket den minskade i antal. Börja med den största minskningen.', ['Kenya: från 101 till 39','Norge: från 9 till 3','Etiopien: från 202 till 45','Brasilien: från 63 till 14'], 'CADB',
+    ['Hur mycket minskade den i varje land?','Räkna ut skillnaden på varje rad. Ordna sedan skillnaderna.'],
+    'Etiopien: 157 (C). Kenya: 62 (A). Brasilien: 49 (D). Norge: 6 (B).', 'Räkna ut skillnaden för varje land innan du ordnar. Vilken är störst?'),
+  V('I ett påhittat land får kvinnor inte äga mark. Den som vill låna pengar till ett företag måste äga mark. Hur påverkar det landet?', 'Färre företag startas',
+    [['Marken ger mindre skörd av sig själv','Är det jorden eller lagen som är problemet?'],['Alla tjänar lika','Har alla samma chans att få ett lån?']],
+    ['Vilka kan inte få ett lån?','Halva befolkningen stängs ute. Vad kan de då inte göra?'],
+    'Kvinnorna kan inte låna och har därför nästan ingen chans att starta företag. Landet går miste om idéer, jobb och skatteinkomster.')
+];
+
+const L3 = [
+  V('I länder där många har mobiltelefon lever människor längre. Vilken slutsats är rimligast?', 'Inkomsten kan påverka båda',
+    [['Mobiler gör folk friska','Skulle ett land utan vård få friskare invånare av fler mobiler?'],['Långa liv gör att folk köper mobiler','Finns det en tredje sak som påverkar både mobiler och hälsa?']],
+    ['Kan en tredje sak förklara att de två följs åt?','Fundera på vad som krävs för att ha råd med både mobil och sjukvård.'],
+    'Det finns ett samband, men det bevisar inte att det ena orsakar det andra. När inkomsten är högre har fler råd med både mobil och vård.'),
+  V('Tabellen visar ett påhittat land. En minister säger: ”Vi lever i 73 år.” Vad döljer genomsnittet?', 'Inlandet ligger långt efter',
+    [['Kusten har kortast medellivslängd','Vilket tal är högst: 78 eller 63?'],['Landet har blivit fattigare','Visar tabellen någon förändring över tid?']],
+    ['Hur stor är skillnaden mellan de två områdena?','Jämför varje område med talet för hela landet.'],
+    'Vid kusten är medellivslängden 78 år, i inlandet bara 63. Skillnaden på 15 år syns inte i talet för hela landet.', TABELL('Medellivslängd', ['Område','År'], [['Kusten','78'],['Inlandet','63'],['Hela landet','73']])),
+  V('Högre BNP kan ge bättre hälsa. Men det kan också gå åt andra hållet. Hur?', 'Friska orkar arbeta och lära sig',
+    [['Friska behöver inga pengar','Slutar man behöva pengar för att man är frisk?'],['Friska människor betalar ingen skatt till staten','Är det friska eller sjuka som oftast kan arbeta och betala skatt?']],
+    ['Vad händer på en arbetsplats när många är sjuka?','Vänd på pilen: börja med hälsan och fundera på vad den gör med arbete och skola.'],
+    'När människor är friska kan fler arbeta och gå i skolan. Då ökar det som produceras. Orsaken kan alltså gå åt båda hållen.'),
+  N('I Kenya sjönk barnadödligheten från 101 till 39 av 1 000 mellan 1990 och 2024. Hur många procent minskade den? Avrunda till hela procent.', 61, [[62,'Det är minskningen i antal. Hur stor del är den av 101?'],[39,'Det är ungefär den del som är kvar. Hur stor del har försvunnit?']],
+    ['Vad ska minskningen jämföras med: värdet från början eller från slutet?','Minskningen är 62. Dela den med värdet år 1990.'],
+    '101 − 39 = 62. 62 : 101 ≈ 0,614, alltså ungefär 61 %.'),
+  V('Ett land har inte räknat sin befolkning på 30 år. Hur påverkar det siffran för BNP per person?', 'Den blir osäker',
+    [['Den blir alltid för hög','Vet man om befolkningen är större eller mindre än man tror?'],['Inget händer','Vad delar man med när man räknar ut värdet per person?']],
+    ['Vad delar man BNP med?','Om antalet invånare är en gissning, vad blir då svaret på divisionen?'],
+    'BNP delas med antalet invånare. Är det antalet osäkert blir också svaret osäkert. Därför ska man fråga hur statistiken har samlats in.'),
+  V('En minister säger: ”Vi byggde skolor, och därför sjönk barnadödligheten.” Samma år kom vaccin och rent vatten till hela landet. Vad är den bästa kritiken?', 'Flera saker ändrades samtidigt',
+    [['Skolor har aldrig betydelse för hälsan','Kan kunskap påverka hur föräldrar tar hand om sina barn?'],['Barnadödlighet går inte att mäta','Är det siffran eller förklaringen som är tveksam?']],
+    ['Kan man veta att det var just skolorna?','Räkna hur många förändringar som hände under samma år.'],
+    'Skolorna kan ha hjälpt, men vaccin och rent vatten kan ha betytt lika mycket eller mer. Man kan inte ge en enda sak hela äran.'),
+  T('FN har ett index mellan 0 och 1 som visar mer om livet i ett land än bara pengar. Vilken förkortning har det?', 'HDI', ['hdi','hdi-index','human development index'],
+    [['BNP','BNP mäter bara det som produceras. Vilket mått väger ihop flera saker?'],['FN','Det är organisationen. Vad heter dess mått?']],
+    ['Vilket mått i förklaringen har mer än pengar i sig?','Förkortningen har tre bokstäver och börjar på H.'],
+    'HDI står för Human Development Index. Ju närmare 1, desto bättre är villkoren i genomsnitt.', 'Leta i förklaringen efter måttet som väger ihop tre saker.'),
+  O('Du ska undersöka varför fler flickor slutar skolan i ett område än i ett annat. Ordna stegen.', ['Jämföra siffror från samma år för båda områdena','Skriva en tydlig fråga','Dra en slutsats och säga vad som är osäkert','Hämta statistik från en känd källa'], 'BDAC',
+    ['Vad måste du veta innan du letar efter statistik?','Börja med frågan. Sluta med det du kommer fram till.'],
+    'Först skriver du frågan (B). Sedan hämtar du statistik (D), jämför siffrorna (A) och drar en slutsats där du också säger vad som är osäkert (C).', 'Kan du jämföra siffror innan du har hämtat dem? Vad är det allra första steget?'),
+  V('Två påhittade länder har samma medellivslängd, 74 år. I land P är BNP per person 8 000 dollar. I land Q är det 30 000 dollar. Vilken slutsats är rimligast?', 'P använder pengarna bra',
+    [['Q måste ha friskare invånare','Vad säger medellivslängden om de två länderna?'],['P måste ha räknat fel','Finns det verkliga länder med låg BNP och lång medellivslängd?']],
+    ['Vilket land når samma resultat med mindre pengar?','Jämför pengarna med resultatet. Vad kan P ha satsat på?'],
+    'P når samma medellivslängd med mycket mindre pengar. Det kan bero på att landet satsar på vård, skola och vatten för alla.')
+];
+
 omrade({ arskurs:'9', amne:'geografi', omrade:'hallbar-utveckling', namn:'Hållbar utveckling',
   vadKanDu:[
     { del:'geografi-ak9-klimatforandringar', spar:1, uppgift:S1[1] },
+    { del:'geografi-ak9-levnadsvillkor', spar:1, uppgift:L1[0] },
     { del:'geografi-ak9-klimatforandringar', spar:1, uppgift:S1[4] },
+    { del:'geografi-ak9-levnadsvillkor', spar:2, uppgift:L2[1] },
     { del:'geografi-ak9-klimatforandringar', spar:2, uppgift:S2[2] },
-    { del:'geografi-ak9-klimatforandringar', spar:2, uppgift:S2[4] },
     { del:'geografi-ak9-klimatforandringar', spar:3, uppgift:S3[2] },
+    { del:'geografi-ak9-levnadsvillkor', spar:3, uppgift:L3[0] },
     { del:'geografi-ak9-klimatforandringar', spar:3, uppgift:S3[6] }
   ],
   delar:{
@@ -428,6 +542,44 @@ omrade({ arskurs:'9', amne:'geografi', omrade:'hallbar-utveckling', namn:'Hållb
           1:'Bussarna minskar utsläppen, för färre åker bil. En nackdel är att de som bor långt bort kanske ändå kör. Träden är en anpassning till heta somrar. En fördel är att barn och äldre får skugga. En nackdel är att utsläppen inte minskar mycket. Jag väljer bussarna, för de hjälper mot orsaken.',
           2:'Förslagen skiljer sig åt på ett viktigt sätt. Bussarna minskar utsläppen, medan träden är en anpassning. En fördel med bussarna är att luften i staden också blir renare. En nackdel är att en enda stad inte kan stoppa uppvärmningen själv. Träden ger skugga redan om några år, och det är bra för små barn och äldre. Nackdelen är att de inte ändrar orsaken till värmen. Jag väljer träden, eftersom staden redan har varma somrar. Bussarna kan komma när det finns mer pengar.',
           3:'Bussar och träd löser olika problem. Bussarna angriper orsaken, alltså utsläppen från trafiken, och hjälper på lång sikt hela världen. Men nyttan blir liten om andra städer inte gör samma sak. Träden angriper följden och hjälper direkt dem som bor i Solberga. De behöver däremot vatten och skötsel, och de tar plats från parkeringar. Jag väljer bussarna, eftersom de också ger dem utan bil bättre möjligheter att resa. Valet betyder inte att värmen är oviktig. Staden kan börja med billig skugga på skolgårdarna, där behovet är störst.'
+        }
+      }
+    },
+    'geografi-ak9-levnadsvillkor':{
+      titel:'Levnadsvillkor i världen',
+      forklaring:[
+        '[[Levnadsvillkor|levnadsvillkor]] är hur människor har det: hälsa, skola, bostad, vatten, inkomst och trygghet. De jämförs med [[indikatorer|indikator]], till exempel [[BNP per person|bnp per person]], [[medellivslängd]] och [[barnadödlighet]].',
+        'Rikare länder har oftast längre medellivslängd, men inte alltid. Därför räcker inte BNP. FN:s index [[HDI|hdi]] väger ihop inkomst, utbildning och hälsa.',
+        'Utbildning och [[jämställdhet]] spelar stor roll. När fler flickor går i skolan får fler kvinnor egna pengar, och barnen är oftare friska. Naturresurser hjälper bara om pengarna används så att de når många.',
+        'Var försiktig när du drar slutsatser. Ett [[samband]] visar att två saker följs åt, men inte att den ena är orsaken. Ett genomsnitt kan dölja stora skillnader inom ett land.'
+      ],
+      exempel:{ titel:'Exempel: Jämför två öar', steg:[
+        'Två påhittade öar har samma BNP per person: 12 000 dollar.',
+        'På Nordön är barnadödligheten 9 av 1 000. På Sydön är den 60 av 1 000.',
+        'Pengarna i genomsnitt är lika, så de kan inte förklara skillnaden. Jag letar efter något annat.',
+        'På Nordön har alla rent vatten och gratis vård. På Sydön har bara hälften det.',
+        'Slutsats: Hur pengarna används kan vara en viktig förklaring. Men det kan finnas fler, så jag skriver ”kan bero på”.'
+      ] },
+      ord:{
+        'levnadsvillkor':'Hur människor har det, till exempel hälsa, skola, bostad och inkomst.',
+        'indikator':'Något man mäter för att kunna jämföra.',
+        'bnp per person':'Värdet av allt som produceras i ett land på ett år, delat med antalet invånare.',
+        'medellivslängd':'Hur gamla människor blir i genomsnitt.',
+        'barnadödlighet':'Hur många av 1 000 barn som dör före fem års ålder.',
+        'hdi':'Ett index från FN som väger ihop inkomst, utbildning och hälsa.',
+        'jämställdhet':'När kvinnor och män har samma rättigheter och möjligheter.',
+        'samband':'När två saker följs åt.'
+      },
+      antal:8,
+      spar:{ 1:L1, 2:L2, 3:L3 },
+      skriv:{
+        uppgift:'Här är siffror från 2024 (Världsbanken, avrundade):\n\nKenya: BNP per person 6 600 dollar, medellivslängd 64 år, barnadödlighet 39 av 1 000.\nRwanda: BNP per person 3 800 dollar, medellivslängd 68 år, barnadödlighet 38 av 1 000.\n\nJämför levnadsvillkoren i de två länderna. Vad kan skillnaderna bero på, och vad mer behöver du veta? Skriv 6–8 meningar.',
+        checklista:['Jag har jämfört minst två indikatorer.','Jag har använt siffror som bevis.','Jag har skrivit något som skillnaden kan bero på.','Jag har skrivit vad mer jag behöver veta.','Jag har skrivit 6–8 meningar.'],
+        exempel:'Kenya har högre BNP per person än Rwanda, men …',
+        modell:{
+          1:'Kenya har högre BNP per person än Rwanda. Det är 6 600 dollar i Kenya och 3 800 dollar i Rwanda. Men medellivslängden är 68 år i Rwanda och 64 år i Kenya. Barnadödligheten är nästan lika. Skillnaden kan bero på hur länderna använder pengarna till vård. Jag behöver veta hur många som har nära till en läkare.',
+          2:'Kenya är rikare än Rwanda om man ser på BNP per person: 6 600 dollar mot 3 800. Ändå lever människor i Rwanda i genomsnitt fyra år längre. Barnadödligheten är nästan lika, 39 och 38 av 1 000. Det visar att BNP inte räcker för att beskriva hur människor har det. Skillnaden kan bero på hur vården fungerar och om den når alla. Den kan också bero på vilka sjukdomar som är vanliga. Jag behöver veta mer om vård, vatten och utbildning i länderna.',
+          3:'BNP per person är mycket högre i Kenya som i Rwanda, 6 600 mot 3 800 dollar. Medellivslängden är ändå fyra år kortare i Kenya, medan barnadödligheten är nästan lika. Sambandet mellan pengar och hälsa finns alltså inte här. En möjlig förklaring är att Rwanda har satsat på vård som når många. En annan är att vissa sjukdomar är vanligare bland vuxna i Kenya, eftersom det är medellivslängden som skiljer och inte barnadödligheten. Men siffrorna bevisar inget av detta. De är också genomsnitt, så stora skillnader inom länderna kan vara dolda. Jag skulle vilja se siffror för olika områden, för kvinnor och män och för flera år.'
         }
       }
     }
