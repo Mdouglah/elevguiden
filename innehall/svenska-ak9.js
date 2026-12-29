@@ -1071,16 +1071,293 @@ const L3 = [
     'Teknik förändras snabbt, precis som råseglare och fotogenlampor. Känslan av att vara ny finns troligen kvar.', { figure:KOK })
 ];
 
+/* ---------- Ny del: Drama och teater (svenska-ak9-drama-och-teater) ---------- */
+const HISS = FIG.lastext('Hissen', [
+  'Personer: ALMA och JOEL. Plats: En hiss som har stannat.',
+  'ALMA: (trycker på larmknappen) De kommer säkert snart.',
+  'JOEL: Säkert. (Han sätter sig på golvet med ryggen mot henne.)',
+  'ALMA: Du kunde ha svarat på mitt sms.',
+  'JOEL: Jag har haft mycket.',
+  'ALMA: I tre veckor?',
+  '(Tystnad. JOEL tar fram ett paket kex, bryter ett i två delar och sträcker ut handen bakåt utan att vända sig om.)',
+  'JOEL: Det är de med citron. (ALMA tar biten.)',
+  'ALMA: Du minns det.'
+]);
+const AVSKED = FIG.lastext('Avskedet', [
+  'Personer: MIRO och FARMOR. Plats: Ett kök. En resväska står vid dörren.',
+  'FARMOR: Har du packat vantar?',
+  'MIRO: Det är maj, farmor.',
+  'FARMOR: Man vet aldrig. (Hon rättar till hans krage. Den är redan rak.)',
+  'MIRO: Jag är tillbaka om tre veckor.',
+  'FARMOR: Jaja. Tre veckor. Det är ingenting. (Hon vänder sig mot diskbänken och diskar en ren kopp.)'
+]);
+
+const T1 = [
+  V('Vad är ”Du minns det.” i scenen?', 'En replik',
+    [['En scenanvisning','Säger Alma orden, eller berättar de vad hon gör?'],['En rubrik','Var står rubriken i en text? Vem säger orden?']],
+    ['Vems namn står före orden?','Säger någon orden på scenen, eller gör någon något?'],
+    'Alma säger orden. Det som en person säger på scenen kallas replik.', { figure:HISS }),
+  V('Vad är ”JOEL tar fram ett paket kex” i scenen?', 'En scenanvisning',
+    [['En replik','Säger Joel orden högt? Var i texten står de?'],['En undertext','Undertext är det man menar men inte säger. Vad beskriver orden?']],
+    ['Orden står inom parentes. Vad brukar stå där?','Säger någon orden, eller berättar de vad någon gör?'],
+    'Orden berättar vad Joel gör. Det kallas scenanvisning och läses inte högt för publiken.', { figure:HISS }),
+  V('Vad är Alma sårad för?', 'Joel har inte svarat på hennes sms.',
+    [['Joel har ätit upp hennes kex.','Vad gör Joel med kexet? Vad säger Alma om de tre veckorna?'],['Joel har stoppat hissen.','Vem har stoppat hissen? Vad säger Alma om de tre veckorna?']],
+    ['Läs Almas andra replik.','Vad har hänt under tre veckor?'],
+    'Alma säger ”Du kunde ha svarat på mitt sms” och ”I tre veckor?”. Hon har väntat på ett svar.', { figure:HISS }),
+  V('Vad menar farmor när hon säger ”Har du packat vantar?”', 'Hon bryr sig om Miro och är orolig.',
+    [['Hon tror att det är vinter ute.','Miro säger att det är maj. Tror du att farmor inte vet det?'],['Hon vill att Miro ska köpa vantar.','Säger farmor något om att köpa? Vad gör hon med kragen?']],
+    ['Vad brukar man fråga någon som ska resa bort?','Titta på vad farmor gör med Miros krage.'],
+    'Frågan om vantar är ett sätt att visa omtanke. Det hon menar men inte säger kallas undertext.', { figure:AVSKED }),
+  V('Vad betyder undertext?', 'Det personen menar men inte säger',
+    [['Texten under en bild i en tidning','Den kallas bildtext. Vad handlar det om i en pjäs?'],['Texten som står allra sist i en pjäs','Handlar det om var orden står? Vad ligger under orden?']],
+    ['Dela ordet: under och text. Vad kan ligga under det någon säger?','Tänk dig att någon säger ”Det är lugnt” med tårar i ögonen.'],
+    'Undertexten är tanken eller känslan bakom orden. Publiken förstår den genom det personen gör.'),
+  V('Vem berättar i en pjäs vad personerna tänker?', 'Oftast ingen, så publiken får själv förstå det.',
+    [['Alltid en berättare, som står vid sidan av scenen.','Har du sett en pjäs där ingen berättare fanns? Hur förstod du då?'],['Alltid regissören, som läser upp tankarna.','Vad gör regissören: spelar med eller bestämmer hur det ska spelas?']],
+    ['Vad ser och hör den som sitter i publiken?','En novell kan skriva ”hon var rädd”. Hur visar en skådespelare det?'],
+    'Publiken ser vad personerna gör och hör vad de säger. Av det får den själv dra slutsatser.'),
+  V('Hur vet man i en pjästext vem som pratar?', 'Namnet står före repliken.',
+    [['Repliken står inom citattecken.','Hur ser det ut i scenen om hissen? Finns det citattecken?'],['Repliken står inom parentes.','Vad är det som står inom parentes i scenen om hissen?']],
+    ['Titta längst till vänster på raderna.','Vad står det före varje kolon?'],
+    'Namnet och ett kolon visar vem som pratar. Det som står inom parentes är scenanvisningar.', { figure:HISS }),
+  V('Vilken scenanvisning visar bäst att någon är nervös?', '(Hon viker servetten, vecklar ut den och viker den igen.)',
+    [['(Hon viker servetten och lägger den prydligt på bordet.)','Gör hon det en gång eller många gånger? Vad visar det?'],['(Hon är nervös för mötet och tänker på det hela tiden.)','Kan publiken se en tanke? Vad kan publiken se?']],
+    ['Vad gör kroppen när man är nervös?','En scenanvisning ska gå att se. I vilken finns en rörelse som inte tar slut?'],
+    'Att vika samma servett om och om igen syns på scenen och visar oro. En tanke kan publiken inte se.'),
+  fast({ kind:'text', instr:'Skriv ett ord.', prompt:'Vad kallas den person som bestämmer hur en pjäs ska spelas?', answer:'regissör', accept:['regissören','Regissör','regisör','regissor'],
+    hints:['Samma yrke finns när man gör film.','Ordet börjar på reg-.'],
+    solution:'Regissören bestämmer tillsammans med skådespelarna hur scenen ska spelas.',
+    diagnose: raw => String(raw).trim() ? 'Skådespelaren spelar och dramatikern skriver. Vem leder arbetet på scenen?' : null })
+];
+
+const T2 = [
+  V('Joel säger ”Jag har haft mycket”. Vilken undertext passar bäst med det han gör?', 'Jag skäms och vet inte vad jag ska säga.',
+    [['Jag är stolt över allt som jag har gjort.','Hur sitter Joel? Är det så man sitter när man är stolt?'],['Jag vill berätta allt om min vecka för dig.','Berättar Joel något mer? Åt vilket håll sitter han?']],
+    ['Hur sitter Joel när han säger det?','Vad kan det betyda att man inte tittar på den man pratar med?'],
+    'Joel sitter med ryggen mot Alma och svarar kort. Det visar att han undviker något, troligen för att han skäms.', { figure:HISS }),
+  V('Vad betyder kexet i scenen?', 'Joel försöker bli vän igen utan att säga det.',
+    [['Joel är hungrig och vill äta i lugn och ro.','Vad gör Joel med den andra halvan?'],['Joel vill visa att hissen snart är lagad.','Har kexet något med hissen att göra? Vem får den andra halvan?']],
+    ['Vad gör Joel med kexet, och hur gör han det?','Han kommer ihåg vilken smak Alma tycker om. Vad säger det?'],
+    'Joel delar kexet och räcker det bakåt. Det är hans sätt att säga förlåt.', { figure:HISS }),
+  V('Farmor diskar en kopp som redan är ren. Vad visar det?', 'Hon vill inte att Miro ska se att hon är ledsen.',
+    [['Hon tycker att Miro borde ha diskat bättre.','Säger hon något om disken? Åt vilket håll vänder hon sig?'],['Hon tänker bjuda på mer kaffe innan han går.','Finns det något i scenen som visar det? Åt vilket håll vänder hon sig?']],
+    ['Varför gör man något som inte behövs?','Hon säger att tre veckor är ingenting. Stämmer det med vad hon gör?'],
+    'Orden säger att allt är bra. Men hon vänder sig bort och gör något onödigt. Då förstår publiken att hon är ledsen.', { figure:AVSKED }),
+  V('Vad vill Alma i början av scenen?', 'Att Joel ska förklara varför han inte har svarat',
+    [['Att Joel ska laga hissen före kvällen','Säger Alma något om att laga? Vad tar hon upp i stället?'],['Att Joel ska sluta prata med henne','Vem är det som börjar tala om sms:et?']],
+    ['Vad är det Alma tar upp så fort hon har tryckt på larmet?','En scen drivs av att någon vill något. Vad frågar Alma efter?'],
+    'Alma pressar Joel med två repliker om sms:et. Hon vill ha en förklaring, och Joel vill slippa ge den. Det är konflikten.', { figure:HISS }),
+  V('Varför passar det bra att scenen utspelar sig i en hiss som har stannat?', 'De kan inte gå ifrån varandra och måste prata.',
+    [['De får lära sig hur en hiss fungerar.','Pratar de om hur hissen fungerar? Vad händer med dem där inne?'],['De har gott om plats att röra sig på.','Hur stor är en hiss? Vad händer med dem där inne?']],
+    ['Vad hade Joel kunnat göra om de träffats på gatan?','Vad händer med två osams personer som inte kan gå därifrån?'],
+    'I en hiss går det inte att undvika någon. Platsen tvingar fram samtalet.', { figure:HISS }),
+  V('Miro ska säga repliken ”Jag är tillbaka om tre veckor” så att publiken förstår att han själv är orolig. Vilken scenanvisning passar bäst?', '(tittar på resväskan, inte på farmor)',
+    [['(skrattar och kastar upp väskan på axeln)','Hur känns det att skratta och slänga en väska? Är det oro?'],['(med hög och klar röst rakt mot publiken)','Vad visar en hög, klar röst? Är det oro?']],
+    ['Vad gör man med blicken när något är jobbigt?','Välj det som inte riktigt stämmer med de lugna orden.'],
+    'Orden är lugna, men blicken flyr. När ord och handling inte stämmer överens märks undertexten.', { figure:AVSKED }),
+  V('Vad är skillnaden mellan en akt och en scen?', 'En akt är en större del och kan innehålla flera scener.',
+    [['En akt är det som sägs, och en scen är det som görs.','Vad kallas det som sägs? Handlar akt och scen om pjäsens delar?'],['En akt är för barn, och en scen är för vuxna.','Har orden med publikens ålder att göra? Tänk på en bok med delar och kapitel.']],
+    ['Jämför med en bok som har delar och kapitel.','Vilken av dem är störst?'],
+    'Långa pjäser delas in i akter, och varje akt kan delas in i scener. Det liknar delar och kapitel i en bok.'),
+  V('Hur blir den här meningen till dramatik? ”Lea blev arg och sa att hon aldrig ville se honom igen.”', 'LEA: (slår igen boken) Gå.',
+    [['LEA: Jag blev arg och ville aldrig se honom.','Säger man så till någon i ett gräl? Vad skulle Lea säga just då?'],['LEA: (är arg och vill aldrig se honom igen)','Vad säger Lea på scenen? Kan publiken se vad hon vill?']],
+    ['Vad skulle publiken få höra och se?','Det ska finnas något som sägs och något som görs, här och nu.'],
+    'Berättelsen förklarar känslan. I pjäsen visas den genom en handling och en kort replik.'),
+  V('Två skådespelare spelar farmor olika. Den ena är sträng, den andra är öm. Kan båda ha rätt?', 'Ja, om det de gör stämmer med texten.',
+    [['Nej, det finns bara ett sätt som är rätt.','Står det i texten exakt hur varje replik ska låta?'],['Ja, för texten spelar ingen roll på en scen.','Vad händer om de byter ut det som står? Vad är det de tolkar?']],
+    ['Vad gör en skådespelare med en text?','Jämför med att tolka en dikt. Vad behöver en tolkning?'],
+    'En scen går att tolka på flera sätt. Men tolkningen måste hålla ihop med repliker och scenanvisningar.', { figure:AVSKED })
+];
+
+const T3 = [
+  V('Den sista repliken i Hissen är ”Du minns det”. Vad har förändrats sedan början?', 'Alma har slutat anklaga och börjat närma sig.',
+    [['Alma har vunnit grälet och är nöjd med det.','Låter repliken som en seger? Vad är det Joel minns?'],['Alma har gett upp och vill inte prata mer.','Tar hon emot kexet eller inte? Vad säger det?']],
+    ['Jämför med Almas replik ”I tre veckor?”. Hur skiljer sig tonen?','Vad gör Alma precis innan hon säger det?'],
+    'Alma tar emot kexet och säger något vänligt. Problemet är inte löst, men avståndet mellan dem har minskat.', { figure:HISS }),
+  V('Någon vill lägga till repliken: ”JOEL: Förlåt att jag inte svarade, jag skämdes.” Vad är risken?', 'Publiken får inte längre något att tolka.',
+    [['Publiken förstår inte längre vad Joel känner.','Blir känslan mer eller mindre tydlig med den repliken?'],['Publiken tror att Joel är arg på Alma.','Låter repliken arg? Vad händer med undertexten?']],
+    ['Vad händer med undertexten när den sägs högt?','Vad gör kexet onödigt?'],
+    'När Joel säger allt rakt ut försvinner undertexten. Kexet säger redan förlåt, och publiken får upptäcka det själv.', { figure:HISS }),
+  V('Vad gör ”(Tystnad.)” i scenen?', 'Den visar att Joel inte har något bra svar.',
+    [['Den visar att skådespelarna har glömt sin text.','Står tystnaden i manus eller blir den av misstag?'],['Den visar att scenen är slut och ridån går ner.','Vad händer efter tystnaden?']],
+    ['Vilken fråga har Alma just ställt?','En paus kan säga lika mycket som en replik. Vad säger den här?'],
+    'Alma frågar ”I tre veckor?”. Tystnaden är Joels svar: han kan inte försvara sig.', { figure:HISS }),
+  V('Avskedet ska göras om till en novell. Vad kan novellen göra som scenen inte kan?', 'Berätta direkt vad farmor tänker medan hon diskar',
+    [['Visa att farmor vänder sig bort när hon talar','Kan man visa det på en scen också? Vad är omöjligt att se?'],['Låta Miro och farmor prata med varandra','Finns det samtal i pjäsen redan? Vad är omöjligt att se?']],
+    ['Vad kan en publik aldrig se?','Tänk på skillnaden mellan det som syns utanpå och det som finns inuti.'],
+    'En novell kan gå in i en persons huvud. På en scen måste tankarna visas genom det som sägs och görs.', { figure:AVSKED }),
+  V('Farmor rättar till en krage som redan är rak. Hur fungerar detaljen?', 'Den visar att hon vill hålla kvar Miro lite till.',
+    [['Den visar att hon ser dåligt och borde ha glasögon.','Finns det stöd för det i scenen? Vad gör hon med koppen sedan?'],['Den visar att hon tycker att Miro är slarvig.','Kragen är redan rak. Vad är det hon egentligen gör?']],
+    ['Det finns två onödiga handlingar i scenen. Vilka?','Varför rör man vid någon som snart ska gå?'],
+    'Kragen och koppen är båda onödiga att göra något åt. De visar att hon vill dra ut på stunden.', { figure:AVSKED }),
+  V('En regissör vill att Hissen ska kännas komisk. Vilken ändring påverkar undertexten minst?', 'Larmet spelar glad musik medan de tiger.',
+    [['Joel äter upp hela kexet själv och ler.','Vad hände med Joels försök att bli vän igen?'],['Alma skrattar åt att han inte har svarat.','Vad hände med det som Alma är sårad för?']],
+    ['Vad är viktigast i scenen? Vilken ändring rör inte det?','Undertexten finns i sms:et och kexet. Vilken ändring lämnar båda ifred?'],
+    'Musiken gör situationen rolig, men Alma är fortfarande sårad och Joel försöker fortfarande bli vän. De andra ändringarna tar bort konflikten eller försoningen.', { figure:HISS }),
+  V('Vilken replik har tydligast undertext? Situationen: Noor har inte blivit bjuden på Leos fest.', 'NOOR: Vad roligt för er. Hoppas att det inte regnar.',
+    [['NOOR: Jag är ledsen för att jag inte är bjuden.','Säger Noor precis vad hon känner? Finns det något kvar under orden?'],['NOOR: Hur många kommer på festen på lördag?','Kan det vara en vanlig fråga? Vilken replik säger en sak men menar en annan?']],
+    ['I vilken replik stämmer orden inte med känslan?','Vad menar man om man önskar någon tur på ett lite kallt sätt?'],
+    'Orden är artiga, men de låter kyliga i situationen. Läsaren förstår att Noor är sårad utan att hon säger det.'),
+  V('Varför står det oftast bara lite i scenanvisningarna?', 'Skådespelare och regissör ska få göra sin tolkning.',
+    [['Publiken ska inte hinna läsa så mycket under pjäsen.','Får publiken läsa scenanvisningarna? Vilka är de skrivna för?'],['Författaren har inte bestämt vad pjäsen handlar om.','Vet författaren vad som händer i scenen? Vad lämnas åt andra?']],
+    ['Vilka läser scenanvisningarna?','Tänk på att samma pjäs kan spelas på många sätt.'],
+    'En pjäs blir färdig först när den spelas. Därför lämnar författaren ofta plats för andras tolkning.'),
+  V('Vilken konflikt driver Avskedet?', 'Farmor vill inte visa att hon är ledsen, men det märks.',
+    [['Farmor vill att Miro ska diska, men han vägrar.','Ber farmor Miro att diska? Vem är det som diskar?'],['Farmor vill följa med på resan, men får inte.','Säger farmor något om att följa med? Vad försöker hon dölja?']],
+    ['Grälar de? Eller finns konflikten inuti någon?','Jämför det farmor säger med det hon gör.'],
+    'Det är en inre konflikt. Farmor säger att tre veckor är ingenting, men hennes händer visar något annat.', { figure:AVSKED })
+];
+
+/* ---------- Ny del: Författare och deras tid (svenska-ak9-forfattare-och-tid) ---------- */
+const LINJE = FIG.lastext('Sex verk och deras tid', [
+  '1856: Hertha av Fredrika Bremer, Sverige. Ogifta kvinnor var oftast omyndiga hela livet.',
+  '1879: Ett dockhem av Henrik Ibsen, Norge. I ett äktenskap var det mannen som bestämde över pengarna.',
+  '1906: Nils Holgerssons underbara resa av Selma Lagerlöf, Sverige. Folkskolan ville ha en ny läsebok om landet.',
+  '1940: Kallocain av Karin Boye, Sverige. Andra världskriget pågick, och flera länder i Europa var diktaturer.',
+  '1945: Pippi Långstrump av Astrid Lindgren, Sverige. Barn skulle lyda, och aga var vanligt.',
+  '1958: Allt går sönder av Chinua Achebe, Nigeria. Landet var fortfarande en brittisk koloni.'
+]);
+const HERTHA = FIG.lastext('Hertha och lagen', [
+  'I mitten av 1800-talet diskuterade man i Sverige om ogifta kvinnor skulle få bestämma över sig själva. 1856 gav Fredrika Bremer ut romanen Hertha, om en kvinna som kämpar för frihet.',
+  'Boken väckte stark debatt. 1858 beslutade riksdagen att ogifta kvinnor över 25 år kunde ansöka om att bli myndiga. 1863 behövde de inte längre ansöka.'
+]);
+const PIPPI = FIG.lastext('Pippi får kritik', [
+  'Pippi Långstrump kom ut 1945. Många barn älskade den starka flickan som bestämde själv. Men 1946 kritiserade en professor boken hårt i en tidning. Han tyckte att Pippi betedde sig onormalt.',
+  '1978 höll Astrid Lindgren ett känt tal mot våld mot barn. Året därpå blev barnaga förbjuden i Sverige.'
+]);
+const NILS = FIG.lastext('En bok på beställning', [
+  'I början av 1900-talet ville folkskollärarnas förening ha en ny läsebok. Den skulle lära barnen om Sverige. Selma Lagerlöf fick frågan.',
+  'Hon lät en pojke bli liten som en tumme och flyga med vildgäss över landet. Boken använde den nya stavningen, som skolan började med 1906. År 1909 fick hon Nobelpriset i litteratur, som första kvinna.'
+]);
+
+const W1 = [
+  V('Vem skrev Nils Holgerssons underbara resa?', 'Selma Lagerlöf',
+    [['Astrid Lindgren','Vilken bok av Astrid Lindgren finns på tidslinjen?'],['Karin Boye','Vilken bok av Karin Boye finns på tidslinjen?']],
+    ['Leta efter bokens titel på tidslinjen.','Titta vid året 1906.'],
+    'Selma Lagerlöf skrev boken om Nils, som flyger över Sverige med vildgässen.', { figure:LINJE }),
+  V('Vad betyder det att någon var omyndig?', 'Personen fick inte bestämma själv enligt lagen.',
+    [['Personen hade ingen mun och kunde inte tala.','Ordet låter så, men vad handlar det om i lagen?'],['Personen var utvald att styra landet.','Är det mer eller mindre makt? Tänk på barn i dag, som är omyndiga.']],
+    ['I dag är barn omyndiga tills de fyller 18. Vad får de inte göra själva?','Tänk på pengar och avtal.'],
+    'Den som är omyndig får inte själv bestämma över till exempel pengar och avtal. Någon annan gör det.'),
+  V('Vad var ovanligt med Pippi 1945?', 'Hon bestämde själv i stället för att lyda.',
+    [['Hon gick i skolan varje dag.','Brukar Pippi vara i skolan? Hur skulle barn vara enligt tidslinjen?'],['Hon var den första flickan i en bok.','Hur gammal är Hertha på tidslinjen? Hur skulle barn vara på 1940-talet?']],
+    ['Hur skulle barn vara på den tiden?','Jämför med hur Pippi är. Vad är tvärtom?'],
+    'På 1940-talet skulle barn lyda. Pippi gör som hon vill, och det var därför hon både älskades och kritiserades.', { figure:LINJE }),
+  V('Vilket verk kom ut under andra världskriget och handlar om en stat som kontrollerar allt?', 'Kallocain',
+    [['Ett dockhem','När kom den ut? Var det krig då?'],['Hertha','När kom den ut? Var det krig då?']],
+    ['Andra världskriget var 1939–1945.','Leta efter året 1940 på tidslinjen.'],
+    'Kallocain kom ut 1940. Karin Boye hade besökt både Tyskland och Sovjetunionen, som var diktaturer.', { figure:LINJE }),
+  V('Vilket land kom Chinua Achebe från?', 'Nigeria',
+    [['Norge','Vilken författare på tidslinjen är från Norge?'],['Storbritannien','Storbritannien styrde landet. Men var bodde författaren?']],
+    ['Leta efter Allt går sönder på tidslinjen.','Landet ligger i Västafrika.'],
+    'Chinua Achebe var från Nigeria, som var en brittisk koloni när boken kom ut.', { figure:LINJE }),
+  V('Vad är en dystopi?', 'En berättelse om en dålig framtid',
+    [['En berättelse om en lycklig barndom','Är dystopi något ljust eller mörkt? Tänk på Kallocain.'],['En berättelse om en verklig person','Vad kallas en bok om någons liv? Tänk på Kallocain.']],
+    ['Kallocain är en dystopi. Hur är samhället i den?','I en dystopi har något gått fel med samhället.'],
+    'I en dystopi är framtiden sämre än nutiden. Ofta är den en varning.'),
+  V('Vad är en koloni?', 'Ett land som styrs av ett annat land',
+    [['Ett land som ligger på en ö','Handlar ordet om var landet ligger eller om vem som bestämmer?'],['Ett land som har vunnit ett krig','Nigeria var en koloni. Vem bestämde där före 1960?']],
+    ['Nigeria var en koloni till 1960. Vilka bestämde över landet?','Tänk på ordet självständig. En koloni är inte det.'],
+    'En koloni styrs av ett annat land. Nigeria styrdes av Storbritannien till 1960.'),
+  () => numQ({ instr:'Skriv året.', prompt:'Vilket år kom Pippi Långstrump ut?', answer:1945, figure:LINJE,
+    wrongs:[[1940,'Det året kom Kallocain. Titta på raden under.'],[1958,'Det året kom Allt går sönder. Titta på raden ovanför.'],[1906,'Det året kom boken om Nils Holgersson. Leta efter Astrid Lindgren.']],
+    hints:['Leta efter Astrid Lindgren på tidslinjen.','Det var samma år som andra världskriget tog slut.'],
+    solution:'Pippi Långstrump kom ut 1945.' }),
+  V('Vad handlar Ett dockhem om?', 'En gift kvinna som i hemlighet har lånat pengar',
+    [['En liten flicka som får ett dockskåp','Vem hade makten över pengarna i ett äktenskap 1879?'],['En dockmakare som flyttar till Norge','Titeln är en bild. Vad står det på tidslinjen om äktenskap?']],
+    ['Titeln är ett bildspråk. En vuxen kvinna behandlas som en docka.','På tidslinjen står det något om pengar i äktenskap.'],
+    'Nora har lånat pengar för att rädda sin sjuke man. Det fick hon inte göra utan hans tillåtelse. Till slut lämnar hon hemmet.', { figure:LINJE })
+];
+
+const W2 = [
+  V('Vad har Hertha och Ett dockhem gemensamt?', 'De handlar om kvinnor som inte fick bestämma själva.',
+    [['De handlar om barn som skulle lära sig geografi.','Vilket verk på tidslinjen handlar om det? Läs om 1856 och 1879.'],['De handlar om länder som styrdes av andra länder.','Vilket verk på tidslinjen handlar om det? Läs om 1856 och 1879.']],
+    ['Läs om tiden vid 1856 och 1879.','Vilka saknade makt enligt båda raderna?'],
+    'Hertha är ogift och Nora i Ett dockhem är gift, men ingen av dem får bestämma över sitt eget liv.', { figure:LINJE }),
+  V('Hur märks tiden i boken om Nils Holgersson?', 'Den skulle lära folkskolans barn om Sverige.',
+    [['Den skulle varna för krig i Europa.','Står det något om krig? Vilka beställde boken?'],['Den skulle få barn att sluta lyda.','Vilken annan bok passar det bättre på? Vilka beställde den här boken?']],
+    ['Vilka ville ha boken, och varför?','Varför får Nils flyga över hela landet?'],
+    'Lärarna ville ha en ny läsebok om landet. Därför flyger Nils över hela Sverige, och läsaren lär sig geografi på vägen.', { figure:NILS }),
+  V('Varför kan man säga att Kallocain är en varning?', 'Den visar hur det kan gå när en stat styr allt.',
+    [['Den visar hur man blandar farliga ämnen.','Boken har ett påhittat medel. Men vad är det som är farligt i berättelsen?'],['Den visar hur man vinner ett världskrig.','Kom boken ut under kriget? Vad handlar den om?']],
+    ['Vad hände i Europa 1940?','I boken kan staten till och med ta reda på vad människor tänker. Vad vill författaren säga med det?'],
+    'Karin Boye hade sett diktaturer på nära håll. I boken drar hon ut tanken längre: där är inte ens tankarna fria.', { figure:LINJE }),
+  V('Många böcker om Afrika var skrivna av européer. Vad gjorde Chinua Achebe annorlunda?', 'Han berättade från byns håll.',
+    [['Han berättade från missionärernas håll.','Vilkas håll hade många böcker redan? Vad ville Achebe ändra på?'],['Han berättade om en resa i Europa.','Var utspelar sig boken? Vems perspektiv saknades i böckerna?']],
+    ['Vems perspektiv saknades i böckerna?','Boken handlar om en by i igbofolket i Nigeria. Vilka får läsaren följa?'],
+    'I Allt går sönder får läsaren följa människorna i byn när kolonialmakten kommer. Det perspektivet hade ofta saknats.'),
+  V('Varför blev Pippi kritiserad 1946?', 'Hon bröt mot tidens syn på hur barn skulle vara.',
+    [['Hon var med i en bok som ingen ville läsa.','Vad tyckte många barn om boken?'],['Hon var med i en bok som var för gammal.','När kom boken ut, och när kom kritiken?']],
+    ['Vad tyckte professorn om hur Pippi betedde sig?','Jämför Pippi med hur barn skulle vara på 1940-talet.'],
+    'Barn skulle lyda, och Pippi gjorde tvärtom. Kritiken säger lika mycket om tiden som om boken.', { figure:PIPPI }),
+  V('Vilken mening binder ihop verket med tiden?', 'Lagerlöf skrev om hela landet, eftersom skolan ville ha en ny läsebok.',
+    [['Lagerlöf skrev boken om Nils, som är både spännande och rolig att läsa.','Säger meningen något om tiden, eller bara om boken?'],['Lagerlöf föddes 1858 och dog 1940 på Mårbacka i Värmland.','Säger meningen något om verket, eller bara om författaren?']],
+    ['Meningen ska ha med både boken och något om tiden.','Leta efter ett ord som visar orsak.'],
+    'Ordet ”eftersom” binder ihop verket med något som hände i tiden. De andra meningarna har bara den ena delen.', { figure:NILS }),
+  V('I vilken ordning kom verken ut?', 'Hertha – Kallocain – Allt går sönder',
+    [['Kallocain – Hertha – Allt går sönder','Vilket av verken är från 1800-talet?'],['Hertha – Allt går sönder – Kallocain','Vilket kom först av 1940 och 1958?']],
+    ['Leta upp de tre årtalen på tidslinjen.','Börja med det som är från 1800-talet.'],
+    'Hertha kom 1856, Kallocain 1940 och Allt går sönder 1958.', { instr:'Välj rätt ordning.', figure:LINJE }),
+  V('Vad kan du lära dig om en tid genom att läsa kritiken mot en bok?', 'Vad människor då tyckte var rätt och fel',
+    [['Hur många böcker som såldes varje år','Handlar kritik om siffror eller om åsikter?'],['Hur gammal författaren var när boken kom','Var skulle du leta efter det? Vad visar kritik i stället?']],
+    ['Professorn tyckte att Pippi var onormal. Vad säger det om professorns tid?','Den som kritiserar visar också vad den själv tycker är normalt.'],
+    'Kritiken visar tidens värderingar. Det som retade läsare då kan kännas självklart i dag.', { figure:PIPPI }),
+  V('Vad är Ett dockhem för sorts text?', 'En pjäs',
+    [['En roman','Hertha och Kallocain är romaner. Var visades Ett dockhem första gången?'],['En dikt','Skrevs den i korta rader? Var visades den första gången?']],
+    ['Den spelades första gången i Köpenhamn 1879.','Vad kallas en text som är skriven för att spelas?'],
+    'Ett dockhem är en pjäs. Den spelas fortfarande på scener över hela världen.')
+];
+
+const W3 = [
+  V('Hertha kom 1856 och lagen ändrades 1858. Vilken slutsats är rimligast?', 'Boken var en av flera röster i en debatt som redan pågick.',
+    [['Boken var orsaken, för den kom före lagen.','Räcker det att något kommer före? Vad diskuterades redan?'],['Boken hade ingen betydelse, för riksdagen bestämmer lagar.','Vad hände när boken kom ut? Kan en debatt påverka dem som bestämmer?']],
+    ['Läs den första meningen. När började diskussionen?','Att något händer efteråt visar inte vad det beror på.'],
+    'Frågan diskuterades redan innan boken kom. Boken väckte debatt och kan ha hjälpt till, men den gjorde det inte ensam.', { figure:HERTHA }),
+  V('Någon skriver: ”Astrid Lindgren förbjöd barnaga i Sverige.” Hur blir meningen mer korrekt?', 'Hon talade mot våld mot barn 1978, och 1979 ändrades lagen.',
+    [['Hon skrev lagen 1979, efter att ha hållit ett tal om Pippi.','Kan en författare skriva en lag? Vad handlade talet om?'],['Hon förbjöd aga i sina böcker redan 1945, långt före lagen.','Kan man förbjuda något i en bok? Vem beslutar om lagar?']],
+    ['Vem beslutar om lagar i Sverige?','Vad kan man säga säkert, och vad vore att lägga till något?'],
+    'Den säkra versionen säger vad som hände och när. Den påstår inte att en person ensam ändrade lagen.', { figure:PIPPI }),
+  V('Fyra av de sex författarna på tidslinjen är från Sverige. Vad betyder det för bilden vi får?', 'Vi ser mest den svenska historien och missar mycket annat.',
+    [['Vi ser att de bästa böckerna alltid är svenska.','Visar ett urval vilka som är bäst, eller vilka någon har valt?'],['Vi ser att det bara fanns två författare i andra länder.','Kan sex exempel visa hur många som finns?']],
+    ['Vem har valt ut de sex?','Vilka delar av världen finns inte med?'],
+    'Ett urval styr vad vi får se. Med andra författare hade tidslinjen berättat en annan historia.', { figure:LINJE }),
+  V('Chinua Achebe skrev på engelska. Vilket är det starkaste skälet för det valet?', 'Fler kunde läsa boken, även utanför Nigeria.',
+    [['Engelska är ett vackrare språk än igbo.','Går det att visa att ett språk är vackrare? Vad fick språkvalet för följd?'],['Han kunde inte något annat språk än engelska.','Han växte upp i en igbofamilj. Vad fick språkvalet för följd?']],
+    ['Vilka ville han nå?','Vem behövde få höra berättelsen från byns håll?'],
+    'Med engelskan nådde han läsare i många länder, också dem som hade läst européers böcker om Afrika.'),
+  V('Vad är den bästa invändningen mot att skriva på kolonialmaktens språk?', 'Den som bara kan sitt eget språk blir utan boken.',
+    [['Den som läser på engelska tycker alltid sämre om boken.','Finns det något som visar det? Vilka kan inte läsa boken alls?'],['Den som skriver på engelska måste flytta till England.','Måste man det? Vilka kan inte läsa boken alls?']],
+    ['Vilka i byn skulle kunna läsa boken på engelska?','Tänk på vem som får tillgång till en berättelse och vem som inte får det.'],
+    'Valet gav många läsare i världen men kunde stänga ute en del av dem som boken handlar om. Båda sidorna är rimliga.'),
+  V('Vad skiljer Kallocain från de fem andra verken på tidslinjen?', 'Den visar sin egen tid genom en påhittad framtid.',
+    [['Den är den enda som har med tiden att göra.','Hur är det med Hertha eller Pippi? Påverkades de av sin tid?'],['Den är den enda som är skriven av en kvinna.','Vilka andra på tidslinjen är kvinnor?']],
+    ['När utspelar sig berättelsen?','En dystopi handlar om framtiden. Men vad handlar den egentligen om?'],
+    'Kallocain utspelar sig i framtiden men handlar om diktaturerna på 1930- och 1940-talet.', { figure:LINJE }),
+  V('Vilken fråga hjälper dig mest att koppla ett verk till sin tid?', 'Vad fick människor inte göra då, och hur märks det i boken?',
+    [['Hur många sidor har boken, och hur lång tid tar den att läsa?','Säger sidantalet något om tiden då boken skrevs?'],['Vad tycker jag om boken, och vill jag läsa en till?','Säger din åsikt något om tiden då boken skrevs?']],
+    ['Vilken fråga har två delar: en om tiden och en om boken?','Tänk på Hertha, Nora och Pippi. Vad har de gemensamt?'],
+    'Frågan söker både i tiden och i verket. Många betydelsefulla böcker handlar om just det som inte var tillåtet.'),
+  V('Selma Lagerlöf fick i uppdrag att skriva en läsebok. Vilket påstående har stöd i texten?', 'En beställd bok kan också bli stor litteratur.',
+    [['En beställd bok blir alltid tråkig att läsa.','Hur gick det för boken och författaren?'],['En beställd bok måste handla om fåglar.','Var det fåglar som lärarna bad om?']],
+    ['Vad hände 1909?','Jämför uppdraget med hur boken blev.'],
+    'Boken skrevs för skolan men blev läst långt utanför den. Tre år efter att den första delen kom ut fick Selma Lagerlöf Nobelpriset.', { figure:NILS }),
+  V('En elev läser Hertha i dag och tycker att boken är onödig, för kvinnor får ju bestämma själva. Vilket svar är bäst?', 'Boken visar att det inte alltid har varit självklart.',
+    [['Boken visar att ingenting har ändrats sedan dess.','Stämmer det med vad som hände 1858 och 1863?'],['Boken måste läsas, för den är gammal.','Räcker ålder som skäl? Vad kan boken visa?']],
+    ['Varför är det självklart i dag? Var det självklart 1856?','Vad kan en gammal bok visa som en ny inte kan?'],
+    'Den som läser äldre böcker ser att rättigheter har vuxit fram. Någon fick kämpa för det som är självklart i dag.', { figure:HERTHA })
+];
+
 omrade({ arskurs:'9', amne:'svenska', omrade:'texter', namn:'Texter',
   vadKanDu:[
     { del:'svenska-ak9-berattartekniker', spar:1, uppgift:B1[3] },
     { del:'svenska-ak9-litteratur-forr-och-nu', spar:1, uppgift:L1[1] },
-    { del:'svenska-ak9-berattartekniker', spar:1, uppgift:B1[7] },
-    { del:'svenska-ak9-litteratur-forr-och-nu', spar:2, uppgift:L2[3] },
+    { del:'svenska-ak9-drama-och-teater', spar:1, uppgift:T1[1] },
+    { del:'svenska-ak9-forfattare-och-tid', spar:1, uppgift:W1[3] },
     { del:'svenska-ak9-berattartekniker', spar:2, uppgift:B2[7] },
     { del:'svenska-ak9-litteratur-forr-och-nu', spar:2, uppgift:L2[1] },
-    { del:'svenska-ak9-berattartekniker', spar:3, uppgift:B3[5] },
-    { del:'svenska-ak9-litteratur-forr-och-nu', spar:3, uppgift:L3[4] }
+    { del:'svenska-ak9-drama-och-teater', spar:2, uppgift:T2[2] },
+    { del:'svenska-ak9-forfattare-och-tid', spar:3, uppgift:W3[0] }
   ],
   delar:{
 'svenska-ak9-berattartekniker': {
@@ -1117,6 +1394,41 @@ omrade({ arskurs:'9', amne:'svenska', omrade:'texter', namn:'Texter',
     }
   }
 },
+'svenska-ak9-drama-och-teater': {
+  titel:'Drama och teater',
+  forklaring:[
+    'En [[pjäs]] är skriven för att spelas. Oftast finns det ingen berättare som säger vad personerna tänker. Publiken får förstå det själv.',
+    'Det en person säger kallas [[replik]]. Namnet står före. En [[scenanvisning]] berättar vad personerna gör eller hur scenen ser ut. Den står ofta inom parentes och läses inte högt för publiken.',
+    'Ofta säger personerna en sak men menar en annan. Det som ligger under orden kallas [[undertext]]. Leta efter ställen där orden inte stämmer med det personen gör.',
+    'En scen drivs framåt av en [[konflikt]]: personerna vill olika saker, eller någon försöker dölja något. En [[regissör]] bestämmer hur pjäsen ska spelas, så samma scen kan bli på många sätt.'
+  ],
+  exempel:{ titel:'Exempel: Hitta undertexten', steg:[
+    'Scenen: SAGA: (lägger ner telefonen) Det var ingen. Ska vi äta?',
+    'Repliken: Saga säger att det inte var någon.',
+    'Scenanvisningen: Hon lägger ner telefonen. Någon har alltså ringt eller skrivit.',
+    'Stämmer det överens? Nej. Och hon byter ämne snabbt.',
+    'Undertext: Jag vill inte prata om vem det var.'] },
+  ord:{
+    'pjäs':'En text som är skriven för att spelas.',
+    'replik':'Det en person säger på scenen.',
+    'scenanvisning':'Text som berättar vad personerna gör eller hur scenen ser ut.',
+    'undertext':'Det personen menar men inte säger.',
+    'konflikt':'När personer vill olika saker, eller när någon kämpar med sig själv.',
+    'regissör':'Den som bestämmer hur en pjäs ska spelas.'
+  },
+  antal:8,
+  spar:{ 1:T1, 2:T2, 3:T3 },
+  skriv:{
+    uppgift:'Skriv en kort scen med 6–10 repliker. Situationen: Två vänner sitter på en bänk och väntar på en buss. En av dem har en hemlighet men säger det inte rakt ut. Hitta på personerna.',
+    checklista:['Står namnet före varje replik?','Har du med minst två scenanvisningar?','Går det du skriver inom parentes att se eller höra på en scen?','Finns det en undertext, något som inte sägs rakt ut?','Vill personerna något?'],
+    exempel:'(TILDE och ISAK sitter på en bänk. TILDE tittar på tidtabellen för tredje gången.)',
+    modell:{
+      1:'(TILDE och ISAK sitter på en bänk.)\nISAK: Bussen är sen.\nTILDE: Mm.\nISAK: Vad är det?\nTILDE: Inget. (Hon knyter skorna, fast de redan är knutna.)\nISAK: Du kan berätta.\nTILDE: Där kommer bussen.',
+      2:'(TILDE och ISAK sitter på en bänk. ISAK bläddrar i sin mobil.)\nISAK: På lördag, då. Vem står i mål?\nTILDE: (tittar på vägen) Det löser sig.\nISAK: Det är ju du som står i mål.\nTILDE: Vera är bra.\nISAK: (sänker mobilen) Vera är reserv.\nTILDE: Inte så länge till, kanske.\n(Tystnad.)\nISAK: Har du sagt det till tränaren?\nTILDE: Bussen är sen i dag.',
+      3:'(En bänk i regn. ISAK håller ett paraply över dem båda. TILDE sitter lite för långt bort, så att ena axeln blir våt.)\nISAK: Du blir blöt.\nTILDE: Det gör inget.\nISAK: Du brukar klaga på regn.\nTILDE: Brukar jag? (Hon tar av sig lagets halsduk och viker den noga.) Det ska visst bli sol i helgen.\nISAK: Bra. Då spelar vi på gräs.\nTILDE: Ni spelar alltid bra på gräs.\n(ISAK ser på halsduken, sedan på TILDE.)\nISAK: Ni?\nTILDE: (lägger halsduken i hans knä) Den är ren. Jag tvättade den i går.\n(Han flyttar paraplyet så att det täcker hela henne. Hans egen axel blir våt.)'
+    }
+  }
+},
 'svenska-ak9-litteratur-forr-och-nu': {
   titel:'Litteratur förr och nu',
   forklaring:[
@@ -1147,6 +1459,40 @@ omrade({ arskurs:'9', amne:'svenska', omrade:'texter', namn:'Texter',
       1:'I texten från 1887 seglar man en råseglare. I den nya texten finns däremot en diskmaskin och en skärm. Språket är också olika. I den gamla texten står det ”kommo”, men i dag skriver vi ”kom”. Både Carlsson och Samir vill visa att de kan, men det blir fel. Att vilja verka duktig är tidlöst.',
       2:'Tiden syns på flera sätt i texterna. I Hemsöborna är det segelbåten som är tidsmarkör, och i den nya texten är det skärmen med beställningen. Språket skiljer sig också. Strindberg skriver ”kommo de äntligen i båt”, men i dag skriver vi ”kom”. Den gamla meningen är dessutom mycket lång, medan den nya texten har korta repliker. Det som är likt är att både Carlsson och Samir tar på sig något de inte kan. Den känslan är tidlös, för alla är nya någon gång.',
       3:'Texterna är skrivna med ungefär 140 års mellanrum, men de berättar nästan samma historia. Tiden syns i tekniken: råseglaren hör till 1800-talet, och skärmen i köket hör till vår tid. Den syns också i språket, till exempel i pluralformen ”kommo”. Berättarna gör däremot på olika sätt. Strindbergs berättare förklarar själv att Carlsson inte kan styra, medan den nya texten låter läsaren förstå det när diskmaskinen börjar brusa. I båda texterna kommer skrytet eller viljan först och misstaget sedan, och det är det som är komiskt. Orden om focken ”som inte fanns” är roliga än i dag. Det tidlösa är alltså inte sakerna, utan att en människa hellre gör fel än erkänner att den är osäker.'
+    }
+  }
+},
+'svenska-ak9-forfattare-och-tid': {
+  titel:'Författare och deras tid',
+  forklaring:[
+    'Alla författare lever i en viss tid. Lagar, krig, skola och synen på människor påverkar vad de skriver om. Det kallas författarens [[samtid]].',
+    'Fredrika Bremer skrev Hertha (1856) när ogifta kvinnor oftast var [[omyndiga|omyndig]]. Henrik Ibsen skrev pjäsen Ett dockhem (1879) om en gift kvinna som i hemlighet har lånat pengar. Selma Lagerlöf fick i uppdrag att skriva en läsebok, och det blev Nils Holgersson (1906–1907).',
+    'Karin Boye skrev [[dystopin|dystopi]] Kallocain (1940) under andra världskriget. Astrid Lindgren skrev Pippi Långstrump (1945) när barn skulle lyda. Chinua Achebe skrev Allt går sönder (1958) när Nigeria var en brittisk [[koloni]].',
+    'En bok kan väcka [[debatt]] och få fler att se ett problem. Men var försiktig: att något händer efter en bok betyder inte att det beror på boken.'
+  ],
+  exempel:{ titel:'Exempel: Koppla ett verk till sin tid', steg:[
+    'Välj ett verk: Pippi Långstrump av Astrid Lindgren, 1945.',
+    'Så var tiden: Barn skulle lyda, och aga var vanligt.',
+    'Det märks i boken: Pippi bor ensam, är starkast i världen och bestämmer själv.',
+    'Så hände efteråt: Många barn älskade boken, men en professor kritiserade den 1946.',
+    'Bind ihop: Pippi är tvärtemot hur barn skulle vara. Därför blev hon både älskad och kritiserad.'] },
+  ord:{
+    'samtid':'Den tid som någon lever i.',
+    'omyndig':'Den som inte får bestämma själv enligt lagen.',
+    'dystopi':'En berättelse om en dålig framtid, ofta som en varning.',
+    'koloni':'Ett land som styrs av ett annat land.',
+    'debatt':'När många diskuterar en fråga offentligt.'
+  },
+  antal:8,
+  spar:{ 1:W1, 2:W2, 3:W3 },
+  skriv:{
+    uppgift:'Välj ett av verken och skriv 5–8 meningar om hur det hänger ihop med sin tid.\n\nHertha av Fredrika Bremer (1856): En kvinna kämpar för frihet. Ogifta kvinnor var oftast omyndiga hela livet. 1858 beslutade riksdagen att de kunde ansöka om att bli myndiga.\n\nKallocain av Karin Boye (1940): En kemist uppfinner ett medel som avslöjar människors tankar. Staten kontrollerar allt. Andra världskriget pågick. Karin Boye hade besökt Tyskland och Sovjetunionen, som var diktaturer.\n\nAllt går sönder av Chinua Achebe (1958): En by i Nigeria förändras när brittiska missionärer och makthavare kommer. Nigeria var en koloni till 1960. Många böcker om Afrika var skrivna av européer.',
+    checklista:['Har du med författare, titel och år?','Berättar du hur det var på den tiden?','Visar du hur tiden märks i verket?','Använder du ord som eftersom, därför eller samtidigt?','Är du försiktig med att säga vad boken ledde till?'],
+    exempel:'Kallocain kom ut 1940. Då var det krig, och …',
+    modell:{
+      1:'Jag väljer Kallocain av Karin Boye. Den kom ut 1940. Då var det krig i Europa, och flera länder var diktaturer. I boken kontrollerar staten allt. Ett medel gör att människor avslöjar sina tankar. Boken är en varning.',
+      2:'Allt går sönder av Chinua Achebe kom ut 1958. Då var Nigeria fortfarande en brittisk koloni. Många böcker om Afrika var skrivna av européer, och därför saknades ofta afrikanernas eget perspektiv. Achebe berättar i stället om en by i Nigeria. Läsaren får se vad som händer när missionärer och makthavare kommer dit. På så sätt märks tiden både i det boken handlar om och i hur den berättar.',
+      3:'Fredrika Bremers Hertha från 1856 handlar om en kvinna som kämpar för frihet. Det var inget ämne som kom ur tomma intet. Ogifta kvinnor var oftast omyndiga hela livet, och frågan diskuterades redan i Sverige. Romanen gav problemet ett ansikte: läsaren följer en människa och inte en paragraf. Två år senare ändrades lagen. Det är frestande att säga att boken gjorde det, men den var en av flera röster i debatten. Kanske var det bokens viktigaste uppgift att få fler att bry sig. Samtidigt visar boken i dag att rätten att bestämma själv är något som kvinnor har fått kämpa för.'
     }
   }
 }

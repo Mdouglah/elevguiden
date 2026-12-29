@@ -765,7 +765,7 @@ omrade({
 
 /* === OMRÅDE: texter === */
 /* === OMRÅDE: texter === */
-/* Alla berättelser och argumenterande texter är egna. Personerna i dem finns inte på riktigt. */
+/* Dikterna av Edith Södergran (1916) och Gustaf Fröding (1891) är fria från upphovsrätt och ordagranna efter Wikisource. Övriga berättelser, dikter och argumenterande texter är egna. Personerna i dem finns inte på riktigt. */
 (function(){
 
 /* V(fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg) */
@@ -1044,16 +1044,148 @@ const A3 = [
     'Nu bygger argumentet på Omars egen erfarenhet. Svar från flera klasser är ett starkare stöd än överdrifter och upprepning.', { figure:TAK })
 ];
 
+/* ---------- Ny del: Dikter (svenska-ak8-dikter) ---------- */
+/* DIKT(rubrik, [[rad, rad, …], …], not): varje diktrad på egen rad, långa rader får indrag när de bryts */
+const DIKT = (rubrik, strofer, not) => `<div class="lastext"><h3>${esc(rubrik)}</h3>${strofer.map(r => `<p>${r.map(x => `<span style="display:block;padding-left:1.2em;text-indent:-1.2em">${esc(x)}</span>`).join('\n')}</p>`).join('')}${not ? `<p>${esc(not)}</p>` : ''}</div>`;
+const STJ = DIKT('Stjärnorna', [
+  ['När natten kommer', 'står jag på trappan och lyssnar,', 'stjärnorna svärma i trädgården', 'och jag står i mörkret.',
+    'Hör, en stjärna föll med en klang!', 'Gå icke ut i gräset med bara fötter;', 'min trädgård är full av skärvor.']
+], 'Av Edith Södergran (1916). svärma = svärmar, icke = inte, skärvor = vassa bitar');
+const DANS = DIKT('Ur Det var dans bort i vägen', [
+  ['Det var dans bort i vägen på lördagsnatten', 'över nejden gick låten av spelet och skratten,', 'det var tjoh! det var hopp! det var hej!',
+    'Nils Utterman, token och spelmansfanten,', 'han satt med sitt bälgspel vid landsvägskanten,', 'för dudeli! dudeli! dej!']
+], 'Av Gustaf Fröding (1891). nejden = trakten, låten = ljudet, bälgspel = dragspel');
+const BUSSDIKT = DIKT('Hållplats', [
+  ['Bussen är en val', 'som sväljer oss en efter en.', 'Genom regnet', 'simmar den', 'mot skolan.']
+]);
+
+const D1 = [
+  V('Vilka två ord i dikten rimmar?', 'spelmansfanten och landsvägskanten',
+    [['Utterman och bälgspel','Säg orden högt. Låter slutet lika?'],['lördagsnatten och spelmansfanten','De börjar likna varandra, men lyssna på slutet: -natten och -fanten. Finns det ett par som låter helt lika?']],
+    ['Läs dikten högt och lyssna på slutet av raderna.','Jämför de två sista stavelserna i varje ord.'],
+    'Fanten och kanten låter lika på slutet. Därför rimmar orden.', { figure:DANS }),
+  V('Rimmar dikten Stjärnorna?', 'Nej, orden låter inte lika på slutet.',
+    [['Ja, för den är delad i korta rader.','Räcker korta rader för att det ska bli rim? Vad är ett rim?'],['Ja, för den handlar om natten.','Har rim med ämnet att göra, eller med hur orden låter?']],
+    ['Läs det sista ordet på varje rad högt.','Lyssnar, trädgården, mörkret. Låter de lika på slutet?'],
+    'En dikt behöver inte rimma. En dikt utan rim och fast takt kallas fri vers.', { figure:STJ }),
+  V('Vad brukar bli till skärvor när det faller?', 'Glas',
+    [['Snö','Blir snö vassa bitar? Vad kan man skära sig på?'],['Gräs','Går gräs sönder i vassa bitar? Vad kan man skära sig på?']],
+    ['Skärvor är vassa. Vad i ett kök kan bli sådana bitar?','I dikten hörs en klang. Vilket material klingar?'],
+    'Glas går sönder i skärvor. Stjärnan i dikten beskrivs alltså som om den vore av glas.', { figure:STJ }),
+  V('Vad liknas bussen vid i dikten?', 'En val',
+    [['En skola','Dit är bussen på väg. Vilket djur blir den i dikten?'],['Ett regn','Bussen åker genom regnet. Vilket djur blir den i dikten?']],
+    ['Läs den första raden.','Vad är det som sväljer och simmar?'],
+    'Bussen är en val som sväljer passagerarna och simmar genom regnet. Det är bildspråk.', { figure:BUSSDIKT }),
+  V('Vad är en radbrytning?', 'Stället där en rad slutar och en ny börjar',
+    [['Ett ord som har delats fel','Handlar det om stavning? Titta på hur en dikt ser ut på papperet.'],['En dikt som saknar slut','Dela ordet: rad och brytning. Vad är det som bryts?']],
+    ['Dela ordet i två: rad och brytning.','Titta på en dikt. Varför når raderna inte ända ut i kanten?'],
+    'Den som skriver bestämmer var raden bryts. Där stannar läsaren upp en kort stund.'),
+  V('Vilken känsla passar bäst till Det var dans?', 'Glad och vild',
+    [['Stilla och ensam','Hur många är på dansen? Vad ropar de?'],['Rädd och orolig','Finns det något hotfullt i dikten? Vad ropar de?']],
+    ['Vilka ljud hör du i dikten?','Tänk på orden tjoh, hopp och hej.'],
+    'Det är dans, musik och skratt, och ropen gör dikten glad och vild.', { figure:DANS }),
+  V('Var är den som talar i Stjärnorna?', 'På en trappa på natten',
+    [['I en säng på morgonen','Läs de två första raderna. Var står jaget?'],['På en väg på dagen','Läs de två första raderna. Vilken tid på dygnet är det?']],
+    ['Läs den första och den andra raden.','Vilken tid är det, och vad står jaget på?'],
+    'Dikten börjar med att natten kommer och att jaget står på trappan och lyssnar.', { figure:STJ }),
+  V('Vilket ord rimmar på ”sol”?', 'stol',
+    [['solen','Det är samma ord i en annan form. Låter slutet lika?'],['måne','Hör orden ihop genom ljudet eller genom betydelsen?']],
+    ['Säg ordet högt. Lyssna på slutet: -ol.','Orden behöver låta lika på slutet. De behöver inte höra ihop på något annat sätt.'],
+    'Sol och stol låter lika på slutet. Rim handlar om hur orden låter, inte om vad de betyder.', { instr:'Välj det ord som låter lika på slutet.' }),
+  () => numQ({ instr:'Skriv svaret som ett tal.', prompt:'Läs den här raden högt och klappa på de betonade delarna, som är skrivna med stora bokstäver: ”det var TJOH! det var HOPP! det var HEJ!” Hur många slag har raden?', answer:3,
+    wrongs:[[9,'Du har räknat alla ord. Vilka ord är starkast när du läser?'],[6,'Räknade du orden det och var? Vilka ord är starkast när du läser?']],
+    hints:['Klappa bara när ordet är starkt.','Räkna orden med stora bokstäver.'],
+    solution:'Tjoh, hopp och hej är betonade. Raden har alltså tre slag.' })
+];
+
+const D2 = [
+  V('Vad händer om man skriver slutet av Stjärnorna som en enda lång rad?', 'Pausen före det sista försvinner.',
+    [['Orden får en helt annan betydelse.','Är orden desamma? Vad är det som ändras när du läser?'],['Raden börjar plötsligt att rimma.','Ändras hur orden låter på slutet? Vad är det som ändras när du läser?']],
+    ['Läs slutet på båda sätten, högt.','Var stannar du när raden bryts?'],
+    'Radbrytningen ger en paus. Sedan kommer varningen om skärvorna ensam på en rad, och den får mer tyngd.', { figure:STJ }),
+  V('Varför ska man inte gå barfota i gräset enligt dikten?', 'Stjärnan har gått sönder, och bitarna är vassa.',
+    [['Gräset är vått och kallt på natten.','Står det något om väta i dikten? Vad är trädgården full av?'],['Stjärnorna sover och får inte väckas.','Vad hände med stjärnan som föll? Vad är trädgården full av?']],
+    ['Läs den sista raden.','Vad blir kvar när något av glas faller?'],
+    'Stjärnan föll med en klang och blev till skärvor. Den som går barfota kan skära sig.', { figure:STJ }),
+  V('Vilket ord i Stjärnorna gör att man hör något?', 'klang',
+    [['mörkret','Är mörker något man hör eller något man ser?'],['trädgården','Är det en plats eller ett ljud?']],
+    ['Vilket sinne använder jaget på trappan?','Vilket ord är ett ljud?'],
+    'En klang är ett klart ljud, som när glas slår mot glas. Dikten talar till hörseln, och jaget står ju och lyssnar.', { figure:STJ }),
+  V('Hur hjälper rytmen till i Det var dans?', 'Den är jämn och snabb, som en dans.',
+    [['Den är långsam, så att man hinner sörja.','Klappa takten. Känns den långsam?'],['Den är ojämn, så att man stannar ofta.','Klappa takten. Kommer slagen med lika stora mellanrum?']],
+    ['Läs högt och klappa på de starka delarna.','Vad handlar dikten om? Passar takten till det?'],
+    'Slagen kommer regelbundet, och man vill nästan röra sig. Rytmen låter som det dikten handlar om.', { figure:DANS }),
+  V('Vad visar bilden av bussen som en val?', 'Att bussen är stor och att barnen försvinner in i den',
+    [['Att bussen är sen och att barnen fryser','Står det något om tid eller kyla? Vad gör en val med det den sväljer?'],['Att bussen är blå och att barnen kan simma','Står det något om färg? Vem är det som simmar i dikten?']],
+    ['Hur är en val jämfört med en människa?','Vad betyder det att bussen ”sväljer oss en efter en”?'],
+    'En val är enorm, och den som blir svald försvinner. Bilden gör en vanlig busstur lite mäktig och lite kuslig.', { figure:BUSSDIKT }),
+  V('”Snön faller över skolgården ingen har gått där än.” Vilken radbrytning ger ordet ”än” mest tyngd?', 'ingen har gått där / än',
+    [['ingen har / gått där än','Vilka ord står på den sista raden? Står ”än” ensamt?'],['ingen / har gått där än','Vilket ord får stå ensamt där?']],
+    ['Ett ord som står ensamt märks mer.','Leta efter det alternativ där ”än” har en egen rad.'],
+    'När ”än” får en egen rad stannar läsaren vid det. Man förstår att någon snart kommer att gå där.', { instr:'Tecknet / visar var raden bryts. Välj det svar som passar bäst.' }),
+  V('Vilken rad har bildspråk?', 'Lyktstolparna böjer sina nackar.',
+    [['Lyktstolparna tänds klockan sju.','Kan det hända precis så på riktigt?'],['Lyktstolparna är sex meter höga.','Är det en fakta eller en bild?']],
+    ['I vilken rad beskrivs saken som något annat?','Har en lyktstolpe en nacke?'],
+    'Lyktstolpen beskrivs som en människa som böjer nacken. De andra raderna säger bara hur det är.'),
+  V('En elev säger att Stjärnorna är en glad dikt om en vacker natt. Vilket ord i dikten talar emot det mest?', 'skärvor',
+    [['trappan','Är en trappa något hotfullt? Vilket ord är vasst?'],['lyssnar','Säger ordet något om fara? Vilket ord är vasst?']],
+    ['Vilket ord kan göra ont?','Läs dikten en gång till och stanna vid slutet.'],
+    'Natten är vacker, men skärvorna är farliga. En tolkning behöver ta med även det som inte passar in.', { figure:STJ }),
+  V('Hur kan man bäst visa att man har stöd för sin tolkning av en dikt?', 'Peka på ord i dikten och förklara vad de gör',
+    [['Säga att alla i klassen tycker samma sak','Blir en tolkning bättre av att fler håller med? Var finns stödet?'],['Säga att dikten är skriven för länge sedan','Hjälper det läsaren att förstå tolkningen? Var finns stödet?']],
+    ['Vad kan någon annan läsa och kontrollera?','Var finns beviset: hos dig, hos kompisarna eller i texten?'],
+    'En dikt kan tolkas på flera sätt. Tolkningen blir stark när du visar vilka ord den bygger på.')
+];
+
+const D3 = [
+  V('”Min trädgård är full av skärvor.” Vilken tolkning har bäst stöd i hela dikten?', 'Det vackra kan också göra ont.',
+    [['Den som talar har slarvat med glaset.','Vad är det som har gått sönder i dikten? Var kom det ifrån?'],['Den som talar tycker inte om natten.','Vad gör jaget i början? Låter det som någon som vill därifrån?']],
+    ['Vad är vackert i dikten, och vad är farligt?','Skärvorna kommer från en stjärna. Vad säger det?'],
+    'Stjärnan är vacker men blir vass när den faller. Tolkningen tar med både början och slutet av dikten.', { figure:STJ }),
+  V('Vad är skillnaden mellan hur de två dikterna låter?', 'Den ena har jämn takt och rim, den andra går långsamt och fritt.',
+    [['Den ena har långa ord och rim, den andra har bara korta ord.','Titta på orden i Stjärnorna. Är alla korta? Lyssna i stället på takten.'],['Den ena har jämn takt och rim, och den andra har det också.','Pröva att klappa takten till Stjärnorna. Går det?']],
+    ['Läs dikterna högt efter varandra och klappa.','Vilken kan man dansa till? Vilken får en att stanna?'],
+    'Det var dans har fast rytm och rim. Stjärnorna är fri vers. Formen passar det som dikterna handlar om: en dans och en stilla natt.', { figure:DANS + STJ }),
+  V('Någon vill byta ut ”svärma” mot ”lysa” i Stjärnorna. Vad går förlorat?', 'Rörelsen, för en svärm är levande',
+    [['Ljuset, för en svärm är alltid lysande','Är en svärm av bin lysande? Vad gör en svärm?'],['Rimmet, för svärma rimmar på mörkret','Säg orden högt. Rimmar de? Vad gör en svärm?']],
+    ['Vad tänker du på när du hör ordet svärm?','Bin och fåglar svärmar. Vad gör de som en lampa inte gör?'],
+    'I en svärm rör sig många tillsammans. Med ”lysa” hade stjärnorna stått stilla.', { figure:STJ }),
+  V('Vad gör ropet ”Hör, en stjärna föll med en klang!” med dikten?', 'Det bryter stillheten och varnar läsaren.',
+    [['Det förklarar varför natten kom så tidigt.','Står det något om att natten är tidig? Vad händer med tystnaden?'],['Det visar att jaget pratar med stjärnorna.','Vem uppmanas att höra? Vad händer med tystnaden?']],
+    ['Hur är stämningen före raden, och hur är den efter?','Utropstecknet kommer mitt i något stilla. Vad blir effekten?'],
+    'Först är det tyst. Sedan händer något, och dikten vänder sig direkt till läsaren. Stämningen går från stilla till spänd.', { figure:STJ }),
+  V('Varför står ”dudeli! dudeli! dej!” i Det var dans?', 'Orden härmar ljudet av dragspelet.',
+    [['Orden är namnet på en by i trakten.','Vad gör Nils på raden före? Hur låter orden?'],['Orden är en hälsning till läsaren.','Vad gör Nils på raden före? Hur låter orden?']],
+    ['Läs orden högt. Vad låter de som?','Vad spelar Nils på?'],
+    'Orden betyder ingenting i sig. De låter som musik, och läsaren hör dragspelet.', { figure:DANS }),
+  V('Du ska skriva om Hållplats så att den känns trygg i stället för lite kuslig. Vilken bild passar bäst?', 'Bussen är en brasa som vi samlas kring',
+    [['Bussen är ett gap som stängs efter oss','Hur känns ett gap som stängs? Vad vill du att läsaren ska känna?'],['Bussen är en buss som vi åker med','Är det en bild, eller säger den bara hur det är?']],
+    ['Vad förknippar man med trygghet?','Välj något som är varmt och samlar människor.'],
+    'En brasa ger värme och samlar människor. Bilden bestämmer känslan, även när bussen är densamma.', { figure:BUSSDIKT }),
+  V('En kompis säger: ”En dikt kan betyda vad som helst.” Vilket svar är bäst?', 'Den kan betyda flera saker, men tolkningen behöver stöd i orden.',
+    [['Den betyder bara det som poeten själv tänkte när den skrevs.','Kan vi alltid veta vad poeten tänkte? Vad har vi framför oss?'],['Den betyder det som läraren säger att den betyder.','Har läraren ett hemligt facit? Vad har vi framför oss?']],
+    ['Kan två läsare tolka olika och båda ha goda skäl?','Vad skiljer en god tolkning från en gissning?'],
+    'Det finns ofta flera rimliga tolkningar. Men en tolkning som inte kan visas med ord ur dikten är bara en gissning.'),
+  V('Vilken dikt använder radbrytningen för att överraska?', 'Jag öppnade dörren och där stod / ingen.',
+    [['Jag öppnade dörren / och där stod ingen.','Hinner läsaren vänta sig någon innan ordet kommer?'],['Jag öppnade / dörren och där stod ingen.','Var kommer pausen? Är det före det viktiga ordet?']],
+    ['Var ska pausen komma för att läsaren ska börja undra?','Läs högt och stanna där raden slutar. När väntar du mest på fortsättningen?'],
+    'När raden bryts efter ”stod” väntar läsaren sig en person. Sedan kommer ”ingen”.', { instr:'Tecknet / visar var raden bryts. Välj det svar som passar bäst.' }),
+  V('Varför kan fri vers passa bra i Stjärnorna?', 'Raderna kan bli korta eller långa efter vad jaget ser och hör.',
+    [['Raderna måste bli lika långa, så att dikten får en fast takt.','Är raderna lika långa? Vad betyder ordet fri?'],['Raderna blir roligare, så att dikten passar på en fest.','Är stämningen festlig? Vad gör jaget på trappan?']],
+    ['Jämför längden på raderna.','Den som lyssnar i mörkret vet inte vad som kommer. Hur märks det i formen?'],
+    'I fri vers får innehållet styra formen. Korta rader ger stillhet, och nya intryck får ta plats när de kommer.', { figure:STJ })
+];
+
 omrade({ arskurs:'8', amne:'svenska', omrade:'texter', namn:'Texter',
   vadKanDu:[
     { del:'svenska-ak8-tema-i-litteraturen', spar:1, uppgift:T1[6] },
     { del:'svenska-ak8-argumenterande-text', spar:1, uppgift:A1[1] },
-    { del:'svenska-ak8-argumenterande-text', spar:1, uppgift:A1[4] },
+    { del:'svenska-ak8-dikter', spar:1, uppgift:D1[2] },
     { del:'svenska-ak8-tema-i-litteraturen', spar:2, uppgift:T2[1] },
     { del:'svenska-ak8-argumenterande-text', spar:2, uppgift:A2[0] },
-    { del:'svenska-ak8-tema-i-litteraturen', spar:2, uppgift:T2[7] },
-    { del:'svenska-ak8-argumenterande-text', spar:3, uppgift:A3[5] },
-    { del:'svenska-ak8-tema-i-litteraturen', spar:3, uppgift:T3[0] }
+    { del:'svenska-ak8-dikter', spar:2, uppgift:D2[0] },
+    { del:'svenska-ak8-tema-i-litteraturen', spar:3, uppgift:T3[0] },
+    { del:'svenska-ak8-argumenterande-text', spar:3, uppgift:A3[5] }
   ],
   delar:{
 'svenska-ak8-tema-i-litteraturen': {
@@ -1084,6 +1216,41 @@ omrade({ arskurs:'8', amne:'svenska', omrade:'texter', namn:'Texter',
       1:'Berättelsen ”Blå färg” handlar om att det är bäst att säga sanningen, även när det känns jobbigt. Det märks när Maja håller handen över ärmen hela dagen. Då måste Maja dölja något för sin vän. Det märks också när Maja säger: ”Det var jag.” Efteråt räcker Amira över en pensel. Det visar att de kan fortsätta tillsammans när sanningen är sagd.',
       2:'Temat i ”Blå färg” är att en lögn kan vara jobbigare att bära än sanningen. Det märks när Maja håller handen över ärmen hela dagen. Handen visar att Maja har dåligt samvete och är rädd för att bli upptäckt. När Maja till slut tar bort handen och säger ”Det var jag” förändras något. Amira räcker över en pensel, och det visar att vänskapen håller för sanningen.',
       3:'På ytan handlar ”Blå färg” om en förstörd affisch, men temat är att den som erkänner ett fel ger andra en chans att förlåta. Den blå ärmen är en viktig detalj. Så länge Maja döljer den finns det ett avstånd mellan vännerna. När Maja visar ärmen blir det tyst, för Amira tittar på den ”länge”. Det visar att förlåtelsen inte är självklar. Penseln på slutet är Amiras svar utan ord. Ett annat tema kan vara dåligt samvete, men jag tycker att slutet gör förlåtelsen viktigast.'
+    }
+  }
+},
+'svenska-ak8-dikter': {
+  titel:'Dikter',
+  forklaring:[
+    'En dikt säger mycket med få ord. Den är uppdelad i rader, och den som skriver bestämmer var raden ska brytas. Vid en [[radbrytning]] stannar läsaren upp, och ordet före eller efter får mer tyngd.',
+    '[[Rytm]] är hur orden rör sig, som en takt. Ord som låter lika på slutet kallas [[rim]]. En dikt utan rim och fast takt kallas [[fri vers]].',
+    '[[Bildspråk]] gör att vi ser, hör och känner. Då beskrivs något som om det vore något annat, till exempel en stjärna som går sönder som glas.',
+    'En dikt har inget facit. När du [[tolkar|tolka]] den visar du vilka ord din tolkning bygger på. Läs gärna dikten högt, minst två gånger.'
+  ],
+  exempel:{ titel:'Exempel: Läsa en kort dikt', steg:[
+    'Dikten: ”Fabriken har slutat andas. / Bara fönstren / tittar efter oss.” Tecknet / visar var raden bryts.',
+    'Bild: Fabriken beskrivs som något levande som har dött. Fönstren blir ögon.',
+    'Radbrytning: ”Bara fönstren” står ensamt. Vi stannar och undrar vad fönstren gör.',
+    'Rytm: Raderna är korta, så vi läser långsamt.',
+    'Känsla: Ödsligt och lite sorgligt. Det märks på orden ”slutat andas”.'] },
+  ord:{
+    'radbrytning':'Stället där en rad slutar och en ny börjar.',
+    'rytm':'Hur orden rör sig, som en takt.',
+    'rim':'Ord som låter lika på slutet.',
+    'fri vers':'En dikt utan rim och utan fast takt.',
+    'bildspråk':'När man beskriver något som om det vore något annat.',
+    'tolka':'Att fundera ut vad något betyder.'
+  },
+  antal:8,
+  spar:{ 1:D1, 2:D2, 3:D3 },
+  skriv:{
+    uppgift:'Läs dikten Stjärnorna av Edith Södergran och skriv 5–8 meningar: Vilken känsla ger dikten, och hur skapas den?\n\nNär natten kommer\nstår jag på trappan och lyssnar,\nstjärnorna svärma i trädgården\noch jag står i mörkret.\nHör, en stjärna föll med en klang!\nGå icke ut i gräset med bara fötter;\nmin trädgård är full av skärvor.\n\n(svärma = svärmar, icke = inte, skärvor = vassa bitar)',
+    checklista:['Skriver du vilken känsla dikten ger?','Tar du upp en bild i dikten?','Skriver du något om radbrytning, rytm eller ljud?','Har du med minst två citat?','Förklarar du vad citaten visar?'],
+    exempel:'Dikten känns … Det beror på bilden av …',
+    modell:{
+      1:'Dikten känns stilla och lite farlig. Det är natt, och jaget står ”i mörkret”. Stjärnan faller ”med en klang”. Den går sönder som glas. Därför är trädgården ”full av skärvor”. Det är vackert, men man kan göra sig illa.',
+      2:'Dikten går från stilla till spänd. I början står jaget ”på trappan och lyssnar”, och det är tyst. Sedan kommer ett rop: ”Hör, en stjärna föll med en klang!” Ljudet gör att stjärnan känns som glas. Den sista raden, ”min trädgård är full av skärvor”, står för sig själv. Där stannar läsaren, och varningen får mer tyngd. Det vackra har blivit något vasst.',
+      3:'Känslan i dikten är dubbel: natten är vacker, men den går inte att röra vid. Stjärnorna ”svärma”, och ordet gör dem levande, som bin eller fåglar. När en av dem faller blir den plötsligt en sak av glas, som klingar och går sönder. Dikten är fri vers. Raderna är olika långa och saknar rim, så läsaren går långsamt, precis som den som lyssnar i mörkret. Uppmaningen ”Gå icke ut i gräset” vänder sig direkt till oss. Därför känns faran nära. Man kan tolka skärvorna som minnen av något vackert som har gått sönder. Jag tycker hellre att dikten säger att det som lyser starkast också kan såra.'
     }
   }
 },

@@ -2155,6 +2155,11 @@ const STRUKTUR = {
       "mal": "Hitta miljö, konflikt, vändpunkt och slut i en novell och förklara hur de hänger ihop."
      },
      {
+      "id": "svenska-ak7-genrer",
+      "titel": "Genrer",
+      "mal": "Känna igen några genrer och förklara vad som skiljer dem åt."
+     },
+     {
       "id": "svenska-ak7-nyhetsartikeln",
       "titel": "Nyhetsartikeln",
       "mal": "Förklara hur en nyhetsartikel är byggd, med det viktigaste först."
@@ -2787,6 +2792,11 @@ const STRUKTUR = {
       "id": "svenska-ak8-tema-i-litteraturen",
       "titel": "Vad handlar det egentligen om?",
       "mal": "Hitta och diskutera temat i en berättelse."
+     },
+     {
+      "id": "svenska-ak8-dikter",
+      "titel": "Dikter",
+      "mal": "Läsa en dikt och förklara hur bilder, rytm och radbrytning skapar en känsla."
      },
      {
       "id": "svenska-ak8-argumenterande-text",
@@ -3448,9 +3458,19 @@ const STRUKTUR = {
       "mal": "Förklara hur tillbakablickar, perspektiv och symboler påverkar läsaren."
      },
      {
+      "id": "svenska-ak9-drama-och-teater",
+      "titel": "Drama och teater",
+      "mal": "Läsa en scen och förklara hur repliker och scenanvisningar visar vad personerna vill och känner."
+     },
+     {
       "id": "svenska-ak9-litteratur-forr-och-nu",
       "titel": "Litteratur förr och nu",
       "mal": "Jämföra en äldre text med en nutida och förklara hur tiden syns i texterna."
+     },
+     {
+      "id": "svenska-ak9-forfattare-och-tid",
+      "titel": "Författare och deras tid",
+      "mal": "Om några betydelsefulla författare och koppla deras verk till tiden de levde i."
      }
     ]
    },

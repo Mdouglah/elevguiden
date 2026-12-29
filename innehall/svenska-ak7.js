@@ -1107,13 +1107,160 @@ const A3 = [
     'Kaptenen fattade beslutet och kan förklara det. Resenären passar bättre för frågan om hur det var att vänta.', { figure:FARJA })
 ];
 
+/* ---------- Ny del: Genrer (svenska-ak7-genrer) ---------- */
+const TUNNEL = FIG.lastext('Tunneln', [
+  'Klockan 06.10 stannade tåget mitt i tunneln. När lamporna tändes igen var den blå väskan borta.',
+  '– Ingen har gått av, sa konduktören. Alltså är väskan kvar här.',
+  'Samira tittade på de tre resenärerna. En av dem hade blöta skor, fast det inte hade regnat på en vecka.'
+]);
+const BIBLIOTEK = FIG.lastext('Bok 731', [
+  'Boken vägde nästan ingenting. När Elias öppnade den flög bokstäverna upp som fåglar och satte sig i taklampan.',
+  '– Försiktigt, sa bibliotekarien, som hade levt i fyrahundra år. De biter om man läser för fort.'
+]);
+const STATION = FIG.lastext('Växthuset', [
+  'Utanför kupolen var himlen svart mitt på dagen. Månen hade inget regn, så Tove vattnade tomaterna med dropparna från skeppets kylsystem.',
+  '– Syret räcker i nio timmar, sa roboten. Ska jag väcka de andra?'
+]);
+const VIND = FIG.lastext('Vinden', [
+  'Någon gick på vinden igen. Tre steg. Paus. Tre steg.',
+  'Ella höll andan. Huset hade ingen trappa upp till vinden längre. Den hade rivits innan Ella föddes.',
+  'Då knackade det, inifrån luckan i taket.'
+]);
+const KAFE = FIG.lastext('Första passet', [
+  'Milo hade övat hela kvällen på att bära tre tallrikar. Nu bar han två, och händerna skakade.',
+  'Vid bord fyra satt hans gamla klass. Någon vinkade. Milo önskade att han hade sagt nej till jobbet, och samtidigt inte.'
+]);
+const BLAND = FIG.lastext('Drakens ring', [
+  'Drottningens ring var borta, och draken svor att den inte hade ätit den.',
+  '– Var var du i natt? frågade Runa och skrev i sitt block.',
+  '– I tornet, sa draken. Fråga trollkarlen.',
+  'Runa nickade. Trollkarlen hade sagt precis tvärtom.'
+]);
+
+const G1 = [
+  V('Vilken genre är texten?', 'Deckare',
+    [['Fantasy','Händer det något med magi? Vad ska Samira ta reda på?'],['Realistisk','Texten kunde ha hänt, men vad är det som driver den framåt?']],
+    ['Vad är problemet i texten?','Något är borta, och någon tittar efter ledtrådar. I vilken genre brukar det vara så?'],
+    'En väska har försvunnit, och Samira letar efter ledtrådar. En gåta ska lösas, och det är typiskt för en deckare.', { figure:TUNNEL }),
+  V('Vilken genre är texten?', 'Fantasy',
+    [['Science fiction','Finns det någon ny teknik i texten? Varför kan bokstäverna flyga?'],['Realistisk','Kan bokstäver flyga på riktigt? Vad behövs för att det ska hända?']],
+    ['Finns det något som inte kan hända på riktigt?','Fråga dig varför det händer: beror det på teknik eller på magi?'],
+    'Bokstäver flyger, och bibliotekarien är fyrahundra år. Det finns ingen teknik som förklarar det. Det är magi, alltså fantasy.', { figure:BIBLIOTEK }),
+  V('Vilken genre är texten?', 'Science fiction',
+    [['Fantasy','Beror något i texten på magi? Vad är det som håller Tove vid liv?'],['Skräck','Är texten skriven för att skrämma? Vad finns runt omkring Tove?']],
+    ['Var är Tove?','Leta efter saker som någon har uppfunnit men som inte finns så i vår vardag.'],
+    'Tove bor på månen och har en robot. Det bygger på teknik och framtid, alltså science fiction.', { figure:STATION }),
+  V('Vad vill texten att läsaren ska känna?', 'Oro för det som finns på vinden',
+    [['Glädje över det gamla huset','Vad gör Ella med andan? Brukar man göra så när man är glad?'],['Nyfikenhet på hur man bygger trappor','Trappan är riven. Varför blir det kusligt när någon ändå går där uppe?']],
+    ['Hur beter sig Ella?','Någon går där ingen kan gå. Vad händer med stämningen då?'],
+    'Ella håller andan, och något knackar där ingen kan vara. Texten vill göra läsaren orolig. Det är typiskt för skräck.', { figure:VIND }),
+  V('Varför är texten realistisk?', 'Allt i den kunde ha hänt på riktigt.',
+    [['Allt i den har hänt en verklig person.','Måste en realistisk text vara sann? Kan den vara påhittad?'],['Allt i den händer i framtiden.','Finns det något i texten som inte finns i dag?']],
+    ['Finns det magi, robotar eller spöken i texten?','Tänk på skillnaden mellan ”har hänt” och ”kunde ha hänt”.'],
+    'Milo är påhittad, men att vara ny på ett jobb kan hända vem som helst. Då är berättelsen realistisk.', { figure:KAFE }),
+  V('Vad är en genre?', 'En grupp av berättelser som liknar varandra',
+    [['En bok som har vunnit ett pris','Kan en berättelse höra till en genre utan att få pris?'],['En person som skriver många böcker','Vad kallas den som skriver? Vad är deckare och fantasy exempel på?']],
+    ['Deckare och skräck är två exempel. Vad är de exempel på?','I biblioteket står böcker av samma sort ofta tillsammans.'],
+    'Berättelser i samma genre har liknande miljö, personer, problem eller stämning.'),
+  V('Vilken mening passar bäst i science fiction?', 'Rymdhissen stannade mellan två planeter.',
+    [['Häxan blåste på ljuset, och det blev vår.','Beror det på teknik eller på magi?'],['Bussen var sen, och Maja missade provet.','Kan det hända en vanlig dag i dag?']],
+    ['I vilken mening finns en uppfinning som vi inte har?','Leta efter framtid eller rymd.'],
+    'En rymdhiss är teknik som inte finns. Meningen om häxan är fantasy, och den om bussen är realistisk.'),
+  V('Vilken mening passar bäst i en deckare?', 'Fönstret var krossat, men glaset låg på utsidan.',
+    [['Fönstret öppnades, och en enhörning tittade in.','Vilken genre har enhörningar?'],['Fönstret var öppet, så Omar hörde fåglarna.','Finns det någon gåta i den meningen?']],
+    ['Vilken mening får dig att vilja undersöka något?','Vad betyder det att glaset ligger på utsidan?'],
+    'Glaset på utsidan är en ledtråd: någon kan ha slagit sönder fönstret inifrån. Då finns det en gåta att lösa.'),
+  fast({ kind:'text', instr:'Skriv ett ord.', prompt:'I fantasy finns drakar, trollformler och förtrollade föremål. Vad är det som gör att de kan finnas?', answer:'magi', accept:['magin','Magi','trolldom'],
+    hints:['Det är inte teknik. Vad använder en trollkarl?','Ordet har fyra bokstäver och börjar på m.'],
+    solution:'Det är magi. Science fiction förklarar det omöjliga med teknik, men fantasy gör det med magi.',
+    diagnose: raw => String(raw).trim() ? 'Tänk på vad en trollkarl använder. Vad skiljer fantasy från science fiction?' : null })
+];
+
+const G2 = [
+  V('Vilken ledtråd i texten är viktigast för gåtan?', 'En resenär har blöta skor.',
+    [['Tåget stannar 06.10.','Klockslaget sätter igång händelsen. Vilken uppgift pekar mot en person?'],['Väskan är blå.','Färgen hjälper oss att känna igen väskan. Vilken uppgift är konstig?']],
+    ['Vilken uppgift stämmer inte med resten?','Det har inte regnat på en vecka. Vad är då märkligt?'],
+    'Skorna är blöta fast det inte har regnat. Det kräver en förklaring, och därför är det en ledtråd.', { figure:TUNNEL }),
+  V('Texten Växthuset och texten Bok 731 har båda något som inte finns på riktigt. Vad skiljer dem?', 'I den ena beror det på teknik, i den andra på magi.',
+    [['I den ena är det dag, i den andra är det natt.','Tiden på dygnet avgör inte genren. Varför kan det omöjliga hända?'],['I den ena finns människor, i den andra finns inga.','Tove och Elias är med i varsin text. Varför kan det omöjliga hända?']],
+    ['Varför kan Tove bo på månen? Varför kan bokstäver flyga?','Den ena förklaringen hör till uppfinningar, den andra till trolldom.'],
+    'Månstationen bygger på teknik, alltså science fiction. De flygande bokstäverna bygger på magi, alltså fantasy.', { figure:STATION + BIBLIOTEK }),
+  V('”Dimman låg tät över sjön. Ingen båt syntes, men årorna hördes.” Vad gör texten kuslig?', 'Något hörs men syns inte.',
+    [['Sjön ligger långt bort.','Står det i texten? Vad är konstigt med årorna?'],['Båten är väldigt gammal.','Nämns båtens ålder? Vad vet vi om båten?']],
+    ['Vilket sinne får veta något, och vilket får inte veta något?','Det okända är ofta det mest skrämmande.'],
+    'Vi hör årorna men ser ingen båt. När något viktigt är dolt börjar läsaren själv fantisera.'),
+  V('Hur kan man ändra meningen så att den passar i fantasy? ”Farmor öppnade skåpet och tog fram en kopp.”', 'Farmor öppnade skåpet, och koppen hälsade henne välkommen.',
+    [['Farmor öppnade skåpet, och koppen var stulen.','Vilken genre får du om något är stulet?'],['Farmor öppnade skåpet, och koppen styrdes av en dator.','Är en dator magi eller teknik?']],
+    ['Vad måste finnas för att det ska bli fantasy?','I vilken mening händer något magiskt?'],
+    'En kopp som kan tala är magisk. Den stulna koppen passar i en deckare och den datorstyrda i science fiction.'),
+  V('Vad får läsaren att känna igen sig i texten om Milo?', 'Milo är nervös inför något nytt.',
+    [['Milo har en hemlig kraft.','Står det något om krafter i texten? Hur känner sig Milo?'],['Milo letar efter en tjuv.','Finns det något brott i texten? Hur känner sig Milo?']],
+    ['Vad gör händerna?','I realistiska berättelser är problemet ofta något vardagligt. Vad är det här?'],
+    'Händerna skakar, och Milo både vill och inte vill vara där. Problemet är vardagligt, och det är typiskt för en realistisk berättelse.', { figure:KAFE }),
+  V('En bok har en karta över landet Eldmark, en ung hjälte och ett förtrollat svärd. Vad kan du vänta dig?', 'Ett äventyr med magi i en påhittad värld',
+    [['En utredning av ett brott i en vanlig stad','Finns Eldmark på riktigt? Vad säger svärdet om genren?'],['En resa med rymdskepp till en annan planet','Finns det teknik bland ledtrådarna, eller något annat?']],
+    ['Vilket av de tre föremålen avslöjar mest?','Kartan visar ett land som inte finns. Svärdet är förtrollat.'],
+    'En påhittad värld och ett förtrollat svärd hör till fantasy. Genren hjälper dig att veta vad du kan vänta dig.'),
+  V('Vilken fråga driver en deckare framåt?', 'Vem gjorde det, och hur?',
+    [['Hur känns det att bli vuxen?','Den frågan kan passa i en realistisk berättelse. Vad vill detektiven veta?'],['Hur ser livet ut om tusen år?','Den frågan passar i science fiction. Vad vill detektiven veta?']],
+    ['Vad letar en detektiv efter?','Tänk på vad läsaren får veta på de sista sidorna.'],
+    'I en deckare finns en gåta. Läsaren samlar ledtrådar tillsammans med den som undersöker.'),
+  V('Vilken mening passar inte i en realistisk berättelse?', 'Spegelbilden blinkade innan Tuva gjorde det.',
+    [['Tuva hade glömt gympaskorna hemma igen.','Kan det hända en vanlig dag?'],['Tuva låtsades läsa när läraren tittade upp.','Kan det hända en vanlig dag?']],
+    ['Pröva varje mening: kan det hända på riktigt?','Vad kan en spegelbild inte göra?'],
+    'En spegelbild kan inte röra sig före personen. Meningen passar bättre i skräck eller fantasy.', { instr:'Välj den mening som inte passar.' }),
+  V('Vilka fyra saker kan du titta på för att känna igen en genre?', 'Miljö, personer, problem och stämning',
+    [['Titel, pris, sidantal och omslagsfärg','Säger antalet sidor något om berättelsen? Vad finns inne i den?'],['Rubrik, ingress, citat och brödtext','De delarna hör till en nyhetsartikel. Vad finns i en berättelse?']],
+    ['Vad skiljer en skog med troll från ett kafé i dag?','Var händer det, vilka är med, vad är fel och hur känns det?'],
+    'Miljön, personerna, problemet och stämningen avslöjar tillsammans vilken genre det är.')
+];
+
+const G3 = [
+  V('Vilka två genrer blandas i texten?', 'Deckare och fantasy',
+    [['Deckare och science fiction','Finns det teknik i texten? Vilka är de misstänkta?'],['Skräck och realistisk','Finns det drakar i vardagen? Vill texten skrämma?']],
+    ['Vad gör Runa? Vilka pratar hon med?','Runa undersöker något. De hon frågar ut finns bara i en viss sorts värld.'],
+    'Runa letar efter en försvunnen ring och jämför vad de misstänkta säger. Det är en deckare. Draken och trollkarlen kommer från fantasy.', { figure:BLAND }),
+  V('Vad gör genreblandningen med texten Drakens ring?', 'Den blir rolig, för draken behandlas som vilken misstänkt som helst.',
+    [['Den blir sorglig, för drottningen har förlorat något viktigt.','Hur låter samtalet? Är det drottningen vi följer?'],['Den blir sann, för en detektiv ställer riktiga frågor.','Gör frågorna att drakar finns? Vad blir effekten av att blanda?']],
+    ['Vad är oväntat när en drake blir förhörd?','Tänk på vad som händer när två saker möts som inte brukar höra ihop.'],
+    'Förhöret är vardagligt för en deckare, men den misstänkta är en drake. Krocken mellan genrerna skapar humor.', { figure:BLAND }),
+  V('En text börjar: ”Alla i byn visste att man inte fick räkna fönstren på det gula huset.” Hur väcker den känslan av skräck?', 'Den antyder en fara utan att förklara den.',
+    [['Den beskriver en farlig varelse i detalj.','Får vi veta vad faran är? Vad får vi veta?'],['Den berättar vem som har byggt huset.','Står det i meningen? Vad är det man inte får göra?']],
+    ['Vad får vi veta, och vad får vi inte veta?','Vilken fråga ställer du dig när du har läst meningen?'],
+    'Vi får veta att något är förbjudet men inte varför. Läsaren fyller i resten själv, och det blir ofta kusligare.'),
+  V('Du vill göra om texten Första passet till skräck och bara ändra en mening. Vilken ändring fungerar bäst?', 'Vid bord fyra satt hans gamla klass. Ingen av dem blinkade.',
+    [['Vid bord fyra satt hans gamla klass. Alla beställde soppa.','Vad är konstigt med att beställa soppa?'],['Vid bord fyra satt hans gamla klass. Någon hade stulit en gaffel.','Vilken genre närmar du dig om något är stulet?']],
+    ['Vilken ändring gör något välkänt främmande?','Skräck kan komma av en enda liten sak som inte stämmer.'],
+    'Att ingen blinkar är en liten detalj som inte stämmer. Den gör en vanlig situation obehaglig.', { figure:KAFE }),
+  V('Två elever är oense om en bok som utspelar sig på ett rymdskepp där någon ur besättningen har försvunnit. Den ena säger deckare, den andra science fiction. Vad är rimligast?', 'Båda kan ha rätt, för boken kan höra till två genrer.',
+    [['Bara den ena kan ha rätt, för en bok har en enda genre.','Finns det böcker som har drag från flera genrer?'],['Ingen har rätt, för man måste ha läst slutet först.','Har de redan ledtrådar till genren? Vilka?']],
+    ['Vilken ledtråd hör till vilken genre?','Miljön pekar åt ett håll och problemet åt ett annat. Måste man välja?'],
+    'Miljön är science fiction, och problemet är en deckares. Gränserna mellan genrer är inte skarpa.'),
+  V('Varför kan en författare välja att bryta mot det som läsaren väntar sig av genren?', 'För att överraska läsaren',
+    [['För att boken ska bli kortare','Blir en bok kortare av det? Vad händer med läsaren?'],['För att läsaren ska sluta läsa','Vill författaren det? Vad händer när något går på ett nytt sätt?']],
+    ['Tänk dig en deckare där detektiven är den skyldiga. Vad känner du?','Läsaren tror sig veta hur det ska gå. Vad händer när det inte stämmer?'],
+    'När läsaren känner igen genren har den förväntningar. Bryter författaren mot dem blir läsaren överraskad.'),
+  V('Vilken ändring gör mest skillnad för genren? Texten: ”Tove vattnade tomaterna på månen.”', 'Byta månen mot en balkong i Borås',
+    [['Byta tomaterna mot gurkor','Vad händer med miljön om hon odlar gurkor i stället?'],['Byta Tove mot Alexander','Vad händer med miljön om personen heter något annat?']],
+    ['Vilket ord i meningen gör den till science fiction?','Pröva varje byte. När försvinner rymden?'],
+    'Ordet månen gör texten till science fiction. På en balkong i Borås blir den realistisk.'),
+  V('En recensent skriver: ”Boken utger sig för att vara skräck, men jag fnissade mig igenom den.” Vad menar recensenten?', 'Boken väckte inte den känsla som genren lovar.',
+    [['Boken var för kort för att räknas som skräck.','Skriver recensenten något om längden? Vad gjorde recensenten när den läste?'],['Boken hade fel sorts bild på omslaget.','Skriver recensenten något om omslaget? Vad gjorde recensenten när den läste?']],
+    ['Vad ska skräck väcka för känsla? Vad kände recensenten?','Genren är som ett löfte till läsaren. Hölls det?'],
+    'Skräck ska väcka rädsla, men recensenten skrattade. Boken höll inte det som genren lovade.'),
+  V('Vilken text använder miljön bäst för att visa att det är science fiction, utan att säga det rakt ut?', 'Solen gick ner för tredje gången den dagen, och Imre tände lampan.',
+    [['Det var i framtiden, och allt var väldigt modernt, tyckte Imre.','Vad säger texten rakt ut där? Vad får läsaren själv lista ut?'],['Imre tände lampan och undrade vem som hade tagit cykeln.','Vilken genre pekar den stulna cykeln mot?']],
+    ['I vilken text får du själv räkna ut var Imre är?','Var kan solen gå ner tre gånger på en dag?'],
+    'Tre solnedgångar visar att Imre inte är på jorden, kanske i ett rymdskepp i bana runt en planet. Läsaren får själv dra slutsatsen.')
+];
+
 omrade({ arskurs:'7', amne:'svenska', omrade:'texter', namn:'Texter',
   vadKanDu:[
     { del:'svenska-ak7-novellens-byggstenar', spar:1, uppgift:N1[1] },
+    { del:'svenska-ak7-genrer', spar:1, uppgift:G1[2] },
     { del:'svenska-ak7-nyhetsartikeln', spar:1, uppgift:A1[2] },
-    { del:'svenska-ak7-novellens-byggstenar', spar:1, uppgift:N1[8] },
-    { del:'svenska-ak7-nyhetsartikeln', spar:2, uppgift:A2[2] },
     { del:'svenska-ak7-novellens-byggstenar', spar:2, uppgift:N2[4] },
+    { del:'svenska-ak7-genrer', spar:2, uppgift:G2[1] },
     { del:'svenska-ak7-nyhetsartikeln', spar:2, uppgift:A2[0] },
     { del:'svenska-ak7-novellens-byggstenar', spar:3, uppgift:N3[0] },
     { del:'svenska-ak7-nyhetsartikeln', spar:3, uppgift:A3[3] }
@@ -1152,6 +1299,41 @@ omrade({ arskurs:'7', amne:'svenska', omrade:'texter', namn:'Texter',
       1:'Det var måndag morgon. Elias stod vid skåpet i skolan. Nyckeln var borta. Elias letade i jackan och i väskan. Händerna blev varma. Lektionen började om två minuter. Då kom Sara gående med nyckeln i handen.\n– Den låg i matsalen, sa Sara.\nElias andades ut.',
       2:'Regnet slog mot rutan när Maja kom in i klassrummet. Alla hade sina affischer framme. Majas låg kvar på köksbordet. Maja sjönk ner på stolen och drog upp luvan. En efter en gick de andra fram. När läraren sa Majas namn blev det tyst. Då ställde sig någon upp längst bak.\n– Vi kan visa min tillsammans, sa Omar.\nMaja reste sig, och luvan åkte ner.',
       3:'Lappen satt fast längst in i den begagnade boken: ”Säg inget till Noah.” Amira läste den tre gånger. Handstilen var Saras. Hela lunchen skrattade Sara åt Noahs skämt, och Amira petade i potatisen.\n– Är det något? frågade Noah.\nAmira kände lappen mot handflatan. Då dämpades ljuset, och Sara kom in med en tårta. Noah stirrade, och sedan skrattade hela bordet. Amira knölade ihop lappen. På baksidan stod det något mer.'
+    }
+  }
+},
+'svenska-ak7-genrer': {
+  titel:'Genrer',
+  forklaring:[
+    'En [[genre]] är en grupp av berättelser som liknar varandra. Du känner igen den på fyra saker: miljön, personerna, problemet och stämningen.',
+    'I en [[deckare]] ska ett brott eller en gåta lösas. [[Skräck]] vill göra läsaren rädd. En [[realistisk]] berättelse är påhittad men kunde ha hänt på riktigt.',
+    'I [[fantasy]] beror det omöjliga på magi. I [[science fiction]] beror det på teknik eller vetenskap, ofta i framtiden eller i rymden.',
+    'Många berättelser blandar genrer. En deckare kan till exempel utspela sig på ett rymdskepp.'
+  ],
+  exempel:{ titel:'Exempel: Samma händelse i olika genrer', steg:[
+    'Händelsen: Någon hittar en handske i hissen.',
+    'Deckare: Handsken var ny. Bara en person i huset hade så stora händer.',
+    'Fantasy: Handsken kröp upp på axeln och viskade en adress.',
+    'Skräck: Handsken var varm, fast hissen hade stått stilla i tio år.',
+    'Realistisk: Handsken var Sofias. Nu hade Theo en anledning att ringa på.'] },
+  ord:{
+    'genre':'En grupp av berättelser som liknar varandra.',
+    'deckare':'En berättelse där ett brott eller en gåta ska lösas.',
+    'skräck':'En berättelse som vill göra läsaren rädd.',
+    'realistisk':'Påhittad, men kunde ha hänt på riktigt.',
+    'fantasy':'En berättelse med magi, ofta i en påhittad värld.',
+    'science fiction':'En berättelse med teknik eller vetenskap som inte finns än.'
+  },
+  antal:8,
+  spar:{ 1:G1, 2:G2, 3:G3 },
+  skriv:{
+    uppgift:'Händelsen: Det står en röd stol mitt på fotbollsplanen en morgon. Ingen vet hur den har hamnat där. Välj en genre och skriv början på berättelsen, 5–8 meningar. Hitta på personerna.',
+    checklista:['Märks det vilken genre du har valt, utan att du skriver det?','Finns stolen och fotbollsplanen med?','Har du minst två saker som är typiska för genren?','Får läsaren lust att veta vad som händer sedan?','Är personerna påhittade?'],
+    exempel:'Deckare: Stolen stod exakt på mittpunkten. Gräset runt omkring var vått, men stolen var torr.',
+    modell:{
+      1:'Stolen stod mitt på planen. Gräset var vått, men stolen var torr. Någon hade alltså ställt dit den nyss. Vaktmästaren sa att grinden var låst. Då såg Nora ett märke under sitsen. Det var en siffra: 4.',
+      2:'När Nora kom till planen satt det redan någon på stolen. Det var en räv med krona. – Du är sen, sa räven och tittade på solen. Nora vände sig om, men skolan var borta. I stället låg där en skog med silvriga träd. – Sätt dig, sa räven. Matchen börjar när månen går upp, och du är vår målvakt.',
+      3:'Stolen hade stått där i tre dagar innan någon vågade säga det högt: den hade flyttat sig. Bara lite. I måndags var det elva steg till målet, i dag var det nio. Nora räknade om, för säkerhets skull. Vaktmästaren hade försökt bära bort den men kom tillbaka utan att säga något, och sedan dess gick han alltid runt planen. På eftermiddagen började det regna. Alla sprang in. Från fönstret såg Nora att stolen var vänd mot skolan nu. Det hade den inte varit förut.'
     }
   }
 },
