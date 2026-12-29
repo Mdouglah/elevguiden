@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-29 (**omgång A5 klar och därmed hela omgång A, 485 delar. Jämförelsen av matematik, svenska och engelska åk 7–9 med Lgr22 är klar: `content/kursplan-ma-sv-en.md`. Upplägg för omgång D (20 ämnen) är godkänt: `content/plan-omgang-d.md`. D1, D2 och D3 är byggda och publicerade: 816 lektioner och 495 delar. STANNA före D4 och vänta på Mustafas ja**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
+**Senast uppdaterad:** 2026-12-29 (**omgång A5 klar och därmed hela omgång A, 485 delar. Jämförelsen av matematik, svenska och engelska åk 7–9 med Lgr22 är klar: `content/kursplan-ma-sv-en.md`. Upplägg för omgång D (20 ämnen) är godkänt: `content/plan-omgang-d.md`. D1, D2 och D3 och tre ämnen i D4 är byggda och publicerade: 819 lektioner och 498 delar. Yttrandefrihet (åk 9) och två moment väntar på Mustafas ja. STANNA före D5**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -445,6 +445,11 @@ Hela uppdraget står i `content/plan-fem-delar.md`. En del i taget. Vänta på M
   - Momentet om parallellhandling i Berättartekniker (åk 9) är publicerat 2026-12-29 efter Mustafas ja: lektionen version 1.1, en fjärde rad i uppgift 4 på alla tre bladen och en ny uppgift på varje nivå i Elevguiden. Se `content/forslag-berattartekniker.md`.
   - Upphovsrätt: Södergrans Stjärnorna (1916) och första strofen av Frödings Det var dans bort i vägen (1891) är fria och ordagranna efter Wikisource. Alla andra berättelser, dikter och scener är egna.
   - ”Vad kan du redan?” i Texter åk 7, 8 och 9 har fortfarande åtta frågor. Några äldre frågor har bytts mot frågor om de nya delarna. Uppgifterna finns kvar i sina delar.
+- **D4: svenska DELVIS KLART** (publicerat 2026-12-29): `svenska-ak7-skriv-en-berattelse`, `svenska-ak8-spraken-i-norden` och `svenska-ak8-filmens-sprak`, med 27 uppgifter och en skrivuppgift var.
+  - **Väntar på Mustafa:** `svenska-ak9-yttrandefrihet-pa-natet` är byggd och kontrollerad men inte publicerad. Filerna ligger i `content/vantar-yttrandefrihet/`: lektionen till `LektionsGuiden/content/lektioner/svenska/`, bilderna till `LektionsGuiden/content/bilder/`, uppgifterna och delen till `innehall/svenska-ak9.js` (område sprakbruk, efter svenska-ak9-sprak-och-identitet), en rad i `plan-svenska.md`, sedan `bygg-struktur.mjs`. Läsversion: `content/forslag-yttrandefrihet.md`.
+  - **Väntar på Mustafa:** momenten i Referera en text och Nyhetsartikeln, `content/forslag-referat-och-nyhetsartikeln.md`. Inget är ändrat i lektionerna.
+  - Källor (2026-12-29): FN:s allmänna förklaring artikel 1 och 26 på åtta språk, Bokmålsordboka, Wiktionary (danska), Wikipedia (bildutsnitt, Kulesjoveffekten). Den danska ordboken ordnet.dk gick inte att läsa. Ingen norsk- eller dansktalande har läst texten.
+  - ”Vad kan du redan?” i Läsa och skriva åk 7 samt Språkbruk och Texter åk 8 har fortfarande åtta frågor. Några äldre har bytts ut.
   - Källor (2026-12-29): Wikisource, Svenskt kvinnobiografiskt lexikon, Litteraturbanken, nobelprize.org, astridlindgren.com, lex.dk (Ibsen), Wikipedia (Achebe, barnaga), National Library of New Zealand (genrer), Novellix lärarhandledning och Texas A&M University (drama).
   - Kontroll: ingen separat granskare.
 

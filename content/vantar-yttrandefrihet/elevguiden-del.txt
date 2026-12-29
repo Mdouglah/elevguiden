@@ -1,0 +1,35 @@
+'svenska-ak9-yttrandefrihet-pa-natet': {
+  titel:'Yttrandefrihet och integritet på nätet',
+  forklaring:[
+    '[[Yttrandefrihet]] betyder att vi får säga och skriva vad vi tycker, också sådant som andra ogillar. Den står i grundlagen. Men den har gränser i lagen, och de gäller på nätet också.',
+    '[[Förtal]] är att sprida något om en person så att andra ser ner på den. Det kan vara förtal även om det är sant. Hot, falska konton i någon annans namn och att sprida kränkande bilder kan också vara brott. Den som delar vidare har också ett ansvar.',
+    '[[Integritet]] är rätten att ha sitt privatliv i fred. Fråga alltid innan du lägger ut något om någon annan.',
+    'Du får vara skarp. [[Kritik]] handlar om en sak eller ett beslut. Ett [[personangrepp]] handlar om vem någon är.',
+    'Den som blir utsatt har aldrig skulden. Spara en skärmbild och prata med en vuxen. Bris har nummer 116 111. Polisen har 114 14, och vid fara ringer man 112. Gäller det en kränkande bild: skicka den inte vidare, utan visa den för en vuxen.'
+  ],
+  exempel:{ titel:'Exempel: Från angrepp till kritik', steg:[
+    'Angreppet: ”Bara idioter vill flytta matchen.”',
+    'Fråga: Vad är jag egentligen emot? Att matchen flyttas till en måndag.',
+    'Fråga: Varför? Många tränar något annat på måndagar.',
+    'Ny text: ”Flytta inte matchen till måndag. Då missar halva laget den, eftersom många har annan träning.”',
+    'Kontrollera: Är kritiken kvar? Ja. Angrips någon? Nej.'] },
+  ord:{
+    'yttrandefrihet':'Rätten att säga och skriva vad man tycker.',
+    'förtal':'Att sprida något om en person så att andra ser ner på den.',
+    'integritet':'Rätten att ha sitt privatliv i fred.',
+    'kritik':'Att säga vad man tycker är dåligt med en sak.',
+    'personangrepp':'Att gå på vem någon är i stället för vad det handlar om.'
+  },
+  antal:8,
+  spar:{ 1:Y1, 2:Y2, 3:Y3 },
+  skriv:{
+    uppgift:'Kommunen i den påhittade staden Ekvik vill stänga simhallen. Skriv ett inlägg på 5–8 meningar där du säger vad du tycker. Du får vara skarp, men du får inte angripa någon person. Skriv inte om riktiga personer.',
+    checklista:['Är åsikten tydlig?','Har du minst två skäl?','Handlar kritiken om beslutet och inte om en person?','Har du med ett förslag?','Skulle du kunna säga det här till den som bestämmer?'],
+    exempel:'Stäng inte simhallen i Ekvik! …',
+    modell:{
+      1:'Stäng inte simhallen i Ekvik! Många barn lär sig simma där. Det finns ingen annan simhall i närheten. Därför tycker jag att beslutet är fel. Jag föreslår att simhallen har öppet färre dagar i stället.',
+      2:'Att stänga simhallen i Ekvik är ett dåligt beslut. För det första lär sig barnen i alla skolor simma där. För det andra är det den enda platsen där man kan träffas inomhus utan att köpa något. Kommunen säger att det är dyrt, och det förstår jag. Men då borde den först pröva kortare öppettider. Lyssna på oss som använder simhallen innan ni bestämmer er.',
+      3:'Kommunen i Ekvik vill spara pengar genom att stänga simhallen. Jag tycker att det är ett kortsiktigt beslut. Simkunnighet är inget nöje utan en trygghet i en stad vid vattnet. Den som har bil kan åka till nästa stad, men den som inte har det blir utan. Beslutet drabbar alltså människor olika hårt. Jag förstår att renoveringen är dyr, och jag begär inte att pengar ska dyka upp av sig själva. Men visa oss siffrorna och låt föreningarna vara med och räkna. Kanske räcker det att stänga två dagar i veckan. Ett beslut som gäller hela staden borde inte tas innan staden har fått svara.'
+    }
+  }
+}

@@ -1,0 +1,584 @@
+{
+  "id": "svenska-ak9-yttrandefrihet-pa-natet",
+  "titel": "Yttrandefrihet och integritet på nätet",
+  "version": "1.0",
+  "amne": "Svenska",
+  "arskurs": 9,
+  "omrade": "Språkbruk",
+  "tid": 60,
+  "kortversion": {
+    "tid": 40,
+    "lektionsgang": [
+      {
+        "tid": "0–3",
+        "rubrik": "Start: får man skriva allt?",
+        "text": "Säg att alla exempel är påhittade. Fråga: ”Får man skriva vad som helst om andra?”",
+        "andring": "kortad"
+      },
+      {
+        "tid": "3–11",
+        "rubrik": "Kort genomgång",
+        "text": "Visa förklaringarna. Gå igenom grundlagen, förtal, bilder och falska konton. Visa vart man kan vända sig.",
+        "andring": "kortad"
+      },
+      {
+        "tid": "11–19",
+        "rubrik": "Var går gränsen?",
+        "text": "Gör kort 1 tillsammans. Paren gör kort 2, 3 och 4.",
+        "andring": "kortad"
+      },
+      {
+        "tid": "19–23",
+        "rubrik": "Vi kollar",
+        "text": "Gå igenom kort 1–4.",
+        "andring": "kortad"
+      },
+      {
+        "tid": "23–36",
+        "rubrik": "Du gör",
+        "text": "Det här räcker: Start 2, Fortsätt 2, Fördjupa 2. Du börjar vid cirkelbladen.",
+        "andring": "kortad"
+      },
+      {
+        "rubrik": "En mening som håller",
+        "text": "En mening som håller görs i början av nästa lektion.",
+        "andring": "struken"
+      },
+      {
+        "tid": "36–40",
+        "rubrik": "Avslut",
+        "text": "Peka på vart man kan vända sig. ”Vad har jag lärt mig idag?” Exit ticket.",
+        "andring": "kvar"
+      }
+    ],
+    "flyttas": "Kort 5 och 6, uppgift 3 och En mening som håller görs nästa lektion."
+  },
+  "lgr22": {
+    "centraltInnehall": "Svenska åk 7–9, språkbruk: yttrandefrihet och integritet i digitala och andra medier, ansvar när man uttrycker sig och språkets möjlighet att påverka (sammanfattat med egna ord).",
+    "formaga": "Anpassa språket efter syfte, mottagare och sammanhang och resonera om hur språk används.",
+    "kursplanekod": "GRGRSVE01",
+    "kommentar": "Kontrollera exakt formulering i kursplanen (GRGRSVE01) på skolverket.se. Gäller Lgr22 till och med juni 2028."
+  },
+  "nyckelord": [
+    "yttrandefrihet",
+    "integritet",
+    "förtal",
+    "kritik",
+    "personangrepp"
+  ],
+  "arbetsform": "par",
+  "status": {
+    "faktakontroll": "kontrollerad",
+    "faktakallor": "Regeringsformen 2 kap. 1 § och 20–21 §§ (yttrandefrihet och hur den får begränsas). Brottsbalken 4 kap. 6 a–6 c §§ (kränkande fotografering, olovlig identitetsanvändning, olaga integritetsintrång), 5 kap. 1–3 §§ (förtal, grovt förtal, förolämpning) och 16 kap. 8 § (hets mot folkgrupp), i lydelsen på riksdagen.se. Polisen, sidan Näthat (vad som kan vara brott, att spara bevis, 114 14 och att den som är under 15 år inte straffas men att socialtjänsten kopplas in). Bris, 116 111. Kontrollerat 2026-12-29. Korten är påhittade.",
+    "giltighet": "Lgr22 t.o.m. 2028-06-30"
+  },
+  "andringslogg": [
+    {
+      "version": "1.0",
+      "datum": "2026-12-29",
+      "vad": "Första versionen"
+    }
+  ],
+  "snabbvy": {
+    "mal": "Idag ska vi lära oss var gränsen går för vad man får skriva om andra på nätet.",
+    "karna": "Yttrandefrihet betyder att vi får säga och skriva vad vi tycker, också sådant som andra ogillar. Friheten har gränser som finns i lag. Man får till exempel inte peka ut någon som brottslig så att andra ser ner på personen, och inte sprida bilder som skadar någons privatliv. Mycket är tillåtet men sårar ändå. Då är det språket och omtanken som avgör.",
+    "bild": {
+      "fil": "sv9ytt-snabbvy.svg",
+      "alt": "En linje med tre fält. Till vänster en pratbubbla, i mitten en pratbubbla med en spricka, till höger en pratbubbla med ett stoppmärke.",
+      "altEfter": "Samma bild med förklaringar. Vänster: fri åsikt, du får tycka och kritisera. Mitten: lagligt men kan såra, tänk efter. Höger: kan vara brott, till exempel förtal, hot eller att sprida kränkande bilder.",
+      "tips": "Visa bilden utan förklaring och fråga: ”Får man skriva vad som helst om andra?”",
+      "lagen": "etiketter",
+      "knapp": {
+        "visa": "Visa förklaringen",
+        "dolj": "Dölj förklaringen"
+      }
+    },
+    "forbered": [
+      "Korten, en uppsättning per par",
+      "Fråga elevhälsan om något nyligen har hänt i klassen. Vänta i så fall med lektionen eller planera den tillsammans",
+      "Skriv på tavlan vem på skolan man kan prata med"
+    ],
+    "lektionsgang": [
+      {
+        "tid": "0–5",
+        "rubrik": "Start: får man skriva allt?",
+        "text": "Visa bilden utan förklaring. Säg: ”Vi pratar bara om påhittade exempel idag, inte om någon vi känner.” Fråga: ”Får man skriva vad som helst om andra?”"
+      },
+      {
+        "tid": "5–15",
+        "rubrik": "Kort genomgång",
+        "text": "Visa förklaringarna. Säg att yttrandefriheten står i grundlagen. Gå igenom förtal, spridning av kränkande bilder och falska konton. Säg tydligt: ”Den som blir utsatt har aldrig skulden.” Visa vart man kan vända sig."
+      },
+      {
+        "tid": "15–28",
+        "rubrik": "Var går gränsen?",
+        "text": "Dela ut bladen och korten. Gör kort 1 tillsammans. Paren gör uppgift 1."
+      },
+      {
+        "tid": "28–34",
+        "rubrik": "Vi kollar",
+        "text": "Gå igenom korten. Fråga: ”Vad i orden avgjorde?” Påminn om att bara en domstol kan avgöra om något är ett brott."
+      },
+      {
+        "tid": "34–53",
+        "rubrik": "Du gör",
+        "text": "Eleverna gör uppgift 2 och 3 på sitt eget blad. Du börjar vid cirkelbladen."
+      },
+      {
+        "tid": "53–56",
+        "rubrik": "En mening som håller",
+        "text": "Några som vill läser upp en mening med skarp kritik som inte är ett personangrepp."
+      },
+      {
+        "tid": "56–60",
+        "rubrik": "Avslut",
+        "text": "Peka på tavlan: hit kan man vända sig. ”Vad har jag lärt mig idag?” Exit ticket."
+      }
+    ],
+    "sparen": {
+      "start": "Sortera exempel med stöd, skilja kritik av en sak från angrepp på en person och skriva ett inlägg med meningsbörjor.",
+      "fortsatt": "Motivera var gränsen går, skriva om angrepp till saklig kritik och skriva ett eget inlägg.",
+      "fordjupa": "Resonera om varför gränserna finns, undersöka hur ordval påverkar och väga frihet mot skydd."
+    },
+    "sparTips": "Alla använder samma kort och gör uppgift 1 i par. Uppgift 2 och 3 gör var och en.",
+    "lararensTid": "Börja hos cirkelbladen och fråga: ”Handlar det om en sak eller om en person?” Gå sedan till triangelbladen och fråga: ”Vem skyddas av regeln, och vad skulle hända om den inte fanns?”",
+    "skrivUt": [
+      "Korten, en uppsättning per par",
+      "Elevbladen, ungefär lika många av varje plus några till",
+      "Stödbladen för de behov du valt",
+      "Exit tickets"
+    ]
+  },
+  "behov": {
+    "las": "Läs korten högt. Eleven kan lägga korten i tre högar i stället för att skriva i tabellen och förklara muntligt.",
+    "fokus": "Ge två kort i taget. Låt eleven fysiskt lägga dem i rätt hög innan tabellen fylls i.",
+    "forutsagbarhet": "Säg i förväg att lektionen handlar om näthat och att exemplen är påhittade. Kom överens om att eleven får gå ut en stund utan att förklara varför.",
+    "svenska": "Gå igenom yttrandefrihet, integritet, förtal och kritik med bildordlistan. Reglerna kan vara annorlunda i andra länder. Säg att det är svensk lag ni pratar om.",
+    "utmaning": "Eleven går till triangelbladet. Extra uppgift: ”Skriv tre regler för ett kommentarsfält som skyddar människor men ändå släpper fram skarp kritik.”",
+    "sjalvtillit": "Flera kort har inget givet svar. Säg det. Den som motiverar har gjort uppgiften rätt."
+  },
+  "fordjupning": {
+    "fakta": [
+      "Yttrandefriheten står i regeringsformen. Den skyddar oss mot att staten och myndigheter hindrar oss från att säga vad vi tycker. Den får begränsas i lag, till exempel för att skydda människors anseende och privatliv.",
+      "Förtal: att peka ut någon som brottslig eller klandervärd, eller lämna en uppgift som får andra att se ner på personen. Det kan vara förtal även om uppgiften är sann.",
+      "Olaga integritetsintrång: att sprida till exempel bilder på någons nakna kropp eller uppgifter om någons hälsa eller sexualliv, om spridningen kan ge allvarlig skada. Kränkande fotografering: att i smyg ta bild på någon till exempel i ett omklädningsrum eller på en toalett.",
+      "Olovlig identitetsanvändning: att låtsas vara någon annan med den personens uppgifter, så att det blir till skada eller besvär. Även hot och hets mot folkgrupp är brott.",
+      "Också den som delar vidare kan begå ett brott. Den som är under 15 år får inget straff för sådana här brott, men socialtjänsten kopplas in och man kan bli skyldig att betala skadestånd.",
+      "Hjälp: en vuxen på skolan, Bris 116 111, polisen 114 14 och 112 om det är bråttom. Spara skärmbilder innan inlägget tas bort. Gäller det en kränkande bild: prata med en vuxen först och skicka inte bilden vidare."
+    ],
+    "faktaNotering": "Om något är ett brott avgörs av domstol och beror på sammanhanget. Därför står det ”kan vara brott” i materialet. Lektionen är inte juridisk rådgivning.",
+    "facit": [
+      {
+        "var": "Uppgift 1 på alla blad",
+        "svar": "1 fri åsikt: kritik av ett beslut. 2 kan vara brott: pekar ut en person som tjuv, kan vara förtal även om det är sant. 3 fri åsikt: en recension. 4 lagligt men kan såra: hånar någons kläder inför andra. Upprepas det kan det vara kränkande behandling, som skolan måste stoppa. 5 kan vara brott: falskt konto med någon annans namn och bild. 6 kan vara brott: sprider en uppgift om någons hälsa.",
+        "kommentar": "Kort 4 och 6 går att diskutera. Godkänn andra svar med ett bra skäl. För kort 6 krävs att spridningen kan ge allvarlig skada."
+      },
+      {
+        "var": "Start 2",
+        "svar": "Sak: a och d. Person: b och c."
+      },
+      {
+        "var": "Start 3",
+        "svar": "Till exempel: Jag tycker att mobilförbudet på rasterna är fel, eftersom vi behöver kunna nå våra föräldrar. Jag föreslår att vi provar mobilfria bord i stället. Inlägget ska inte angripa någon person."
+      },
+      {
+        "var": "Start, När du är klar",
+        "svar": "Till exempel: spara skärmbilden, berätta för en vuxen på skolan, ringa Bris 116 111."
+      },
+      {
+        "var": "Fortsätt 2",
+        "svar": "Till exempel: a) Schemat gör att vi får vänta en timme utan lektion. Det behöver ändras. b) Jag håller inte med om att matchen ska flyttas, eftersom många inte kan komma då.",
+        "kommentar": "Vanligt fel: eleven byter bara ut svordomen. Fråga: ”Handlar det fortfarande om personen?”"
+      },
+      {
+        "var": "Fortsätt 3",
+        "svar": "Inlägg med en tydlig åsikt, minst två skäl och ett förslag. Kritiken gäller beslutet, inte en person."
+      },
+      {
+        "var": "Fortsätt, När du är klar",
+        "svar": "Till exempel: Vad vill jag uppnå? Kan det skada någon? Skulle jag säga det till personen? Har jag frågat om bilden?"
+      },
+      {
+        "var": "Fördjupa 2",
+        "svar": "a) ”Alla vet” låtsas att det finns bevis. ”Såna som” gör en person till en grupp. ”Bara säger” låtsas att skribenten inte har något ansvar. b) Till exempel: Jag har hört att pengar saknas i klasskassan. Jag har berättat det för vår mentor.",
+        "kommentar": "Det bästa är ofta att inte skriva något offentligt om en person, utan att berätta för en vuxen."
+      },
+      {
+        "var": "Fördjupa 3",
+        "svar": "Till exempel för strängare regler: fler vågar delta när de inte blir hånade. Emot: om det blir för strängt vågar ingen kritisera makthavare. En rimlig gräns skyddar personer men inte beslut och idéer från kritik.",
+        "kommentar": "Kan: eleven väger två sidor och tar ställning. Nästan: eleven argumenterar bara för en sida."
+      },
+      {
+        "var": "Fördjupa, När du är klar",
+        "svar": "Till exempel: makthavare har stor makt och måste kunna granskas. Men inte heller deras familj, hälsa eller utseende är fritt fram."
+      },
+      {
+        "var": "Mer utmaning (extrauppgift)",
+        "svar": "Eget svar. Reglerna ska rikta sig mot personangrepp, inte mot åsikter."
+      },
+      {
+        "var": "Exit ticket 1",
+        "svar": "Till exempel: Kritik handlar om en sak eller ett beslut. Ett personangrepp handlar om vem någon är."
+      },
+      {
+        "var": "Exit ticket 2",
+        "svar": "Till exempel: Nej. Yttrandefriheten har gränser i lagen, till exempel förtal."
+      }
+    ],
+    "bedomning": {
+      "kan": "Eleven förklarar att yttrandefriheten har gränser, ger exempel och kan skriva skarp kritik utan att angripa en person.",
+      "nastan": "Eleven tror att allt som sårar är olagligt eller att allt som är sant får skrivas. Gå tillbaka till kort 2 och 4.",
+      "inteAn": "Eleven blandar ihop kritik och angrepp. Sortera meningar i två högar: sak och person."
+    },
+    "kanslighet": "Någon i klassen kan vara utsatt eller ha utsatt andra. Alla exempel är påhittade, och ingen ska berätta om sig själv eller om andra i klassen. Fråga aldrig den utsatta personen vad den kunde ha gjort annorlunda. Får du veta att en elev är eller har varit utsatt: prata enskilt, anmäl till rektor enligt skolans rutiner och kontakta elevhälsan. Avsluta alltid med vart man kan vända sig.",
+    "hinder": [
+      "Eleven tror att yttrandefrihet betyder att ingen får säga emot.",
+      "Eleven tror att det är okej att skriva allt som är sant.",
+      "Eleven tror att det bara är den som skrev först som har ansvar.",
+      "Nya ord: yttrandefrihet, integritet, förtal, personangrepp."
+    ],
+    "formuleringar": [
+      "”Handlar det om en sak eller om en person?”",
+      "”Den som blir utsatt har aldrig skulden.”",
+      "”Vad vill du uppnå med inlägget? Hjälper de här orden dig dit?”"
+    ],
+    "omDa": [
+      {
+        "om": "någon nämner en riktig händelse eller person",
+        "da": "säger du: ”Den pratar du och jag om efter lektionen.” Följ upp samma dag."
+      },
+      {
+        "om": "en elev blir tyst, ledsen eller går ut",
+        "da": "låter du en vuxen gå efter och följer upp enskilt."
+      },
+      {
+        "om": "någon säger ”man får inte säga något längre”",
+        "da": "frågar du: ”Hur kan du skriva samma kritik så att den håller?”"
+      },
+      {
+        "om": "klassen skrattar åt ett kort",
+        "da": "säger du lugnt: ”Tänk att det var ditt namn som stod där.”"
+      }
+    ],
+    "uppfoljning": "Sortera exit tickets: kan, nästan, inte än. Berätta för elevhälsan att klassen har arbetat med ämnet. Bygger på svenska-ak9-sprak-och-identitet."
+  },
+  "elevmaterial": {
+    "gemensamt": [
+      {
+        "titel": "Korten Var går gränsen?",
+        "knapp": "Korten",
+        "typ": "arbetskort",
+        "instruktion": "Skriv ut en uppsättning per par. Alla personer är påhittade.",
+        "kort": [
+          {
+            "nr": 1,
+            "rubrik": "Beslutet",
+            "text": "”Att stänga ungdomsgården på fredagar är ett riktigt dåligt beslut. Kommunen borde skämmas.”"
+          },
+          {
+            "nr": 2,
+            "rubrik": "Skåpen",
+            "text": "”Vet ni vem som snor saker ur skåpen? Robin i 9B. Dela så att alla får veta.”"
+          },
+          {
+            "nr": 3,
+            "rubrik": "Filmen",
+            "text": "”Årets tråkigaste film. Manuset är uselt och skådespelarna sover sig igenom den.”"
+          },
+          {
+            "nr": 4,
+            "rubrik": "Klassbilden",
+            "text": "”Kolla kläderna på nummer tre från vänster. Vem släppte ut den ur garderoben?”"
+          },
+          {
+            "nr": 5,
+            "rubrik": "Kontot",
+            "text": "Någon skapar ett konto med Tildas namn och bild och skickar elaka meddelanden från det."
+          },
+          {
+            "nr": 6,
+            "rubrik": "Vidare",
+            "text": "Någon delar vidare en skärmbild där det står vilken sjukdom Amir har. ”Jag skrev det ju inte själv.”"
+          }
+        ]
+      }
+    ],
+    "blad": {
+      "start": {
+        "symbol": "cirkel",
+        "rubrik": "Yttrandefrihet och integritet på nätet",
+        "ordlista": [
+          {
+            "ord": "yttrandefrihet",
+            "forklaring": "rätten att säga och skriva vad man tycker"
+          },
+          {
+            "ord": "integritet",
+            "forklaring": "rätten att ha sitt privatliv i fred"
+          },
+          {
+            "ord": "förtal",
+            "forklaring": "att sprida något om en person så att andra ser ner på den"
+          }
+        ],
+        "steg": [
+          "Läs korten och gör uppgift 1 med din kompis.",
+          "Skilj sak från person.",
+          "Skriv ett inlägg med kritik."
+        ],
+        "uppgift": [
+          {
+            "typ": "rubrik",
+            "text": "1. Var går gränsen?"
+          },
+          {
+            "typ": "text",
+            "text": "Läs korten. Kryssa i en ruta för varje kort och skriv varför. Kan såra betyder att det är lagligt men ändå kan göra ont."
+          },
+          {
+            "typ": "tabell",
+            "kolumner": [
+              "Kort",
+              "Fri åsikt",
+              "Kan såra",
+              "Kan vara brott",
+              "Därför tycker vi så"
+            ],
+            "rader": 6
+          },
+          {
+            "typ": "rubrik",
+            "text": "2. Sak eller person?"
+          },
+          {
+            "typ": "text",
+            "text": "Skriv sak eller person."
+          },
+          {
+            "typ": "skrivrader",
+            "start": "a) ”Maten är för salt.”",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "b) ”Kocken är dum i huvudet.”",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "c) ”Du är så pinsam.”",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "d) ”Jag håller inte med om förslaget.”",
+            "antal": 1
+          },
+          {
+            "typ": "rubrik",
+            "text": "3. Skriv kritik som håller"
+          },
+          {
+            "typ": "text",
+            "text": "Skolan ska förbjuda mobiler på rasterna. Skriv vad du tycker. Kritisera beslutet, inte någon person."
+          },
+          {
+            "typ": "skrivrader",
+            "start": "Jag tycker att",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "eftersom",
+            "antal": 2
+          },
+          {
+            "typ": "skrivrader",
+            "start": "Jag föreslår att",
+            "antal": 1
+          }
+        ],
+        "narDuArKlar": "Någon har skrivit elakt om en person som du känner. Skriv två saker som du kan göra.",
+        "sjalvbedomning": "Jag kan kritisera en sak utan att angripa en person."
+      },
+      "fortsatt": {
+        "symbol": "fyrkant",
+        "rubrik": "Yttrandefrihet och integritet på nätet",
+        "steg": [
+          "Läs korten och gör uppgift 1 med din kompis.",
+          "Skriv om två angrepp.",
+          "Skriv ett eget inlägg."
+        ],
+        "uppgift": [
+          {
+            "typ": "rubrik",
+            "text": "1. Var går gränsen?"
+          },
+          {
+            "typ": "text",
+            "text": "Läs korten. Kryssa i en ruta för varje kort och skriv varför. Kan såra betyder att det är lagligt men ändå kan göra ont."
+          },
+          {
+            "typ": "tabell",
+            "kolumner": [
+              "Kort",
+              "Fri åsikt",
+              "Kan såra",
+              "Kan vara brott",
+              "Därför tycker vi så"
+            ],
+            "rader": 6
+          },
+          {
+            "typ": "rubrik",
+            "text": "2. Från angrepp till kritik"
+          },
+          {
+            "typ": "text",
+            "text": "Skriv om så att kritiken är kvar men inte angriper någon."
+          },
+          {
+            "typ": "skrivrader",
+            "start": "a) ”Den som gjorde schemat måste vara helt dum.”",
+            "antal": 2
+          },
+          {
+            "typ": "skrivrader",
+            "start": "b) ”Bara idioter vill flytta matchen.”",
+            "antal": 2
+          },
+          {
+            "typ": "rubrik",
+            "text": "3. Ett inlägg som håller"
+          },
+          {
+            "typ": "text",
+            "text": "Kommunen ska stänga simhallen. Skriv ett inlägg med en tydlig åsikt, två skäl och ett förslag. Du får vara skarp."
+          },
+          {
+            "typ": "skrivrader",
+            "antal": 6
+          }
+        ],
+        "narDuArKlar": "Skriv två frågor som man kan ställa sig innan man lägger ut något om en annan person. Fortsätt sedan på bladet med triangeln om du vill.",
+        "sjalvbedomning": "Jag kan förklara var gränsen går och skriva skarp kritik som är saklig."
+      },
+      "fordjupa": {
+        "symbol": "triangel",
+        "rubrik": "Yttrandefrihet och integritet på nätet",
+        "steg": [
+          "Läs korten och gör uppgift 1 med din kompis.",
+          "Undersök hur orden påverkar.",
+          "Väg frihet mot skydd."
+        ],
+        "uppgift": [
+          {
+            "typ": "rubrik",
+            "text": "1. Var går gränsen?"
+          },
+          {
+            "typ": "text",
+            "text": "Läs korten. Kryssa i en ruta för varje kort och skriv varför. Kan såra betyder att det är lagligt men ändå kan göra ont."
+          },
+          {
+            "typ": "tabell",
+            "kolumner": [
+              "Kort",
+              "Fri åsikt",
+              "Kan såra",
+              "Kan vara brott",
+              "Därför tycker vi så"
+            ],
+            "rader": 6
+          },
+          {
+            "typ": "rubrik",
+            "text": "2. Orden bakom orden"
+          },
+          {
+            "typ": "text",
+            "text": "”Alla vet ju vem som tog klasskassan. Såna som Mika gör alltid så. Jag bara säger.”"
+          },
+          {
+            "typ": "skrivrader",
+            "start": "a) Hur påverkar ”alla vet”, ”såna som” och ”jag bara säger” läsaren?",
+            "antal": 3
+          },
+          {
+            "typ": "skrivrader",
+            "start": "b) Vad kan man göra eller skriva i stället?",
+            "antal": 2
+          },
+          {
+            "typ": "rubrik",
+            "text": "3. Frihet eller skydd?"
+          },
+          {
+            "typ": "text",
+            "text": "Någon föreslår: ”Alla elaka kommentarer på nätet borde vara olagliga.” Ge ett skäl för och ett emot. Var tycker du att gränsen ska gå?"
+          },
+          {
+            "typ": "skrivrader",
+            "antal": 6
+          }
+        ],
+        "narDuArKlar": "Ska man få skriva hårdare om en minister än om en klasskamrat? Ge ett skäl.",
+        "sjalvbedomning": "Jag kan resonera om varför yttrandefriheten har gränser och hur ordval påverkar."
+      }
+    },
+    "bildordlista": [
+      {
+        "ord": "yttrandefrihet",
+        "forklaring": "rätten att säga och skriva vad man tycker",
+        "bild": "sh9mrr-ord-yttrandefrihet.svg"
+      },
+      {
+        "ord": "integritet",
+        "forklaring": "rätten att ha sitt privatliv i fred",
+        "bild": "sv9ytt-ord-integritet.svg"
+      },
+      {
+        "ord": "förtal",
+        "forklaring": "att sprida något om en person så att andra ser ner på den",
+        "bild": "sv9ytt-ord-fortal.svg"
+      },
+      {
+        "ord": "kritik",
+        "forklaring": "att säga vad man tycker är dåligt med en sak",
+        "bild": "sv9ytt-ord-kritik.svg"
+      },
+      {
+        "ord": "personangrepp",
+        "forklaring": "att gå på vem någon är i stället för vad det handlar om",
+        "bild": "sv9ytt-ord-angrepp.svg"
+      },
+      {
+        "ord": "grundlag",
+        "forklaring": "de viktigaste lagarna i landet",
+        "bild": "sam7-ord-grundlag.svg"
+      },
+      {
+        "ord": "sprida",
+        "forklaring": "att skicka eller dela vidare så att fler ser",
+        "bild": "sv9ytt-ord-sprida.svg"
+      }
+    ],
+    "arbetsordning": {
+      "punkter": [
+        "Jag tänker på frågan: Får man skriva vad som helst om andra?",
+        "Jag lyssnar på genomgången.",
+        "Jag läser korten med min kompis och gör uppgift 1.",
+        "Jag jämför mina svar med klassen.",
+        "Jag gör uppgift 2 och 3 på mitt eget blad.",
+        "Jag lyssnar när några läser upp en mening.",
+        "Jag skriver min exit ticket. Sedan är lektionen slut."
+      ],
+      "omJagFastnar": "Jag frågar mig: Handlar det om en sak eller en person? Kan det skada någon? Annars räcker jag upp handen. Om något känns jobbigt pratar jag med en vuxen."
+    },
+    "exitTicket": [
+      "Vad är skillnaden mellan kritik och personangrepp?",
+      "”Vi har yttrandefrihet, så jag får skriva vad jag vill om vem som helst.” Stämmer det? Förklara.",
+      "Vad har jag lärt mig idag?"
+    ]
+  }
+}
