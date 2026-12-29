@@ -1,6 +1,6 @@
 # Läs och godkänn: Olika villkor i världen och FN (geografi åk 6)
 
-**Status:** färdigbyggd och kontrollerad 2026-12-29, men **inte publicerad**. Den väntar på att Mustafa läser den.
+**Status:** godkänd och publicerad 2026-12-29.
 
 Byarna, staden och människorna på korten är påhittade. Insatserna och siffrorna är verkliga.
 
