@@ -163,11 +163,128 @@ const K3 = [
     TABELL('Fasta i tre religioner', ['Religion','När?','Hur?'], [['Islam','ramadan','ingen mat när det är ljust'],['Judendom','jom kippur','ingen mat på ett dygn'],['Kristendom','före påsk','en del avstår viss mat']]))
 ];
 
+/* ---------- Hinduism och buddhism (religion-ak6-hinduism-buddhism) ---------- */
+const H1 = [
+  V('Rohans mormor lägger en mango på ett litet bord hemma. På bordet står en bild av en gud. Sedan ber mormor en stund. Vad är bordet?', 'Ett husaltare',
+    [['Ett matbord','Mangon är en gåva. Vem är den till?'],['Ett bord för läxor och lek','Vad gör mormor vid bordet?']],
+    ['Vad gör mormor där varje dag?','Titta i ordlistan efter en plats hemma där man ber.'],
+    'Ett husaltare är en plats hemma där man ber. Många hinduer lägger frukt eller blommor där som en gåva.'),
+  V('Vem var Buddha, enligt de flesta buddhister?', 'En lärare som visade en väg',
+    [['En gud som har skapat hela världen','Finns det en gud som har skapat världen i buddhismen?'],['En kung i Kina','Var började buddhismen?']],
+    ['Vad gjorde Buddha när han hade förstått något viktigt?','Han hade elever. Vad kallas den som har elever?'],
+    'Buddha var en människa som undervisade andra. De flesta buddhister ser honom som en lärare.'),
+  T('Många hinduer och buddhister tror att den som dör kan födas till ett nytt liv. Vad kallas det?', 'återfödelse', ['återfödelsen','återfödelser','pånyttfödelse','pånyttfödelsen','reinkarnation','aterfodelse'],
+    [['födelsedag','Den firar man varje år. Vad kallas det när man föds igen efter döden?'],['uppståndelse','Det ordet används i kristendomen. Vilket ord betyder att födas igen?']],
+    ['Vilket ord i ordlistan handlar om att födas en gång till?','Ordet börjar på åter, som betyder igen.'],
+    'Det kallas återfödelse. Tanken finns i båda religionerna, men den förklaras på olika sätt.', 'Åter betyder igen. Vad är det som händer igen?'),
+  V('En buddhist säger: ”Den som sår ett solrosfrö får en solros.” Bilden handlar egentligen om hur man lever. Vad betyder den?', 'Att det man gör får följder',
+    [['Att alla ska odla','Handlar bilden om trädgårdar eller om hur man lever?'],['Att blommor är viktigare än människor','Vad är fröet en bild av?']],
+    ['Vad händer om man sår ett tistelfrö i stället?','Fröet är en handling. Vad är då blomman?'],
+    'Fröet är det man gör, och blomman är det som händer sedan. Goda handlingar leder till något gott. Det finns ett ord för tanken i ordlistan.'),
+  O('Priyas familj firar diwali. Ordna det som händer under dagen.', ['Priya tänder lampor vid dörren.','Familjen städar huset på förmiddagen.','Grannarna kommer och ser alla ljus.','Solen går ner.'], 'BDAC',
+    ['Vad gör man medan det är ljust ute?','När passar det att tända lampor? Vad måste ha hänt på himlen då?'],
+    'Först städar familjen (B). Sedan går solen ner (D). Då tänder Priya lamporna (A), och grannarna kommer (C).', 'Vad görs på förmiddagen? Tänder man lamporna före eller efter solnedgången?'),
+  V('I vilket land bor de flesta hinduer?', 'Indien',
+    [['Kina','I Kina finns många buddhister. Var började hinduismen?'],['Brasilien','Ligger Brasilien i Asien, där hinduismen började?']],
+    ['I vilken världsdel började hinduismen?','Landet ligger bredvid Nepal och har mer än en miljard invånare.'],
+    'De flesta hinduer bor i Indien. I Nepal är också de flesta hinduer. I Sverige finns ungefär 60 000 hinduer.'),
+  N('Diwali firas i fem dagar. Ett år är den första dagen den 29 oktober. Oktober har 31 dagar. Vilket datum i november är den sista dagen?', 2, [[3,'Räkna den 29 oktober som dag ett. Vilken är då dag två?'],[34,'Finns det 34 dagar i oktober? Vad händer efter den 31?']],
+    ['Vilka datum är dag ett, dag två och dag tre?','Skriv upp fem datum i rad. Efter den 31 oktober börjar november.'],
+    '29, 30 och 31 oktober är tre dagar. Sedan kommer 1 och 2 november. Sista dagen är den 2 november.'),
+  V('Läs tabellen. Vad stämmer för båda religionerna?', 'Båda har tempel',
+    [['Båda har vesak','Läs raden om högtid. Står det samma sak i båda rutorna?'],['Båda började med en lärare','Läs den första raden en gång till.']],
+    ['På vilken rad står det samma sak i båda rutorna?','Lägg fingret på en rad i taget och jämför.'],
+    'På raden om tempel står det ja i båda rutorna. De andra raderna skiljer sig.', TABELL('Två religioner', ['','Hinduism','Buddhism'], [['En lärare började','nej','ja'],['En ljusfest eller högtid','diwali','vesak'],['Tempel','ja','ja']])),
+  V('I ett tempel sitter några människor stilla. De blundar och följer sin andning för att bli lugna och uppmärksamma. Vad gör de?', 'De mediterar',
+    [['De sover','Kan man vara uppmärksam när man sover?'],['De väntar på mat','Varför följer de sin andning?']],
+    ['Varför sitter de stilla och blundar?','Leta i ordlistan efter ett ord för att träna lugn.'],
+    'De mediterar, alltså tränar lugn och uppmärksamhet. Det är vanligt bland buddhister, men också en del hinduer gör det.')
+];
+
+const H2 = [
+  V('Elliot ser en staty av Buddha och säger: ”Det är buddhisternas skapare av världen.” Vad har Elliot missat?', 'Buddha var en människa',
+    [['Buddha är ett land','Vad berättade Buddha för sina elever? Kan ett land göra det?'],['Buddha har skapat bara en del av världen','Finns det någon som har skapat världen i buddhismen?']],
+    ['Vad gjorde Buddha innan han blev lärare?','Tänk på hur buddhismen började. Vem var det som hade elever?'],
+    'Buddha var en människa som blev lärare. I buddhismen finns ingen gud som har skapat världen.'),
+  V('Meera har en bild av guden Krishna hemma. Sanjay har en bild av gudinnan Lakshmi. Båda är hinduer. Vad visar det?', 'Man kan be till olika gudar',
+    [['En av dem har fel','Finns det en enda gud som alla hinduer måste välja?'],['De hör till två helt olika religioner','Vad står det i frågan att båda är?']],
+    ['Hur många gudar finns det i hinduismen?','Tänk på att hinduismen växte fram ur många traditioner.'],
+    'Hinduismen har många gudar. En familj kan ha en gud som är viktigast för dem, och en annan familj kan ha en annan.'),
+  V('Tara är buddhist. En geting surrar i köket. Tara fångar den i ett glas och släpper ut den. Vilken tanke passar det med?', 'Att inte skada det som lever',
+    [['Att vara rädd','Skulle Tara fånga getingen så lugnt om det handlade om rädsla?'],['Att getingar är heligare än alla andra djur','Skulle Tara göra samma sak med en fluga?']],
+    ['Vad hade kunnat hända med getingen i stället?','Tanken gäller alla djur och människor. Vad vill Tara undvika?'],
+    'Många buddhister försöker att inte skada något levande. Samma tanke finns hos många hinduer.'),
+  V('I Indien ställer Devs kusiner ut lampor på gatan under diwali. I Sverige regnar det, så Dev tänder lamporna i fönstret. Vad visar det?', 'Samma högtid kan firas olika',
+    [['Dev firar fel dag','Är det dagen eller platsen som skiljer?'],['Diwali får bara firas av dem som bor i Indien','Firar Dev diwali, fast familjen bor i Sverige?']],
+    ['Vad är lika i Indien och i Sverige?','Lampor finns på båda ställena. Vad är det som ändras?'],
+    'Det viktiga är ljuset. Hur man gör beror också på platsen, vädret och familjen.'),
+  T('Siddhartha Gautama fick en titel som betyder ”den uppvaknade”. Vilken titel?', 'Buddha', ['buddha','buddah','budda','budha'],
+    [['Buddhist','Det är en person som följer läran. Vad kallas läraren?'],['Buddhismen','Det är religionen. Vad kallas läraren?']],
+    ['Vad kallas läraren som religionen har fått sitt namn efter?','Ta bort slutet -ism från religionens namn.'],
+    'Titeln är Buddha. Religionen har fått sitt namn efter den.', 'Religionen heter buddhism. Vad heter läraren?'),
+  N('Det finns ungefär 1 200 miljoner hinduer och 300 miljoner buddhister i världen. Hur många gånger så många är hinduerna?', 4, [[900,'Det är skillnaden i miljoner. Hur många gånger ryms 300 i 1 200?'],[3,'Prova: tre gånger 300 är 900. Räcker det till 1 200?']],
+    ['Hur många gånger ryms 300 i 1 200?','Räkna 300, 600, 900 och fortsätt.'],
+    '1 200 / 300 = 4. Hinduerna är ungefär fyra gånger så många.'),
+  V('Linh är buddhist och går nästan aldrig till templet. Hemma mediterar Linh varje kväll. Ett barn frågar om Linh är buddhist på riktigt. Vad är ett bra svar?', 'Ja, man kan öva hemma också',
+    [['Nej, aldrig','Vad gör Linh varje kväll?'],['Nej, alla buddhister måste bo i ett tempel','Var bor de flesta människor som är buddhister?']],
+    ['Finns det bara ett sätt att vara buddhist?','Jämför det Linh inte gör med det Linh gör varje kväll.'],
+    'Människor visar sin religion på olika sätt. En del går ofta till templet, andra övar mest hemma.'),
+  O('Din klass ska besöka ett hinduiskt tempel. Där går man utan skor. Ordna det ni gör.', ['Ni går in i templet i strumpor.','Ni ringer och frågar om ni får komma.','Ni ställer skorna vid dörren.','Ni tackar och tar på er skorna.'], 'BCAD',
+    ['Vad behöver ni göra innan ni åker dit?','Var ska skorna vara när ni går in?'],
+    'Först frågar ni om ni får komma (B). Vid dörren tar ni av skorna (C) och går in (A). Till sist tackar ni och tar på er skorna (D).', 'Vad sker före besöket? Går man in före eller efter att man har tagit av skorna?'),
+  V('Hinduismen växte fram under tusentals år ur många traditioner. Vilken bild passar bäst?', 'Ett lapptäcke av många tyger',
+    [['En vit duk','Var kommer alla de olika traditionerna in i den bilden?'],['Ett hus som en enda person har byggt själv','Startade en enda person hinduismen?']],
+    ['Kom allt från ett ställe eller från många?','Leta efter en bild där många delar har blivit till en helhet.'],
+    'Ett lapptäcke är sytt av många tyger. Så har hinduismen fått delar från många traditioner under lång tid.')
+];
+
+const H3 = [
+  V('Nora skriver: ”Hinduism och buddhism är samma sak, för båda började i Indien och Nepal.” Vilken skillnad borde Nora ta med?', 'Bara den ena har en lärare i mitten',
+    [['Bara den ena finns i Asien','Var började båda religionerna?'],['Bara den ena har människor som tror på återfödelse','Finns den tanken i en av religionerna eller i båda?']],
+    ['Hur började de två religionerna?','En av dem bygger på vad en bestämd person berättade. Vilken?'],
+    'Buddhismen bygger på Buddhas lära. Hinduismen har ingen sådan person. Att två religioner börjar på samma plats gör dem inte till samma religion.'),
+  V('I en stor undersökning i Indien sade ungefär 44 av 100 hinduer att de är vegetarianer. En bok skriver: ”Hinduer äter inte kött.” Hur blir meningen bättre?', '”Många hinduer äter inte kött.”',
+    [['”Alla hinduer äter kött.”','Hur många av 100 sade att de är vegetarianer?'],['”Inga hinduer i hela världen äter kött.”','Vad gör de andra 56 av 100?']],
+    ['Gäller det alla, ingen eller en del?','44 av 100 är nästan hälften. Vilket ord passar till det?'],
+    'Nästan hälften är många, men inte alla. Därför passar ordet ”många”.'),
+  V('På ett gym i Sverige finns yoga som träning. För många hinduer är yoga också ett sätt att komma närmare det gudomliga. Vilken slutsats är bäst?', 'Samma sak kan ha olika mening',
+    [['Yoga är alltid bön','Vad är yoga för den som bara vill bli vigare?'],['Alla som tränar på gymmet har blivit hinduer','Räcker det att göra en rörelse för att byta religion?']],
+    ['Varför gör människor yoga på de två platserna?','Rörelserna kan vara lika. Vad är det som skiljer?'],
+    'Det som avgör är varför man gör något. På gymmet är det träning, men för andra är det en del av religionen.'),
+  N('Buddha levde för ungefär 2 500 år sedan och Jesus för ungefär 2 000 år sedan. Räkna med att det går 25 år mellan varje generation. Hur många generationer ligger mellan dem?', 20, [[500,'Det är antalet år. Hur många gånger ryms 25 år i 500 år?'],[180,'Du har lagt ihop åren. Hur lång tid är det mellan dem?']],
+    ['Hur många år är det mellan Buddha och Jesus?','Räkna först ut skillnaden i år. Dela den sedan med 25.'],
+    '2 500 − 2 000 = 500 år. 500 / 25 = 20 generationer.'),
+  V('Du ska skriva om hur en buddhistisk familj i Sverige firar en högtid. Vilken källa hjälper dig mest?', 'En intervju med en familj',
+    [['En resereklam','Vad vill den som gör reklam att du ska göra?'],['En sagobok om drakar i Kina för länge sedan','Handlar boken om verkliga familjer i Sverige i dag?']],
+    ['Vem vet mest om hur det går till hemma?','Källan ska handla om rätt plats, rätt tid och rätt sak.'],
+    'Familjen kan berätta hur de själva gör. Men du får veta hur en familj gör, inte hur alla gör.'),
+  V('I Thailand är de flesta buddhister. Alva träffar en person från Thailand och säger: ”Då är du buddhist!” Vad är fel i tanken?', 'De flesta är inte alla',
+    [['Thailand har inga tempel','Vad står det i frågan om människorna i Thailand?'],['Man slutar vara buddhist när man lämnar Thailand','Försvinner en tro när man reser?']],
+    ['Vad betyder ”de flesta”?','I Thailand finns också muslimer, kristna och människor utan religion.'],
+    'Att något gäller de flesta säger inte vad som gäller just den här personen. Landet avgör inte vad en människa tror.'),
+  T('Ordet betyder att det man gör får följder. Det finns i både hinduismen och buddhismen. Vilket ord är det?', 'karma', ['karman'],
+    [['orsak','Orsak är det som kommer före. Vilket ord från religionerna handlar om handlingar och följder?'],['straff','Det handlar inte om att bli straffad av någon. Vilket ord i ordlistan passar?']],
+    ['Vilket ord i ordlistan handlar om handlingar?','Ordet har fem bokstäver och börjar på k.'],
+    'Ordet är karma. Tanken handlar om de egna handlingarna. Den ska inte användas för att skylla på någon som har det tungt.', 'Titta i ordlistan. Vilket ord handlar om att handlingar får följder?'),
+  O('Du ska göra en rättvis jämförelse av högtider i två religioner. Ordna stegen.', ['Skriva vad som är lika och vad som är olika.','Välja en högtid från varje religion.','Läsa om båda högtiderna i en bra källa.','Kontrollera att det inte står ”alla” där det ska stå ”många”.'], 'BCAD',
+    ['Vad måste du bestämma innan du kan läsa?','Kan du kontrollera texten innan du har skrivit den?'],
+    'Först väljer du högtider (B). Sedan läser du (C), skriver jämförelsen (A) och kontrollerar orden till sist (D).', 'Vad är det allra första steget? Vad kan du göra först när texten är skriven?'),
+  V('En film om buddhister visar bara munkar i orange kläder. Vad är problemet?', 'De flesta är inte munkar',
+    [['Munkar finns inte','Vilka är det man ser i filmen?'],['Orange är en färg som inte passar på film','Är det färgen eller urvalet av människor som är problemet?']],
+    ['Hur lever de flesta buddhister?','Tänk på vilka som inte syns: barn, busschaufförer, läkare.'],
+    'De flesta buddhister har arbete, familj och vanliga kläder. Filmen visar bara en liten del, och då blir bilden skev.')
+];
+
 omrade({ arskurs:6, amne:'religionskunskap', omrade:'religioner-och-andra-livsaskadningar', namn:'Religioner och andra livsåskådningar',
   vadKanDu:[
-    { del:'religion-ak6-islam', spar:1, uppgift:K1[0] }, { del:'religion-ak6-islam', spar:1, uppgift:K1[7] },
-    { del:'religion-ak6-islam', spar:2, uppgift:K2[4] }, { del:'religion-ak6-islam', spar:2, uppgift:K2[6] },
-    { del:'religion-ak6-islam', spar:3, uppgift:K3[2] }, { del:'religion-ak6-islam', spar:3, uppgift:K3[8] }
+    { del:'religion-ak6-islam', spar:1, uppgift:K1[0] },
+    { del:'religion-ak6-islam', spar:1, uppgift:K1[7] },
+    { del:'religion-ak6-hinduism-buddhism', spar:1, uppgift:H1[7] },
+    { del:'religion-ak6-islam', spar:2, uppgift:K2[4] },
+    { del:'religion-ak6-hinduism-buddhism', spar:2, uppgift:H2[1] },
+    { del:'religion-ak6-islam', spar:2, uppgift:K2[6] },
+    { del:'religion-ak6-islam', spar:3, uppgift:K3[2] },
+    { del:'religion-ak6-hinduism-buddhism', spar:3, uppgift:H3[5] }
   ],
   delar:{
     'religion-ak6-islam': {
@@ -197,6 +314,33 @@ omrade({ arskurs:6, amne:'religionskunskap', omrade:'religioner-och-andra-livsas
           1:'Ramadan är fastemånaden i islam. Många muslimer äter och dricker inget när det är ljust. På kvällen äter de tillsammans. Barn och sjuka behöver inte fasta. Månaden är viktig för att många tänker mer på Gud och på andra. När ramadan är slut firar många högtiden id al-fitr.',
           2:'Ramadan är en månad i den islamiska kalendern. Många muslimer fastar då från gryning till solnedgång. När solen har gått ner äter de, ofta med släkt och vänner. Barn, sjuka, gravida och resande behöver inte fasta. För många är månaden viktig, eftersom de ber mer och hjälper andra. Till sist firas högtiden id al-fitr.',
           3:'Ramadan är fastemånaden i islam, men den handlar om mer än mat. Många muslimer är utan mat och dryck från gryning till solnedgång. Då tänker en del på hur det är att vara hungrig varje dag. Andra tycker att det viktigaste är att be eller att läsa Koranen. Den som är sjuk eller på resa behöver inte fasta. En del ger i stället mat till någon annan. Muslimer firar ramadan på olika sätt, så man bör skriva ”många” och inte ”alla”. När månaden är slut firas id al-fitr.'
+        }
+      }
+    },
+    'religion-ak6-hinduism-buddhism': {
+      titel:'Hinduism och buddhism, en första bild',
+      forklaring:[
+        'Hinduismen och buddhismen började i samma del av världen, i Indien och Nepal. Men de är två olika religioner.',
+        'Hinduismen växte fram ur många traditioner, och ingen bestämd person startade den. Många hinduer ber till flera gudar, hemma vid ett [[husaltare]] eller i ett tempel. På hösten firar många ljusfesten [[diwali]].',
+        'Buddhismen bygger på vad läraren [[Buddha]] berättade för ungefär 2 500 år sedan. I buddhismen finns ingen gud som har skapat världen. Många buddhister [[mediterar|meditera]] och firar högtiden [[vesak]].',
+        'Många i båda religionerna tror på [[återfödelse]] och [[karma]]. Många försöker också att inte skada något som lever. Människor lever sin religion på olika sätt, så skriv ”många” och inte ”alla”.'
+      ],
+      exempel:{ titel:'Exempel: Vilken religion hör det till?', steg:[
+        'I en text står det: ”Amma står framför bilden av guden Shiva och ringer i en liten klocka.”',
+        'Leta efter ett ord som avslöjar. Här står det ”guden Shiva”.',
+        'Jämför med det du vet: många hinduer ber till olika gudar. I buddhismen står läraren Buddha i mitten.',
+        'Slutsats: Texten handlar om hinduism. En klocka finns i många religioner, så den räcker inte som ledtråd.'] },
+      ord:{ 'husaltare':'En plats hemma där man ber.', 'diwali':'Hinduismens ljusfest på hösten.', 'buddha':'Läraren som buddhismen bygger på. Titeln betyder ”den uppvaknade”.', 'meditera':'Att träna lugn och uppmärksamhet.',
+        'vesak':'En högtid till minne av Buddha, ofta vid fullmånen i maj.', 'återfödelse':'Att födas igen till ett nytt liv efter döden.', 'karma':'Tanken att det man gör får följder.', 'tempel':'Ett hus där människor ber eller mediterar.', 'tradition':'Något som människor har gjort länge och lär vidare.', 'generation':'Människor som är ungefär lika gamla, till exempel alla föräldrar.' },
+      antal:8, spar:{ 1:H1, 2:H2, 3:H3 },
+      skriv:{
+        uppgift:'Ett museum ska ha två montrar bredvid varandra: en om hinduismen och en om buddhismen. Skriv skylten som ska hänga mellan dem. Berätta något om varje religion, något som är lika och något som är olika. Skriv 6–10 meningar.',
+        checklista:['Jag berättar något om hinduismen.','Jag berättar något om buddhismen.','Jag skriver något som är lika och något som är olika.','Jag skriver ”många” och inte ”alla”.','Jag har skrivit 6–10 meningar.'],
+        exempel:'Här möts två religioner. Många hinduer … Buddhismen …',
+        modell:{
+          1:'Här kan du läsa om två religioner. Många hinduer ber till flera gudar. På hösten firar många diwali med ljus. Buddhismen bygger på en lärare som heter Buddha. Många i båda religionerna tror på återfödelse. En skillnad är att hinduismen inte har någon sådan lärare.',
+          2:'Hinduismen och buddhismen började i samma del av världen. Hinduismen växte fram ur många traditioner. Många hinduer har ett husaltare hemma och ber till olika gudar. Buddhismen bygger på vad Buddha lärde ut. Många buddhister mediterar för att träna sitt lugn. En likhet är att många tror på återfödelse. En skillnad är att buddhismen inte har någon gud som har skapat världen.',
+          3:'De här två montrarna står bredvid varandra av ett skäl. Hinduismen och buddhismen började båda i Indien och Nepal. Många i båda religionerna tror på återfödelse och på karma, alltså att det man gör får följder. Men de började på olika sätt. Hinduismen är som ett lapptäcke av många traditioner och har många gudar. Buddhismen utgår från en lärare, Buddha. I den finns ingen gud som har skapat världen. Lampan i den ena montern är till för diwali, och lyktan i den andra är till för vesak. Kom ihåg att föremålen visar vad många gör, inte vad alla gör.'
         }
       }
     }

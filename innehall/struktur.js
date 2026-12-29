@@ -2019,6 +2019,11 @@ const STRUKTUR = {
       "id": "religion-ak6-islam",
       "titel": "Islam",
       "mal": "Om centrala tankar, texter och högtider i islam."
+     },
+     {
+      "id": "religion-ak6-hinduism-buddhism",
+      "titel": "Hinduism och buddhism, en första bild",
+      "mal": "Berätta om några huvuddrag i hinduismen och buddhismen."
      }
     ]
    },
