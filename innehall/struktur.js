@@ -2250,6 +2250,11 @@ const STRUKTUR = {
       "id": "engelska-ak7-agree-disagree",
       "titel": "Agree, disagree, explain",
       "mal": "Delta i en diskussion på engelska och förklara våra åsikter."
+     },
+     {
+      "id": "engelska-ak7-right-now",
+      "titel": "Right now or every day?",
+      "mal": "Välja mellan I read och I am reading."
      }
     ]
    }
@@ -2899,6 +2904,11 @@ const STRUKTUR = {
       "id": "engelska-ak8-presentation",
       "titel": "Give a presentation",
       "mal": "Planera och hålla en kort presentation på engelska med struktur och stödord."
+     },
+     {
+      "id": "engelska-ak8-say-it-clearly",
+      "titel": "Say it clearly",
+      "mal": "Uttala några engelska ljud och betona rätt så att andra förstår oss."
      }
     ]
    }

@@ -1024,13 +1024,145 @@ const A3 = [
     { ...EN, figure:TEXT('More books in English?', ['Sara: I think we should read more books in English because we learn a lot of new words.','Omar: I completely agree with you, Sara. That’s a really good idea.','Hiba: I see what you mean, but some books are too long. My last one took two months.','Liam: Well, last week I read a comic in English on the bus.']) })
 ];
 
+/* ---------- Ny del: Right now or every day? (engelska-ak7-right-now) ---------- */
+const DIREKT = TEXT('Live from the schoolyard', [
+  'It is ten o’clock on Tuesday, and I am standing in the schoolyard. On a normal Tuesday the schoolyard is empty, but today is Outdoor Day!',
+  'Mr Holm usually writes on the whiteboard, but right now he is holding a hammer. Yusuf sings in the choir every morning. Today he is painting a fence.',
+  'Ms Lind is making soup over a fire. She never works outside. Buster the dog sleeps under a desk every day, but now he is running after a hat.']);
+const LAGER = TEXT('A postcard from camp', [
+  'Hi Noah! I am sitting by the lake with a cup of tea. It is seven in the morning, and everybody is still sleeping.',
+  'We get up at eight every day. After breakfast we swim or paddle. I share a tent with Lea, who snores!',
+  'This week we are building a tree house. I usually hate hammers, but I am learning a lot. Love, Ida']);
+
+const RN1 = [
+  V('Välj rätt form av verbet.', 'Omar ___ football every Monday.', 'plays',
+    [['is playing','Titta på ”every Monday”. Händer det just nu, eller är det en vana?'],['playing','Med -ing behövs ett litet ord före verbet. Och är det en vana eller något som händer nu?']],
+    ['Vilka ord visar när det händer?','”Every Monday” betyder varje måndag. Det är en vana.'],
+    'Omar plays football every Monday. Det är en vana, och då används present simple. Omar är en person, så verbet får -s.', EN),
+  V('Välj rätt form av verbet.', 'Look! The dog ___ after a hat.', 'is running',
+    [['runs','”Look!” säger man när något händer framför en. Vilken form visar just nu?'],['running','Du är nära! Vilket litet ord saknas före ”running”?']],
+    ['Varför säger någon ”Look!”?','Det händer just nu. Då behövs två delar: is och verbet med -ing.'],
+    'Look! The dog is running after a hat. ”Look!” visar att det händer just nu: is + running.', EN),
+  V('Läs texten och svara på frågan.', 'What is Yusuf doing right now?', 'He is painting a fence.',
+    [['He is singing in the choir.','Det gör Yusuf varje morgon. Vad står det efter ”Today”?'],['He is holding a hammer.','Det är någon annan som gör det. Vem?']],
+    ['Leta upp namnet Yusuf i texten.','En mening handlar om varje morgon och en om i dag. Vilken behöver du?'],
+    'I texten står det: ”Today he is painting a fence.” Att sjunga är Yusufs vana.', { ...EN, figure:DIREKT }),
+  T('Skriv ordet som saknas.', 'I ___ reading a book right now.', 'am', ['’m',"'m"],
+    [[['is'],'”Is” passar till he, she och it. Vilket ord hör ihop med ”I”?'],[['are'],'”Are” passar till you, we och they. Vilket ord hör ihop med ”I”?']],
+    ['Vilket ord brukar stå direkt efter ”I”, som i ”I … happy”?','Välj mellan am, is och are.'],
+    'I am reading a book right now. Till ”I” hör ”am”.'),
+  V('Lyssna och svara på frågan.', 'Where is Lea now?', 'On a bus',
+    [['At school','Dit brukar Lea åka. Men var sitter Lea när hon pratar?'],['At home','Säger Lea att hon är hemma? Lyssna efter ”I am sitting”.']],
+    ['Lyssna efter ”right now”.','Lea säger först vad hon brukar göra och sedan vad hon gör nu.'],
+    'Lea säger: ”Right now I am sitting on a bus.” Hon brukar cykla, men inte i dag.',
+    { ...EN, audio:'Hi, it’s Lea. I usually cycle to school, but it is snowing today. Right now I am sitting on a bus.' }),
+  V('Välj det tidsuttryck som passar.', 'They are eating lunch ___.', 'right now',
+    [['every day','Då skulle det vara en vana. Vilken form av verbet visar meningen?'],['usually','”Usually” visar vad man brukar göra. Vilken form av verbet visar meningen?']],
+    ['Titta på verbet: ”are eating”.','Are + -ing visar något som händer just nu.'],
+    'They are eating lunch right now. ”Are eating” visar att det händer just nu.', EN),
+  V('Vad betyder meningen?', 'Sara drinks tea.', 'Sara brukar dricka te.',
+    [['Sara håller på att dricka te.','Hur skulle verbet se ut om det hände just nu?'],['Sara ska dricka te i morgon.','Finns det något ord om framtiden i meningen?']],
+    ['Har verbet -ing eller inte?','Utan -ing handlar meningen om något som brukar hända.'],
+    '”Sara drinks tea” är en vana. Om det händer just nu säger man ”Sara is drinking tea”.', { lang:'en', optLang:'sv' }),
+  T('Skriv verbet med -ing.', 'She is ___ (write) a letter.', 'writing', [],
+    [[['writeing'],'Nästan! Vad händer med bokstaven e i slutet av write?'],[['writting'],'Nästan! Det räcker med ett t här, eftersom i:et är långt.']],
+    ['Vilken bokstav slutar ”write” på?','Ett tyst -e i slutet försvinner före -ing.'],
+    'She is writing a letter. Bokstaven e försvinner före -ing: write – writing.'),
+  V('Välj den fråga som passar.', 'Du ser att en kompis tittar i alla fickor. Vad frågar du?', 'What are you looking for?',
+    [['What do you look for?','Kompisen letar just nu. Vilken form visar det?'],['What you looking for?','Det saknas ett litet ord. Vilket ord hör ihop med ”you”?']],
+    ['Händer det nu, eller brukar det hända?','I frågan byter are och you plats: are you …?'],
+    'What are you looking for? Kompisen letar just nu, så det blir are + looking.', SVEN)
+];
+
+const RN2 = [
+  V('Välj de ord som passar i luckorna.', 'Mr Holm usually ___ to work, but today he ___ the bus.', 'walks / is taking',
+    [['is walking / takes','Vilket av verben hör ihop med ”usually”? Vilket hör ihop med ”today”?'],['walks / takes','Den första luckan stämmer. Är bussen en vana, eller något som bara gäller i dag?']],
+    ['Ta en lucka i taget. Vilket tidsord hör till?','”Usually” visar en vana. ”But today” visar att något är annorlunda just nu.'],
+    'Mr Holm usually walks to work, but today he is taking the bus. Vana i första delen, just i dag i den andra.', EN),
+  T('Skriv verbet i rätt form.', 'Be quiet, please! The baby ___ (sleep).', 'is sleeping', ['’s sleeping',"'s sleeping"],
+    [[['sleeps'],'Varför ska man vara tyst? För att det händer just nu. Hur visar du det?'],[['sleeping'],'Nästan! Vilket litet ord behövs före ”sleeping”?']],
+    ['Varför säger någon ”Be quiet”?','Skriv två ord: is och verbet med -ing.'],
+    'The baby is sleeping. ”Be quiet” visar att barnet sover just nu.'),
+  V('Läs vykortet och svara på frågan.', 'What is Ida doing while she writes?', 'Sitting by the lake',
+    [['Building a tree house','Det gör de den här veckan. Men var är Ida när hon skriver kortet?'],['Swimming with Lea','Det gör de efter frukosten. Vad är klockan när Ida skriver?']],
+    ['Läs den första meningen en gång till.','Klockan är sju, och alla andra sover.'],
+    'Ida skriver: ”I am sitting by the lake with a cup of tea.”', { ...EN, figure:LAGER }),
+  V('Välj den mening som är rätt.', 'Vilken mening är rätt?', 'I know the answer.',
+    [['I am knowing the answer.','”Know” beskriver hur något är, inte något man håller på med. Brukar sådana verb få -ing?'],['I knowing the answer.','Här saknas en del. Och brukar ”know” få -ing?']],
+    ['Kan man se att någon vet något, eller är det i huvudet?','Know, like, want och need får sällan -ing, även om det gäller just nu.'],
+    'I know the answer. Know beskriver ett tillstånd och står därför i present simple.', SVEN),
+  V('Välj rätt form av verbet.', '___ Adam ___ meat?  – No, he is a vegetarian.', 'Does / eat',
+    [['Is / eating','Svaret säger att Adam är vegetarian. Handlar frågan om just nu eller om vad Adam brukar äta?'],['Does / eats','Nästan! ”Does” har redan -s. Vad händer då med ”eat”?']],
+    ['Handlar frågan om en vana eller om just nu?','I frågor om vanor används does med he, she och it. Efter does står verbet utan -s.'],
+    'Does Adam eat meat? Frågan gäller vad Adam brukar äta. Efter ”does” har verbet inget -s.', EN),
+  V('Lyssna och svara på frågan.', 'What is different today?', 'The shop is closing early.',
+    [['The shop is opening at ten.','Det gäller varje dag. Lyssna efter ”but today”.'],['The shop is selling only bread.','Vad säger rösten om brödet? Lyssna efter ”also”.']],
+    ['Lyssna efter ordet ”normally”.','Först får du veta vad som är vanligt, sedan vad som gäller i dag.'],
+    'Rösten säger: ”Normally we close at eight, but today we are closing at five.”',
+    { ...EN, audio:'Welcome to Green’s. We open at ten every day. Normally we close at eight, but today we are closing at five. We are also selling fresh bread by the door.' }),
+  T('Skriv verbet i rätt form.', 'They ___ (not play) now because it is raining.', 'are not playing', ['aren’t playing',"aren't playing"],
+    [[['don’t play',"don't play",'do not play'],'Så säger man om en vana. Vad händer just nu?'],[['not playing','are not play'],'Nästan! Du behöver tre delar: are, not och verbet med -ing.']],
+    ['Ordet ”now” visar när.','Skriv are, sedan not och sist verbet med -ing.'],
+    'They are not playing now because it is raining. Not står mellan are och verbet.'),
+  V('Vad är skillnaden?', '”She plays the drums” och ”She is playing the drums”. Vad stämmer?', 'Bara den andra säger att det hörs trummor nu.',
+    [['Bara den första säger att det hörs trummor nu.','Vilken av meningarna har is och -ing? Vad visar det?'],['De betyder samma sak.','På svenska låter de likadant. Men vad visar -ing på engelska?']],
+    ['Vilken mening kan du säga även när hon sover?','”She plays the drums” berättar vad hon kan eller brukar göra.'],
+    '”She plays the drums” är sant även när hon sover. ”She is playing the drums” säger att det händer just nu.'),
+  V('Välj det svar som passar.', '‘What do you do on Saturdays?’', '‘I help my aunt in her café.’',
+    [['‘I am helping my aunt in her café.’','Frågan gäller lördagar i allmänhet. Vilken form har frågan, do eller are?'],['‘I helping my aunt in her café.’','Här saknas en del av verbet. Och är det en vana eller just nu?']],
+    ['Titta på frågan: do you do eller are you doing?','Svara med samma form som i frågan.'],
+    'Frågan ”What do you do on Saturdays?” gäller en vana, så svaret står i present simple.', EN)
+];
+
+const RN3 = [
+  V('Välj den mening som passar bäst.', 'Mia bor i Umeå, men bara den här månaden. Vad passar bäst?', 'Mia is living in Umeå this month.',
+    [['Mia lives in Umeå.','Så säger man om Mia bor där hela tiden. Hur visar du att det är för en kort tid?'],['Mia living in Umeå this month.','Tidsuttrycket är bra. Vilket litet ord saknas före ”living”?']],
+    ['Är det för alltid eller för en tid?','Present continuous används också om något tillfälligt.'],
+    'Mia is living in Umeå this month. Formen med -ing visar att det är tillfälligt.', SVEN),
+  T('Skriv verbet i rätt form.', 'Can you turn the music down? I ___ (try) to read.', 'am trying', ['’m trying',"'m trying"],
+    [[['try'],'Händer det nu, medan musiken låter? Hur visar du det?'],[['am tryng','am triing'],'Du är nära! Hela ordet ”try” står kvar framför -ing.']],
+    ['När försöker personen läsa?','Skriv am och verbet med -ing. Ordet ”try” ändras inte.'],
+    'I am trying to read. Det händer just nu. Try behåller y framför -ing.'),
+  V('Hitta meningen som måste ändras.', 'Which sentence is wrong?', 'Tom is wanting a new bike.',
+    [['Tom is looking at a new bike.','”Look at” är något man gör. Kan det få -ing?'],['Tom needs a new bike.','”Need” står utan -ing här. Är det så det brukar vara?']],
+    ['Vilket av verben beskriver något man gör, och vilket beskriver hur det är?','Want, need och know får sällan -ing.'],
+    'Det heter ”Tom wants a new bike”. Want beskriver en önskan, inte något man håller på med.', EN),
+  V('Läs vykortet och svara på frågan.', 'Which sentence tells us about something temporary?', 'This week we are building a tree house.',
+    [['We get up at eight every day.','”Every day” är en vana på lägret. Vilken mening gäller bara en viss tid?'],['I usually hate hammers.','Vad visar ordet ”usually”?']],
+    ['Vad betyder ”temporary”? Det liknar ett svenskt ord.','Leta efter -ing och ett uttryck som visar en kort tid.'],
+    '”This week” och ”are building” visar att det är tillfälligt.', { ...EN, figure:LAGER }),
+  V('Välj de ord som passar i luckorna.', 'Water ___ at 100 degrees. Be careful, the water ___ now!', 'boils / is boiling',
+    [['is boiling / boils','Vilken mening är alltid sann? Vilken händer i köket just nu?'],['boils / boils','Den första luckan stämmer. Vad visar ”now” i den andra?']],
+    ['En mening är ett faktum och en är en varning.','Fakta står i present simple. Det som händer just nu får -ing.'],
+    'Water boils at 100 degrees är ett faktum. The water is boiling now händer just nu.', EN),
+  V('Lyssna och svara på frågan.', 'Why is Hiba surprised?', 'Her brother is cooking.',
+    [['Her brother is eating pizza.','Det gör brodern ofta. Vad är nytt i kväll?'],['Her brother is at work.','Lyssna efter var brodern är. I vilket rum?']],
+    ['Lyssna efter ”never” och ”right now”.','Vad gör brodern som han inte brukar göra?'],
+    'Hiba säger: ”He never cooks. But right now he is making soup.” Det är därför Hiba är förvånad.',
+    { ...EN, audio:'You won’t believe this. My brother is in the kitchen. He never cooks. He eats pizza four days a week. But right now he is making soup!' }),
+  V('Vad är skillnaden?', '”He is kind” och ”He is being kind”. Vad betyder den andra?', 'Han är snäll just nu.',
+    [['Han är alltid en snäll person.','Det betyder den första meningen. Vad lägger ”being” till?'],['Han försöker bli snäll i framtiden.','Finns det något som visar framtid? Vad brukar -ing visa?']],
+    ['Vad brukar formen med -ing visa?','Den visar något som gäller just nu. Hur blir det med ”kind”?'],
+    '”He is kind” beskriver personen. ”He is being kind” beskriver hur han beter sig just nu.'),
+  T('Skriv verbet i rätt form.', 'My phone ___ (not work) today. Can I borrow yours?', 'is not working', ['isn’t working',"isn't working",'’s not working',"'s not working"],
+    [[['doesn’t work',"doesn't work",'does not work'],'Det kan man också säga. Men hur visar du att det gäller just i dag?'],[['not working','is not work'],'Nästan! Du behöver tre delar: is, not och verbet med -ing.']],
+    ['Vilket ord visar att det bara gäller nu?','”Today” visar att det är tillfälligt. Skriv is, not och verbet med -ing.'],
+    'My phone is not working today. ”Today” visar att det gäller just nu, så då passar -ing.'),
+  V('Välj den bästa fortsättningen.', 'A reporter says: ‘Normally this street is full of cars. But today …’', '‘… children are playing on the road!’',
+    [['‘… children play on the road!’','Reportern står där och ser det. Vilken form visar att det händer nu?'],['‘… children playing on the road!’','Bilden är rätt, men verbet är inte helt. Vad saknas?']],
+    ['Vad är vanligt, och vad händer i dag?','Reportern beskriver något som händer framför kameran: are + -ing.'],
+    '”But today” leder till något som händer nu, och då blir det ”are playing”.', EN)
+];
+
 omrade({
   arskurs:7, amne:'engelska', omrade:'tala-skriva-och-samtala-produktion-och-interaktion', namn:'Tala, skriva och samtala – produktion och interaktion',
   vadKanDu:[
     { del:'engelska-ak7-tell-about-an-event', spar:1, uppgift:E1[0] },
     { del:'engelska-ak7-agree-disagree', spar:1, uppgift:A1[1] },
+    { del:'engelska-ak7-right-now', spar:1, uppgift:RN1[0] },
     { del:'engelska-ak7-tell-about-an-event', spar:2, uppgift:E2[5] },
     { del:'engelska-ak7-agree-disagree', spar:2, uppgift:A2[6] },
+    { del:'engelska-ak7-right-now', spar:2, uppgift:RN2[0] },
     { del:'engelska-ak7-tell-about-an-event', spar:3, uppgift:E3[1] },
     { del:'engelska-ak7-agree-disagree', spar:3, uppgift:A3[1] }
   ],
@@ -1099,6 +1231,39 @@ omrade({
           1:'I agree with you, Sam. I like to work alone because I can think better. For example, I read faster when the room is quiet. Group work is fun, but it can be noisy. What do you do when it is noisy?',
           2:'I agree up to a point, Sam, but I think group work is often better. It is quiet when you work alone, but nobody can help you. I like working in a group because we get more ideas. For example, my group made a poster about rivers last month, and everyone knew something different. What do you think about working in pairs?',
           3:'I see what you mean, Sam, but I don’t completely agree. It’s true that a quiet room helps when you read or write. But I think we need group work too because you have to explain your ideas to others. For example, I didn’t really understand fractions until I helped a friend with them. What do you mean by ‘better’: that we work faster, or that we learn more? Maybe we could start alone and then compare our answers in a group.' } }
+    },
+    'engelska-ak7-right-now': {
+      titel:'Right now or every day?',
+      forklaring:[
+        'På svenska säger du ”jag läser” både om en [[vana]] och om det du gör just nu. På engelska finns två former.',
+        '[[Present simple]] visar vanor och fakta: I read every day. Med he, she och it får verbet -s: She reads.',
+        '[[Present continuous]] visar det som händer just nu eller bara en kort tid: I am reading now. Du behöver två delar: am, is eller are och verbet med -ing.',
+        'Tidsorden hjälper dig. Every day, [[usually]] och always visar vanor. Right now, [[at the moment]] och Look! visar just nu. Några verb får sällan -ing: know, like, want och need.'
+      ],
+      exempel:{ titel:'Exempel: Vana eller just nu?', steg:[
+        'Du vill säga: Titta! Det regnar.',
+        'Fråga: Är det en vana, eller händer det just nu? Det händer just nu.',
+        'Välj am, is eller are. Till ”it” hör ”is”.',
+        'Sätt -ing på verbet: rain – raining.',
+        'Hela meningen: Look! It is raining.',
+        'Jämför med en vana: It rains a lot in November.' ] },
+      ord:{
+        'vana':'Något man brukar göra, till exempel varje dag eller varje vecka.',
+        'present simple':'Verbformen för vanor och fakta: I read, she reads.',
+        'present continuous':'Verbformen för det som händer just nu: am, is eller are + verb med -ing.',
+        'usually':'Usually betyder oftast eller brukar.',
+        'at the moment':'At the moment betyder just nu, för tillfället.'
+      },
+      antal:8,
+      spar:{ 1:RN1, 2:RN2, 3:RN3 },
+      skriv:{ lang:'en',
+        uppgift:'Du är reporter och sänder direkt från en påhittad plats, till exempel en marknad, en strand eller en skola där allt är annorlunda i dag. Skriv 6–8 meningar på engelska. Berätta vad som händer just nu och vad som brukar hända.',
+        checklista:['Jag har skrivit 6–8 meningar.','Minst tre meningar berättar vad som händer just nu, med am, is eller are och -ing.','Minst två meningar berättar vad som brukar hända.','Jag har använt minst två tidsord, till exempel usually och right now.','Verben har -s efter he, she och it när det är en vana.'],
+        exempel:'Good morning! I am standing on the beach. Usually it is …',
+        modell:{
+          1:'Good morning! I am standing on the beach. Usually it is empty in March. But today fifty people are swimming! A dog is running in the water. A man is selling hot soup. He usually sells ice cream.',
+          2:'Hello from the market in Eastmere! On a normal Saturday people buy fruit and flowers here. But today is different, because a goat is standing on a table. It is eating a hat, and nobody knows what to do. The owner usually sits next to the goat, but right now she is drinking coffee. Two children are taking photos. I am trying not to laugh.',
+          3:'This is Alva, live from the town library. Normally you can hear a pin drop in here, because everybody reads in silence. Right now, however, a brass band is playing between the shelves. The librarian, who never raises his voice, is shouting the names of the songs. Outside, more and more people are stopping to listen. I don’t know who invited the band, and nobody else seems to know either. One thing is clear: people are smiling, and somebody is dancing with a trolley full of books.' } }
     }
   }
 });

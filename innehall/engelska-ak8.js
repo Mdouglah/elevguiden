@@ -1053,13 +1053,147 @@ const P3 = [
     '”Find out” betyder ”ta reda på”. Ingen kan allt om sitt ämne, och det är bättre att säga det än att gissa.', EN)
 ];
 
+/* ---------- Ny del: Say it clearly (engelska-ak8-say-it-clearly) ---------- */
+const WETVET = TEXT('The Wet Vet', [
+  'Victor Webb is a vet in a very small village. One Thursday the phone rang.',
+  '‘I think there is something wrong with my sheep,’ said Mrs Thorn.',
+  '‘Your ship?’ said Victor. ‘I don’t repair ships.’',
+  '‘Not a ship. A sheep! It is chewing my shoes!’',
+  '‘Where do you live?’  ‘In the thirteenth house.’  ‘The thirtieth?’  ‘No, the thirteenth!’',
+  'It was raining. When Victor arrived, he was the wettest vet in the west.']);
+const PRICKAR = TEXT('Stora och små prickar', [
+  'En stor prick (●) visar den starka stavelsen. En liten prick (•) visar en svag.',
+  'teacher  ● •', 'hotel  • ●', 'hospital  ● • •', 'banana  • ● •']);
+
+const SC1 = [
+  V('Välj ordet som börjar med samma ljud.', 'Which word starts with the same sound as ‘think’?', 'three',
+    [['tree','Titta på början av ordet. Finns bokstäverna th där?'],['sink','Slutet låter likadant. Men var är tungan när du säger ”think”?']],
+    ['Säg ”think” långsamt. Tungspetsen är mot tänderna.','Vilket ord börjar med samma två bokstäver?'],
+    '”Think” och ”three” börjar båda med th. Tungspetsen är mot tänderna.', EN),
+  V('Välj det som stämmer.', 'Vad gör munnen när du säger ”we”?', 'Läpparna är runda.',
+    [['Tänderna vilar på underläppen.','Så är det i ”vet”. Prova att säga ”we” och känn efter.'],['Tungan är mellan tänderna.','Så är det i ”think”. Prova att säga ”we” och känn efter.']],
+    ['Säg ”we” framför en spegel, eller känn på läpparna.','Börja som om du ska säga ett kort o.'],
+    'W sägs med runda läppar och utan tänder: we, wet, window.'),
+  V('Lyssna och svara på frågan.', 'Who helped the cat?', 'the vet',
+    [['the wet man','”Wet” betyder blöt. Är det någon som är blöt här?'],['the west','”West” är ett väderstreck. Vem brukar hjälpa sjuka djur?']],
+    ['Vem brukar hjälpa djur som är sjuka?','Ordet börjar med v: tänderna mot läppen.'],
+    '”Vet” är en veterinär. ”Wet” betyder blöt. Bara det första ljudet skiljer dem åt.',
+    { ...EN, audio:'My cat was sick last week, but the vet helped her. Now she is fine.' }),
+  V('Titta på prickarna och svara.', 'Which word sounds like ‘hotel’ (• ●)?', 'guitar',
+    [['window','Klappa ordet. Vilken klapp är starkast, den första eller den andra?'],['island','Klappa ordet. Vilken klapp är starkast, den första eller den andra?']],
+    ['Vilken stavelse är stark i ”hotel”?','Säg orden högt och överdriv: gui-TAR, WIN-dow.'],
+    '”Hotel” och ”guitar” är starka i slutet: ho-TEL, gui-TAR. ”Window” och ”island” är starka i början.', { ...EN, figure:PRICKAR }),
+  V('Läs texten och svara på frågan.', 'Which word does Victor hear when Mrs Thorn says ‘sheep’?', 'ship',
+    [['shoes','Skorna kommer senare i texten. Vad frågar Victor direkt?'],['chip','Det liknar, men vilket ord säger Victor i sin fråga?']],
+    ['Vad frågar Victor efter Mrs Thorns första mening?','Victor pratar om något man kan reparera och åka med på havet.'],
+    'Victor frågar: ”Your ship?” I ”sheep” är i-ljudet längre än i ”ship”.', { ...EN, figure:WETVET }),
+  V('Välj det ord som passar.', 'I am hungry. I want to ___ a sandwich.', 'choose',
+    [['shoes','Det är något man har på fötterna. Vilket ord betyder välja?'],['juice','Det är något man dricker. Vilket ord betyder välja?']],
+    ['Vilket ord betyder välja?','Ordet börjar med ch, som i ”chair”.'],
+    '”Choose” betyder välja och börjar som ”chair”. ”Shoes” är skor.', EN),
+  T('Skriv den starka stavelsen.', 'The strong syllable in ‘ba-na-na’ is the ___ (first, second or third).', 'second', ['2','2nd'],
+    [[['first','1','1st'],'Klappa det engelska ordet. Var är den starka klappen?'],[['third','3','3rd'],'Klappa långsamt: ba, na, na. Vilken är längst?']],
+    ['Säg ordet högt och klappa samtidigt.','Den starka stavelsen är längre än de andra: ba-NA-na.'],
+    'Den andra stavelsen är stark: ba-NA-na.'),
+  V('Välj det råd som passar bäst.', 'Någon förstår inte vad du säger. Vad hjälper mest?', 'Säga det viktigaste ordet långsammare och tydligare.',
+    [['Säga allt en gång till, lika snabbt.','Vad blir annorlunda för den som lyssnar?'],['Säga allt med mycket högre röst.','Var det volymen som var problemet, eller ett ord?']],
+    ['Vad behöver den som lyssnar höra?','Ofta är det ett enda ord som blev otydligt.'],
+    'Det viktigaste ordet behöver tid och en stark stavelse. Du kan också visa eller säga det med andra ord.'),
+  V('Välj ordet som inte passar in.', 'Which word does NOT start with the same sound as ‘chair’?', 'shop',
+    [['cherry','Säg ”chair” och ordet efter varandra. Låter början likadant?'],['cheese','Säg ”chair” och ordet efter varandra. Låter början likadant?']],
+    ['”Chair” börjar med ett kort t-ljud: t + sh.','Vilket ord börjar utan t-ljudet?'],
+    '”Shop” börjar med sh. ”Chair”, ”cherry” och ”cheese” börjar med ch, som har ett kort t-ljud först.', EN)
+];
+
+const SC2 = [
+  V('Välj ordet med samma betoning.', 'Which word has the same stress as ‘hospital’ (● • •)?', 'photograph',
+    [['tomorrow','Klappa ordet: to-mor-row. Vilken klapp är stark?'],['computer','Klappa ordet: com-pu-ter. Vilken klapp är stark?']],
+    ['”Hospital” är starkt i början.','Klappa alla tre orden. Bara ett är starkt i början.'],
+    '”Photograph” och ”hospital” är starka i början: PHO-to-graph, HOS-pi-tal.', EN),
+  V('Välj det starkaste ordet.', '‘The blue bag?’  ‘No, I want the red bag.’  Which word is strongest in the answer?', 'red',
+    [['want','Var det ordet som blev fel? Vad måste rättas?'],['bag','Båda pratar om en väska. Vad är det som skiljer?']],
+    ['Vad missförstod den andra?','Det ord som rättar felet säger du starkast.'],
+    'Färgen blev fel, så ”red” är starkast: ”No, I want the RED bag.”', EN),
+  V('Lyssna och svara på frågan.', 'Which house does Ella live in?', 'number thirteen',
+    [['number thirty','Lyssna på slutet av ordet. Är det starkt eller svagt?'],['number three','Hur många stavelser hör du?']],
+    ['Lyssna på slutet av talet.','I ”thirteen” är slutet långt och starkt. I ”thirty” är början stark.'],
+    'Ella bor i nummer 13. Thir-TEEN är starkt i slutet, THIR-ty är starkt i början.',
+    { ...EN, audio:'Hi, it’s Ella. Come to my house at six. I live at number thirteen. It is the yellow house next to the bakery.' }),
+  V('Läs texten och svara på frågan.', 'Why does Victor ask about ‘the thirtieth’ house?', 'The two words sound almost the same.',
+    [['He knows somebody who lives there.','Står det något om det? Vad hände med ”sheep” tidigare?'],['Mrs Thorn says the wrong number.','Vad säger Mrs Thorn båda gångerna?']],
+    ['Vad hände tidigare i texten med ”sheep” och ”ship”?','Säg ”thirteenth” och ”thirtieth” högt efter varandra.'],
+    '”Thirteenth” och ”thirtieth” låter nästan likadant. Betoningen hjälper: thir-TEENTH, men THIR-ti-eth.', { ...EN, figure:WETVET }),
+  T('Skriv ordet som saknas.', 'The dog is not dry. It is ___.  (one word, starts with w)', 'wet', [],
+    [[['vet'],'”Vet” betyder veterinär. Vilken bokstav gör läpparna runda?'],[['west'],'”West” är väster. Ordet du söker har tre bokstäver.']],
+    ['Vad är motsatsen till ”dry”, torr?','Tre bokstäver. Läpparna är runda i början.'],
+    '”Wet” betyder blöt. Med v i stället för w blir det ”vet”, en veterinär.'),
+  V('Välj det som stämmer.', 'I vilket ord hörs inte bokstaven?', 'k i ”knife”',
+    [['k i ”kite”','Säg ”kite”. Hör du ett k i början?'],['t i ”tea”','Säg ”tea”. Hör du ett t i början?']],
+    ['Säg orden högt. Vad är det första ljudet?','Några engelska ord har bokstäver som är tysta.'],
+    'I ”knife” är k tyst. Ordet låter som om det börjar med n. Så är det också i ”know” och ”knee”.', SVEN),
+  V('Välj ordet som inte passar in.', 'Which word has a different stress?', 'police',
+    [['teacher','Klappa alla tre orden. Är det här starkt i början eller i slutet?'],['island','Klappa alla tre orden. Är det här starkt i början eller i slutet?']],
+    ['Två av orden är starka i början.','Säg dem och överdriv den starka delen.'],
+    '”Police” är starkt i slutet: po-LICE. ”Teacher” och ”island” är starka i början.', EN),
+  V('Välj det bästa sättet att öva.', 'Du vill säga ”vegetable” tydligt. Vad gör du först?', 'Klappar ordet och hittar den starka stavelsen.',
+    [['Säger varje bokstav lika starkt.','Hur många stavelser hörs egentligen? Alla bokstäver hörs inte.'],['Säger det så snabbt jag kan.','Vad händer med den starka stavelsen då?']],
+    ['Vilken del av ordet hjälper lyssnaren mest?','Ordet har fyra vokaler men oftast bara tre stavelser: VEG-ta-ble.'],
+    'Börja med den starka stavelsen: VEG-ta-ble. Resten av ordet är kort och svagt.'),
+  V('Välj paret där bara det första ljudet skiljer.', 'Which pair is different only in the first sound?', 'vest – west',
+    [['ship – sheep','Var i orden är skillnaden, i början eller i mitten?'],['watch – wash','Var i orden är skillnaden, i början eller i slutet?']],
+    ['Säg paren högt. Lyssna på början, mitten och slutet.','I ett av paren byts bara v mot w.'],
+    '”Vest” och ”west” skiljer sig bara i början. I ”ship – sheep” är vokalen olika och i ”watch – wash” är slutet olika.', EN)
+];
+
+const SC3 = [
+  V('Välj det som stämmer.', 'Which is right?', 'a REcord, to reCORD',
+    [['a reCORD, to REcord','Är det substantivet eller verbet som brukar vara starkt i början?'],['a REcord, to REcord','Hör du någon skillnad i ”She broke the record” och ”Please record this”?']],
+    ['Säg: ”She has the school record.” Säg sedan: ”Can you record my voice?”','Substantivet är starkt i början och verbet i slutet.'],
+    'Substantivet är ”a REcord” och verbet är ”to reCORD”. Samma mönster finns i ”a PREsent” och ”to preSENT”.', EN),
+  V('Välj vad talaren menar.', '‘SAM didn’t break the window.’ What does the speaker mean?', 'Somebody else broke it.',
+    [['Sam broke something else.','Då skulle ett annat ord vara starkt. Vilket?'],['The window is not broken.','Säger talaren något om det? Vilket ord är starkt?']],
+    ['Vilket ord är skrivet med stora bokstäver?','Det starka ordet visar vad som är fel. Här är det personen.'],
+    'När ”Sam” är starkast menar talaren att det var någon annan.', EN),
+  V('Välj vad talaren menar.', '‘Sam didn’t break the WINDOW.’ What does the speaker mean?', 'Sam broke something else.',
+    [['Somebody else broke it.','Då skulle namnet vara starkast. Vilket ord är starkt nu?'],['Sam opened the window.','Då skulle verbet vara starkast. Vilket ord är starkt nu?']],
+    ['Vilket ord är starkast den här gången?','Det starka ordet är det som inte stämmer. Vad kan det bytas mot?'],
+    'När ”window” är starkast var det en annan sak som gick sönder.', EN),
+  V('Titta på betoningen och svara.', 'photograph → photographer. What happens to the stress?', 'It moves to the second syllable.',
+    [['It stays on the first syllable.','Klappa pho-TO-gra-pher. Var är den starka klappen?'],['It moves to the last syllable.','Säg slutet av ordet. Är ”-pher” långt eller kort?']],
+    ['Klappa båda orden efter varandra.','PHO-to-graph blir pho-TO-gra-pher.'],
+    'Betoningen flyttar ett steg: PHOtograph, phoTOgrapher.', EN),
+  V('Lyssna och svara på frågan.', 'Which day are they meeting?', 'Thursday',
+    [['Tuesday','Omar säger den dagen också. Vad svarar Sara?'],['Saturday','Säger någon den dagen? Lyssna efter vad Sara rättar.']],
+    ['Omar hör först fel dag. Vad rättar Sara?','Sara säger dagen två gånger.'],
+    'Sara säger: ”No, on Thursday.” Tuesday och Thursday kan förväxlas om th och t låter likadant.',
+    { ...EN, audio:'Sara: Let’s meet on Thursday at four. Omar: On Tuesday? Sara: No, on Thursday. The day after Wednesday.' }),
+  T('Skriv ordet som saknas.', 'She won the race and set a new school ___.  (noun, strong first syllable)', 'record', ['a record'],
+    [[['present'],'Det ordet följer samma mönster. Men vad sätter man när man springer snabbare än alla andra?'],[['rekord'],'Du tänker rätt! På engelska skrivs det med en annan bokstav än k.']],
+    ['Vad sätter man när man är snabbast någonsin?','Ordet liknar svenskans ”rekord”, men stavas med c.'],
+    '”A record” är ett rekord. Som substantiv är det starkt i början: REcord.'),
+  V('Välj den mening som passar bäst.', 'Du ska lämna ett telefonmeddelande om tid och plats. Vad gör det tydligast?', 'It’s at four on Thursday. That’s Thursday, at four.',
+    [['Sometime this week, maybe around four or so.','Vet lyssnaren vilken dag det är?'],['It’s at four. Don’t be late. Bye!','Vilken uppgift saknas? Hinner lyssnaren skriva?']],
+    ['Vad måste lyssnaren kunna skriva ner?','Viktiga uppgifter kan man säga två gånger, med en paus emellan.'],
+    'Tid och dag sägs två gånger med en kort paus. Då hinner lyssnaren kontrollera.', SVEN),
+  V('Välj det som stämmer.', 'Vad är målet när man övar uttal?', 'Att andra ska förstå vad jag menar.',
+    [['Att låta som om man är född i London.','Miljontals människor pratar engelska med olika brytning. Vad är viktigast i ett samtal?'],['Att aldrig säga fel.','Vad kan man göra om något blir fel i ett samtal?']],
+    ['Varför pratar människor med varandra?','Alla har en brytning, även de som har engelska som förstaspråk.'],
+    'Målet är att bli förstådd. Alla har en brytning, och det går alltid att säga något en gång till.'),
+  V('Välj ordet som följer mönstret.', 'Which word changes stress when it becomes a verb, like ‘record’?', 'present',
+    [['answer','Säg ”my answer” och ”to answer”. Hör du någon skillnad?'],['visit','Säg ”a visit” och ”to visit”. Hör du någon skillnad?']],
+    ['Säg varje ord som substantiv och som verb.','”I got a …” och ”I will … my project”. I ett av orden flyttar betoningen.'],
+    'A PREsent är en gåva, och to preSENT är att presentera. ”Answer” och ”visit” låter likadant som substantiv och verb.', EN)
+];
+
 omrade({
   arskurs:8, amne:'engelska', omrade:'tala-skriva-och-samtala-produktion-och-interaktion', namn:'Tala, skriva och samtala – produktion och interaktion',
   vadKanDu:[
     { del:'engelska-ak8-formal-writing', spar:1, uppgift:F1[2] },
     { del:'engelska-ak8-presentation', spar:1, uppgift:P1[2] },
+    { del:'engelska-ak8-say-it-clearly', spar:1, uppgift:SC1[3] },
     { del:'engelska-ak8-formal-writing', spar:2, uppgift:F2[2] },
     { del:'engelska-ak8-presentation', spar:2, uppgift:P2[0] },
+    { del:'engelska-ak8-say-it-clearly', spar:2, uppgift:SC2[1] },
     { del:'engelska-ak8-formal-writing', spar:3, uppgift:F3[6] },
     { del:'engelska-ak8-presentation', spar:3, uppgift:P3[1] }
   ],
@@ -1129,6 +1263,38 @@ omrade({
           1:'Have you ever seen a town without cars? Today I’m going to talk about Silent Bay. First, let’s look at the streets. They are full of flowers and yellow bikes. Moving on to the sounds. You can hear birds, bells and the sea. To sum up, Silent Bay is a calm and beautiful town. Thank you for listening.',
           2:'Would you like to read a book at the bottom of the sea? Today I’m going to talk about the Blue Library. First, let’s look at the building. The walls are made of thick glass, and huge grey fish swim slowly past the shelves. Moving on to the atmosphere. It is so quiet that you can hear the pages turn, and the air smells of salt and old paper. To sum up, the Blue Library is a place where you can read and dream at the same time. Thank you for listening. Does anyone have any questions?',
           3:'What does a city sound like when all the engines stop? Today I’m going to talk about Lantern Hill, a city where people only walk, cycle or take the tram. First, imagine the morning. The streets smell of fresh bread, and bicycle bells ring at every corner. Moving on to the main square. A hundred paper lanterns hang above the old stone fountain, and children cool their hands in the ice-cold water. Finally, let’s climb the hill at sunset. The windows below us turn gold one by one, and the last tram hums on its way home. To sum up, Lantern Hill shows that a city can be full of life without being full of cars. Thank you for listening.' } }
+    },
+    'engelska-ak8-say-it-clearly': {
+      titel:'Say it clearly',
+      forklaring:[
+        'Några engelska ljud finns inte i svenskan. När du säger [[th]] är tungspetsen mot tänderna: think, three, this. När du säger v är tänderna mot underläppen: vet. När du säger w är läpparna runda: wet.',
+        'Ch låter som ett kort t och sedan sh: chair, choose. Sh har inget t-ljud: share, shoes. Ett enda ljud kan ändra ordet. Två sådana ord kallas [[minimala par|minimalt par]].',
+        'I varje längre ord är en [[stavelse]] starkast. Det kallas [[betoning]], på engelska stress: TEA-cher, ho-TEL, HOS-pi-tal, ba-NA-na.',
+        'I en mening säger du det viktigaste ordet starkast: ”No, I want the RED bag.” Alla har en [[brytning]]. Målet är att andra ska förstå dig.'
+      ],
+      exempel:{ titel:'Exempel: Säg ”tomorrow” tydligt', steg:[
+        'Dela ordet i stavelser: to – mor – row.',
+        'Klappa det. Vilken klapp är starkast? Den i mitten.',
+        'Skriv den starka delen med stora bokstäver: to-MOR-row.',
+        'Säg ordet långsamt och gör MOR lite längre. De andra delarna är korta.',
+        'Säg det i en mening: See you tomorrow!' ] },
+      ord:{
+        'th':'Två bokstäver som blir ett ljud. Tungspetsen är mot tänderna: think, this.',
+        'minimalt par':'Två ord där bara ett ljud skiljer: vet och wet, think och sink.',
+        'stavelse':'En del av ett ord som du kan klappa: ho-tel har två stavelser.',
+        'betoning':'Att en stavelse eller ett ord sägs starkast. Heter stress på engelska.',
+        'brytning':'Uttal som visar vilka andra språk eller platser man har med sig.'
+      },
+      antal:8,
+      spar:{ 1:SC1, 2:SC2, 3:SC3 },
+      skriv:{ lang:'en',
+        uppgift:'Skriv en kort dialog på engelska, 6–8 repliker, där en person hör fel. Ett ord ska låta nästan som ett annat, till exempel ship och sheep, thirteen och thirty eller Tuesday och Thursday. Skriv det starka ordet med STORA bokstäver när personen rättar. Läs sedan dialogen högt för dig själv, om du vill.',
+        checklista:['Dialogen har 6–8 repliker.','En person hör fel på ett ord.','Någon rättar, och det starka ordet har stora bokstäver.','Jag har med minst tre ord med th, v, w, ch eller sh.','Man förstår hur det slutar.'],
+        exempel:'Mum: Can you buy cherries?\nAli: Sherry? …',
+        modell:{
+          1:'Guest: I want a wet towel, please.\nHotel: A vet?\nGuest: No, a WET towel. I am very hot.\nHotel: Oh! I thought your dog was sick.\nGuest: I don’t have a dog.\nHotel: Here is your towel. It is very wet!',
+          2:'Nora: The bus leaves at ten thirteen.\nSam: Ten thirty? Then we have lots of time.\nNora: No, ten thirTEEN! That is in three minutes.\nSam: What? I am not wearing any shoes!\nNora: Choose a pair and run!\nSam: I think these are my brother’s.\nNora: Never mind. There is the bus!',
+          3:'Captain: Welcome on board. Where is the sheep you wanted to show me?\nFarmer: The ship? We are standing on it.\nCaptain: Not the SHIP. The SHEEP. You said there was something wrong with her.\nFarmer: I said there was something wrong with the wheel.\nCaptain: The wheel? But I have called a vet from the next village!\nFarmer: Then I hope he can repair a wheel.\nCaptain: He is on his way, and he sounded very wet.\nFarmer: Good. In this weather, only a wet vet would come.' } }
     }
   }
 });
