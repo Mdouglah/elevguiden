@@ -156,14 +156,134 @@ const S3 = [
     'Talet gäller EU. Många länder i Europa är inte med i EU, till exempel Norge, Schweiz och Storbritannien. Hela Europa har alltså fler invånare än 450 miljoner.')
 ];
 
+/* ---------- Klimatzoner i världen (geografi-ak6-klimatzoner) ---------- */
+/* Jorden med fyra zoner på norra halvan: A längst i norr, D närmast ekvatorn */
+const ZONER = (() => { const r = 84, cx = 130, cy = 96, y = g => cy - r * Math.sin(g * Math.PI / 180), b = g => r * Math.cos(g * Math.PI / 180);
+  const L = [66.5, 40, 23.5, -23.5, -40, -66.5].map(g => `<line x1="${(cx - b(g)).toFixed(1)}" x2="${(cx + b(g)).toFixed(1)}" y1="${y(g).toFixed(1)}" y2="${y(g).toFixed(1)}" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>`).join('');
+  return { figure:`<svg viewBox="0 0 300 192" role="img" aria-label="En skiss av jorden. En tjock linje i mitten är ekvatorn. Norr om ekvatorn finns fyra områden med bokstäver. A är längst i norr, sedan kommer B och C. D är närmast ekvatorn." style="font-size:15px"><circle cx="${cx}" cy="${cy}" r="${r}" style="fill:var(--n-terracotta-soft);fill-opacity:.35" stroke="currentColor" stroke-width="2"/>${L}<line x1="${cx - r}" x2="${cx + r}" y1="${cy}" y2="${cy}" stroke="currentColor" stroke-width="3"/>${[['A', 73, 18], ['B', 52, 38], ['C', 31, 58], ['D', 11, 79]].map(([n, g, ty]) => `<circle cx="${(cx + b(g) * .5).toFixed(1)}" cy="${y(g).toFixed(1)}" r="2.5" fill="currentColor"/><path d="M${(cx + b(g) * .5).toFixed(1)} ${y(g).toFixed(1)}L226 ${ty - 5}" stroke="currentColor" stroke-width="1.2"/><text x="238" y="${ty}" text-anchor="middle" style="font-weight:700">${n}</text>`).join('')}<text x="${cx + r + 6}" y="${cy + 5}">ekvatorn</text></svg>` }; })();
+
+const Z1 = [
+  V('Skissen visar jorden med fyra klimatzoner. Vilken bokstav visar den tropiska zonen?', 'D',
+    [['A','A är längst bort från ekvatorn. Är det varmt eller kallt där?'],['C','Den subtropiska zonen ligger bredvid den tropiska. Vilken av dem är närmast ekvatorn?']],
+    ['Är den tropiska zonen varm eller kall?','Den varmaste zonen ligger närmast den tjocka linjen.'],
+    'Den tropiska zonen ligger närmast ekvatorn. Det är D.', ZONER),
+  V('Var på jorden står solen nästan rakt ovanför huvudet mitt på dagen?', 'Nära ekvatorn',
+    [['Nära Nordpolen','Där står solen lågt på himlen. Vad gör det med värmen?'],['Överallt','Står solen lika högt i Sverige på vintern som i ett varmt land?']],
+    ['Var på jorden är det varmast?','Ljus som kommer rakt uppifrån värmer mest.'],
+    'Nära ekvatorn står solen högt på himlen. Ljuset kommer nästan rakt ner och värmer mycket.'),
+  T('På en plats är det så kallt att inga träd växer. Där finns mossa, lavar och små buskar. Vad kallas den sortens natur?', 'tundra', ['tundran','en tundra'],
+    [['öken','I en öken saknas vatten. Vad är det som saknas här: vatten eller värme?'],['barrskog','Finns det träd på platsen i frågan?']],
+    ['Är det värme eller vatten som saknas på platsen?','Ordet börjar på t. Det finns i ordlistan till den här delen.'],
+    'Kall mark utan träd kallas tundra. Den finns till exempel längst i norr i Ryssland och Kanada.', 'Leta efter naturen där det är för kallt för träd. Vad står det om den i förklaringen?'),
+  V('På en plats är det snö i januari och varmt nog att bada i juli. På våren slår träden ut, och på hösten tappar de löven. Vilken klimatzon är det?', 'Den tempererade',
+    [['Den tropiska','Finns det snö på vintern i den varmaste zonen?'],['Den polara','Växer det träd med löv i den kallaste zonen?']],
+    ['Hur många årstider beskrivs i texten?','Leta efter zonen som har tydliga årstider.'],
+    'Vår, sommar, höst och vinter är tydliga årstider. Det är typiskt för den tempererade zonen.'),
+  V('Vad behöver en regnskog för att växa?', 'Värme och mycket regn',
+    [['Värme och långa torra år','Hör du ledtråden i ordet regnskog?'],['Kyla och mycket snö','Ligger regnskogar nära ekvatorn eller nära polerna?']],
+    ['Vad säger själva ordet regnskog?','Tänk på hur det är nära ekvatorn: temperaturen och regnet.'],
+    'Regnskog växer där det är varmt hela året och regnar mycket. Då kan träden växa hela tiden.'),
+  V('I en by nära en öken har husen tjocka väggar och små fönster. Varför är de byggda så?', 'Dagens hetta hålls ute',
+    [['Regnet rinner av bättre','Regnar det mycket nära en öken?'],['Snön stannar på taket','Är snö ett vanligt problem i en het öken?']],
+    ['Vad är jobbigast med vädret mitt på dagen i en öken?','Tänk på vad som händer inne i ett hus om stora fönster släpper in solen.'],
+    'Tjocka väggar värms upp långsamt, och små fönster släpper in lite sol. Då blir det svalare inne på dagen.'),
+  O('Du reser från ekvatorn till Nordpolen. I vilken ordning kommer klimatzonerna?', ['Tempererade zonen','Tropiska zonen','Polara zonen','Subtropiska zonen'], 'BDAC',
+    ['Vilken zon är varmast och ligger vid ekvatorn?','Börja med den varmaste. Sluta med den kallaste.'],
+    'Först kommer den tropiska zonen (B), sedan den subtropiska (D), den tempererade (A) och sist den polara (C).', 'Vilken zon börjar resan i? Och var är det kallast?'),
+  V('Vilken växt är vanlig i barrskogen i norra Sverige och Ryssland?', 'Gran',
+    [['Palm','Klarar en palm långa vintrar med stark kyla?'],['Kaktus','Kaktusar sparar vatten. Var är det viktigt?']],
+    ['Vilket av träden har barr?','Tänk på ett träd som är grönt hela vintern i Sverige.'],
+    'Granen har barr och klarar kalla vintrar. Därför är den vanlig i barrskogen.'),
+  V('Vilken mening handlar om klimat och inte om väder?', 'Här är vintrarna milda.',
+    [['I kväll blir det dimma.','Gäller meningen en enda kväll eller många år?'],['Det snöade i går.','Gäller meningen en enda dag eller många år?']],
+    ['Vilken mening gäller år efter år?','Väder är det som händer en viss dag. Klimat är hur det brukar vara.'],
+    '”Här är vintrarna milda” säger hur det brukar vara under många år. Det är klimat.')
+];
+
+const Z2 = [
+  V('På savannen är det varmt hela året. Ändå växer det mest gräs och bara några få träd. Varför?', 'Halva året är nästan torrt',
+    [['Nätterna är för kalla','Ligger savannen i en varm eller kall zon?'],['Marken är frusen under gräset','Kan marken vara frusen där det är varmt hela året?']],
+    ['Vad mer än värme behöver träd?','På savannen finns en regntid och en torrtid. Hur går det för träden under torrtiden?'],
+    'Savannen har regntid och torrtid. Under torrtiden räcker vattnet inte till en tät skog, men gräs klarar sig.'),
+  V('Tabellen visar tre platser, påhittade för övningen. Vilken plats ligger troligen närmast ekvatorn?', 'P',
+    [['Q','Titta på januari och juli. Är det lika varmt hela året på plats Q?'],['R','Hur varmt blir det på plats R i juli?']],
+    ['Vad är typiskt för temperaturen nära ekvatorn?','Jämför januari med juli på varje plats. Var är skillnaden minst?'],
+    'På plats P är det nästan lika varmt i januari som i juli. Så är det nära ekvatorn, för där står solen högt hela året.', TABELL('Tre platser', ['Plats','Januari','Juli'], [['P','26 °C','25 °C'],['Q','3 °C','27 °C'],['R','−25 °C','4 °C']])),
+  N('En stad i den tempererade zonen har medeltemperaturen −8 °C i januari och 17 °C i juli. Hur många grader är skillnaden?', 25, [[9,'Januari är åtta grader under noll. Hur långt är det från −8 upp till 0?'],[-25,'En skillnad skrivs som ett positivt tal. Hur långt är det mellan talen?']],
+    ['Hur långt är det från −8 upp till 0?','Gå först från −8 till 0. Gå sedan från 0 till 17. Lägg ihop stegen.'],
+    'Från −8 till 0 är det 8 grader. Från 0 till 17 är det 17 grader. 8 + 17 = 25 grader.'),
+  V('I en öken kan det vara 38 °C på dagen och nära 0 °C på natten. Varför blir det så kallt på natten?', 'Inga moln håller kvar värmen',
+    [['Öknen flyttar till en kallare klimatzon','Kan en plats byta zon på en natt?'],['Sanden är blöt och kall','Regnar det mycket i en öken?']],
+    ['Hur brukar himlen se ut över en öken?','Moln fungerar lite som ett täcke över marken på natten.'],
+    'Luften är torr och himlen är oftast klar. Då försvinner värmen från marken ut mot rymden så fort solen har gått ner.'),
+  V('En by ligger vid en oas mitt i en öken. Runt byn växer dadelpalmer. Varför bor människor just där?', 'Där når de vatten i marken',
+    [['Där regnar det ofta','Är det en öken om det regnar ofta?'],['Där ligger marken i en annan klimatzon','Är solen och värmen annorlunda vid oasen?']],
+    ['Vad behöver både människor och palmer som saknas i öknen?','En oas är en plats där något viktigt kommer upp ur marken.'],
+    'Vid en oas finns vatten nära ytan. Det räcker till att dricka och till att odla, fast det nästan aldrig regnar.'),
+  V('Siti bor i ett höghus och åker tunnelbana till jobbet. Budi odlar ris på landet. Båda bor i samma tropiska land. Vad visar det?', 'Klimatet avgör inte allt',
+    [['De bor i olika zoner','Står det i frågan att de bor i olika delar av världen?'],['Klimatet påverkar ingen av dem','Skulle det gå att odla ris på samma sätt i ett kallt och torrt land?']],
+    ['Vad är lika och vad är olika för Siti och Budi?','Klimatet är samma. Tänk på vad mer som styr hur människor lever, till exempel stad, land och arbete.'],
+    'Klimatet är lika för båda men deras vardag är olika. Klimatet påverkar vad som går att odla, men också arbete, pengar och teknik styr hur vi lever.'),
+  T('I norra Sibirien är marken under ytan frusen hela året. Vägar och hus kan sjunka om den tinar. Vad kallas den ständigt frusna marken?', 'permafrost', ['permafrosten','perma frost','ständig tjäle'],
+    [['tundra','Det är namnet på naturen med mossa och buskar. Vad heter själva den frusna marken?'],['is','Is är fruset vatten. Vad heter det när jorden är frusen år efter år?']],
+    ['Vilka två delar kan ett ord för ”alltid” och ”fruset” ha?','Ordet slutar på frost. Början påminner om ordet permanent.'],
+    'Mark som är frusen året runt kallas permafrost. Därför byggs många hus där på pålar, så att värmen från huset inte tinar marken.', 'Leta i förklaringen efter ett ord som slutar på frost.'),
+  V('En bonde i södra Sverige funderar på att odla bananer utomhus. Vad är det största hindret?', 'Kylan på vintern',
+    [['Ljuset på sommaren','Är långa ljusa dagar bra eller dåligt för växter?'],['Regnet på hösten','Växer bananer i zoner med lite eller mycket regn?']],
+    ['I vilken klimatzon växer bananer ute?','Jämför årets kallaste månad där med Sveriges kallaste månad.'],
+    'Bananplantan behöver värme hela året. I Sverige blir det frost på vintern, och då dör plantan.'),
+  O('Varför är det kallt vid polerna? Ordna meningarna så att de blir en kedja av orsaker.', ['Ljuset sprids över en större yta','Klimatet blir kallt','Solens strålar kommer in snett','Varje bit mark får mindre värme'], 'CADB',
+    ['Vad händer med solens strålar innan de når marken?','Börja med strålarna. Sluta med klimatet.'],
+    'Strålarna kommer in snett (C). Då sprids ljuset över en större yta (A). Varje bit mark får mindre värme (D), och klimatet blir kallt (B).', 'Vilken mening är början på allt, och vilken är slutet?')
+];
+
+const Z3 = [
+  V('Kilimanjaro är ett högt berg nära ekvatorn. På toppen finns is. Vilken förklaring är bäst?', 'Luften är kallare högt upp',
+    [['Toppen ligger i den polara zonen','Kan en topp ligga långt från resten av berget?'],['Solen når inte toppen','Är det mer eller mindre som skymmer solen på en bergstopp?']],
+    ['Hur ändras temperaturen när man går uppåt på ett berg?','Zonen säger hur solen lyser. Fundera på vad mer som skiljer toppen från marken nedanför.'],
+    'Berget ligger i den tropiska zonen, men temperaturen sjunker ju högre upp man kommer. Därför räcker det inte att veta vilken zon en plats ligger i.'),
+  V('Alva säger: ”Det är varmt vid ekvatorn för att den är närmare solen.” Vilket svar är bäst?', 'Det är solens vinkel som avgör',
+    [['Det stämmer, några mil gör stor skillnad','Solen är 150 miljoner kilometer bort. Hur mycket betyder några mil då?'],['Det är tvärtom, polerna är närmare solen','Skulle det i så fall vara varmt vid polerna?']],
+    ['Hur långt bort är solen jämfört med hur stor jorden är?','Skillnaden i avstånd är för liten för att märkas. Vad är annorlunda med hur ljuset träffar marken?'],
+    'Solen är så långt bort att avståndet nästan är lika. Skillnaden är att ljuset kommer nästan rakt ner vid ekvatorn och snett vid polerna.'),
+  V('En plats har 27 °C både i januari och i juli. Det regnar bara 90 mm på ett helt år. Vilken natur finns där troligen?', 'Öken',
+    [['Regnskog','Temperaturen passar. Men räcker regnet till en tät skog?'],['Barrskog','Är det kalla vintrar på platsen?']],
+    ['Räcker det att titta på temperaturen?','Jämför regnet med Stockholm, som får ungefär 550 mm på ett år.'],
+    'Det är varmt, men 90 mm är mycket lite regn. Områden med mindre än ungefär 250 mm om året brukar räknas som öken.'),
+  V('En väderstation mäter 22 °C i januari och 9 °C i juli. Vilken slutsats är rimligast?', 'Den ligger söder om ekvatorn',
+    [['Den ligger vid Nordpolen','Hur varmt är det i januari vid Nordpolen?'],['Någon har mätt fel, juli är varmast','Är juli sommar överallt på jorden?']],
+    ['Vilken månad är sommar på den här platsen?','När det är vinter i Sverige är det sommar på andra halvan av jorden.'],
+    'Januari är varmast, så då är det sommar. Så är det på södra halvan av jorden.'),
+  V('På en förenklad karta är zonerna raka band. Men i norra Norge är havet isfritt på vintern, medan havet på samma breddgrad i Kanada fryser. Vad tar kartan inte med?', 'Varma havsströmmar',
+    [['Hur många som bor där','Kan antalet människor hålla ett hav isfritt?'],['Ländernas storlek','Påverkar gränserna mellan länder vattnets temperatur?']],
+    ['Vad kan göra vattnet utanför Norge varmare?','Fundera på hur vatten från varmare delar av Atlanten rör sig.'],
+    'En varm havsström för med sig värme till Norges kust. Därför blir klimatet mildare än på samma breddgrad i Kanada.'),
+  V('En gammal lärobok visar bara iglor när den berättar om livet i Arktis. Vad är problemet med det?', 'De flesta bor i vanliga hus',
+    [['Iglor har aldrig funnits','Iglor har använts, till exempel på jaktresor. Vad är det då bilden döljer?'],['Ingen människa bor så långt norrut','Finns det städer och byar i Arktis?']],
+    ['Ger bilden en sann bild av hur människor i Arktis lever i dag?','Tänk på vad som finns i en stad i norr: skolor, affärer, bostäder.'],
+    'Iglor har använts som tillfälligt skydd, men människor i Arktis bor i hus, går i skolan och har internet. En enda sorts bild ger fel uppfattning.'),
+  V('Ett stort område med regnskog huggs ner. Efter några år regnar det mindre där. Vilken förklaring passar bäst?', 'Träden gav luften fukt',
+    [['Träden tog solljuset','Skulle mindre solljus ge mer regn? Vad lämnar bladen ifrån sig?'],['Området flyttade från ekvatorn','Kan ett område byta plats på några år?']],
+    ['Vart tar vattnet vägen som träden suger upp?','Vatten avdunstar från bladen. Fundera på vad det blir av det högre upp.'],
+    'Träden suger upp vatten, och en del avdunstar från bladen. Det blir moln och nytt regn. Utan träden blir luften torrare.'),
+  N('En lampa lyser rakt ner på 12 rutor. Varje ruta får 30 enheter energi. Lampan lutas, och samma ljus täcker nu 36 rutor. Hur många enheter får varje ruta?', 10, [[90,'Får varje ruta mer eller mindre när ljuset ska räcka till fler rutor?'],[360,'Det är all energi från lampan. Hur många rutor ska dela på den?']],
+    ['Hur mycket energi kommer från lampan totalt?','Räkna först ut den totala energin med 12 rutor. Dela den sedan på det nya antalet rutor.'],
+    '12 · 30 = 360 enheter. 360 / 36 = 10 enheter per ruta. På samma sätt värmer solen mindre när ljuset kommer in snett.'),
+  O('Ordna platserna efter hur stor skillnaden är mellan sommar och vinter. Börja med den största skillnaden.', ['En ö vid ekvatorn','Inlandet i Sibirien, långt från havet','En stad vid Medelhavet'], 'BCA',
+    ['Var är det ungefär lika varmt hela året?','Två saker spelar roll: hur långt det är till ekvatorn och hur långt det är till havet.'],
+    'I Sibiriens inland är vintrarna mycket kalla och somrarna varma (B). Vid Medelhavet är vintrarna milda och somrarna heta (C). Vid ekvatorn är det nästan samma temperatur hela året (A).', 'Börja med platsen där det nästan inte är någon skillnad. Var hamnar den?')
+];
+
 omrade({ arskurs:'6', amne:'geografi', omrade:'geografiska-forhallanden-monster-och-processer', namn:'Geografiska förhållanden, mönster och processer',
   vadKanDu:[
     { del:'geografi-ak6-europa', spar:1, uppgift:S1[1] },
     { del:'geografi-ak6-europa', spar:1, uppgift:S1[7] },
+    { del:'geografi-ak6-klimatzoner', spar:1, uppgift:Z1[3] },
     { del:'geografi-ak6-europa', spar:2, uppgift:S2[1] },
-    { del:'geografi-ak6-europa', spar:2, uppgift:S2[0] },
+    { del:'geografi-ak6-klimatzoner', spar:2, uppgift:Z2[0] },
     { del:'geografi-ak6-europa', spar:3, uppgift:S3[1] },
-    { del:'geografi-ak6-europa', spar:3, uppgift:S3[6] }
+    { del:'geografi-ak6-europa', spar:3, uppgift:S3[6] },
+    { del:'geografi-ak6-klimatzoner', spar:3, uppgift:Z3[4] }
   ],
   delar:{
     'geografi-ak6-europa':{
@@ -205,6 +325,46 @@ omrade({ arskurs:'6', amne:'geografi', omrade:'geografiska-forhallanden-monster-
           1:'Nederländerna har 18 miljoner invånare. Bulgarien har 6 miljoner. Men Nederländerna är ett mycket mindre land. Därför är befolkningstätheten högre där. Det kan märkas genom att städerna ligger nära varandra. I Bulgarien är det längre mellan städerna.',
           2:'I Nederländerna bor ungefär 18 miljoner människor, och i Bulgarien bor ungefär 6 miljoner. Samtidigt är Nederländerna mindre än hälften så stort. Fler människor delar alltså på en mindre yta. Därför är befolkningstätheten högre i Nederländerna. Det kan märkas genom att städerna ligger tätt och att det finns många vägar. I Bulgarien finns det mer plats mellan städerna.',
           3:'Nederländerna har ungefär tre gånger så många invånare som Bulgarien men är mindre än hälften så stort. Därför är befolkningstätheten mycket högre i Nederländerna. Där bor mer än 400 människor per km², och i Bulgarien ungefär 60. I Nederländerna måste hus, vägar och åkrar dela på platsen. Det kan märkas genom att städerna nästan växer ihop. I Bulgarien finns det mer skog och berg mellan städerna. Men talen är genomsnitt. Även i Bulgarien finns det stora städer där man bor tätt.'
+        }
+      }
+    },
+    'geografi-ak6-klimatzoner':{
+      titel:'Klimatzoner i världen',
+      forklaring:[
+        'Jorden delas ofta in i fyra [[klimatzoner|klimatzon]]: [[tropisk]], [[subtropisk]], [[tempererad]] och [[polar]]. Den tropiska ligger vid [[ekvatorn]]. De polara ligger längst i norr och längst i söder.',
+        'Vid ekvatorn kommer solens strålar nästan rakt ner och värmer mycket. Nära polerna kommer de in snett. Då sprids ljuset över en större yta och värmer mindre.',
+        'Klimatet påverkar växterna. Där det är varmt och regnar mycket växer [[regnskog]]. Med torrtid blir det [[savann]], och där det nästan aldrig regnar är det [[öken]]. I den tempererade zonen finns lövskog och barrskog. Längst i norr finns [[tundra]] utan träd, ofta med [[permafrost]].',
+        'Klimatet påverkar också hur människor bygger, odlar och klär sig. Men det bestämmer inte allt. Människor i samma zon kan leva på helt olika sätt.'
+      ],
+      exempel:{ titel:'Exempel: vilken zon ligger platsen i?', steg:[
+        'En plats har 10 °C i januari och 28 °C i juli. Där växer olivträd.',
+        'Vintern är mild, så det är inte den polara eller den tempererade zonen.',
+        'Januari och juli är olika varma, så det är inte den tropiska zonen.',
+        'Slutsats: Platsen ligger troligen i den subtropiska zonen, med heta somrar och milda vintrar.'
+      ] },
+      ord:{
+        'klimatzon':'Ett område på jorden med liknande klimat.',
+        'tropisk':'Zonen närmast ekvatorn. Där är det varmt hela året.',
+        'subtropisk':'Zonen utanför den tropiska. Heta somrar och milda vintrar.',
+        'tempererad':'Zonen med tydliga årstider. Större delen av Sverige hör dit.',
+        'polar':'Den kallaste zonen, närmast polerna.',
+        'ekvatorn':'Linjen runt jordens mitt, lika långt från båda polerna.',
+        'regnskog':'Tät skog där det är varmt och regnar mycket.',
+        'savann':'Grässlätt med få träd, med regntid och torrtid.',
+        'öken':'Ett område där det nästan aldrig regnar.',
+        'tundra':'Kall mark utan träd, med mossa, lavar och små buskar.',
+        'permafrost':'Mark som är frusen under ytan hela året.'
+      },
+      antal:8,
+      spar:{ 1:Z1, 2:Z2, 3:Z3 },
+      skriv:{
+        uppgift:'Du ska hjälpa till med en skärm på ett museum. Den ska jämföra två klimatzoner.\n\nVälj två zoner. Berätta hur klimatet är, vad som växer där och hur klimatet påverkar människors liv. Skriv 6–10 meningar.',
+        checklista:['Jag har skrivit namnen på två klimatzoner.','Jag har skrivit hur klimatet är i båda.','Jag har skrivit vad som växer i båda.','Jag har gett exempel på hur klimatet påverkar människor.','Jag har skrivit 6–10 meningar.'],
+        exempel:'I den tropiska zonen är det …',
+        modell:{
+          1:'I den tropiska zonen är det varmt hela året. Där det regnar mycket växer regnskog. Människor kan odla bananer och ris. I den polara zonen är det kallt hela året. Där växer mossa och små buskar, men inga träd. Människor behöver varma kläder och varma hus.',
+          2:'Den tropiska zonen ligger vid ekvatorn. Där är det varmt både i januari och i juli. På en del platser växer regnskog och på andra savann. Bönder kan odla året runt om det finns vatten. Den tempererade zonen har fyra årstider. Där växer lövskog och barrskog. Bönder skördar på sommaren och hösten, för på vintern är det för kallt. Därför måste mat sparas eller köpas från andra länder.',
+          3:'Jag jämför den subtropiska och den polara zonen. I den subtropiska zonen är somrarna heta och vintrarna milda. Där finns stora öknar men också kuster med olivträd. Många hus har tjocka väggar för att hålla värmen ute. I den polara zonen kommer solens strålar in snett, så det är kallt nästan hela året. Där växer mossa och lavar men inga träd. Marken är ofta frusen, och därför byggs hus på pålar. På båda platserna har människor alltså anpassat husen efter klimatet. Men de har också skolor, datorer och affärer, så klimatet bestämmer inte allt.'
         }
       }
     }

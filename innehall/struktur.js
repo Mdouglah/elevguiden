@@ -1940,6 +1940,11 @@ const STRUKTUR = {
       "id": "geografi-ak6-europa",
       "titel": "Europa",
       "mal": "Om Europas länder, klimat och befolkning."
+     },
+     {
+      "id": "geografi-ak6-klimatzoner",
+      "titel": "Klimatzoner i världen",
+      "mal": "Beskriva jordens klimatzoner och hur klimatet påverkar växter och människors liv."
      }
     ]
    },
@@ -1975,6 +1980,11 @@ const STRUKTUR = {
       "id": "historia-ak6-vasa",
       "titel": "Varför sjönk Vasa?",
       "mal": "Förklara varför något hände i historien genom att hitta flera orsaker."
+     },
+     {
+      "id": "historia-ak6-ostersjovaldet",
+      "titel": "Östersjöväldet",
+      "mal": "Förklara varför Sverige blev en stormakt, varför det tog slut och hur det påverkade människor runt Östersjön."
      }
     ]
    },
@@ -3889,6 +3899,11 @@ const STRUKTUR = {
       "id": "fysik-ak9-energikallor",
       "titel": "Energikällor och klimat",
       "mal": "Jämföra energikällor och hur de påverkar klimat och miljö."
+     },
+     {
+      "id": "fysik-ak9-el-och-magnetism",
+      "titel": "El och magnetism",
+      "mal": "Hur ström ger magnetism och hur rörelse kan ge ström, i till exempel motorn och generatorn."
      },
      {
       "id": "fysik-ak9-atomer-och-stralning",

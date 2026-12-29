@@ -189,6 +189,123 @@ const E3 = [
     'Tv: 800 Wh. Lampa: 500 Wh. Dammsugare: 300 Wh. Vattenkokare: 200 Wh. Vattenkokaren har störst effekt men använder minst energi, eftersom den är på så kort tid.', 'Har du ordnat efter effekten? Vad mer påverkar hur mycket energi det blir?'),
 ];
 
+/* ---------- El och magnetism (fysik-ak9-el-och-magnetism) ---------- */
+/* En magnet på väg in i en spole som är kopplad till en lampa */
+const SPOLE = SVG(130, 'En spole av tråd är kopplad till en liten lampa. Det finns inget batteri. En stavmagnet är till höger om spolen. En pil visar att magneten rör sig in mot spolen.',
+  `${[0,1,2,3,4,5].map(i => `<path d="M${60 + i * 15} 22q13 26 5 52" fill="none" stroke="currentColor" stroke-width="3"/>`).join('')}<path d="M60 22H28V92M140 74V108H42" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="28" cy="108" r="14" style="fill:var(--n-terracotta-soft);fill-opacity:.35" stroke="currentColor" stroke-width="2"/><path d="M18 98L38 118M38 98L18 118" stroke="currentColor" stroke-width="1.5"/>${TX(84, 126, 'lampa')}<rect x="190" y="36" width="80" height="24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M230 36V60" stroke="currentColor" stroke-width="2"/>${TX(210, 53, 'N')}${TX(250, 53, 'S')}<path d="M250 82H200M210 75L200 82L210 89" fill="none" stroke="currentColor" stroke-width="2"/>`);
+
+const EM1 = [
+  V('En leksaksbil har ett batteri och en elmotor. Vad gör motorn?', 'Den gör rörelse av el',
+    [['Den gör el av rörelse','Vad kommer in i motorn från batteriet, och vad gör hjulen sedan?'],['Den lagrar el till senare','Vilken del i bilen är det som lagrar energi: motorn eller batteriet?']],
+    ['Vad får motorn från batteriet?','Följ energin: från batteriet, genom motorn och ut till hjulen.'],
+    'Motorn får el från batteriet och får hjulen att snurra. El blir rörelse.'),
+  V('En magnet är på väg in i en spole. Vad händer i kretsen?', 'Det går ström till lampan',
+    [['Inget, för batteri saknas','Kan en magnet som rör sig göra samma jobb som ett batteri?'],['Magneten slutar vara magnet','Vad är det som ändras i spolen när magneten kommer närmare?']],
+    ['Är magneten i bilden stilla, eller rör den sig?','När en magnet rör sig i en spole ändras magnetfältet där. Tänk på vad det leder till i tråden.'],
+    'När magneten rör sig ändras magnetfältet i spolen. Då uppstår en spänning, och ström går genom lampan. Det behövs inget batteri.', SPOLE),
+  T('En dörr hålls låst av en elektromagnet. Så blir det strömavbrott, och låset har inget batteri. Är dörren låst eller olåst?', 'olåst', ['den är olåst','dörren är olåst','olåst dörr','upplåst'],
+    [['låst','Vad behöver en elektromagnet för att vara magnetisk? Finns det kvar vid strömavbrottet?']],
+    ['Vad behöver en elektromagnet för att hålla fast något?','En elektromagnet är bara magnetisk när det går ström i spolen.'],
+    'Utan ström försvinner magnetismen. Då hålls dörren inte fast längre, så den är olåst.', 'Välj ett av de två orden i frågan. Vad händer med magnetismen när strömmen försvinner?'),
+  V('Sladden till en brödrost är inkopplad, och brödet rostas. Vad finns runt ledarna i sladden just då?', 'Ett magnetfält',
+    [['Ett lager av gnistor','Skulle det gå att röra vid en hel sladd om den gnistrade?'],['Samma sak som utan ström','Vad skapar strömmen runt en ledare?']],
+    ['Går det ström i sladden när brödet rostas?','Runt varje ledare med ström finns något som kan påverka en kompass.'],
+    'Runt ledare med ström finns ett magnetfält. I en vanlig sladd är det svagt, eftersom strömmen går åt båda hållen bredvid varandra.'),
+  V('Nour bygger en elektromagnet som lyfter för få muttrar. Vad gör den starkare?', 'Fler varv tråd',
+    [['Kärna av trä','Blir trä magnetiskt? Vilket ämne brukar en magnet dra till sig?'],['Ett nästan tomt batteri','Blir strömmen större eller mindre när batteriet tar slut?']],
+    ['Vad händer med magnetfältet när många varv hjälps åt?','Varje varv med ström ger lite magnetfält. Tänk på vad som händer när de läggs ihop.'],
+    'Magnetfälten från varven läggs ihop. Fler varv med samma ström ger ett starkare magnetfält.'),
+  V('I ett vattenkraftverk finns en generator. Vad får den att snurra?', 'Vatten som strömmar',
+    [['El från ett batteri','En generator ska ge el. Vad måste den då få in i stället?'],['Värme från vattnet','Är vattnet i en älv varmt? Vad gör vattnet när det faller?']],
+    ['Vad måste en generator få in för att kunna ge el?','Tänk på vad som händer när vatten faller ner mot ett hjul.'],
+    'Vattnet faller och driver ett hjul runt. Hjulet snurrar generatorn, som gör el av rörelsen.'),
+  O('En gammal ringklocka har en elektromagnet. Ordna vad som händer när någon trycker på knappen.', ['Klubban slår på klockan','Knappen sluter kretsen','Spolen blir magnetisk och drar i klubban','Det går ström i spolen'], 'BDCA',
+    ['Vad måste hända först för att ström ska kunna gå?','Först sluts kretsen. Sedan går strömmen. Fundera på vad strömmen gör med spolen.'],
+    'Knappen sluter kretsen (B). Ström går i spolen (D). Då blir spolen magnetisk och drar i klubban (C). Klubban slår på klockan (A).', 'Börja med handen på knappen. Vad måste ske innan spolen kan bli magnetisk?'),
+  V('En enkel cykellampa får el från en generator som drivs av hjulet. Den har inget batteri. När slocknar lampan?', 'När cykeln står still',
+    [['När det blir ljust ute','Känner en enkel lampa av om det är ljust? Vad är det som ger den el?'],['När cykeln går nerför','Snurrar hjulet långsammare eller snabbare i en nedförsbacke?']],
+    ['Vad måste hjulet göra för att generatorn ska ge el?','Utan rörelse i generatorn finns ingen spänning.'],
+    'Generatorn ger el bara när hjulet snurrar. När cykeln stannar går det ingen ström, och lampan slocknar.'),
+  V('I vilket par har båda sakerna en elmotor?', 'Hiss och elvisp',
+    [['Elvisp och läslampa','Vad gör läslampan med elen: ljus eller rörelse?'],['Hiss och stearinljus','Använder ett stearinljus någon el?']],
+    ['Vilka saker använder el för att något ska röra sig?','Pröva varje sak för sig: finns det något som snurrar eller flyttas av el?'],
+    'I en hiss drar en elmotor upp korgen. I en elvisp snurrar en elmotor visparna. En läslampa ger ljus, inte rörelse.')
+];
+
+const EM2 = [
+  V('En dörr ska kunna låsas upp med en knapp i receptionen. Varför sitter det en elektromagnet i dörren och inte en vanlig magnet?', 'Den kan stängas av',
+    [['Den väger alltid mindre','En elektromagnet har både spole och kärna. Är vikten viktig för knappen?'],['Den är billigare','Hjälper priset knappen att låsa upp dörren?']],
+    ['Vad ska knappen kunna ändra på?','Jämför de två magneterna: vilken av dem är magnetisk hela tiden?'],
+    'Knappen bryter strömmen, och då försvinner magnetismen. En vanlig magnet är magnetisk hela tiden och skulle hålla kvar dörren.'),
+  V('Moa håller en spole i ena handen och en magnet i den andra. Moa går framåt i rummet utan att ändra avståndet mellan dem. Vad händer i spolen?', 'Ingen ström, för båda följs åt',
+    [['Ström, för magneten rör sig framåt','Rör sig magneten i förhållande till spolen, eller bara i förhållande till golvet?'],['Ström, för båda är i rörelse','Ändras avståndet mellan dem när båda rör sig?']],
+    ['Ändras avståndet mellan magneten och spolen?','Det som räknas är om magnetfältet genom spolen ändras.'],
+    'Magneten och spolen rör sig lika. Magnetfältet genom spolen ändras inte, så ingen spänning uppstår.'),
+  T('En ficklampa laddas när man skakar den. Då åker en magnet fram och tillbaka genom en spole. Vilken sorts energi hos magneten omvandlas till elenergi?', 'rörelseenergi', ['rörelse','rörelseenergin','kinetisk energi','rörelse energi'],
+    [['magnetenergi','Magneten är lika stark efteråt. Vad hos magneten är det handen skapar när den skakar?'],['värmeenergi','Blir ficklampan varm först? Vad gör magneten inne i röret?']],
+    ['Vad gör magneten när ficklampan skakas?','Ordet består av det magneten gör, följt av ordet energi.'],
+    'Handen ger magneten rörelseenergi. När magneten åker genom spolen blir en del av den elenergi.', 'Tänk på vad magneten gör inne i ficklampan. Vad kallas den energin?'),
+  N('Hugo testade samma spole med 30 varv tre gånger. Tabellen visar hur många muttrar den lyfte. Hur många muttrar blev det i genomsnitt?', 6, [[18,'Det är summan av alla tre testen. Vad ska du göra med summan sedan?'],[7,'Det är det vanligaste värdet. Hur räknar man ut ett genomsnitt?']],
+    ['Hur räknar man ut ett genomsnitt av tre tal?','Lägg ihop de tre värdena. Dela sedan med antalet test.'],
+    '4 + 7 + 7 = 18 och 18 : 3 = 6. I genomsnitt lyfte spolen 6 muttrar. Flera test gör resultatet säkrare.', TABELL('30 varv', ['Test','Muttrar'], [['1','4'],['2','7'],['3','7']])),
+  V('Ivo lindar tråd i 25 varv runt en träpinne och kopplar till ett batteri. Magneten lyfter nästan inget. Vilken ändring hjälper mest?', 'Byta pinnen mot en järnskruv',
+    [['Byta tråden mot ett snöre av bomull','Leder bomull ström? Vad behövs för att det ska bli ett magnetfält?'],['Ta bort hälften av varven','Blir magnetfältet starkare eller svagare med färre varv?']],
+    ['Vad kan finnas inuti spolen för att göra magnetfältet starkare?','Ett av ämnena blir självt magnetiskt i en spole med ström.'],
+    'En kärna av järn blir magnetisk i spolen och gör magnetfältet mycket starkare. Trä gör inte det.'),
+  V('En enkel elmotor med vanliga magneter snurrar medurs. Vad händer om batteriet vänds, så att strömmen går åt andra hållet?', 'Den snurrar moturs',
+    [['Den stannar helt','Finns det fortfarande ström i spolen?'],['Den snurrar dubbelt så fort','Har strömmen blivit större, eller bara bytt riktning?']],
+    ['Vad händer med spolens nordpol och sydpol när strömmen byter håll?','När strömmen vänds byter spolens poler plats. Då byter också krafterna riktning.'],
+    'När strömmen vänds byter spolens magnetpoler plats. Krafterna verkar åt andra hållet, och motorn snurrar moturs.'),
+  O('Ordna stegen från vattnet i dammen till elen i ledningen.', ['Magneter och spolar rör sig förbi varandra','Vatten faller genom ett rör','Det går ström ut i ledningen','Ett hjul med skovlar börjar snurra'], 'BDAC',
+    ['Vad sätter i gång allting?','Följ energin: först vattnet, sedan hjulet. Vad sitter ihop med hjulet?'],
+    'Vattnet faller (B) och får hjulet att snurra (D). Då rör sig magneter och spolar förbi varandra i generatorn (A), och ström går ut i ledningen (C).', 'Börja vid vattnet. Vad träffar vattnet, och vad driver det i sin tur?'),
+  V('I en elgitarr sitter en magnet med en spole under varje stålsträng. Strängen svänger och ändrar magnetfältet. Vad händer i spolen?', 'Ström går i takt med strängen',
+    [['Jämn ström går hela tiden','Ändras magnetfältet när strängen är helt stilla?'],['Ljudet från strängen leds genom tråden','Är det ljudvågor eller ström som går i en koppartråd?']],
+    ['Vad ändras i spolen varje gång strängen svänger?','När magnetfältet genom en spole ändras uppstår en spänning. Hur ofta ändras det här?'],
+    'Strängen ändrar magnetfältet fram och tillbaka. Då uppstår en ström som svänger lika fort som strängen. Förstärkaren gör den till starkt ljud.'),
+  V('En cykelgenerator är tyngre att trampa när lampan är tänd än när lampan är urkopplad. Varför?', 'Benen ger lampan dess energi',
+    [['Lampan väger mer när den är tänd','Kan ljus göra en lampa tyngre? Varifrån kommer lampans energi?'],['Ljuset från lampan trycker cykeln bakåt','Märks någon sådan kraft av en ficklampa? Tänk på energin i stället.']],
+    ['Varifrån kommer energin som blir till ljus?','Energi kan inte skapas ur ingenting. Någon måste göra ett större arbete när lampan lyser.'],
+    'Lampans energi kommer från den som cyklar. När ström går i generatorn bromsar magnetfältet rörelsen, och benen måste arbeta mer.')
+];
+
+const EM3 = [
+  V('Samma maskin med magneter och spolar kan vara både motor och generator. Vad avgör vilket den är?', 'Om den får in el eller rörelse',
+    [['Om magneterna är av järn eller av något annat ämne','Påverkar magnetens ämne vad som kommer in i maskinen?'],['Om den är stor eller liten','Kan det finnas små generatorer och stora motorer?']],
+    ['Vad är det som skiljer en motor från en generator?','Rita två pilar: en in i maskinen och en ut. Vad står det på dem i de två fallen?'],
+    'En motor får in el och ger rörelse. En generator får in rörelse och ger el. Delarna kan vara desamma.'),
+  V('Elias vill bygga en maskin där en motor driver en generator, som ger all el till motorn. Varför stannar den?', 'En del energi blir värme',
+    [['Magneterna är för svaga','Skulle starkare magneter skapa ny energi?'],['Generatorn måste vara större än motorn','Kan en större generator ge ut mer energi än den får in?']],
+    ['Kommer all energi tillbaka till motorn varje varv?','Tänk på friktion och på tråd som blir varm.'],
+    'I varje steg blir lite energi värme genom friktion och resistans. Motorn får tillbaka mindre än den gav, och maskinen stannar.'),
+  V('Lova vill veta hur antalet varv påverkar en elektromagnet. Tabellen visar två test. Vad är problemet med undersökningen?', 'Två saker har ändrats',
+    [['Kärnan är av fel ämne','Vad händer med järn i en spole? Och är kärnan olika i testen?'],['Antalet varv påverkar inte magneten','Kan man veta det av de här testen? Vad mer skiljer dem åt?']],
+    ['Vilka kolumner är olika i de två testen?','I ett rättvist test ändras bara det man vill undersöka.'],
+    'Både antalet varv och batteriets spänning har ändrats. Då går det inte att veta vad som gjorde magneten starkare.', TABELL('Lovas test', ['Varv','Batteri','Kärna','Lyfter'], [['20','1,5 V','järn','5 muttrar'],['40','3 V','järn','19 muttrar']])),
+  T('En mätare ger utslag åt höger när en magnets nordpol förs in i spolen. Åt vilket håll ger den utslag när samma magnet dras ut igen?', 'vänster', ['åt vänster','till vänster','vänster håll'],
+    [['höger','Magnetfältet ökade när magneten fördes in. Vad gör det när den dras ut?'],['inget','Är magneten stilla när den dras ut?']],
+    ['Ökar eller minskar magnetfältet i spolen när magneten dras ut?','Motsatt ändring ger motsatt riktning på strömmen.'],
+    'När magneten förs in ökar magnetfältet i spolen. När den dras ut minskar det. Då går strömmen åt andra hållet, och utslaget blir åt vänster.', 'Svara med ett håll. Är ändringen likadan eller tvärtom när magneten dras ut?'),
+  V('En trådlös laddplatta har en spole, och mobilen har en annan. Strömmen i plattan byter riktning hela tiden. Varför skulle det inte fungera med en jämn ström?', 'Magnetfältet skulle inte ändras',
+    [['En jämn ström har inget magnetfält alls','Runt vilka ledare finns det magnetfält: alla med ström, eller bara vissa?'],['Mobilen saknar en magnet','Är det en magnet eller en ändring som behövs för att spänning ska uppstå?']],
+    ['Vad krävs för att det ska uppstå en spänning i mobilens spole?','Fundera på hur magnetfältet från plattan ser ut om strömmen är precis lika hela tiden.'],
+    'En jämn ström ger ett magnetfält som är likadant hela tiden. För att en spänning ska uppstå i mobilens spole måste magnetfältet ändras.'),
+  N('En generator får in 500 J rörelseenergi. 100 J av dem blir värme och resten blir el. Hur många procent blir el?', 80, [[20,'Det är andelen som blir värme. Hur mycket är kvar till elen?'],[400,'Det är antalet joule som blir el. Hur stor del av 500 är det?']],
+    ['Hur många joule är kvar när värmen är borträknad?','Räkna först ut hur många joule som blir el. Jämför sedan med det som kom in.'],
+    '500 − 100 = 400 J blir el. 400 : 500 = 0,8 = 80 %.'),
+  V('En magnet förs in i en spole vid tiden 1 s. Vad hände troligen vid 3 s?', 'Den drogs ut snabbare',
+    [['Den låg helt still','Vad visar mätaren när inget ändras?'],['Den fördes in en gång till','Vilket tecken har värdet när magneten förs in?']],
+    ['Vad betyder det att värdet är negativt?','Tecknet visar åt vilket håll strömmen går. Storleken visar hur snabbt magnetfältet ändrades.'],
+    'Minustecknet visar att strömmen gick åt andra hållet, så magneten drogs ut. Värdet är större, så det gick snabbare.', TABELL('Spänningen i spolen', ['Tid','Spänning'], [['0 s','0 mV'],['1 s','4 mV'],['2 s','0 mV'],['3 s','−8 mV'],['4 s','0 mV']])),
+  V('Samma magnet släpps på samma sätt genom två spolar. Spole A har 100 varv och spole B har 300 varv. Var blir spänningen störst?', 'I B, för varje varv bidrar',
+    [['I A, för tråden är kort','Tråden är kortare och har mindre resistans. Men var uppstår spänningen?'],['Lika i båda, för magneten är samma','Räknas bara magneten, eller också hur många varv den passerar?']],
+    ['Vad händer i varje enskilt varv när magneten passerar?','Det uppstår en liten spänning i varje varv. De läggs ihop.'],
+    'I varje varv uppstår en liten spänning. Varven sitter efter varandra, så spänningarna läggs ihop. Spole B har tre gånger så många varv.'),
+  O('En spole är kopplad till en mätare. Ordna händelserna efter hur stor spänning de ger. Börja med den största.', ['Magneten ligger stilla i spolen','Magneten faller snabbt genom spolen','Magneten skjuts sakta genom spolen','En dubbelt så stark magnet faller lika snabbt'], 'DBCA',
+    ['Vilken händelse ger ingen spänning alls?','Två saker spelar roll: hur stark magneten är och hur snabbt magnetfältet ändras.'],
+    'Störst blir det med den starka magneten som faller snabbt (D). Sedan kommer den vanliga magneten som faller (B), den som skjuts sakta (C) och sist den som är stilla (A).', 'Leta först upp den som ger noll. Jämför sedan farten och hur stark magneten är.')
+];
+
 /* ---------- Del 2: Atomer och strålning ---------- */
 const A1 = [
   N('Figuren visar en modell av en atom. Masstalet är antalet partiklar i kärnan. Vilket masstal har atomen?', 11,
@@ -428,13 +545,13 @@ omrade({
   arskurs:'9', amne:'fysik', omrade:'fysiken-i-naturen-och-samhallet', namn:'Fysiken i naturen och samhället',
   vadKanDu:[
     { del:'fysik-ak9-energikallor', spar:1, uppgift:E1[0] },
+    { del:'fysik-ak9-el-och-magnetism', spar:1, uppgift:EM1[7] },
     { del:'fysik-ak9-atomer-och-stralning', spar:1, uppgift:A1[2] },
     { del:'fysik-ak9-universum', spar:1, uppgift:U1[0] },
-    { del:'fysik-ak9-energikallor', spar:2, uppgift:E2[3] },
+    { del:'fysik-ak9-el-och-magnetism', spar:2, uppgift:EM2[1] },
     { del:'fysik-ak9-atomer-och-stralning', spar:2, uppgift:A2[4] },
-    { del:'fysik-ak9-universum', spar:2, uppgift:U2[2] },
     { del:'fysik-ak9-energikallor', spar:3, uppgift:E3[1] },
-    { del:'fysik-ak9-universum', spar:3, uppgift:U3[3] },
+    { del:'fysik-ak9-universum', spar:3, uppgift:U3[3] }
   ],
   delar:{
     'fysik-ak9-energikallor': {
@@ -455,7 +572,41 @@ omrade({
           2:'Diesel är ett fossilt bränsle. När det brinner ökar mängden koldioxid i luften, och då fångas mer av markens värmestrålning upp. Det förstärker växthuseffekten. Solceller tar inte plats i naturen när de sitter på ett tak, men på fjället ger de nästan ingen el mitt i vintern. Vattenkraftverket kan ge el även på natten, men det får mindre vatten när bäcken fryser, och livet i bäcken kan störas. Båda förslagen är förnybara. Ägarna bör jämföra hur mycket el de behöver varje månad med hur mycket varje förslag ger.',
           3:'När diesel brinner frigörs kol som har legat i berget i miljontals år, och mängden koldioxid i luften ökar. Mer av markens värmestrålning tas då upp, vilket förstärker den naturliga växthuseffekten. Solcellerna är enkla att sätta upp och passar om vandrarhemmet har flest gäster på sommaren, men i december ger de nästan ingenting. Vattenkraften ger jämnare el över dygnet, men mindre när bäcken fryser, och den kan påverka fiskar och andra djur. Inget av förslagen räcker alltså säkert under hela vintern. Därför bör ägarna mäta både elbehovet och bäckens flöde under ett år innan de väljer. En möjlighet är att kombinera förslagen och ha kvar dieseln som reserv, så att utsläppen ändå blir mycket mindre.' } },
     },
-    'fysik-ak9-atomer-och-stralning': {
+    'fysik-ak9-el-och-magnetism': {
+  titel:'El och magnetism',
+  forklaring:[
+    'Runt en ledare med ström finns ett [[magnetfält]]. Lindar man tråden till en [[spole]] läggs magnetfälten från varven ihop. Med en kärna av järn blir det en stark [[elektromagnet]]. Den kan slås av och på.',
+    'En [[motor]] gör rörelse av el. Strömmen gör spolen magnetisk, och krafter mellan spolen och andra magneter får den att snurra.',
+    'Det går också åt andra hållet. När magnetfältet genom en spole ändras uppstår en spänning. Det kallas [[induktion]]. Om kretsen är sluten går det ström. Är magneten stilla händer ingenting.',
+    'En [[generator]] gör el av rörelse. Vatten, vind eller ånga får den att snurra. Ju snabbare magnetfältet ändras, desto större blir spänningen.'
+  ],
+  exempel:{ titel:'Exempel: Vindsnurran på segelbåten', steg:[
+    'En segelbåt har en liten vindsnurra och en elektrisk vinsch som drar upp ankaret.',
+    'Vinden snurrar magneter förbi spolar i vindsnurran. Magnetfältet i spolarna ändras, och ström går till båtens batteri. Vindsnurran är en generator.',
+    'När ankaret ska upp går ström från batteriet till vinschen. Där gör strömmen en spole magnetisk, så att axeln snurrar. I vinschen sitter alltså en motor.',
+    'Slutsats: Titta på vad som kommer in och vad som kommer ut. Då ser du om det är en motor eller en generator.'] },
+  ord:{
+    'magnetfält':'Området runt en magnet eller en ström, där andra magneter påverkas.',
+    'spole':'Tråd som är lindad i många varv.',
+    'elektromagnet':'En spole, ofta med järn i, som är magnetisk när det går ström.',
+    'motor':'En maskin som gör rörelse, till exempel av el.',
+    'induktion':'När en spänning uppstår för att magnetfältet genom en spole ändras.',
+    'generator':'En maskin som gör el av rörelse.'
+  },
+  antal:8,
+  spar:{ 1:EM1, 2:EM2, 3:EM3 },
+  skriv:{
+    uppgift:'En ficklampa har en vev i stället för batteri. Lampan lyser när någon vevar. En elvisp har en sladd, och visparna snurrar när den slås på.\n\nFörklara hur de två sakerna fungerar och jämför dem. Skriv 6–8 meningar.',
+    checklista:['Jag har skrivit vad som händer med magneter och spole i ficklampan.','Jag har skrivit vad strömmen gör i elvispen.','Jag har använt orden motor och generator.','Jag har skrivit vad som skiljer dem åt.','Jag har skrivit 6–8 meningar.'],
+    exempel:'När någon vevar på ficklampan snurrar …',
+    modell:{
+      1:'När någon vevar på ficklampan snurrar en magnet nära en spole. Då går det ström till lampan. Ficklampan har en generator. I elvispen går det ström i en spole. Spolen blir magnetisk, och visparna börjar snurra. Elvispen har en motor. Skillnaden är att generatorn gör el av rörelse och att motorn gör rörelse av el.',
+      2:'I ficklampan sitter en generator. När någon vevar rör sig en magnet förbi en spole. Då ändras magnetfältet i spolen, och ström går till lampan. När vevandet slutar slocknar lampan. I elvispen sitter en motor. Strömmen från uttaget gör en spole magnetisk, och krafter mellan magneterna snurrar visparna. Skillnaden är att ficklampan får in rörelse och ger el, medan elvispen får in el och ger rörelse.',
+      3:'Ficklampan och elvispen innehåller nästan samma delar: magneter och spolar. I ficklampan driver handen en generator. Magnetfältet genom spolen ändras, och då induceras en spänning som ger ström till lampan. Vevar man snabbare lyser den starkare. I elvispen går energin åt andra hållet. Strömmen gör spolen till en elektromagnet, och krafterna från de andra magneterna får motorn att snurra. Skillnaden är alltså vad som kommer in: rörelse i generatorn och el i motorn. I båda blir en del av energin värme.'
+    }
+  }
+},
+'fysik-ak9-atomer-och-stralning': {
       titel:'Atomer och strålning',
       forklaring:[
         'I atomens [[kärna|atomkärna]] finns [[protoner|proton]] (+) och [[neutroner|neutron]] (ingen laddning). Runt kärnan finns [[elektroner|elektron]] (−). I en neutral atom är elektronerna lika många som protonerna. Antalet protoner bestämmer grundämnet. [[Masstalet|masstal]] är protoner och neutroner tillsammans. Atomer av samma grundämne med olika många neutroner kallas [[isotoper|isotop]].',

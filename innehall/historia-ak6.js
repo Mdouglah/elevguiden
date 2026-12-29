@@ -146,14 +146,133 @@ const S3 = [
     'När ett gammalt skepp höggs upp tog man med sig sakerna. På Vasa blev kläder, spel och skedar kvar från en enda dag. Olyckan blev alltså en viktig källa.')
 ];
 
+/* ---------- Östersjöväldet (historia-ak6-ostersjovaldet) ---------- */
+const JAAN = TEXT('Ett brev från en by i Estland (skrivet för övningen)',
+  'Käre bror! I höstas gick krigets soldater genom vår by. Först kom de ryska och sedan de svenska. Alla var hungriga, och alla tog säd. Nu har vi inget att så i vår. Kon är borta, och mor är sjuk. Prästen säger att det snart blir fred, men det sa han förra året också. /Jaan');
+
+const H1 = [
+  V('Vad menas med att Sverige var en stormakt på 1600-talet?', 'Landet hade stor makt vid Östersjön',
+    [['Landet hade flest invånare i hela Europa','Hur många bodde i Sverige jämfört med större länder?'],['Landet hade aldrig några krig','Hur fick Sverige land på andra sidan havet?']],
+    ['Vilka två ord är stormakt byggt av?','Dela ordet: stor och makt. Tänk på vilka områden Sverige styrde över.'],
+    'En stormakt är ett land med stor makt över andra länder och områden. Sverige styrde över stora delar av kusten runt Östersjön.'),
+  V('Varför ville svenska kungar ha hamnstäder på andra sidan Östersjön?', 'Skeppen där gav tullpengar',
+    [['Det var varmare där','Var det vädret som gjorde en kung mäktig?'],['Städerna saknade egna invånare','Kan en stad utan människor ha handel?']],
+    ['Vad fick staten när köpmän förde varor genom en hamn?','Köpmännen betalade en avgift. Fundera på vad kungen kunde använda den till.'],
+    'I hamnarna betalade köpmän tull. Pengarna kunde kungen använda till armén.'),
+  T('År 1645 blev en stor ö i Östersjön svensk. Där ligger staden Visby. Vad heter ön?', 'Gotland', ['gotland','ön gotland'],
+    [['Öland','Den ligger nära fastlandet och var redan svensk. På vilken ö ligger Visby?'],['Bornholm','Den ön är dansk i dag. På vilken ö ligger Visby?']],
+    ['Vilken av Sveriges öar är störst?','Visby har en gammal ringmur. Ön ligger öster om Öland.'],
+    'Ön heter Gotland. Den hörde till Danmark före freden 1645.', 'Titta på en karta över Östersjön. På vilken ö ligger Visby?'),
+  O('Ordna händelserna. Börja med det som hände först.', ['Sverige har land på nästan alla sidor av Östersjön','Flera grannländer anfaller tillsammans','Sverige tar över norra Estland','Sverige lämnar ifrån sig områdena i öster'], 'CABD',
+    ['Vad måste hända innan Sverige kan ha land på andra sidan havet?','Tänk så här: riket börjar växa, är som störst, blir anfallet och krymper.'],
+    'Först tar Sverige över norra Estland (C). Sedan växer riket runt Östersjön (A). Grannländerna anfaller tillsammans (B), och till slut förlorar Sverige områdena i öster (D).', 'Fundera på när riket var litet, när det var stort och när det blev mindre igen.'),
+  V('Skåne blev svenskt år 1658. Vilket land hörde Skåne till före det?', 'Danmark',
+    [['Polen','Polen ligger söder om havet. Vilket land ligger bara några kilometer från Skåne?'],['Ryssland','Ryssland ligger långt i öster. Vilket land ligger närmast Skåne?']],
+    ['Vilket land kan man se från Helsingborg?','Tänk på vilket land som ligger på andra sidan Öresund.'],
+    'Skåne hörde till Danmark. Vid freden i Roskilde 1658 blev det svenskt.'),
+  V('Staten skrev ut soldater i byarna. Vad betydde det?', 'Män togs ut till armén',
+    [['Soldater fick lära sig skriva','Var det staten eller soldaterna som gjorde något här?'],['Soldater fick åka hem','Behövde kungen fler eller färre soldater till krigen?']],
+    ['Vad behövde kungen många av när det var krig?','”Skriva ut” är ett gammalt uttryck. Det betyder att någon sätts upp på en lista och måste åka.'],
+    'Staten bestämde vilka män i byn som måste bli soldater. De kunde oftast inte säga nej.'),
+  V('En hungrig armé går genom en by i Halland. Vad händer troligast?', 'Byborna blir av med mat',
+    [['Byborna får guld av soldaterna','Hade vanliga soldater mycket guld?'],['Byborna får en ny skola','Var arméer ute för att bygga skolor?']],
+    ['Varifrån fick en armé sin mat på den tiden?','Ingen kunde bära med sig mat till tusentals soldater. Vem fick lämna ifrån sig sin?'],
+    'Arméer tog ofta mat och djur från dem som bodde där de gick fram. Därför drabbades byar även när inget slag stod där.'),
+  V('Vilket problem hade Sverige när hela det stora riket skulle försvaras?', 'Det bodde få människor där',
+    [['Det saknade kust','Vilket hav låg mitt i riket?'],['Det saknades skog till skepp','Var Sverige ett land med mycket eller lite skog?']],
+    ['Vad behövs det många av för att vakta långa gränser?','Jämför hur stort riket var med hur många soldater ett litet folk kan skicka.'],
+    'Riket var stort, men Sverige och Finland hade ganska få invånare. Därför var det ont om soldater när flera fiender kom.'),
+  N('Stormaktstiden brukar räknas från år 1611 till år 1721. Hur många år är det?', 110, [[90,'Räkna i steg. Hur långt är det från 1611 till 1711?'],[100,'Då kommer du till år 1711. Hur många år är det kvar till 1721?']],
+    ['Hur många år är det från 1611 till 1711?','Räkna först till 1711. Lägg sedan till åren fram till 1721.'],
+    'Från 1611 till 1711 är det 100 år. Från 1711 till 1721 är det 10 år till. Det blir 110 år.')
+];
+
+const H2 = [
+  V('En bonde i Blekinge hade dansk kung år 1657 och svensk kung år 1659. Bonden bodde kvar på samma gård. Vad hade hänt?', 'Gränsen hade flyttats',
+    [['Bonden hade bytt land','Bonden bodde kvar på gården. Vem bestämde vilket land den hörde till?'],['Kungen hade köpt bondens gård','Räcker det att köpa en gård för att byta land?']],
+    ['Vad kan ändras på en karta efter ett krig?','Tänk på vad kungarna bestämde i ett fredsavtal.'],
+    'I freden 1658 lämnade Danmark ifrån sig bland annat Blekinge. Bonden bodde kvar, men gränsen hade flyttats.'),
+  V('År 1648 fick Sverige hamnar vid den tyska kusten. En köpman i en av städerna fortsatte att sälja säd. Vad blev annorlunda?', 'Tullen gick till Sverige',
+    [['All handel blev förbjuden','Skulle kungen tjäna på att stoppa handeln?'],['Alla bytte språk','Kan en hel stad byta språk på en gång?']],
+    ['Vad tjänade Sverige på att ha en hamn?','Handeln fortsatte. Fundera på vem som fick avgiften.'],
+    'Handeln fortsatte, men nu fick den svenska staten avgifterna från hamnen.'),
+  V('Före 1645 ägde Danmark land på båda sidor om Öresund. Varför oroade det den svenska kungen?', 'Danmark kunde stoppa skepp',
+    [['Danmark kunde torka ut sundet','Går det att ta bort vattnet i ett sund?'],['Danmark kunde sälja mer fisk','Var det fisken eller vägen ut till Nordsjön som var viktigast?']],
+    ['Vilken väg måste skepp från Stockholm ta för att nå Nordsjön?','Sundet är smalt. Tänk på vad den som har kanoner på båda sidor kan göra.'],
+    'Genom Öresund gick vägen till Nordsjön. Danmark kunde ta betalt eller stoppa skepp där. Därför ville Sverige försvaga Danmark.'),
+  V('Läs brevet. Vad vill Jaan framför allt berätta?', 'Båda arméerna skadade byn',
+    [['De svenska soldaterna räddade byn','Vad gjorde de svenska soldaterna med säden?'],['Kriget är äntligen slut','Litar Jaan på det prästen säger om freden?']],
+    ['Vilka tog säden enligt brevet?','Läs meningarna om soldaterna en gång till. Är det skillnad på vad de gör?'],
+    'Både de ryska och de svenska soldaterna tog säd. För byn spelade det ingen roll vilken armé som kom.', JAAN),
+  T('Efter 1658 slogs en del bönder i Skåne mot de svenska soldaterna. De gömde sig ofta i skogen. Vad kallades de?', 'snapphanar', ['snapphane','snapphanarna','snapphannar'],
+    [['karoliner','Det var Karl XI:s och Karl XII:s egna soldater. Vad kallades de som slogs mot dem?'],['vikingar','De levde flera hundra år tidigare. Vad kallades bönderna i skogen?']],
+    ['Vilket ord i förklaringen handlar om människor i Skåne?','Ordet börjar på snapp.'],
+    'De kallades snapphanar. Svenskarna såg dem som rövare, men en del skåningar såg dem som hjälpare.', 'Leta i förklaringen efter ordet för bönder som slogs mot svenskarna.'),
+  V('Vilken mening beskriver en följd av krigen och inte en orsak till dem?', 'Många gårdar saknade män.',
+    [['Kungen ville ha fler hamnar.','Kom den önskan före eller efter krigen?'],['Danmark sågs som ett hot.','Var det något som startade krig, eller något som blev kvar efteråt?']],
+    ['Vad kom före krigen, och vad kom efter?','Pröva med orden ”därför blev det så att …” framför varje mening.'],
+    'Att gårdar saknade män är något som blev så när krigen pågick. De andra två är skäl till att krigen började.'),
+  O('Krigen kunde ge pengar till nya krig. Ordna stegen.', ['Armén får lön och vapen','Sverige tar en hamnstad','Köpmännen betalar tull till Sverige','Armén tar ännu ett område'], 'BCAD',
+    ['Vad måste Sverige ha innan tullen kan komma in?','Börja med hamnstaden. Följ sedan pengarna.'],
+    'Sverige tar en hamnstad (B). Köpmännen betalar tull (C). Pengarna går till armén (A), som tar ännu ett område (D).', 'Följ pengarna. Var kommer de ifrån, och vart går de?'),
+  V('I Falun bröts mycket koppar på 1600-talet. Hur hjälpte det Sverige att bli en stormakt?', 'Kopparn såldes utomlands',
+    [['Kopparn lockade hit fler turister','Reste vanligt folk som turister på 1600-talet?'],['Kopparn blev mat','Går det att äta metall? Vad kan man få i utbyte för den?']],
+    ['Vad behövde kungen för att betala krigen?','Andra länder ville ha koppar till kanoner, mynt och tak. Vad fick Sverige i utbyte?'],
+    'Koppar var värdefullt. Sverige sålde den till andra länder, och inkomsterna hjälpte till att betala krigen.'),
+  V('År 1700 vann den svenska armén vid Narva mot en större rysk armé. Ändå förlorade Sverige kriget 21 år senare. Vad visar det?', 'Ett vunnet slag räcker inte',
+    [['Slaget vid Narva har aldrig ägt rum','Kan ett land vinna ett slag och ändå förlora kriget?'],['Ryssland gav upp direkt','Vem vann kriget till slut?']],
+    ['Vad kan hända under 21 år av krig?','Tänk på pengar, soldater och hur många fiender Sverige hade.'],
+    'Ryssland byggde upp en ny armé, och Sverige hade flera fiender samtidigt. Ett långt krig avgörs inte av ett enda slag.')
+];
+
+const H3 = [
+  V('En bok kallar 1600-talet ”Sveriges stolta tid”. En annan kallar det ”krigens och hungerns tid”. Hur kan båda handla om samma sak?', 'De ser det från olika håll',
+    [['En av dem måste ljuga','Kan två personer beskriva samma händelse olika utan att ljuga?'],['De handlar om två olika länder','Står det att böckerna handlar om olika länder?']],
+    ['Vems liv tror du att varje bok berättar om?','Jämför hur en adelsman och en soldats familj kunde ha beskrivit tiden.'],
+    'Den ena boken tänker på rikets makt och den andra på vanliga människors liv. Författare väljer perspektiv, och det syns i orden.'),
+  V('Du vill veta hur livegna bönder i Estland hade det omkring 1680. Vilken källa ger bäst hjälp?', 'Ett klagobrev från bönder',
+    [['En målning av kungen i Stockholm','Visar målningen något om livet i en estnisk by?'],['En lista över skepp','Säger en sådan lista något om bönder i Estland?']],
+    ['Vem har varit med om det du vill veta något om?','Pröva varje källa: vem har gjort den, och vad handlar den om?'],
+    'Ett klagobrev berättar om det bönderna själva tyckte var fel. Men också det måste granskas: de som klagar tar mest upp det som är dåligt.'),
+  V('År 1658 fick Sverige Trondheims län. Två år senare lämnades det tillbaka. Vilken slutsats kan du dra?', 'Riket var störst en kort tid',
+    [['Freden 1658 har aldrig funnits','Kan ett avtal finnas även om det ändras senare?'],['Norge hörde då till Finland','Vilket land hörde Norge ihop med på 1600-talet?']],
+    ['Hur länge hade Sverige kvar området?','Tänk på hur kartan såg ut 1658 och hur den såg ut 1660.'],
+    'Sverige hade som mest land 1658, men bara i två år. Gränserna på en karta gäller alltid en viss tid.'),
+  V('År 1721 fick bönderna i Estland en ny härskare. Godsherrarna behöll sin makt och sina gamla lagar. Vad betydde det för de livegna bönderna?', 'Deras vardag var nästan lika',
+    [['De blev fria direkt','Vem bestämde över böndernas arbete, både före och efter?'],['De fick flytta dit de ville','Fick livegna flytta vart de ville?']],
+    ['Vem bestämde mest över en livegen bondes dag?','Jämför före och efter: vad är nytt, och vad är kvar?'],
+    'De livegna lydde under godsherren, och godsherren hade kvar sin makt. En ny härskare långt borta ändrade därför inte så mycket i vardagen.'),
+  V('Tullen från hamnarna gjorde Sverige rikare. Samtidigt ville grannländerna ha tillbaka hamnarna. Vad visar det?', 'En fördel kan ge fiender',
+    [['Tullen var bra för alla länder','Var grannländerna nöjda med att Sverige fick pengarna?'],['Hamnarna var utan värde','Skulle någon vilja ha tillbaka något utan värde?']],
+    ['Vem tjänade på hamnarna, och vem förlorade?','Samma sak kan vara en orsak till att riket växte och till att det föll. Hur?'],
+    'Hamnarna gav Sverige pengar och makt, men de gav också grannarna ett skäl att gå ihop mot Sverige.'),
+  O('Ordna händelserna utan att titta på årtal. Börja med den första.', ['Sverige förlorar slaget vid Poltava','Skåne blir svenskt','Freden i Nystad','Tre länder anfaller Sverige samtidigt'], 'BDAC',
+    ['Vilken händelse hör till tiden när riket växte?','Tre av händelserna hör till det sista stora kriget. Hur börjar och slutar ett krig?'],
+    'Skåne blir svenskt 1658 (B). År 1700 anfaller tre länder (D). Slaget vid Poltava förloras 1709 (A), och freden i Nystad kommer 1721 (C).', 'Leta först upp händelsen där Sverige vinner land. De andra hör till samma krig.'),
+  T('Efter freden 1721 var Sverige inte längre den starkaste makten vid Östersjön. Tsar Peter hade byggt en ny huvudstad vid kusten: Sankt Petersburg. Vilket land hade blivit den nya stormakten?', 'Ryssland', ['ryssland','det var ryssland','kejsardömet ryssland'],
+    [['Polen','Var hade man en tsar?'],['Danmark','I vilket land ligger Sankt Petersburg?'],['Tyskland','I vilket land ligger Sankt Petersburg?']],
+    ['I vilket land ligger Sankt Petersburg?','Tsar var titeln på härskaren i det landet.'],
+    'Ryssland tog över Estland, Livland och Ingermanland och blev den nya stormakten vid Östersjön.', 'Två ledtrådar finns i frågan: titeln tsar och staden Sankt Petersburg.'),
+  V('Hugo säger: ”Under stormaktstiden fick alla i Sverige det bättre.” Vilket exempel visar tydligast att det inte stämmer?', 'Bönder fick höjd skatt',
+    [['Adeln lät bygga stora slott','Hade de som byggde slott fått det bättre eller sämre?'],['Köpmän sålde mer järn','Är det ett exempel på någon som fick det sämre?']],
+    ['Vilket exempel handlar om någon som fick det sämre?','Leta efter en grupp som betalade för krigen utan att tjäna på dem.'],
+    'Krigen kostade mycket, och bönderna fick betala med skatt och med sina söner. Adel och en del köpmän kunde däremot bli rikare.'),
+  V('Tänk dig att Danmark, Polen och Ryssland hade gått ihop mot Sverige redan på 1620-talet. Vad är rimligast att tro?', 'Riket hade nog vuxit mindre',
+    [['Riket hade vuxit precis lika mycket','Vad hände år 1700, när flera länder verkligen gick ihop?'],['Riket hade blivit störst','Blir det enklare att vinna land med fler fiender?']],
+    ['Vad hjälpte Sverige under första halvan av 1600-talet?','Grannarna hade andra krig att tänka på då. Fundera på vad som hade hänt om de inte haft det.'],
+    'Sverige kunde ofta möta en fiende i taget. När flera länder gick ihop år 1700 slutade det med förlust. Ingen kan veta säkert, men det är en rimlig slutsats.')
+];
+
 omrade({ arskurs:'6', amne:'historia', omrade:'stormaktstiden', namn:'Stormaktstiden',
   vadKanDu:[
     { del:'historia-ak6-vasa', spar:1, uppgift:S1[0] },
     { del:'historia-ak6-vasa', spar:1, uppgift:S1[4] },
+    { del:'historia-ak6-ostersjovaldet', spar:1, uppgift:H1[1] },
     { del:'historia-ak6-vasa', spar:2, uppgift:S2[1] },
     { del:'historia-ak6-vasa', spar:2, uppgift:S2[3] },
+    { del:'historia-ak6-ostersjovaldet', spar:2, uppgift:H2[5] },
     { del:'historia-ak6-vasa', spar:3, uppgift:S3[0] },
-    { del:'historia-ak6-vasa', spar:3, uppgift:S3[2] }
+    { del:'historia-ak6-ostersjovaldet', spar:3, uppgift:H3[3] }
   ],
   delar:{
     'historia-ak6-vasa':{
@@ -194,6 +313,44 @@ omrade({ arskurs:'6', amne:'historia', omrade:'stormaktstiden', namn:'Stormaktst
           1:'Vasa sjönk när en vindby fick skeppet att luta. Vatten rann in genom luckorna. Men skeppet var ostadigt redan innan. Det var tungt högt upp, och det hade för lite barlast. Jag tycker att vikten högt upp förklarar mest. Andra skepp klarade ju vinden.',
           2:'Den direkta orsaken var en vindby som fick Vasa att luta. Då rann vatten in genom de öppna luckorna. Men det fanns också bakomliggande orsaker. Skeppet hade tunga kanoner på två däck och för lite barlast i botten. Dessutom hade kungen bråttom, så ingen stoppade resan. Jag tycker att tyngden högt upp förklarar mest. Ett stadigt skepp hade rest sig igen.',
           3:'När Vasa sjönk 1628 var den direkta orsaken en vindby. Skeppet lutade, och vattnet forsade in genom de öppna luckorna. Men en vindby räcker inte som förklaring, för andra skepp klarade sådan vind. En bakomliggande orsak var att kanonerna på två däck gjorde skeppet tungt högt upp. En annan var att ingen kunde räkna ut i förväg om ett skepp var stadigt. En tredje var att kungen hade bråttom och att ingen vågade stoppa resan efter provet. Jag tycker att skeppets vikt förklarar mest, för utan den hade vinden inte räckt. Men om någon hade lyssnat på provet hade olyckan kanske ändå inte hänt.'
+        }
+      }
+    },
+    'historia-ak6-ostersjovaldet':{
+      titel:'Östersjöväldet',
+      forklaring:[
+        'På 1600-talet var Sverige en [[stormakt]]. Finland hörde redan till riket. Mellan 1561 och 1658 [[erövrade|erövra]] Sverige bland annat Estland, Livland, Ingermanland, Jämtland, Gotland och Skåne.',
+        'Det fanns flera orsaker. Kungarna ville ha [[tull]] från rika hamnar, och de var rädda för att bli omringade av Danmark. De [[skrev ut|skriva ut]] bönder till soldater och sålde koppar och järn. Grannländerna var ofta upptagna av andra krig.',
+        'År 1700 anföll Danmark, Sachsen-Polen och Ryssland samtidigt. Sverige hade få invånare och ont om pengar. Armén förlorade vid Poltava 1709, och i [[fredsavtalet|fredsavtal]] 1721 fick Ryssland områdena i öster.',
+        'Människor runt havet fick betala för krigen. Söner dog, arméer tog mat och skatterna höjdes. Många bönder i Estland och Livland var [[livegna|livegen]]. I Skåne slogs en del bönder mot svenskarna. De kallades [[snapphanar|snapphane]].'
+      ],
+      exempel:{ titel:'Exempel: orsak och följd', steg:[
+        'Händelse: År 1645 lämnade Danmark ifrån sig Jämtland till Sverige.',
+        'Orsak: Sverige hade anfallit Danmark och vunnit kriget.',
+        'Följd: Jämtarna fick en svensk kung och svenska präster, fast de bodde kvar i samma byar.',
+        'Pröva med orden: ”Sverige vann kriget. Därför blev Jämtland svenskt.” Då hör du vad som är orsak och vad som är följd.'
+      ] },
+      ord:{
+        'stormakt':'Ett land med stor makt över andra länder.',
+        'erövra':'Ta land från någon annan med våld.',
+        'tull':'En avgift som staten tar när varor förs in eller ut.',
+        'skriva ut':'När staten bestämmer vilka män som måste bli soldater.',
+        'fredsavtal':'Ett papper där länder skriver hur kriget ska sluta.',
+        'livegen':'En bonde som inte får flytta och måste arbeta åt en godsherre.',
+        'snapphane':'En bonde i Skåne som slogs mot svenskarna på 1600-talet.',
+        'godsherre':'En adelsman som äger mycket jord och bestämmer över bönderna där.',
+        'tsar':'Titeln på härskaren i Ryssland förr i tiden.'
+      },
+      antal:8,
+      spar:{ 1:H1, 2:H2, 3:H3 },
+      skriv:{
+        uppgift:'Klassen ska göra en utställning som heter ”Makt och människor runt Östersjön”. Du skriver texten till den första skylten.\n\nBerätta varför Sverige blev en stormakt, varför det tog slut och hur människor påverkades. Skriv 6–10 meningar.',
+        checklista:['Jag har skrivit minst en orsak till att Sverige blev en stormakt.','Jag har skrivit minst en orsak till att det tog slut.','Jag har skrivit hur människor påverkades.','Jag har använt ordet därför eller orden för att.','Jag har skrivit 6–10 meningar.'],
+        exempel:'På 1600-talet var Sverige en stormakt. Kungen ville …',
+        modell:{
+          1:'På 1600-talet var Sverige en stormakt. Kungen ville ha hamnar för att få pengar från tullen. Därför krigade Sverige mot grannländerna. År 1700 anföll flera länder samtidigt. Sverige förlorade kriget och många områden. Människor blev hungriga, för soldaterna tog deras mat.',
+          2:'På 1600-talet styrde Sverige över stora delar av kusten runt Östersjön. Kungarna ville ha tull från hamnarna, och de var rädda för Danmark. Därför tog Sverige land från grannarna. År 1700 gick Danmark, Polen och Ryssland ihop. Sverige hade för få soldater och för lite pengar för att klara ett så långt krig. År 1721 förlorade Sverige områdena i öster. Krigen drabbade vanliga människor. Bönder i Sverige förlorade sina söner, och byar i Estland blev av med maten.',
+          3:'Sverige blev en stormakt av flera skäl. Hamnarna gav tull, gruvorna gav koppar och järn, och grannländerna var upptagna av andra krig. Men det som gjorde riket stort gjorde det också sårbart. Grannarna ville ha tillbaka sina områden, och därför gick de ihop år 1700. Efter förlusten vid Poltava 1709 hade Sverige inte tillräckligt med soldater kvar. I freden 1721 tog Ryssland över Estland och Livland. För kungarna handlade det om makt, men för bönderna handlade det om att överleva. En livegen bonde i Estland fick arbeta åt samma godsherre vem som än styrde. En familj i Småland kunde förlora både far och son. Därför ska en skylt om stormaktstiden berätta om båda sidorna.'
         }
       }
     }
