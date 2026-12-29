@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-29 (**omgång A5 klar och därmed hela omgång A, 485 delar. Jämförelsen av matematik, svenska och engelska åk 7–9 med Lgr22 är klar: `content/kursplan-ma-sv-en.md`. Upplägg för omgång D (20 ämnen) är godkänt: `content/plan-omgang-d.md`. D1 och D2 är byggda och publicerade: 812 lektioner och 491 delar. STANNA före D3 och vänta på Mustafas ja**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
+**Senast uppdaterad:** 2026-12-29 (**omgång A5 klar och därmed hela omgång A, 485 delar. Jämförelsen av matematik, svenska och engelska åk 7–9 med Lgr22 är klar: `content/kursplan-ma-sv-en.md`. Upplägg för omgång D (20 ämnen) är godkänt: `content/plan-omgang-d.md`. D1, D2 och de fyra ämnena i D3 är byggda och publicerade: 816 lektioner och 495 delar. Momentet i Berättartekniker väntar på Mustafas ja: `content/forslag-berattartekniker.md`. STANNA före D4 och vänta på Mustafas ja**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -441,6 +441,12 @@ Hela uppdraget står i `content/plan-fem-delar.md`. En del i taget. Vänta på M
   - Källor (2026-12-28): Trafikanalys (tågens punktlighet 2025), SMHI (sannolikhet för nederbörd), SCB (bortfall). SITA:s siffror om väskor är lästa i nyhetsartiklar, inte i SITA:s egen rapport.
   - Kan bli gammalt: siffrorna om tåg och väskor gäller 2025. Byt dem när nya kommer.
   - Mallen för konstruktion är inte provskriven på papper.
+- **D3: svenska KLART utom momentet** (publicerat 2026-12-29): Genrer (åk 7), Dikter (åk 8), Drama och teater (åk 9) och Författare och deras tid (åk 9). Fyra lektioner och fyra delar med 27 uppgifter och en skrivuppgift var. Samma id: `svenska-ak7-genrer`, `svenska-ak8-dikter`, `svenska-ak9-drama-och-teater`, `svenska-ak9-forfattare-och-tid`.
+  - Momentet om parallellhandling i Berättartekniker (åk 9) är bara ett förslag: `content/forslag-berattartekniker.md`. Lektionen är inte ändrad.
+  - Upphovsrätt: Södergrans Stjärnorna (1916) och första strofen av Frödings Det var dans bort i vägen (1891) är fria och ordagranna efter Wikisource. Alla andra berättelser, dikter och scener är egna.
+  - ”Vad kan du redan?” i Texter åk 7, 8 och 9 har fortfarande åtta frågor. Några äldre frågor har bytts mot frågor om de nya delarna. Uppgifterna finns kvar i sina delar.
+  - Källor (2026-12-29): Wikisource, Svenskt kvinnobiografiskt lexikon, Litteraturbanken, nobelprize.org, astridlindgren.com, lex.dk (Ibsen), Wikipedia (Achebe, barnaga), National Library of New Zealand (genrer), Novellix lärarhandledning och Texas A&M University (drama).
+  - Kontroll: ingen separat granskare.
 
 ### Jämförelse mellan Lektionsguiden och Elevguiden (2026-12-27)
 794 lektioner (256 i F–3, 90 praktiska i åk 4–9, 448 övriga i åk 4–9) och 473 delar (448 med samma id som en lektion, 25 egna). Ingen lektion i åk 4–9 utanför de praktiska ämnena saknar del. Luckorna mot Lgr22 är märkta "fyll nu" (30 delar, tre omgångar A–C; upplägget för omgång A är godkänt 2026-12-27, se `content/plan-omgang-a.md`) eller "vänta" i `content/plan-remiss-2028.md` avsnitt 6. **Bygg inget förrän Mustafa har svarat.**
