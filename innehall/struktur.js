@@ -3372,6 +3372,11 @@ const STRUKTUR = {
       "id": "religion-ak8-buddhismen",
       "titel": "Buddhismen",
       "mal": "Centrala tankar och praktik i buddhismen."
+     },
+     {
+      "id": "religion-ak8-inriktningar",
+      "titel": "Inriktningar i kristendom, islam och judendom",
+      "mal": "Beskriva några inriktningar och ge exempel på vad som är lika och olika inom samma religion."
      }
     ]
    },

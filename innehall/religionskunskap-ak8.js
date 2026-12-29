@@ -165,11 +165,128 @@ const K3 = [
     'Allt förändras (B), men jag håller fast (D) och blir besviken (A). Rådet kommer sist (C). Resonemanget följer samma ordning som de fyra ädla sanningarna: problem, orsak och väg ut.', 'Vad är orsaken till besvikelsen, och i vilken mening står den?')
 ];
 
+/* ---------- Inriktningar (religion-ak8-inriktningar) ---------- */
+const I1 = [
+  V('Vad är en inriktning?', 'En grupp inom en religion',
+    [['Ett heligt hus','Är sunni ett hus eller en grupp människor?'],['En ny religion som inte liknar någon annan','Har inriktningarna i islam samma heliga bok eller olika?']],
+    ['Vad har katoliker och protestanter gemensamt?','De delar det viktigaste men tolkar en del på olika sätt. Vad är de då tillsammans?'],
+    'En inriktning är en grupp inom en religion. Den delar det viktigaste med de andra men tolkar en del på sitt sätt.'),
+  V('Nikolaj är präst, gift och har två barn. Kyrkan firar jul den 7 januari. Vilken inriktning är det troligen?', 'Den ortodoxa',
+    [['Den katolska','Brukar katolska präster vara gifta?'],['Den protestantiska','När firas jul i Svenska kyrkan? Stämmer det med datumet?']],
+    ['Vilket av de två tecknen säger mest: äktenskapet eller datumet?','Några kyrkor i Östeuropa följer en äldre kalender för jul och påsk.'],
+    'En del ortodoxa kyrkor följer en äldre kalender och firar jul den 7 januari. Ortodoxa präster kan vara gifta.'),
+  T('I ortodoxa kyrkor hänger målade heliga bilder av Jesus, Maria och helgon. Vad kallas en sådan bild?', 'ikon', ['ikoner','en ikon','ikonen'],
+    [['tavla','Det är en sorts tavla. Vilket ord används för de heliga bilderna?'],['staty','En staty är formad i till exempel sten. Vad kallas den målade bilden?']],
+    ['Vilket ord har också blivit namnet på små bilder på en skärm?','Ordet har fyra bokstäver och börjar på i.'],
+    'En målad helig bild kallas ikon. Många ortodoxa kristna tänder ljus och ber framför den.', 'Titta i ordlistan. Vilket ord betyder en målad helig bild?'),
+  V('Vilka kyrkor hör Svenska kyrkan till?', 'De protestantiska',
+    [['De katolska','Har Svenska kyrkan påven som ledare?'],['De östliga ortodoxa','Var i Europa är de ortodoxa kyrkorna vanligast?']],
+    ['Vad hände med kyrkan i Sverige på 1500-talet?','Svenska kyrkan följer Martin Luthers tankar. Vilka kyrkor växte fram då?'],
+    'Svenska kyrkan är en luthersk kyrka, och de lutherska kyrkorna är protestantiska.'),
+  V('Ester är ortodox jude. På fredagen före solnedgången tänder Ester lampan i hallen. Den får sedan lysa hela sabbaten. Varför?', 'Att trycka på knappen räknas som arbete',
+    [['Strömbrytaren är trasig','Varför skulle Ester då kunna tända den på fredagen?'],['Elektriskt ljus är förbjudet för judar alla dagar i veckan','Använder Ester lampan på sabbaten eller inte?']],
+    ['Vad ska man vila från på sabbaten?','Lampan får lysa. Vad är det Ester undviker att göra?'],
+    'Sabbaten är en vilodag. I ortodox judendom räknas det som ett slags arbete att slå på och av elektricitet.'),
+  N('Av 100 kristna i världen är ungefär 50 katoliker, 37 protestanter och 1 hör till andra grupper. Resten är ortodoxa. Hur många är det?', 12, [[88,'Det är de andra grupperna tillsammans. Hur många återstår av 100?'],[13,'Har du räknat med den som hör till andra grupper?']],
+    ['Hur många blir de tre första grupperna tillsammans?','Lägg ihop 50, 37 och 1. Dra sedan bort summan från 100.'],
+    '50 + 37 + 1 = 88. 100 − 88 = 12. Ungefär 12 av 100 kristna är ortodoxa.'),
+  V('Reza är shiamuslim och Emine är sunnimuslim. Vad har de gemensamt?', 'Koranen och tron på en Gud',
+    [['Samma moské','Måste två muslimer gå till samma moské?'],['Exakt samma syn på vem som skulle leda efter Muhammed','Vad var det grupperna blev oense om från början?']],
+    ['Vad är det viktigaste i islam?','Tänk på den heliga boken och på trosbekännelsen.'],
+    'Båda inriktningarna har Koranen och tror på en enda Gud. De ser olika på vem som skulle leda efter Muhammed.'),
+  O('Ordna händelserna från den äldsta till den nyaste.', ['Reformjudendomen växer fram på 1800-talet.','Kyrkorna i öst och väst skiljs åt på 1000-talet.','Muslimer blir oense om ledaren på 600-talet.','Protestantiska kyrkor bildas på 1500-talet.'], 'CBDA',
+    ['Vilket århundrade är längst tillbaka i tiden?','Jämför talen: 600, 1000, 1500 och 1800.'],
+    '600-talet (C), 1000-talet (B), 1500-talet (D) och 1800-talet (A). Inriktningar har bildats under hela historien.', 'Lägsta talet är äldst. Vilken händelse har det?'),
+  V('I Leas synagoga är rabbinen en kvinna. Var och en funderar själv över hur de religiösa reglerna ska följas. Vilken inriktning passar bäst?', 'Reformjudendom',
+    [['Ortodox judendom','Gäller reglerna som de alltid har gjort i Leas synagoga?'],['Shia','Till vilken religion hör en synagoga?']],
+    ['Vem bestämmer hur reglerna följs i Leas synagoga?','En av inriktningarna låter varje person välja mer själv. Vilken?'],
+    'I reformjudendomen får var och en fundera över hur reglerna ska följas. Där har kvinnor kunnat bli rabbiner sedan 1970-talet.')
+];
+
+const I2 = [
+  V('Selma döptes som bebis i Svenska kyrkan. Tim döptes vid 16 års ålder i en frikyrka. Båda är kristna. Vad beror skillnaden på?', 'Kyrkorna tolkar dopet olika',
+    [['Selma döptes av misstag','Är det ovanligt att bebisar döps i Svenska kyrkan?'],['Tim är mer kristen än Selma, eftersom Tim var äldre','Kan åldern vid dopet mäta hur kristen någon är?']],
+    ['Vem väljer dopet när ett barn är nyfött, och vem väljer när man är 16?','Båda kyrkorna döper. Vad betyder dopet för dem?'],
+    'I Svenska kyrkan ser man dopet som en gåva som också små barn får. I en del frikyrkor ska man själv ha valt att tro först.'),
+  V('Protestantiska kyrkor i två länder har bestämt olika i samma fråga. I den katolska kyrkan gäller samma beslut i båda länderna. Vad förklarar det?', 'Protestanter saknar en gemensam ledare',
+    [['Protestanter läser aldrig Bibeln','Vad står i centrum i de protestantiska kyrkorna?'],['Katoliker i olika länder får inte prata med varandra om sin tro','Varifrån kommer beslut som gäller alla katoliker?']],
+    ['Vem kan bestämma för alla katoliker?','Finns det någon med samma uppgift för alla protestanter?'],
+    'Påven leder katoliker i hela världen. De protestantiska kyrkorna bestämmer var för sig, och därför kan besluten bli olika.'),
+  T('En dag varje år sörjer många shiamuslimer Husayn, som dödades år 680. Många sunnimuslimer fastar den dagen av ett annat skäl. Vad heter dagen?', 'ashura', ['ashuradagen','ashoura','aschura','asura'],
+    [['ramadan','Ramadan är en hel månad. Vad heter dagen?'],['id al-fitr','Då firar man att fastan är slut. Vad heter sorgedagen?']],
+    ['Vilket ord i ordlistan är en sorgedag?','Namnet börjar på a och har sex bokstäver.'],
+    'Dagen heter ashura. Samma dag kan alltså ha olika mening i två inriktningar.', 'Titta i ordlistan. Vad heter dagen då många sörjer Husayn?'),
+  V('Zaynab är shiamuslim och Hassan sunnimuslim. Båda fastar under ramadan och ber varje dag. Bönen skiljer sig i några detaljer. Vilken beskrivning är rättvis?', 'Mycket är lika, en del är olika',
+    [['Allt är precis lika','Vad står det i frågan om bönen?'],['De har två helt olika religioner med varsin helig bok','Vilken bok läser båda?']],
+    ['Vad gör båda två?','Räkna det som är lika och det som är olika. Vad är störst?'],
+    'De delar bok, fasta och bön. Några detaljer skiljer. En rättvis beskrivning tar med båda delarna.'),
+  V('Tre rabbiner talar om de religiösa lagarna. En säger: ”De gäller fortfarande, men vi kan tolka dem på nytt när livet ändras.” Vilken inriktning passar bäst?', 'Konservativ judendom',
+    [['Ortodox judendom','Tolkas lagarna på nytt där, eller gäller de som förut?'],['Reformjudendom','Säger rabbinen att lagarna gäller eller att var och en väljer?']],
+    ['Vilka två saker säger rabbinen om lagarna?','Inriktningen ligger mellan de två andra. Namnet betyder ungefär ”som bevarar”.'],
+    'Konservativ judendom vill bevara lagarna men också kunna tolka dem på nytt. Den kallas också masorti.'),
+  N('Det finns ungefär 2 miljarder muslimer i världen. Räkna med att 10 procent är shiamuslimer. Hur många miljoner är det?', 200, [[20,'Hur många miljoner är 2 miljarder? Kontrollera nollorna.'],[1800,'Det är resten, alltså 90 procent. Hur mycket är 10 procent?']],
+    ['Hur många miljoner är 2 miljarder?','2 miljarder är 2 000 miljoner. En tiondel av det är svaret.'],
+    '2 miljarder = 2 000 miljoner. 10 % av 2 000 är 200. Det är ungefär 200 miljoner människor.'),
+  V('En elev skriver: ”Ortodoxa judar och ortodoxa kristna hör till samma grupp.” Vad har eleven missat?', 'Ordet används i två religioner',
+    [['Ortodox är en stad','Vad brukar ordet beskriva: en plats eller en tro?'],['Ortodoxa judar är egentligen en sorts kristna','Vilken helig bok läser man i en synagoga?']],
+    ['Vad betyder ordet ortodox?','Det betyder ungefär ”rätt lära”. Kan två religioner använda samma ord?'],
+    'Ortodox betyder ungefär ”rätt lära”. Både en del kristna och en del judar använder ordet, men de hör till olika religioner.'),
+  O('Ordna händelserna så att de blir en kedja av orsaker.', ['Luther vägrar ta tillbaka det han har skrivit.','Luther kritiserar kyrkan år 1517.','Nya kyrkor växer fram i norra Europa.','Påven kräver att Luther tar tillbaka kritiken.'], 'BDAC',
+    ['Vad måste ha hänt innan någon kan kräva något tillbaka?','Börja med kritiken. Sluta med det som blev resultatet.'],
+    'Först kommer kritiken (B). Påven kräver att den tas tillbaka (D). Luther vägrar (A). Till slut växer nya kyrkor fram (C).', 'Kan Luther vägra innan påven har krävt något? Vad är början på allt?'),
+  V('I en undersökning i USA sade ungefär 32 av 100 judar att de inte hör till någon inriktning. Vad visar det?', 'Alla väljer inte en inriktning',
+    [['Siffran måste vara fel','Måste alla i en religion höra till en inriktning?'],['De 32 har slutat vara judar och bytt religion','Vad kallar de sig själva i undersökningen?']],
+    ['Vad har de 32 svarat att de är?','Man kan höra till en religion och en kultur på flera sätt.'],
+    'De ser sig som judar men inte som en del av en viss inriktning. Bilden med tre inriktningar visar alltså inte alla människor.')
+];
+
+const I3 = [
+  V('En tidning skriver: ”Islam sörjer i dag.” Det handlar om en sorgedag som är viktig för shiamuslimer. Vilken rubrik är mer rättvis?', '”Många shiamuslimer sörjer i dag”',
+    [['”Ingen muslim är glad i dag”','Har alla muslimer samma känsla den dagen?'],['”Alla muslimer i hela världen sörjer i dag”','Vilken grupp är det dagen är viktig för?']],
+    ['Vilka gäller nyheten?','En bra rubrik nämner rätt grupp och undviker ”alla”.'],
+    'Rubriken ska säga vilken grupp det handlar om. Ordet ”många” visar att människor också inom gruppen gör olika.'),
+  V('I ett påhittat land är det krig. En person säger: ”Det beror på att två inriktningar hatar varandra.” Grupperna har bott som grannar i hundra år. Striden gäller också vem som får makten och oljan. Vad är den bästa kritiken?', 'Det finns fler orsaker',
+    [['Olja är värdelös','Varför skulle någon strida om den då?'],['Religion har aldrig någon betydelse i en konflikt','Kan religion vara en av flera orsaker?']],
+    ['Vad mer än religion nämns i frågan?','Grupperna levde i fred länge. Vad kan ha ändrats?'],
+    'Konflikter har oftast flera orsaker, till exempel makt och pengar. Den som bara skyller på religion missar det.'),
+  V('Tabellen visar om kvinnor kan leda gudstjänsten. Vilken slutsats stämmer?', 'Det skiljer inom båda religionerna',
+    [['Kristna säger alltid nej','Läs raden om Svenska kyrkan.'],['Judiska församlingar säger alltid ja, men kristna säger alltid nej','Läs de två raderna om judendom. Står det samma sak?']],
+    ['Vad står det på de två raderna för kristendom?','Jämför raderna inom en religion i taget.'],
+    'I båda religionerna finns både ja och nej. Skillnaden går alltså inte mellan religionerna utan mellan inriktningarna.', TABELL('Kan kvinnor vara präst eller rabbin?', ['Inriktning','Religion','Svar'], [['Katolska kyrkan','kristendom','nej'],['Svenska kyrkan','kristendom','ja'],['Ortodox','judendom','oftast nej'],['Reform','judendom','ja']])),
+  N('En kurs om religion har 240 deltagare. 60 av dem är ortodoxa kristna. Hur många procent är det?', 25, [[4,'Du har räknat 240 : 60. Hur stor del är 60 av 240?'],[60,'Det är antalet personer. Hur stor del av alla är det?']],
+    ['Hur stor del av 240 är 60?','Dela 60 med 240. Gör sedan om svaret till procent.'],
+    '60 : 240 = 0,25 = 25 %. Det är en fjärdedel.'),
+  V('En klass har läst om flera inriktningar. En elev frågar läraren: ”Vilken är den riktiga?” Vilket svar passar i skolan?', '”Vi jämför dem, men väljer inte.”',
+    [['”Den som är störst.”','Blir något mer sant av att många tycker det?'],['”Den äldsta, för den har alltid haft rätt i allt.”','Kan skolan avgöra vilken tro som är sann?']],
+    ['Vad är skolans uppgift när det gäller religion?','Undervisningen ska vara saklig. Vad betyder det för frågan om vem som har rätt?'],
+    'I skolan beskriver och jämför man religioner. Vad som är sant i en tro avgör varje människa själv.'),
+  V('Reformjudar och många protestanter tycker att varje person själv ska läsa och tolka de heliga texterna. Vad visar det?', 'Likheter finns mellan religioner',
+    [['De har samma heliga bok','Läser man Nya testamentet i en synagoga?'],['Reformjudar är egentligen en sorts protestanter som har bytt namn','Räcker en likhet för att det ska vara samma grupp?']],
+    ['Vad är lika och vad är fortfarande olika mellan dem?','De hör till olika religioner men svarar lika på en fråga. Vilken?'],
+    'Två inriktningar i olika religioner kan svara lika på en fråga. Ibland liknar de varandra mer i den frågan än andra i den egna religionen.'),
+  T('På 1500-talet krävde Martin Luther och andra förändringar i kyrkan. Det ledde till de protestantiska kyrkorna. Vad kallas hela händelsen?', 'reformationen', ['reformation','kyrkoreformationen','den protestantiska reformationen'],
+    [['reform','Det är en enskild förändring. Vad heter hela händelsen?'],['revolutionen','Då störtas ofta en regering. Vilket ord används om kyrkan?']],
+    ['Vilket ord i ordlistan handlar om 1500-talet?','I ordet finns ”reform”, som betyder förändring.'],
+    'Händelsen kallas reformationen. Den ledde till många nya kyrkor, också i Sverige.', 'Titta i ordlistan. Vilket ord börjar på reform och handlar om kyrkan?'),
+  O('Ordna från det som gäller flest människor till det som gäller minst antal.', ['Läser Koranen som helig bok.','Tror på en enda Gud.','Ser Ali som den förste imamen.'], 'BAC',
+    ['Vilket av påståendena stämmer på både kristna, muslimer och judar?','Vilket stämmer på alla muslimer, och vilket bara på en inriktning?'],
+    'Kristna, muslimer och judar tror på en enda Gud (B). Muslimer läser Koranen (A). Shiamuslimer ser Ali som den förste imamen (C).', 'Räkna religioner och inriktningar. Vilket påstående gäller i flera religioner?'),
+  V('Marta och Pablo är katoliker. Marta tycker att kvinnor borde få bli präster. Pablo tycker inte det. Vad visar det?', 'Man kan tycka olika i samma inriktning',
+    [['Marta är protestant','Vad står det i frågan att Marta är?'],['Båda måste lämna kyrkan och starta varsin ny inriktning','Måste alla i en grupp vara överens om allt?']],
+    ['Vad har Marta och Pablo gemensamt?','Kyrkans beslut är en sak. Vad varje medlem tycker är en annan.'],
+    'En inriktning har gemensamma beslut, men medlemmarna kan ha olika åsikter. Därför ska man inte gissa vad en person tycker.')
+];
+
 omrade({ arskurs:8, amne:'religionskunskap', omrade:'religioner-och-andra-livsaskadningar', namn:'Religioner och andra livsåskådningar',
   vadKanDu:[
-    { del:'religion-ak8-buddhismen', spar:1, uppgift:K1[2] }, { del:'religion-ak8-buddhismen', spar:1, uppgift:K1[5] },
-    { del:'religion-ak8-buddhismen', spar:2, uppgift:K2[2] }, { del:'religion-ak8-buddhismen', spar:2, uppgift:K2[5] },
-    { del:'religion-ak8-buddhismen', spar:3, uppgift:K3[2] }, { del:'religion-ak8-buddhismen', spar:3, uppgift:K3[6] }
+    { del:'religion-ak8-buddhismen', spar:1, uppgift:K1[2] },
+    { del:'religion-ak8-buddhismen', spar:1, uppgift:K1[5] },
+    { del:'religion-ak8-inriktningar', spar:1, uppgift:I1[6] },
+    { del:'religion-ak8-buddhismen', spar:2, uppgift:K2[2] },
+    { del:'religion-ak8-inriktningar', spar:2, uppgift:I2[0] },
+    { del:'religion-ak8-buddhismen', spar:2, uppgift:K2[5] },
+    { del:'religion-ak8-buddhismen', spar:3, uppgift:K3[2] },
+    { del:'religion-ak8-inriktningar', spar:3, uppgift:I3[2] }
   ],
   delar:{
     'religion-ak8-buddhismen': {
@@ -198,6 +315,34 @@ omrade({ arskurs:8, amne:'religionskunskap', omrade:'religioner-och-andra-livsas
           1:'Sumana och Minh är båda buddhister. Båda försöker tala sant och inte skada någon. Sumana bor i ett kloster och kan meditera varje morgon. Meditation är att träna sitt lugn. Minh hör till lekfolket, alltså buddhister som inte är munkar eller nunnor. På sjukhuset övar Minh genom att lyssna på en orolig patient.',
           2:'Sumana och Minh följer samma väg men i olika vardag. En likhet är att båda övar medkänsla, alltså vill hjälpa den som har det tungt. En skillnad är hur mycket tid de har. Sumana lever i ett kloster och mediterar flera gånger om dagen. Minh hör till lekfolket, alltså dem som inte är munkar eller nunnor. Minh har både arbete och barn. Därför kan övningen bli att ta ett lugnt andetag innan nästa patient.',
           3:'Den åttafaldiga vägen handlar om att förstå, handla väl och träna sinnet. Sumana och Minh har alltså samma mål för sin övning. Sumana är nunna och har en dag som är byggd kring meditation, alltså träning i uppmärksamhet. Minh hör till lekfolket, alltså de som inte bor i kloster, och har arbete och barn. När ett barn skriker i affären kan Minh märka sin irritation och ändå svara vänligt. Sumana kan i sin tur behöva tålamod när någon i klostret stör. Skillnaden ligger därför mest i vardagen, inte i vad de övar på. Ingen av dem är mer buddhist än den andra.' } }
+    },
+    'religion-ak8-inriktningar': {
+      titel:'Inriktningar i kristendom, islam och judendom',
+      forklaring:[
+        'En [[inriktning]] är en grupp inom en religion. Inriktningarna delar det viktigaste, till exempel den heliga boken. De svarar ofta olika på tre frågor: Vem leder? Hur ska reglerna tolkas? Hur firar man?',
+        'I kristendomen är de [[katolska|katolsk]], [[ortodoxa|ortodox]] och [[protestantiska|protestantisk]] kyrkorna störst. [[Påven]] leder katolikerna. De ortodoxa kyrkorna är självständiga och har [[ikoner|ikon]]. De protestantiska växte fram under [[reformationen]].',
+        'I islam är [[sunni]] störst och [[shia]] näst störst. De blev oense om vem som skulle leda efter Muhammed. På [[ashura]] sörjer många shiamuslimer Husayn.',
+        'I judendomen skiljer sig synen på de religiösa lagarna. I ortodox judendom gäller de som förut. I [[konservativ]] judendom kan de tolkas på nytt. I [[reformjudendom]] väljer var och en mer själv. Ingen inriktning är mer rätt än en annan, och människor i samma inriktning lever på olika sätt.'
+      ],
+      exempel:{ titel:'Exempel: Jämför på ett rättvist sätt', steg:[
+        'Uppgiften är att jämföra en katolsk kyrka och en frikyrka i samma stad.',
+        'Börja med det gemensamma: båda är kristna, läser Bibeln och firar jul och påsk.',
+        'Välj sedan en fråga, till exempel vem som leder. Den katolska kyrkan hör till en världskyrka med påven. Frikyrkan bestämmer mycket själv.',
+        'Kontrollera orden: skriv ”många” och ”ofta”, och döm inte. Slutsats: samma religion, men olika sätt att organisera sig.'] },
+      ord:{ 'inriktning':'En grupp inom en religion som tolkar en del på sitt sätt.', 'katolsk':'Hör till den katolska kyrkan, som är störst i kristendomen.', 'ortodox':'Betyder ungefär ”rätt lära”. Används om en del kyrkor och om en inriktning i judendomen.', 'protestantisk':'Hör till de kyrkor som växte fram på 1500-talet, till exempel Svenska kyrkan.',
+        'påven':'Ledaren för den katolska kyrkan. Bor i Vatikanstaten i Rom.', 'ikon':'En målad helig bild i ortodoxa kyrkor.', 'reformationen':'Förändringarna i kyrkan på 1500-talet som ledde till de protestantiska kyrkorna.', 'sunni':'Den största inriktningen i islam.', 'shia':'Den näst största inriktningen i islam.',
+        'ashura':'En dag då många shiamuslimer sörjer Husayn. Många sunnimuslimer fastar då.', 'imam':'Den som leder bönen. I shia också en av ledarna efter Muhammed.', 'konservativ':'Vill bevara. En inriktning i judendomen som också kallas masorti.', 'reformjudendom':'En inriktning i judendomen där var och en väljer mer själv hur reglerna följs.', 'rabbin':'En lärare och ledare i judendomen.', 'sabbat':'Judendomens vilodag, från fredag kväll till lördag kväll.', 'frikyrka':'En protestantisk kyrka som är fristående från Svenska kyrkan.' },
+      antal:8, spar:{ 1:I1, 2:I2, 3:I3 },
+      skriv:{
+        uppgift:'Marek går i en katolsk kyrka och Signe i Svenska kyrkan. De ska berätta för en klass om vad som är lika och olika i deras kyrkor. Skriv vad de kan säga. Förklara också vad en av skillnaderna beror på. Skriv 6–8 meningar.',
+        checklista:['Jag skriver minst en likhet och en skillnad.','Jag förklarar vad en skillnad beror på.','Jag använder och förklarar ett ämnesord.','Jag skriver utan att döma.','Jag har skrivit 6–8 meningar.'],
+        exempel:'Båda kyrkorna …, men i den katolska kyrkan … Det beror på att …',
+        modell:{
+          1:'Marek och Signe är båda kristna. I båda kyrkorna läser man Bibeln och firar påsk. I den katolska kyrkan är påven ledare. Påven är den som leder katoliker i hela världen. Svenska kyrkan har inte påven som ledare. Det beror på att den skildes från den katolska kyrkan på 1500-talet.',
+          2:'Marek och Signe börjar med det som är lika. Båda kyrkorna tror på Jesus, läser Bibeln och döper barn. Sedan berättar Marek att prästen i den katolska kyrkan är en man som inte är gift. Signe berättar att prästen i Svenska kyrkan är en kvinna. Skillnaden beror på att kyrkorna tolkar traditionen olika. Svenska kyrkan är protestantisk, alltså en av kyrkorna som växte fram på 1500-talet. Den har kunnat fatta egna beslut sedan dess.',
+          3:'Marek och Signe hör till samma religion men till olika inriktningar, alltså grupper som tolkar en del på sitt sätt. Båda kyrkorna har Bibeln, dopet och nattvarden. Den tydligaste skillnaden är vem som leder. Marek berättar att påvens beslut gäller katoliker i hela världen. Signe berättar att Svenska kyrkan bestämmer själv genom ett kyrkomöte. Det beror på reformationen på 1500-talet, då kyrkan i Sverige bröt med påven. Därför kan Svenska kyrkan ha kvinnor som präster, medan den katolska kyrkan inte har det. Ingen av dem säger att den andra gör fel, och båda vet att medlemmarna i deras egen kyrka kan tycka olika.'
+        }
+      }
     }
   }
 });
