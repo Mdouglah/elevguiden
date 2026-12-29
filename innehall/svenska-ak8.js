@@ -1176,14 +1176,140 @@ const D3 = [
     'I fri vers får innehållet styra formen. Korta rader ger stillhet, och nya intryck får ta plats när de kommer.', { figure:STJ })
 ];
 
+/* ---------- Ny del: Filmens språk (svenska-ak8-filmens-sprak) ---------- */
+const BILDMANUS = FIG.lastext('Bildmanus: Väskan', [
+  '(1) Totalbild. En stor, tom perrong på kvällen. Långt bort står en person. Ljud: vind.',
+  '(2) Halvbild. Personen tittar mot klockan. Ljud: tick, tick.',
+  '(3) Närbild. Bara ansiktet. Det är alldeles tyst.',
+  '(4) Detaljbild. En hand med en mobil. Där står: Inga nya sms. Ljud: ett klick.',
+  '(5) En väska står ensam på en bänk. Låg musik börjar.',
+  '(6) Grodperspektiv. Personen syns nerifrån med väskan i handen. Musiken blir stark.']);
+
+const F1 = [
+  V('Vad ser vi i en närbild?', 'Ansiktet',
+    [['Hela platsen','Det är en totalbild. Hur nära är kameran i en närbild?'],['Hela kroppen','Det är en helbild. Hur nära är kameran i en närbild?']],
+    ['Dela ordet: när och bild.','Vad vill man se på nära håll när man undrar vad någon känner?'],
+    'I en närbild fyller ansiktet nästan hela bilden. Då ser vi vad personen känner.'),
+  V('Varför börjar filmen med en totalbild?', 'Vi får se var vi är.',
+    [['Vi får se vad personen känner.','Syns ansiktet i ruta 1? Vad syns i stället?'],['Vi får höra vad personen säger.','Finns det någon replik i ruta 1? Vad syns?']],
+    ['Vad syns mest i ruta 1?','Vad behöver tittaren veta först?'],
+    'En totalbild visar platsen. Här är den stor och tom, och personen ser ensam ut.', { figure:BILDMANUS }),
+  V('Vad kallas bilden av bara en hand?', 'Detaljbild',
+    [['Totalbild','Den visar hela platsen. Vad kallas en bild av en liten del?'],['Helbild','Den visar hela personen. Vad kallas en bild av en liten del?']],
+    ['Titta på ruta 4.','En liten del av något kallas en detalj.'],
+    'En detaljbild visar en liten del, till exempel en hand eller ett föremål.', { figure:BILDMANUS }),
+  V('Var är kameran i ett grodperspektiv?', 'Långt ner, och tittar uppåt',
+    [['Högt upp, och tittar neråt','Det kallas fågelperspektiv. Var sitter en groda?'],['Rakt framför, i ögonhöjd','Så ser vi varandra till vardags. Var sitter en groda?']],
+    ['Tänk dig att du är en groda.','Hur ser en människa ut från marken?'],
+    'Kameran är långt ner. Personen kan då se stor eller stark ut.'),
+  V('Vad betyder klippning i film?', 'Att sätta ihop bilder i en ordning',
+    [['Att skriva vad personerna ska säga','Det är att skriva manus. Vad gör man med bilderna efteråt?'],['Att välja kläder till skådespelarna','Det är ett annat jobb. Vad gör man med bilderna efteråt?']],
+    ['Förr klippte man i en remsa med en sax.','Vad gör man när allt är filmat?'],
+    'När man klipper bestämmer man vilken bild som kommer efter vilken.'),
+  V('Ruta 5: Vad händer om musiken är glad i stället för låg och mörk?', 'Väskan känns som en rolig överraskning.',
+    [['Väskan känns som något farligt.','Hur känns glad musik? Vad väntar man sig då?'],['Väskan syns inte längre i bild.','Ändrar musiken det vi ser? Vad ändrar den?']],
+    ['Nynna något glatt och tänk på väskan.','Vad brukar hända i filmer när musiken är glad?'],
+    'Bilden är samma, men musiken ändrar vad vi tror ska hända.', { figure:BILDMANUS }),
+  V('Vad är ett bildmanus?', 'En film ritad i rutor',
+    [['En lista med skådespelare','Titta på ordet: bild och manus. Vad ritar man?'],['En affisch för filmen','Den gör man för att locka publik. Vad ritar man innan man filmar?']],
+    ['Dela ordet: bild och manus.','Det liknar en serietidning.'],
+    'I ett bildmanus ritar man varje bild innan man filmar.'),
+  V('I vilken ruta är det helt tyst?', 'Ruta 3',
+    [['Ruta 2','Där hörs klockan. Leta vidare.'],['Ruta 5','Där börjar musiken. Leta vidare.']],
+    ['Läs vad som står om ljudet i varje ruta.','Det är samma ruta som visar ansiktet.'],
+    'I ruta 3 är det tyst. Då tittar vi noga på ansiktet.', { figure:BILDMANUS }),
+  V('Vilken bild passar bäst för att visa att någon gråter lite?', 'Närbild',
+    [['Totalbild','Syns en tår på långt håll?'],['Fågelperspektiv','Syns ansiktet uppifrån?']],
+    ['Var syns en tår?','Hur nära måste kameran vara?'],
+    'Kameran måste vara nära för att en tår ska synas.')
+];
+
+const F2 = [
+  V('Först visas ett oroligt ansikte, sedan en väska. Vad tror tittaren?', 'Att personen är orolig för väskan',
+    [['Att väskan är orolig för personen','En väska kan inte vara orolig. Hur hör bilderna ihop?'],['Att bilderna kommer från två filmer','Vad gör hjärnan när två bilder kommer efter varandra?']],
+    ['Vad händer i huvudet när två bilder kommer efter varandra?','Ingen har sagt vad personen tänker på.'],
+    'Vi kopplar ihop bilderna själva. Klippningen berättar något som ingen av dem visar ensam.', { figure:BILDMANUS }),
+  V('Varför är det tyst just i ruta 3?', 'För att vi ska lägga märke till ansiktet',
+    [['För att personen har stängt av ljudet','Bestämmer personen i filmen vad vi hör? Vem bestämmer?'],['För att vinden har slutat blåsa för gott','Kan det vara ett val av den som gör filmen? Vad gör tystnaden med dig?']],
+    ['Vad gör du när det plötsligt blir tyst?','Vad finns det att titta på i ruta 3?'],
+    'Tystnad är också ett ljudval. Den gör oss uppmärksamma och ger en känsla av väntan.', { figure:BILDMANUS }),
+  V('Vilken scen vinner mest på många korta klipp?', 'En jakt genom en marknad',
+    [['En farmor som somnar i en stol','Vilket tempo har den scenen?'],['En båt som glider över en stilla sjö','Vilket tempo har den scenen?']],
+    ['Korta klipp höjer tempot.','Var händer mycket på kort tid?'],
+    'Korta klipp ger högt tempo. Långa klipp passar när det är lugnt eller när man ska vänta.'),
+  V('Personen filmas uppifrån, liten mitt på ett stort torg. Vilken känsla ger det oftast?', 'Personen verkar ensam eller utsatt.',
+    [['Personen verkar mäktig och farlig.','Hur ser någon ut som man tittar ner på?'],['Personen verkar ha bråttom hem.','Säger vinkeln något om fart? Hur stor ser personen ut?']],
+    ['Hur stor är personen jämfört med torget?','Hur känns det att bli sedd uppifrån?'],
+    'Fågelperspektiv gör människor små. Det kan ge en känsla av ensamhet.'),
+  V('Bara publiken hör den mörka musiken, inte personen i filmen. Vad gör det med oss?', 'Vi anar något som personen inte vet.',
+    [['Vi vet precis vad som ska hända.','Säger musiken exakt vad som ska hända?'],['Vi slutar att bry oss om personen.','Blir man mer eller mindre orolig för personen?']],
+    ['Vem blir varnad av musiken?','Hur känns det att veta mer än personen?'],
+    'Musiken varnar oss. Vi vill ropa till personen, och det blir spännande.'),
+  V('En person säger ”Det är lugnt” medan handen knyter ihop en servett. Vad litar tittaren på?', 'Bilden av handen',
+    [['Repliken, för ord är tydligast','Varför visar filmen handen i så fall?'],['Ingenting, för det går inte att veta','Vad gör man med händerna när man är spänd?']],
+    ['Stämmer orden och kroppen överens?','Varför har filmaren valt att visa handen?'],
+    'När bild och ord säger olika saker tror vi oftast på bilden.'),
+  V('Vad skiljer en halvbild från en närbild?', 'Halvbilden visar mer av kroppen.',
+    [['Halvbilden visar bara halva ansiktet.','Halv handlar om personen. Var börjar en halvbild?'],['Halvbilden är hälften så lång i tid.','Handlar utsnitt om tid eller om hur mycket som syns?']],
+    ['I en halvbild syns personen från midjan och upp.','Var är kameran närmast?'],
+    'En halvbild visar personen från midjan och upp. Då syns både ansikte och kroppsspråk.'),
+  V('Du byter plats på ruta 5 och ruta 1, så att väskan visas först. Vad händer?', 'Vi undrar från början vems väskan är.',
+    [['Vi förstår genast att väskan är stulen.','Finns det något i bilden som visar det?'],['Vi ser inte längre någon perrong alls.','Försvinner ruta 1 om den flyttas?']],
+    ['Vilken fråga väcker en ensam väska?','Ordningen bestämmer vilken fråga som kommer först.'],
+    'När väskan kommer först blir den en gåta. Sedan letar vi efter ägaren i alla bilder.', { figure:BILDMANUS }),
+  V('Vad kan en film göra som en bok inte kan?', 'Låta oss höra musik medan något händer',
+    [['Berätta vad någon tänker, ord för ord','En bok kan göra det mycket bra. Vad kräver ljud?'],['Hoppa över flera år mellan två scener','Det kan böcker också göra. Vad kräver ljud?']],
+    ['Vad behöver en film som en bok saknar?','Tänk på öronen.'],
+    'Film kan använda bild, ljud och ord på samma gång. En bok får beskriva ljudet med ord.')
+];
+
+const F3 = [
+  V('Filmaren Kulesjov visade samma ansikte följt av olika bilder. Publiken såg olika känslor. Vad visar det?', 'Betydelsen uppstår mellan bilderna.',
+    [['Skådespelaren var ovanligt skicklig.','Ansiktet var exakt samma. Vad var det som ändrades?'],['Publiken tittade inte tillräckligt noga.','Reagerade inte de flesta likadant? Vad var det som ändrades?']],
+    ['Vad var lika varje gång, och vad var olika?','Vem lade till känslan?'],
+    'Ansiktet var detsamma. Tittarna kopplade ihop bilderna och fyllde i känslan själva.'),
+  V('Ruta 6 är i grodperspektiv med stark musik. Vad vill filmaren troligen visa?', 'Att personen har förändrats',
+    [['Att perrongen har blivit större','Vad är det som syns mest i ruta 6?'],['Att det har blivit senare på kvällen','Säger vinkeln något om tiden? Jämför ruta 1 och ruta 6.']],
+    ['Hur stor ser personen ut i ruta 1? Och i ruta 6?','Vad händer med musiken?'],
+    'I ruta 1 är personen liten och ensam. I ruta 6 är personen stor. Skillnaden berättar en förändring utan ord.', { figure:BILDMANUS }),
+  V('Ett barn leker glatt i en park. Musiken är långsam och sorgsen. Vad blir effekten?', 'Vi anar att något inte är som det ser ut.',
+    [['Vi tror att barnet spelar musiken.','Kommer musiken från parken eller från filmaren?'],['Vi slutar lägga märke till musiken.','Vad händer när bild och ljud säger olika saker?']],
+    ['Stämmer bild och musik överens?','Vad börjar man undra när de krockar?'],
+    'När bild och ljud krockar söker vi en förklaring. Kanske är scenen ett minne.'),
+  V('Vilket påstående om grodperspektiv är mest rimligt?', 'Det kan göra någon stark, men sammanhanget avgör.',
+    [['Det betyder alltid att personen är ond.','Tänk på ett barn som tittar upp på en förälder. Stämmer det?'],['Det har ingen betydelse för hur vi ser någon.','Jämför med en bild uppifrån. Känns de likadant?']],
+    ['Pröva påståendena mot två olika filmer.','Är ett filmgrepp en regel eller en möjlighet?'],
+    'Filmgrepp är inga regler. Samma vinkel kan visa makt, hot eller beundran.'),
+  V('I en bok står det: ”Hon saknade havet.” Vilken lösning berättar det bäst på film utan ord?', 'Hon stannar vid en tavla av en strand, och vi hör vågor.',
+    [['Hon säger högt till sig själv att hon saknar havet.','Det är med ord. Hur kan bild och ljud göra jobbet?'],['Hon går snabbt genom en korridor med många dörrar.','Finns havet med i scenen? Hur kan bild och ljud visa det?']],
+    ['Hur kan man visa något som inte finns i rummet?','Ljud kan komma från ett minne.'],
+    'Tavlan visar vad hon tänker på, och vågorna låter oss höra hennes längtan.'),
+  V('En regissör låter en närbild vara i tolv sekunder utan musik. Vad är den troligaste avsikten?', 'Att vi ska hinna se hur känslan ändras',
+    [['Att spara pengar på filmmusiken','Det kan hända, men vad gör det med den som tittar?'],['Att öka tempot före en jakt','Höjer långa klipp tempot?']],
+    ['Vad hinner hända i ett ansikte på tolv sekunder?','Vad gör långa klipp med tempot?'],
+    'Långa klipp ger tid. Utan musik får vi själva avgöra vad personen känner.'),
+  V('Vad är den bästa analysen av ruta 3 och 4?', 'Närbilden visar oron, och mobilen ger oss en orsak.',
+    [['Närbilden visar ett ansikte, och sedan kommer en mobil.','Det är en beskrivning. Vad gör bilderna tillsammans?'],['Närbilden är snygg, och mobilen är av en ny modell.','Hjälper det oss att förstå berättelsen?']],
+    ['En analys säger vad något gör, inte bara vad det är.','Hur hänger de två bilderna ihop?'],
+    'Analysen förklarar hur bilderna samspelar: först känslan, sedan orsaken.', { figure:BILDMANUS }),
+  V('Reklam för en resa visar korta klipp med sol, skratt och glad musik. Vad är viktigast att fråga?', 'Vad har de valt att inte visa?',
+    [['Vilken sorts kamera har de använt till filmen?','Hjälper det dig att bedöma resan?'],['Hur många klipp är det?','Antalet påverkar tempot. Men vad avgör om bilden är sann?']],
+    ['Vad vill den som har gjort filmen?','Alla utsnitt lämnar något utanför bilden.'],
+    'Varje bildutsnitt är ett val. Det som är utanför bilden kan vara lika viktigt.'),
+  V('Två klipp av samma tal: i det ena syns en jublande publik, i det andra gäspande åhörare. Talet är detsamma. Vad visar det?', 'Klippningen kan styra vad vi tycker om talet.',
+    [['Talaren måste ha hållit två olika tal.','Det står att talet är detsamma. Vad är det som skiljer?'],['Publiken på plats bestämmer om ett tal är sant eller inte.','Blir något sant för att någon jublar? Vad är det som skiljer?']],
+    ['Vad har den som klippte valt att visa?','Var det samma människor som både jublade och gäspade?'],
+    'Bilderna av publiken påverkar hur vi uppfattar talet. Därför är det klokt att fråga vem som har klippt och varför.')
+];
+
 omrade({ arskurs:'8', amne:'svenska', omrade:'texter', namn:'Texter',
   vadKanDu:[
     { del:'svenska-ak8-tema-i-litteraturen', spar:1, uppgift:T1[6] },
     { del:'svenska-ak8-argumenterande-text', spar:1, uppgift:A1[1] },
     { del:'svenska-ak8-dikter', spar:1, uppgift:D1[2] },
-    { del:'svenska-ak8-tema-i-litteraturen', spar:2, uppgift:T2[1] },
-    { del:'svenska-ak8-argumenterande-text', spar:2, uppgift:A2[0] },
+    { del:'svenska-ak8-filmens-sprak', spar:1, uppgift:F1[0] },
     { del:'svenska-ak8-dikter', spar:2, uppgift:D2[0] },
+    { del:'svenska-ak8-filmens-sprak', spar:2, uppgift:F2[0] },
     { del:'svenska-ak8-tema-i-litteraturen', spar:3, uppgift:T3[0] },
     { del:'svenska-ak8-argumenterande-text', spar:3, uppgift:A3[5] }
   ],
@@ -1254,6 +1380,42 @@ omrade({ arskurs:'8', amne:'svenska', omrade:'texter', namn:'Texter',
     }
   }
 },
+'svenska-ak8-filmens-sprak': {
+  titel:'Filmens språk',
+  forklaring:[
+    'En film berättar med ord, bild och ljud på samma gång. [[Bildutsnittet|bildutsnitt]] bestämmer hur nära vi kommer. En [[närbild]] visar känslor. En [[totalbild]] visar platsen. En [[detaljbild]] visar en liten sak som är viktig.',
+    'Vinkeln påverkar hur vi ser någon. I [[grodperspektiv]] tittar kameran uppåt, och personen kan se stark ut. I [[fågelperspektiv]] tittar den neråt, och personen kan se liten ut.',
+    'Musik, andra ljud och tystnad ger stämning. Samma bild kan bli rolig eller kuslig beroende på musiken.',
+    '[[Klippning]] är att sätta ihop bilder i en ordning. När två bilder kommer efter varandra kopplar vi ihop dem själva.'
+  ],
+  exempel:{ titel:'Exempel: Läsa en kort scen', steg:[
+    'Scenen: En hand på ett dörrhandtag. Tystnad. Sedan ett ansikte i närbild.',
+    'Utsnitt: Detaljbilden visar handen. Vi förstår att handtaget är viktigt.',
+    'Ljud: Tystnaden gör att vi väntar på något.',
+    'Klippning: Ansiktet kommer efter handen. Vi tror att personen tvekar inför att öppna.',
+    'Slutsats: Ingen har sagt något, men vi förstår att personen är rädd för det som finns bakom dörren.'] },
+  ord:{
+    'bildutsnitt':'Hur mycket som syns i bilden.',
+    'närbild':'En bild där vi bara ser ansiktet.',
+    'totalbild':'En bild som visar hela platsen.',
+    'detaljbild':'En bild av en liten del, till exempel en hand.',
+    'grodperspektiv':'När kameran tittar uppåt.',
+    'fågelperspektiv':'När kameran tittar neråt.',
+    'klippning':'Att sätta ihop bilder i en ordning.'
+  },
+  antal:8,
+  spar:{ 1:F1, 2:F2, 3:F3 },
+  skriv:{
+    uppgift:'Någon hittar en lapp i sin jacka. Skriv ett bildmanus med 4–6 bilder. Skriv för varje bild: vad vi ser, vilket utsnitt eller vilken vinkel det är och vad vi hör. Skriv sedan två meningar om vad du vill att tittaren ska känna. Personerna ska vara påhittade.',
+    checklista:['Har varje bild ett utsnitt eller en vinkel?','Står det vad vi hör i varje bild?','Använder du minst två olika utsnitt?','Förklarar du vad tittaren ska känna?'],
+    exempel:'Bild 1: Totalbild. En tom korridor. Vi hör …',
+    modell:{
+      1:'Bild 1: Totalbild. En tom korridor. Vi hör steg. Bild 2: Detaljbild. En hand hittar en lapp i fickan. Det är tyst. Bild 3: Närbild. Personen läser. Vi hör ett hjärta slå. Bild 4: Detaljbild. På lappen står det ”Titta upp”. Tittaren ska bli nyfiken. Därför visas texten sist.',
+      2:'Bild 1: Totalbild. Ett tomt kapprum med en enda jacka kvar. Vi hör en dörr som slår igen långt bort. Bild 2: Halvbild. Lova tar på sig jackan. Kläder prasslar. Bild 3: Detaljbild. Fingrar drar upp en hopvikt lapp. Det blir tyst. Bild 4: Närbild. Lova läser och slutar andas. Bild 5: Detaljbild. Lappen: ”Det var inte jag.” En låg ton börjar. Jag vill att tittaren ska undra vad som har hänt. Därför visar jag Lovas ansikte före lappen.',
+      3:'Bild 1: Detaljbild. En lapp glider ner i en jackficka. Glad musik från en fest. Bild 2: Totalbild i fågelperspektiv. Lova går ensam över en parkering i jackan. Musiken hörs svagare. Bild 3: Halvbild. Lova söker efter nycklarna. Bara vind. Bild 4: Detaljbild. Lappen vecklas ut, men vi ser bara baksidan. Bild 5: Närbild. Lovas ansikte, i tio sekunder, utan ljud. Bild 6: Totalbild. Lova vänder och går tillbaka mot ljuset. Musiken kommer tillbaka. Tittaren vet om lappen före Lova, och det skapar väntan. Jag visar aldrig texten. Då måste tittaren läsa ansiktet i stället för lappen, och det sista klippet blir svaret.'
+    }
+  }
+},
 'svenska-ak8-argumenterande-text': {
   titel:'Argumenterande text',
   forklaring:[
@@ -1296,7 +1458,8 @@ omrade({ arskurs:'8', amne:'svenska', omrade:'texter', namn:'Texter',
 /* === OMRÅDE: sprakbruk === */
 /* === OMRÅDE: sprakbruk (svenska åk 8) === */
 /* Fakta om minoritetsspråken är kontrollerade mot språklagen (2009:600), lagen (2009:724) om nationella
-   minoriteter och minoritetsspråk, regeringen.se och Skolverket, december 2026. */
+   minoriteter och minoritetsspråk, regeringen.se och Skolverket, december 2026. Meningarna i Språken i Norden är ur FN:s
+   allmänna förklaring om de mänskliga rättigheterna i FN:s översättningar, och orden är kontrollerade i Bokmålsordboka och Wiktionary. */
 (function(){
 
 /* V(fråga, rätt svar, [[felsvar, förklaring], …], [ledtrådar], lösning, tillägg) */
@@ -1615,13 +1778,145 @@ const O3 = [
     'Nästan alla kom i tid, alltså var det några få som inte gjorde det. Omskrivningen säger samma sak från andra hållet.')
 ];
 
+/* ---------- Ny del: Språken i Norden (svenska-ak8-spraken-i-norden) ---------- */
+const KORTA = FIG.lastext('Samma mening på tre språk', [
+  'Svenska: Alla människor är födda fria och lika i värde och rättigheter.',
+  'Norska (bokmål): Alle mennesker er født frie og med samme menneskeverd og menneskerettigheter.',
+  'Danska: Alle mennesker er født frie og lige i værdighed og rettigheder.']);
+const SEXKORT = FIG.lastext('Tre språk till', [
+  'A: Kaikki ihmiset syntyvät vapaina ja tasavertaisina arvoltaan ja oikeuksiltaan.',
+  'B: Hver maður er borinn frjáls og jafn öðrum að virðingu og réttindum.',
+  'C: Buot olbmot leat riegádan friddjan ja olmmošárvvu ja olmmošvuoigatvuođaid dáfus.']);
+const NYNORSKA = FIG.lastext('Två sätt att skriva norska', [
+  'Bokmål: Alle mennesker er født frie. De er utstyrt med fornuft og samvittighet.',
+  'Nynorska: Alle menneske er fødde til fridom. Dei har fått fornuft og samvit.']);
+
+const N1 = [
+  V('Vad heter ”människor” på norska och danska?', 'mennesker',
+    [['rettigheter','Vilket svenskt ord liknar det? Titta på ordens plats i meningen.'],['født','Det betyder född. Vilket ord kommer direkt efter ”Alle”?']],
+    ['Titta på början av meningen.','På svenska står det ”Alla människor”. Vad står på samma plats?'],
+    'Alle mennesker betyder alla människor. Ordet är likadant på norska och danska.', { figure:KORTA }),
+  V('Vilka tre språk är så lika att vi ofta förstår varandra?', 'svenska, norska och danska',
+    [['svenska, finska och samiska','Kan du läsa finska utan att ha lärt dig det?'],['svenska, isländska och grönländska','Ett av dem är inte ens släkt med svenska. Vilka språk har du kunnat läsa här?']],
+    ['Vilka länder ligger väster och söder om Sverige?','Vilka språk har ord som liknar våra?'],
+    'De tre språken är nära släkt. Därför kan vi ofta läsa och förstå varandra.'),
+  V('Vilket språk är A?', 'finska',
+    [['isländska','Isländska har bokstäver som ð. Ser du någon sådan i A?'],['danska','Danska har ord som liknar svenska. Känner du igen något ord i A?']],
+    ['Titta på de dubbla vokalerna: aa, ii.','Vilket av våra grannspråk liknar inte svenska alls?'],
+    'Dubbla vokaler och många ä är typiskt för finska. Orden liknar inte svenska.', { figure:SEXKORT }),
+  V('Vilken bokstav finns i isländska men inte i svenska?', 'ð',
+    [['ö','Den finns i svenska ord som sjö. Titta på mening B igen.'],['å','Den finns i svenska ord som båt. Titta på mening B igen.']],
+    ['Titta på mening B.','Leta efter en bokstav som liknar ett d med ett streck.'],
+    'Bokstaven ð finns i till exempel maður, som betyder människa eller man.', { figure:SEXKORT }),
+  V('På norska och danska betyder ”by” något annat än på svenska. Vad?', 'stad',
+    [['hus','”Oslo er en by.” Är Oslo ett hus?'],['skog','”Oslo er en by.” Är Oslo en skog?']],
+    ['Läs meningen: ”Oslo er en by.”','Vad är Oslo?'],
+    'By betyder stad. Ordet ser ut som vårt by men betyder något annat.'),
+  V('Vad är en falsk vän när man pratar om språk?', 'Ett ord som ser likadant ut men betyder något annat',
+    [['Ett ord som inte finns i någon ordbok','Finns ”by” i den danska ordboken? Vad är det som lurar oss?'],['Ett ord som är oartigt att säga högt','Är ”by” oartigt? Vad är det som lurar oss?']],
+    ['Tänk på ordet by på svenska och danska.','Vad gör att man blir lurad?'],
+    'Falska vänner lurar oss, för de ser bekanta ut men har en annan betydelse.'),
+  V('Vad heter de två sätten att skriva norska?', 'bokmål och nynorska',
+    [['norska och färöiska','Färöiska är ett eget språk. Vad heter de två norska skriftspråken?'],['högnorska och lågnorska','Så kallas de inte. Ett av namnen börjar med ”bok”.']],
+    ['Ett av namnen börjar med ”bok”.','Det andra namnet börjar med ”ny”.'],
+    'Bokmål är vanligast. Nynorska används också, till exempel i skolor och i medier.'),
+  V('Norska har ”rettigheter”. Hur stavas ordet på danska?', 'rettigheder',
+    [['rettigheter','Så stavas det på norska. Titta på den danska meningen.'],['rättigheter','Så stavas det på svenska. Titta på den danska meningen.']],
+    ['Titta på det sista ordet på den danska raden.','En bokstav är utbytt mot en mjukare.'],
+    'Danska har ofta d där norska har t: rettigheder.', { figure:KORTA }),
+  V('Var talas grönländska?', 'På Grönland',
+    [['På Gotland','Där talar man svenska och gotländska. Titta på ordet grönländska igen.'],['På Island','Där talar man isländska. Titta på ordet grönländska igen.']],
+    ['Titta på början av ordet.','Det är världens största ö.'],
+    'Grönländska talas på Grönland. Det är ett inuitspråk och är inte släkt med svenska.')
+];
+
+const N2 = [
+  V('Vilket mönster ser du mellan norska och danska i ”rettigheter” och ”rettigheder”?', 'Danska har ofta d där norska har t.',
+    [['Danska har ofta t där norska har d.','Titta en gång till på vilken rad som har d.'],['Danska saknar ofta slutet av orden.','Är det danska ordet kortare? Räkna bokstäverna.']],
+    ['Jämför bokstav för bokstav.','Vilken bokstav skiljer?'],
+    'Samma mönster finns i ”mot” och ”mod”, ”utstyrt” och ”udstyret”.', { figure:KORTA }),
+  V('En norsk elev skriver: ”Læreren vår er litt rar.” Vad menar eleven?', 'Läraren är lite konstig.',
+    [['Läraren är lite snäll.','Så hade det varit på danska. Vad betyder rar på norska?'],['Läraren är lite sträng i dag.','Rar har inte med stränghet att göra. Är det beröm på norska?']],
+    ['Rar är en falsk vän. På norska är det inte beröm.','Tänk på något som är ovanligt.'],
+    'På norska betyder rar konstig. På danska betyder det snäll eller trevlig, ungefär som på svenska.'),
+  V('En dansk vän skriver: ”Jeg grinede under hele filmen.” Vad hände?', 'Vännen skrattade.',
+    [['Vännen grät.','Så hade det varit på norska. Vad betyder grine på danska?'],['Vännen sov.','Grine är något som hörs. Vad betyder det på danska?']],
+    ['Grine betyder olika saker på norska och danska.','På norska är man ledsen. Vad är man på danska?'],
+    'På danska betyder grine skratta. På norska betyder det gråta.'),
+  V('Vilka två språk hör till samma språkfamilj?', 'finska och samiska',
+    [['finska och svenska','Länderna är grannar, men liknar orden varandra?'],['samiska och norska','De talas i samma land, men har de samma ursprung?']],
+    ['Tänk på vilka som inte liknar svenska.','Språk kan talas nära varandra utan att vara släkt.'],
+    'Finska och de samiska språken är uraliska språk. Svenska och norska är nordiska språk.'),
+  V('Vilket språk är C?', 'nordsamiska',
+    [['finska','Finska har inte bokstäver som đ och š i vanliga ord. Vilket språk är släkt med finska?'],['färöiska','Färöiska liknar isländska. Känner du igen något ord i C?']],
+    ['Titta på bokstäverna á, š och đ.','Det talas i norra Norge, Sverige och Finland.'],
+    'Bokstäverna š och đ är typiska för nordsamiska, som är det största samiska språket.', { figure:SEXKORT }),
+  V('Vilket ord på nynorska betyder ”de”?', 'Dei',
+    [['Alle','Det betyder alla. Titta på början av den andra meningen.'],['fødde','Det betyder födda. Titta på början av den andra meningen.']],
+    ['Jämför bokmål: ”De er utstyrt …”','Vilket ord står på samma plats på nynorska?'],
+    'På bokmål heter det ”de” och på nynorska ”dei”.', { figure:NYNORSKA }),
+  V('Varför är falska vänner kluriga?', 'Man tror att man förstår och frågar därför inte.',
+    [['Man måste slå upp vartenda ord i texten.','Slår man upp ett ord som man tror att man kan?'],['Man kan aldrig förstå hela den andra texten.','Kan sammanhanget hjälpa? Vad är det som lurar oss?']],
+    ['Vad gör man när man möter ett helt okänt ord?','Vad gör man när ordet ser bekant ut?'],
+    'Ett okänt ord slår man upp. En falsk vän ser bekant ut, så man märker inte misstaget.'),
+  V('Du förstår inte vad en dansk säger. Vad hjälper mest?', 'Att be personen tala långsamt eller skriva ordet',
+    [['Att säga samma sak en gång till med mycket högre röst','Var det ljudstyrkan som var problemet?'],['Att låtsas förstå och nicka vänligt','Vad händer om det var något viktigt?']],
+    ['Danska är ofta tydligare att läsa än att höra.','Hur skulle du själv vilja att någon gjorde?'],
+    'Skriven danska liknar svenska mer än talad danska gör. Att se ordet kan räcka.'),
+  V('Isländska och färöiska är släkt med svenska. Varför förstår vi dem ändå inte?', 'De har förändrats på andra sätt än svenskan.',
+    [['De har ett helt annat alfabet än svenskan.','Kan du läsa bokstäverna i mening B? Är det alfabetet som är problemet?'],['De är påhittade språk från vikingatiden.','De talas i dag av många människor. Vad har hänt med språken under tiden?']],
+    ['Vad händer med språk under tusen år?','Öarna ligger långt ut i havet. Hur kan det påverka språket?'],
+    'Språken har samma ursprung, men isländskan har behållit mycket gammalt medan svenskan har ändrats mer.', { figure:SEXKORT })
+];
+
+const N3 = [
+  V('Norge styrdes länge från Danmark, och böcker skrevs på danska. Vad kan det förklara?', 'Att bokmål och danska är så lika i skrift',
+    [['Att norska och danska låter exakt likadant','Låter de likadant? Vad gäller skrivna böcker?'],['Att nynorska är den äldsta formen av norska','Nynorska skapades på 1800-talet. Vilket skriftspråk påverkades av danskan?']],
+    ['Vilket språk lärde sig norrmän att läsa och skriva?','Bokmål växte fram ur det språket.'],
+    'Danska var skriftspråket i Norge. Bokmål växte fram ur det, och därför är de lika i skrift.'),
+  V('Vad bygger nynorskan på?', 'Norska dialekter',
+    [['Danska böcker','Det passar bättre på bokmål. Vad ville man utgå från i stället?'],['Isländska sagor','De är mycket äldre. Var kunde man hitta norska som människor talade?']],
+    ['Nynorskan skulle bygga på hur människor talade.','Vad talar människor i olika delar av ett land?'],
+    'På 1800-talet samlades ord och former från norska dialekter. Det blev nynorska.'),
+  V('”Undervisningen skal være gratis, i det mindste på de elementære og grundlæggende trin.” Vad är bästa översättningen av ”trin” här?', 'stadier',
+    [['trappor','Trin kan betyda trappsteg, men passar det om skolan?'],['tåg','Ordet liknar engelska train. Handlar meningen om resor?']],
+    ['Meningen handlar om skolan. Vilka delar har skolan?','Tänk på lågstadiet och mellanstadiet.'],
+    'Trin betyder steg. När det gäller skolan passar stadier. Sammanhanget avgör.'),
+  V('Norska ”anledning” betyder ofta tillfälle. Vad betyder då ”ved en annen anledning”?', 'vid ett annat tillfälle',
+    [['av en annan orsak','Så hade det kanske varit på svenska. Vad betyder anledning på norska?'],['på en annan plats','Handlar det om var eller om när?']],
+    ['Byt ut ordet mot det norska betyder.','Handlar det om varför eller om när?'],
+    'Anledning är en falsk vän. På norska betyder det ofta tillfälle.'),
+  V('Vilket påstående om språk och släktskap håller?', 'Språk kan vara grannar utan att vara släkt.',
+    [['Språk som talas i samma land är alltid släkt.','Pröva med svenska och samiska. Båda talas i Sverige.'],['Språk som lånar ord av varandra blir släkt.','Svenska har lånat ord från engelska och franska. Vad betyder släkt här?']],
+    ['Pröva varje påstående mot finska och svenska.','Släktskap handlar om ursprung.'],
+    'Finska och svenska har levt nära varandra länge och lånat ord, men de har olika ursprung.'),
+  V('Vad talar mest för att svenska, norska och danska räknas som tre språk och inte ett?', 'Länderna har egna skriftspråk och en egen historia.',
+    [['Ingen kan förstå de andra utan att ha gått kurs.','Har du förstått något här? Stämmer påståendet?'],['De har helt olika ursprung och olika alfabet.','Vad vet du om ursprunget? Hur många bokstäver skiljer?']],
+    ['Likheten är stor. Vad är det då som skiljer?','Tänk på länder, skolor och böcker.'],
+    'Gränsen mellan språk och dialekt handlar inte bara om likhet utan också om historia och politik.'),
+  V('Vilken jämförelse visar bäst att bokmål ligger närmare danska än nynorska gör?', 'mennesker – mennesker, men menneske',
+    [['fornuft – fornuft, och även fornuft','Här är alla tre lika. Vilken jämförelse visar en skillnad?'],['fridom, som liknar svenska frihet','Säger det något om danska? Du behöver jämföra alla tre.']],
+    ['Du behöver ett ord där bokmål och danska är lika och nynorska avviker.','Titta på ordet för människor.'],
+    'Bokmål och danska har båda mennesker, medan nynorska har menneske.', { figure:NYNORSKA }),
+  V('En svensk läser ”Hun begynte å grine” och skriver: ”Hon började le.” Hur blev det fel?', 'Ordet grine liknar grina, och meningen är norsk.',
+    [['Ordet begynte betyder egentligen slutade.','Begynte liknar vårt ”begynna”. Vilket ord lurade läsaren?'],['Ordet hun betyder egentligen hunden.','Hun är hon. Vilket ord lurade läsaren?']],
+    ['”å” avslöjar att meningen är norsk. Danska har ”at”.','Vad betyder grine på norska?'],
+    'På norska betyder grine gråta. ”Å” visar att det är norska. På danska hade det stått ”at grine”, och då hade det betytt skratta.'),
+  V('Du ska läsa en dansk nyhet utan ordbok. Vilken strategi är bäst?', 'Läs hela, hitta kända ord och gissa ur sammanhanget.',
+    [['Översätt ett ord i taget och läs aldrig vidare innan det är klart.','Vad händer när du fastnar på det tredje ordet?'],['Lita på alla ord som ser svenska ut och hoppa över resten.','Vad kan hända med falska vänner?']],
+    ['Vad hjälper dig när ett ord är okänt?','Vilken strategi klarar även falska vänner?'],
+    'Sammanhanget hjälper dig med okända ord och avslöjar när en falsk vän inte passar in.')
+];
+
 omrade({
   arskurs:8, amne:'svenska', omrade:'sprakbruk', namn:'Språkbruk',
   vadKanDu:[
     { del:'svenska-ak8-minoritetssprak', spar:1, uppgift:M1[0] },
     { del:'svenska-ak8-variera-spraket', spar:1, uppgift:O1[3] },
+    { del:'svenska-ak8-spraken-i-norden', spar:1, uppgift:N1[7] },
     { del:'svenska-ak8-minoritetssprak', spar:2, uppgift:M2[0] },
     { del:'svenska-ak8-variera-spraket', spar:2, uppgift:O2[2] },
+    { del:'svenska-ak8-spraken-i-norden', spar:2, uppgift:N2[1] },
     { del:'svenska-ak8-minoritetssprak', spar:3, uppgift:M3[5] },
     { del:'svenska-ak8-variera-spraket', spar:3, uppgift:O3[1] }
   ],
@@ -1659,6 +1954,40 @@ omrade({
         }
       }
     },
+'svenska-ak8-spraken-i-norden': {
+  titel:'Språken i Norden',
+  forklaring:[
+    'Svenska, norska och danska är [[grannspråk]]. De är så nära släkt att vi ofta förstår varandra, särskilt i skrift. Isländska och färöiska har samma ursprung, men dem förstår vi oftast inte.',
+    'Finska och samiska språk hör till en annan [[språkfamilj]]. Grönländska hör till en tredje.',
+    'Norska kan skrivas på två sätt. [[Bokmål]] är vanligast och liknar danska i skrift. [[Nynorska]] bygger på norska dialekter.',
+    'Se upp med [[falska vänner|falsk vän]]. På norska och danska betyder ”rolig” lugn. ”Grine” betyder gråta på norska men skratta på danska.'
+  ],
+  exempel:{ titel:'Exempel: Läsa en dansk mening', steg:[
+    'Meningen: ”De bør handle mod hverandre i en broderskabets ånd.”',
+    'Ord som du känner igen: de, handle, broderskab, ånd.',
+    'Pröva mönstret: danskt d kan vara svenskt t. Mod blir mot.',
+    'Gissa resten: hverandre står efter ”mot”. Det liknar varandra.',
+    'Resultat: De bör handla mot varandra i en anda av broderskap.'] },
+  ord:{
+    'grannspråk':'Ett språk i ett land nära vårt.',
+    'språkfamilj':'Språk som har samma ursprung.',
+    'bokmål':'Det vanligaste sättet att skriva norska.',
+    'nynorska':'Ett annat sätt att skriva norska, byggt på dialekter.',
+    'falsk vän':'Ett ord som ser likadant ut på två språk men betyder olika saker.'
+  },
+  antal:8,
+  spar:{ 1:N1, 2:N2, 3:N3 },
+  skriv:{
+    uppgift:'Jämför norska och danska med svenska. Skriv 5–8 meningar. Använd texten:\n\nNorska: Alle mennesker er født frie og med samme menneskeverd og menneskerettigheter.\nDanska: Alle mennesker er født frie og lige i værdighed og rettigheder.\nSvenska: Alla människor är födda fria och lika i värde och rättigheter.',
+    checklista:['Tar du upp något som är likt?','Tar du upp något som skiljer?','Har du med minst två ord ur texten?','Ger du ett exempel på en falsk vän?'],
+    exempel:'De tre språken liknar varandra. Ett exempel är …',
+    modell:{
+      1:'De tre språken liknar varandra. Ett exempel är ”mennesker”, som betyder människor. Alla tre har orden fria eller frie. En skillnad är att danska har ”rettigheder” med d. En falsk vän är by, som betyder stad.',
+      2:'Norska, danska och svenska har många ord gemensamt. Mennesker och frie går att förstå direkt. Stavningen skiljer: där norskan har t i ”menneskerettigheter” har danskan d i ”rettigheder”. Danskan har också bokstaven æ i ”værdighed”. Man måste ändå vara försiktig. Ordet grine betyder gråta på norska men skratta på danska. Det är en falsk vän.',
+      3:'Meningarna visar hur nära släkt de tre språken är. Ordningen på orden är nästan densamma, och ord som ”mennesker” och ”frie” går att förstå utan ordbok. Norska och danska ligger närmast varandra i skrift. Det kan förklaras med historien: Norge styrdes länge från Danmark, och bokmål växte fram ur skriven danska. Ändå finns det mönster som skiljer dem, till exempel t i ”rettigheter” mot d i ”rettigheder”. Likheten kan också lura oss. På svenska är en rolig person kul, men på norska och danska är den lugn. Därför räcker det inte att känna igen ett ord. Man måste också se om det passar i sammanhanget.'
+    }
+  }
+},
     'svenska-ak8-variera-spraket': {
       titel:'Variera språket',
       forklaring:[

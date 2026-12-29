@@ -2126,6 +2126,11 @@ const STRUKTUR = {
       "id": "svenska-ak7-referat",
       "titel": "Referera en text",
       "mal": "Återge vad en text säger, sakligt och med egna ord."
+     },
+     {
+      "id": "svenska-ak7-skriv-en-berattelse",
+      "titel": "Skriv en berättelse",
+      "mal": "Skriva en kort berättelse där vi visar känslor."
      }
     ]
    },
@@ -2799,6 +2804,11 @@ const STRUKTUR = {
       "mal": "Läsa en dikt och förklara hur bilder, rytm och radbrytning skapar en känsla."
      },
      {
+      "id": "svenska-ak8-filmens-sprak",
+      "titel": "Filmens språk",
+      "mal": "Förklara hur bild, ljud och klippning berättar tillsammans med orden."
+     },
+     {
       "id": "svenska-ak8-argumenterande-text",
       "titel": "Argumenterande text",
       "mal": "Skriva en argumenterande text med tes, argument, motargument och avslutning."
@@ -2813,6 +2823,11 @@ const STRUKTUR = {
       "id": "svenska-ak8-minoritetssprak",
       "titel": "Sveriges minoritetsspråk",
       "mal": "Vilka de nationella minoritetsspråken är och vilka rättigheter som finns kring dem."
+     },
+     {
+      "id": "svenska-ak8-spraken-i-norden",
+      "titel": "Språken i Norden",
+      "mal": "Jämföra språken i Norden, mest svenska, norska och danska."
      },
      {
       "id": "svenska-ak8-variera-spraket",

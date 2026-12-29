@@ -270,14 +270,143 @@ const R3 = [
     'Att förslaget skulle fungera bra är läsarens bedömning. De andra två går att hitta i insändaren.', { figure:MUSIK })
 ];
 
+/* ---------- Ny del: Skriv en berättelse (svenska-ak7-skriv-en-berattelse) ---------- */
+const PUBLIKEN = FIG.lastext('Publiken (kortad)', [
+  'Elif rättade till notstället. En minut senare rättade Elif till det igen.',
+  '– Kommer din storebror? frågade Jonna.',
+  '– Klart, sa Elif och tittade mot dörren.',
+  'Stolarna fylldes, en efter en. På stolen längst fram låg Elifs jacka. En kvinna pekade på den.',
+  '– Är det ledigt här?',
+  '– Nej, sa Elif snabbt. Det är upptaget.',
+  'Lampan i taket släcktes. Elif lyfte fiolen. Stråken skakade så att den första tonen lät som en gnisslande dörr.',
+  'Då öppnades dörren längst bak. En mössa full av snö. Två tummar i luften.',
+  'Elif sänkte fiolen, andades ut och började om från början. Den här gången skakade ingenting.']);
+
+const G1 = [
+  V('Vilken mening visar att Elif är nervös?', 'Stråken skakade.',
+    [['Stolarna fylldes, en efter en.','Handlar meningen om Elif eller om salen? Vad händer med Elifs händer?'],['Lampan i taket släcktes.','Det händer i rummet. Vad händer med det som Elif håller i?']],
+    ['Vad kan hända med kroppen när man är nervös?','Leta efter något som Elif håller i handen.'],
+    'När man är nervös kan händerna skaka. Då skakar stråken också.', { figure:PUBLIKEN }),
+  V('Varför ligger Elifs jacka på stolen längst fram?', 'Elif sparar platsen till sin bror.',
+    [['Elif har glömt att hänga upp den.','Vad svarar Elif när kvinnan frågar om platsen är ledig?'],['Elif tycker att det är för varmt.','Står det något om värme? Vad svarar Elif när kvinnan frågar?']],
+    ['Vem väntar Elif på?','Läs vad Elif säger till kvinnan.'],
+    'Elif säger att platsen är upptagen. Någon viktig ska sitta där.', { figure:PUBLIKEN }),
+  V('Vad betyder det att gestalta en känsla?', 'Att visa känslan utan att skriva vad den heter',
+    [['Att skriva vad känslan heter med stora bokstäver','Då får läsaren bara veta. Hur kan läsaren förstå själv?'],['Att ta bort alla känslor ur berättelsen','Finns det känslor i Publiken? Hur märks de?']],
+    ['Tänk på en film. Hur ser du vad någon känner?','Läsaren ska kunna förstå det själv.'],
+    'Att gestalta är att visa. Läsaren ser vad personen gör och förstår känslan.'),
+  V('”Omar slängde igen dörren så att fönstret skallrade.” Vad känner Omar troligen?', 'Ilska',
+    [['Glädje','Hur stänger man en dörr när man är glad?'],['Trötthet','Orkar man slänga igen en dörr när man är trött?']],
+    ['Hur hårt stängs dörren?','När smäller man i dörrar?'],
+    'Den som slänger igen en dörr är ofta arg. Meningen visar det utan ordet arg.'),
+  V('Vilken mening visar att Lea är glad?', 'Lea hoppade ner för trappan och visslade.',
+    [['Lea kände en väldigt stor glädje.','Här står känslan utskriven. Vilken mening visar den i stället?'],['Lea gick sakta och tittade i marken.','Hur går man när man är glad?']],
+    ['Vad gör man med kroppen när man är glad?','Leta efter meningen där något syns och hörs.'],
+    'Att hoppa och vissla visar glädje. Läsaren förstår själv.'),
+  V('Vad kallas det som en person säger i en berättelse?', 'Replik',
+    [['Rubrik','Rubriken står överst. Vad kallas det som sägs?'],['Vändpunkt','Där ändras berättelsen. Vad kallas det som sägs?']],
+    ['Det börjar ofta med ett talstreck.','Ordet används också på teater.'],
+    'En replik är det någon säger. Den skrivs ofta på en ny rad med talstreck.'),
+  V('Noah vill hinna med bussen. Vilket av det här är ett hinder?', 'Skosnöret går av.',
+    [['Bussen är blå.','Gör färgen att Noah kommer för sent?'],['Noah har en mössa.','Stoppar mössan Noah? Vad kan göra att Noah inte hinner?']],
+    ['Ett hinder är något som är i vägen.','Vad gör att det tar längre tid?'],
+    'När skosnöret går av måste Noah stanna. Det är i vägen för det Noah vill.'),
+  V('Var vänder berättelsen Publiken?', 'När dörren längst bak öppnas',
+    [['När Elif rättar till notstället','Då har det inte ens börjat. Var ändras allt för Elif?'],['När kvinnan pekar på jackan','Är Elif lugnare efter det? Var ändras allt för Elif?']],
+    ['När slutar Elif att vara nervös?','Vad händer precis innan Elif andas ut?'],
+    'Brodern kommer, och Elif blir lugn. Det är vändpunkten.', { figure:PUBLIKEN }),
+  V('”Sam gäspade och lutade pannan mot bussfönstret.” Vad är Sam?', 'Trött',
+    [['Arg','Gäspar man när man är arg?'],['Stolt','Hur håller man huvudet när man är stolt?']],
+    ['När gäspar man?','Vad vill den göra som lutar huvudet mot något?'],
+    'Gäspningen och pannan mot fönstret visar att Sam är trött.')
+];
+
+const G2 = [
+  V('Vilken mening gestaltar att Noor blev besviken?', 'Noor la mobilen med skärmen nedåt och sa inget mer.',
+    [['Noor såg väldigt besviken ut i ansiktet.','Känslan heter fortfarande något i meningen. Hur ser man ut då?'],['Noor kände att det var en tråkig dag.','Det är att berätta. Vilken mening visar något man kan se?']],
+    ['Vilken mening skulle gå att filma?','Leta efter det Noor gör med händerna.'],
+    'Vi ser vad Noor gör och förstår att meddelandet inte var det Noor hoppades på.'),
+  V('Varför är ”Isak såg stolt ut” inte riktigt gestaltning?', 'Ordet stolt berättar känslan åt läsaren.',
+    [['Meningen är för kort för att visa något.','Kan en kort mening visa en känsla? Tänk på ”Stråken skakade.”'],['Isak är en person som inte finns på riktigt.','Personer i berättelser är ofta påhittade. Vilket ord avslöjar känslan?']],
+    ['Vilket ord säger rakt ut vad Isak känner?','Vad får läsaren upptäcka själv?'],
+    'Läsaren får veta i stället för att förstå. Bättre: ”Isak höll upp medaljen så att alla såg.”'),
+  V('Elif säger ”Klart” om att brodern kommer, men tittar mot dörren. Vad visar det?', 'Att Elif inte är säker på det',
+    [['Att Elif är trött på sin bror','Vad gör Elif med platsen längst fram? Vill Elif att brodern kommer?'],['Att Elif vill gå hem i förväg','Stannar Elif kvar? Vem kan komma in genom dörren?']],
+    ['Stämmer orden och blicken överens?','Varför tittar man mot en dörr?'],
+    'Repliken säger ja, men blicken visar oro. Skillnaden gör att vi förstår mer än det som sägs.', { figure:PUBLIKEN }),
+  V('Vilken början väcker mest nyfikenhet?', 'Någon hade redan öppnat paketet.',
+    [['Jag ska berätta om en dag i mitt liv.','Vet läsaren vad som ska hända? Vilken början väcker en fråga?'],['Det var en vanlig dag och solen sken.','Undrar man något efter den meningen? Vilken början väcker en fråga?']],
+    ['Vilken mening får dig att fråga vem eller varför?','En bra början behöver inte förklara allt.'],
+    'Läsaren undrar direkt: Vem öppnade paketet, och varför?'),
+  V('Berättelsen låter: ”Och sedan åt vi. Och sedan gick vi. Och sedan sov vi.” Vad saknas mest?', 'Ett hinder',
+    [['En längre titel','Blir händelserna mer spännande av en titel? Vad är i vägen för personerna?'],['Fler måltider','Hjälper det att lägga till mer av samma sak? Vad är i vägen för personerna?']],
+    ['Vill personerna något? Är något i vägen?','Vad brukar göra att man vill läsa vidare?'],
+    'Utan hinder blir berättelsen en lista. När något är i vägen undrar läsaren hur det ska gå.'),
+  V('Vilken replik visar att Mira är irriterad, utan att säga det?', '– Ta den då. Jag bryr mig inte.',
+    [['– Jag är irriterad på dig just nu.','Här säger Mira det rakt ut. Vilken replik visar det mellan orden?'],['– Tack, det var snällt av dig.','Låter Mira irriterad? Hur kan man låta när man låtsas att det inte spelar någon roll?']],
+    ['När säger man att man inte bryr sig?','Läs replikerna högt.'],
+    'Den som säger ”jag bryr mig inte” gör ofta just det. Läsaren hör irritationen.'),
+  V('I vilken ordning kommer byggstenarna oftast?', 'Vilja – hinder – vändpunkt – slut',
+    [['Slut – hinder – vilja – vändpunkt','Kan något vara i vägen innan vi vet vad personen vill?'],['Vändpunkt – vilja – slut – hinder','Kan det vända innan det finns något som är i vägen?']],
+    ['Vad behöver läsaren veta först?','Något ska vara i vägen innan det kan vända.'],
+    'Någon vill något, något är i vägen, det vänder och det slutar.', { instr:'Välj rätt ordning.' }),
+  V('Du vill hoppa över en lång bussresa i berättelsen. Vad är bäst?', 'Att berätta kort: ”Två timmar senare var vi framme.”',
+    [['Att gestalta varje hållplats så att inget missas','Vad händer med läsaren om inget viktigt händer på vägen?'],['Att stryka resan utan att visa att tiden har gått','Förstår läsaren då varför alla plötsligt är på en ny plats?']],
+    ['Måste allt visas? Vad är viktigt för berättelsen?','Hur får läsaren veta att tiden har gått?'],
+    'Ibland är det bra att bara berätta. Då kan du lägga orden på det som är viktigt.'),
+  V('Vad gör sista meningen, ”Den här gången skakade ingenting”?', 'Den visar att Elif har blivit lugn.',
+    [['Den visar att fiolen har lagats.','Var det något fel på fiolen? Varför skakade stråken första gången?'],['Den visar att Elif har slutat spela.','Vad gör Elif efter att ha andats ut?']],
+    ['Vad var det som skakade första gången?','Jämför början och slutet av berättelsen.'],
+    'I början skakade stråken. Nu gör den inte det. Förändringen visar känslan utan ett enda känsloord.', { figure:PUBLIKEN })
+];
+
+const G3 = [
+  V('”Vad bra”, sa Mira. Vilket tillägg gör att repliken betyder motsatsen?', '… och fortsatte att titta ner i tallriken.',
+    [['… och kramade om sin syster så hårt det gick.','Stämmer kroppen med orden här? Vilket tillägg säger emot dem?'],['… och ropade på de andra så att de också fick se.','Verkar Mira nöjd eller inte? Vilket tillägg säger emot orden?']],
+    ['När säger kroppen något annat än orden?','Läs repliken med varje tillägg.'],
+    'Den som är glad brukar titta upp. Blicken i tallriken gör att vi inte tror på orden.'),
+  V('Texten säger aldrig varför brodern är sen. Vilken detalj låter läsaren gissa?', 'Mössan är full av snö.',
+    [['Dörren är längst bak i salen.','Säger det något om vägen dit? Vilken detalj har brodern med sig utifrån?'],['Lampan i taket är släckt.','Det beror på konserten. Vilken detalj har brodern med sig utifrån?']],
+    ['Vad har brodern med sig in från resan?','Hur kan vädret påverka den som ska ta sig någonstans?'],
+    'Snön antyder ett oväder på vägen. En enda detalj räcker, och läsaren fyller i resten.', { figure:PUBLIKEN }),
+  V('En kompis har skrivit: ”Hon darrade, svettades, bleknade och fick en klump i magen.” Vilket råd är bäst?', 'Välj en av detaljerna och låt den räcka.',
+    [['Lägg till ordet rädd så att alla förstår.','Förstår man inte redan? Vad händer när allt räknas upp?'],['Lägg till två tecken till så att det blir tydligt.','Blir det starkare av ännu fler? Vad händer när allt räknas upp?']],
+    ['Hur många tecken behöver läsaren?','Läs meningen högt. Känns den äkta eller som en lista?'],
+    'För många tecken på samma gång blir en lista. En väl vald detalj är ofta starkare.'),
+  V('Samma scen berättas nu av kvinnan som frågade om stolen. Vad ändras mest?', 'Hon kan se jackan men inte veta varför den ligger där.',
+    [['Hon vet redan från början att brodern är försenad.','Hur skulle hon veta det? Vad kan man se från hennes plats?'],['Hon måste berätta allt i samma ordning som Elif.','Upplever två personer samma kväll likadant? Vad vet hon?']],
+    ['Vad vet kvinnan, och vad vet hon inte?','Perspektivet bestämmer vad läsaren får veta.'],
+    'Ett nytt perspektiv ger ny kunskap och nya luckor. Kvinnan ser jackan men får gissa.', { figure:PUBLIKEN }),
+  V('Vilket slut stämmer bäst med rådet att lita på läsaren?', 'Tuva la tillbaka brevet i lådan och låste den.',
+    [['Tuva förstod nu att man ska vara ärlig mot sina vänner.','Vem drar slutsatsen här, Tuva eller läsaren?'],['Så slutade det, och allt som hade hänt var till slut löst.','Får läsaren något att fundera på?']],
+    ['Vilket slut lämnar en fråga efter sig?','Vem ska dra slutsatsen?'],
+    'Handlingen visar att Tuva har bestämt sig. Läsaren får själv fundera på varför.'),
+  V('Du skriver om någon som ljuger. Hur kan läsaren förstå det utan att det står?', 'Personen svarar på något annat än frågan.',
+    [['Berättaren skriver att personen ljuger.','Då står det ju. Hur märks en lögn i ett samtal?'],['Personen talar i långa och vackra meningar.','Är långa meningar alltid osanna? Hur märks en lögn i ett samtal?']],
+    ['Hur kan ett samtal låta när någon döljer något?','Tänk på frågan: ”Var var du i går?”'],
+    'Den som undviker frågan väcker misstankar. Läsaren märker glappet mellan fråga och svar.'),
+  V('Tempot ska öka när hunden springer ut på vägen. Vad passar bäst?', 'Korta meningar och få beskrivningar',
+    [['Långa meningar med många bisatser','Hur snabbt läser man en lång mening?'],['En noggrann beskrivning av vägens historia','Vad vill läsaren veta just då?']],
+    ['Läs en kort och en lång mening högt. Vilken går fortast?','Vad hinner man tänka när något händer plötsligt?'],
+    'Korta meningar läses snabbt. Då känns det som att allt händer på en gång.'),
+  V('Vilken ändring gör störst skillnad för berättelsen Publiken?', 'Att brodern aldrig kommer',
+    [['Att notstället är av trä','Förändrar det vad Elif känner i slutet?'],['Att kvinnan har en hatt','Förändrar det vad Elif vill eller vad som är i vägen?']],
+    ['Vad är det Elif vill?','Vilken ändring påverkar vändpunkten?'],
+    'Vändpunkten är att brodern kommer. Utan den måste berättelsen sluta på ett helt annat sätt.', { figure:PUBLIKEN }),
+  V('”Visa, berätta inte” är ett vanligt skrivråd. När är det klokt att bryta mot det?', 'När något ska gå fort och inte är viktigt',
+    [['När känslan är den viktigaste i hela texten','Är det inte just då läsaren vill vara nära?'],['När berättelsen har fler än två personer','Har antalet personer med saken att göra? Vad händer om allt visas?']],
+    ['Vad händer med längden om allt gestaltas?','Vad vill du att läsaren ska lägga märke till?'],
+    'Gestaltning tar plats och drar till sig uppmärksamhet. Spara den till det som är viktigt.')
+];
+
 omrade({ arskurs:'7', amne:'svenska', omrade:'lasa-och-skriva', namn:'Läsa och skriva',
   vadKanDu:[
     { del:'svenska-ak7-stycken-sambandsord', spar:1, uppgift:S1[1] },
     { del:'svenska-ak7-referat', spar:1, uppgift:R1[4] },
-    { del:'svenska-ak7-stycken-sambandsord', spar:1, uppgift:S1[2] },
-    { del:'svenska-ak7-referat', spar:2, uppgift:R2[0] },
+    { del:'svenska-ak7-skriv-en-berattelse', spar:1, uppgift:G1[0] },
     { del:'svenska-ak7-stycken-sambandsord', spar:2, uppgift:S2[1] },
     { del:'svenska-ak7-referat', spar:2, uppgift:R2[4] },
+    { del:'svenska-ak7-skriv-en-berattelse', spar:2, uppgift:G2[0] },
     { del:'svenska-ak7-stycken-sambandsord', spar:3, uppgift:S3[2] },
     { del:'svenska-ak7-referat', spar:3, uppgift:R3[4] }
   ],
@@ -341,6 +470,39 @@ omrade({ arskurs:'7', amne:'svenska', omrade:'lasa-och-skriva', namn:'Läsa och 
       1:'I krönikan ”Låna mer, köp mindre” i skoltidningen Pausen skriver Elias Berg om att låna saker. Elias menar att många köper saker som de sällan använder. Därför föreslår Elias ett lånebord på skolan. Elias skriver också att en lista kan visa vem som har lånat.',
       2:'I krönikan ”Låna mer, köp mindre” i skoltidningen Pausen skriver Elias Berg om saker som sällan används. Elias menar att många hem är fulla av sådant och tar en borrmaskin som exempel. Lösningen är enligt Elias ett lånebord på skolan, där elever kan dela spel och verktyg. Elias medger att saker kan komma bort men anser att en lista löser det.',
       3:'Elias Berg argumenterar i krönikan ”Låna mer, köp mindre” (skoltidningen Pausen) för att man ska dela på saker i stället för att köpa nya. Utgångspunkten är att mycket i hemmen nästan aldrig används. Elias föreslår därför att skolan ordnar ett bord där eleverna kan låna av varandra. Invändningen att saker kan försvinna bemöter Elias med att lånen kan skrivas upp.'
+    }
+  }
+},
+'svenska-ak7-skriv-en-berattelse': {
+  titel:'Skriv en berättelse',
+  forklaring:[
+    'En berättelse handlar om någon som vill något. Ett [[hinder]] är i vägen. Vid [[vändpunkten|vändpunkt]] ändras allt, och sedan kommer slutet.',
+    'Du kan skriva att någon är nervös. Du kan också visa det: händerna skakar, rösten blir hög. Det kallas att [[gestalta]]. Då förstår läsaren känslan själv.',
+    'Du kan visa en känsla på tre sätt: med kroppen, med en [[replik]] eller med vad personen tittar på.',
+    'Allt behöver inte visas. Ibland räcker det att berätta, till exempel ”Två timmar senare var vi framme.”'
+  ],
+  exempel:{ titel:'Exempel: Från att berätta till att visa', steg:[
+    'Berättar: ”Omar var otålig.”',
+    'Fråga: Om det var en film, vad skulle man se? Fingrar som trummar, en blick på klockan.',
+    'Visar: ”Omar trummade med fingrarna på bordet och tittade på klockan igen.”',
+    'Med en replik: ”– Är du klar snart? frågade Omar för tredje gången.”',
+    'Kontrollera: Står ordet otålig kvar? Nej. Förstår man det ändå? Ja.'] },
+  ord:{
+    'hinder':'Något som är i vägen för det personen vill.',
+    'vändpunkt':'Stället där allt ändras.',
+    'gestalta':'Att visa en känsla i stället för att skriva vad den heter.',
+    'replik':'Det en person säger.'
+  },
+  antal:8,
+  spar:{ 1:G1, 2:G2, 3:G3 },
+  skriv:{
+    uppgift:'Skriv en kort berättelse på 6–12 meningar. Välj en början: Kakan till festen har gått sönder. / Sista bussen har precis kört. / Någon har tagit fel väska. Visa minst en känsla utan att skriva vad den heter. Personerna ska vara påhittade.',
+    checklista:['Vill personen något?','Finns det ett hinder?','Visar du minst en känsla med kroppen, en replik eller en blick?','Finns det en vändpunkt?','Har berättelsen ett slut?'],
+    exempel:'Bussens röda lampor försvann runt hörnet. Milo …',
+    modell:{
+      1:'Bussens röda lampor försvann runt hörnet. Milo sparkade till en sten. Klockan var elva, och mobilen var död. Då stannade en cykel. ”Behöver du skjuts?” frågade grannen Vera. Milo satte sig på pakethållaren. Hela vägen hem visslade Milo.',
+      2:'Bussens röda lampor försvann runt hörnet. Milo sprang några steg till, fast det inte var någon idé. Klockan var elva. Milo höll in knappen på mobilen, men skärmen var svart.\n\n– Jaha, sa Milo högt till ingen.\n\nDet var fyra kilometer hem. Efter den första backen hörde Milo ett plingande. En cykel bromsade, och på den satt grannen Vera.\n\n– Missade du också bussen? frågade Vera.\n\nMilo började skratta. De turades om att cykla hela vägen hem.',
+      3:'Bussens röda lampor försvann runt hörnet. Milo stod kvar med handen i luften, som om någon fortfarande kunde se den. ”Ta sista bussen, inte senare”, hade mamma sagt. Två gånger. Mobilen var svart.\n\nMilo började gå. Vid den första gatlyktan övade Milo högt: ”Bussen var inställd.” Vid den andra: ”Den kom aldrig.” Vid den tredje lät det nästan sant.\n\nEn bil saktade in. Rutan åkte ner.\n\n– Hoppa in, sa mamma.\n\nMilo satte sig och drog igen dörren. Det luktade kaffe i bilen, och på sätet låg en filt.\n\n– Jag missade den, sa Milo.\n\nMamma svarade inte. Hon vred bara upp värmen.'
     }
   }
 }
