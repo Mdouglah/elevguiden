@@ -1,6 +1,6 @@
 # Förslag: vinklar vid parallella linjer i Vinkelsumman (åk 7)
 
-**Status:** väntar på Mustafas ja. Inget är ändrat i apparna.
+**Status:** godkänt och publicerat 2026-12-29.
 
 **Varför:** i dag finns vinklar vid parallella linjer bara på triangelbladet (uppgift 2). Elever med cirkelbladet och fyrkantsbladet möter dem inte.
 
