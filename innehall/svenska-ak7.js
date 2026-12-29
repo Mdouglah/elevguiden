@@ -187,7 +187,11 @@ const R1 = [
   V('Vad ska alltid stå i början av ett referat?', 'Vem som har skrivit och vad texten heter',
     [['Vad du själv tycker om texten och varför','Ska din åsikt vara med i ett referat? Vad behöver läsaren för att hitta originalet?'],['En rolig mening som du har skrivit av','Ska man skriva av i ett referat? Vad behöver läsaren för att hitta originalet?']],
     ['Vad behöver läsaren veta för att kunna hitta originalet?','Det kallas källan.'],
-    'Först kommer källan, så att läsaren vet vems text det handlar om.')
+    'Först kommer källan, så att läsaren vet vems text det handlar om.'),
+  V('”Bin dansar för att visa de andra var det finns blommor.” Vilka nyckelord passar bäst?', 'dansar, visar var',
+    [['för att, de andra','Berättar de orden vad meningen handlar om?'],['bin, finns','Får man veta vad bina gör?']],
+    ['Vad är det viktigaste som händer i meningen?','Vilka ord skulle hjälpa dig att minnas meningen i morgon?'],
+    'Orden säger vad bina gör och varför. Med dem kan du skriva en egen mening.')
 ];
 
 const R2 = [
@@ -226,7 +230,11 @@ const R2 = [
   V('Klass 7C skriver i ett brev: ”Vi vill ha längre lunch.” Vilken mening återger det rätt?', 'Klass 7C skriver att de vill ha längre lunch.',
     [['Klass 7C skriver att vi vill ha längre lunch.','Vilka är ”vi” när du skriver referatet? Vilka är det som vill något?'],['Vi skriver att klass 7C borde få längre lunch.','Vem är det som skriver brevet? Vem är det som vill något?']],
     ['Vilka är det som vill ha längre lunch?','I ett referat byts ”vi” ut, så att det syns vilka som menas.'],
-    'Det är klass 7C som skriver och vill något. Därför blir ”vi” till ”de”.')
+    'Det är klass 7C som skriver och vill något. Därför blir ”vi” till ”de”.'),
+  V('Varför är det bra att titta bort från texten när man antecknar?', 'Då väljer man ut det viktigaste med egna ord.',
+    [['Då går det snabbare att skriva av meningarna.','Kan man skriva av en text som man inte tittar på?'],['Då slipper man läsa resten av texten.','Vad händer med de andra huvudpunkterna då?']],
+    ['Vad minns du av en text när du inte ser den?','Ska orden i ett referat vara skribentens eller dina?'],
+    'När du inte ser texten kan du inte skriva av den. Du minns det viktigaste och säger det på ditt sätt.')
 ];
 
 const R3 = [
@@ -267,7 +275,11 @@ const R3 = [
   V('Vilken mening hör hemma i en egen kommentar och inte i referatet av Lea Sands insändare?', 'Förslaget skulle fungera bra på vår skola.',
     [['Förslaget gäller inomhus och inte skolgården.','Går det att kontrollera i insändaren? Vilken mening är någons bedömning?'],['Förslaget bygger på att många behöver lugn.','Går det att kontrollera i insändaren? Vilken mening är någons bedömning?']],
     ['Vilka av meningarna kan du kontrollera genom att läsa insändaren?','Leta efter en bedömning som Lea inte själv har skrivit.'],
-    'Att förslaget skulle fungera bra är läsarens bedömning. De andra två går att hitta i insändaren.', { figure:MUSIK })
+    'Att förslaget skulle fungera bra är läsarens bedömning. De andra två går att hitta i insändaren.', { figure:MUSIK }),
+  V('En elev har antecknat: ”Enligt artikeln är sömnen viktig för minnet hos unga.” Vilket råd är bäst?', 'Korta till: sömn, minne, unga.',
+    [['Skriv också av nästa mening.','Blir det lättare att använda egna ord då?'],['Stryk allt utom ordet artikeln.','Kommer eleven ihåg vad texten handlade om då?']],
+    ['Är det här nyckelord eller en hel mening?','Vilka ord bär innehållet?'],
+    'Tre nyckelord räcker för att minnas innehållet. Sedan bygger eleven en egen mening av dem.')
 ];
 
 /* ---------- Ny del: Skriv en berättelse (svenska-ak7-skriv-en-berattelse) ---------- */
@@ -448,7 +460,8 @@ omrade({ arskurs:'7', amne:'svenska', omrade:'lasa-och-skriva', namn:'Läsa och 
   forklaring:[
     'Ett [[referat]] återger det viktigaste i en text, i samma ordning som i originalet. Det är kortare än originalet, och du skriver med egna ord.',
     'Börja med källan: vem som har skrivit, vad texten heter, var den finns och vad den handlar om. Ta sedan med huvudpunkterna och hoppa över små detaljer.',
-    'En [[referatmarkör]] visar att det är skribentens tankar och inte dina: hon menar, han skriver, enligt Lea. Ett referat är [[sakligt|saklig]]. Dina egna åsikter ska inte vara med.'
+    'En [[referatmarkör]] visar att det är skribentens tankar och inte dina: hon menar, han skriver, enligt Lea. Ett referat är [[sakligt|saklig]]. Dina egna åsikter ska inte vara med.',
+    'Anteckna innan du skriver. Läs ett stycke, titta bort och skriv ett till tre [[nyckelord]]. Skriv sedan referatet från nyckelorden. Då blir det dina egna ord.'
   ],
   exempel:{ titel:'Exempel: Från citat till referat', steg:[
     'Elevrådet skriver i sitt nyhetsbrev: ”Vi vill ha en vattenautomat, för kranarna räcker inte till.”',
@@ -458,7 +471,8 @@ omrade({ arskurs:'7', amne:'svenska', omrade:'lasa-och-skriva', namn:'Läsa och 
   ord:{
     'referat':'En kort återgivning av en text, med egna ord.',
     'referatmarkör':'Ord som visar vems tankar det är, till exempel menar, anser och enligt.',
-    'saklig':'Neutral, utan att tycka till.'
+    'saklig':'Neutral, utan att tycka till.',
+    'nyckelord':'De viktigaste orden i ett stycke.'
   },
   antal:8,
   spar:{ 1:R1, 2:R2, 3:R3 },
@@ -1187,7 +1201,11 @@ const A1 = [
   V('Vilken mening är saklig?', 'Matchen slutade 3–1 till Ekskolan.',
     [['Matchen var säsongens allra tråkigaste.','Går det att kontrollera, eller är det någons åsikt?'],['Ekskolan borde ha vunnit med mycket mer.','Går det att kontrollera, eller är det någons åsikt?']],
     ['Vilken mening går att kontrollera?','Leta efter ord som visar vad skribenten tycker. Vilken mening saknar sådana?'],
-    'Resultatet går att kontrollera. ”Tråkigaste” och ”borde” visar vad skribenten tycker.')
+    'Resultatet går att kontrollera. ”Tråkigaste” och ”borde” visar vad skribenten tycker.'),
+  V('Vilken fråga är öppen?', 'Hur gick det till när ni fick idén?',
+    [['Är du glad?','Kan man svara bara ja eller nej?'],['Var det i onsdags?','Kan man svara bara ja eller nej?']],
+    ['En öppen fråga går inte att svara ja eller nej på.','Vilken fråga får någon att berätta?'],
+    'Frågan börjar med hur. Då måste personen berätta, och journalisten får veta mer.')
 ];
 
 const A2 = [
@@ -1226,7 +1244,11 @@ const A2 = [
   V('Till artikeln finns en bild på en elev som pumpar ett däck. Vilken bildtext passar bäst?', 'Liam Ek i 8B pumpar ett däck i den nya verkstaden.',
     [['En person håller i en pump och står bredvid en cykel inomhus.','Får läsaren veta något som inte redan syns? Vad vill man veta om en bild i en nyhet?'],['Kolla vilken otroligt duktig cykelreparatör vi har på skolan!','Är texten saklig? Vad behöver läsaren veta om bilden?']],
     ['Vad vill läsaren veta om en bild i en nyhet?','En bildtext säger sakligt vem eller vad bilden visar.'],
-    'Bildtexten säger vem det är, vad personen gör och var. Den är saklig och ger mer än det som syns.', { figure:VERKSTAD })
+    'Bildtexten säger vem det är, vad personen gör och var. Den är saklig och ger mer än det som syns.', { figure:VERKSTAD }),
+  V('Du ska skriva om en ny skolgård. Vem ger mest kunskap om hur den används?', 'En elev som är där varje rast',
+    [['En elev som går på en annan skola','Har den eleven sett skolgården användas?'],['En journalist som har läst om skolgårdar','Vet journalisten hur just den här skolgården används?']],
+    ['Vem har sett det med egna ögon?','Vem är på skolgården ofta?'],
+    'Den som är på platsen varje dag kan berätta vad som händer där. Därför är det en bra person att intervjua.')
 ];
 
 const A3 = [
@@ -1266,7 +1288,11 @@ const A3 = [
   V('Du ska skriva om färjan och vill veta varför den stannade. Vem är bäst att intervjua?', 'Kaptenen, som fattade beslutet',
     [['En resenär, som satt i väntrummet','Resenären kan berätta hur det var att vänta. Vem vet varför färjan stannade?'],['En granne, som läste om det på nätet','Grannen har uppgiften i andra hand. Vem vet varför färjan stannade?']],
     ['Vem vet säkert svaret på frågan varför?','Läs det andra stycket. Vem gjorde vad klockan 17?'],
-    'Kaptenen fattade beslutet och kan förklara det. Resenären passar bättre för frågan om hur det var att vänta.', { figure:FARJA })
+    'Kaptenen fattade beslutet och kan förklara det. Resenären passar bättre för frågan om hur det var att vänta.', { figure:FARJA }),
+  V('En artikel om ett nytt schema har bara intervjuat rektorn. Vad är risken?', 'Läsaren får bara en sida av saken.',
+    [['Artikeln blir för lång för en tidning.','Blir en text längre av att ha färre intervjuer?'],['Rektorns citat räknas som journalistens åsikt.','Vem är det som säger det som står i ett citat?']],
+    ['Vilka fler påverkas av ett schema?','Vad kan elever och lärare veta som rektorn inte vet?'],
+    'Elever och lärare påverkas också av schemat. Med fler röster får läsaren en rättvisare bild.')
 ];
 
 /* ---------- Ny del: Genrer (svenska-ak7-genrer) ---------- */
@@ -1504,7 +1530,8 @@ omrade({ arskurs:'7', amne:'svenska', omrade:'texter', namn:'Texter',
   forklaring:[
     'En nyhetsartikel har [[rubrik]], [[ingress]] och [[brödtext]]. Ofta finns det också en bild med bildtext och [[mellanrubriker|mellanrubrik]].',
     'Det viktigaste kommer först. Ingressen svarar på vad, vem, var och när. Sedan kommer detaljer, citat och varför. Bakgrunden står sist och kan strykas om det är ont om plats. Det kallas [[omvänd pyramid]].',
-    'Journalisten skriver [[sakligt|saklig]]. Åsikter kommer bara med i citat, så att läsaren ser vem som tycker vad.'
+    'Journalisten skriver [[sakligt|saklig]]. Åsikter kommer bara med i citat, så att läsaren ser vem som tycker vad.',
+    'Citaten kommer ofta från en [[intervju]]. Bra intervjufrågor är öppna: de börjar med till exempel hur eller varför, så att det inte går att svara bara ja eller nej.'
   ],
   exempel:{ titel:'Exempel: Från fakta till ingress', steg:[
     'Fakta i oordning: i fredags – slöjdsalen är från 1974 – klass 7A – sålde egna skärbrädor – på torget i Granstad.',
@@ -1517,7 +1544,8 @@ omrade({ arskurs:'7', amne:'svenska', omrade:'texter', namn:'Texter',
     'brödtext':'Resten av texten, med detaljer och bakgrund.',
     'mellanrubrik':'En liten rubrik inne i brödtexten.',
     'omvänd pyramid':'Ett sätt att bygga en text: det viktigaste först, detaljer sedan och bakgrund sist.',
-    'saklig':'Skriver vad som har hänt, utan egna åsikter.'
+    'saklig':'Skriver vad som har hänt, utan egna åsikter.',
+    'intervju':'När man ställer frågor till någon för att få veta mer.'
   },
   antal:8,
   spar:{ 1:A1, 2:A2, 3:A3 },

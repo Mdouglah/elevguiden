@@ -1851,13 +1851,138 @@ const I3 = [
     'Fackord är snabba och exakta mellan dem som kan dem. Den som inte kan orden kan känna sig utanför.')
 ];
 
+/* ---------- Ny del: Yttrandefrihet och integritet på nätet (svenska-ak9-yttrandefrihet-pa-natet) ---------- */
+const HJALP = FIG.lastext('Hit kan man vända sig', [
+  'En vuxen på skolan eller hemma.',
+  'Bris, för alla under 18 år: 116 111.',
+  'Polisen: 114 14. Vid fara: 112.']);
+
+const Y1 = [
+  V('Vad betyder yttrandefrihet?', 'Rätten att säga och skriva vad man tycker',
+    [['Rätten att slippa höra andras åsikter','Gäller friheten bara det man själv gillar?'],['Rätten att skriva allt utan något ansvar','Finns det gränser i lagen? Tänk på hot.']],
+    ['Yttra betyder säga eller uttrycka.','Vad är det man är fri att göra?'],
+    'Vi får säga vad vi tycker, även om andra inte håller med. Men friheten har gränser i lagen.'),
+  V('”Maten i skolan är för salt.” Vad är det?', 'Kritik av en sak',
+    [['Ett angrepp på en person','Nämns någon person? Vad handlar meningen om?'],['Ett brott mot lagen','Får man tycka om mat? Vad handlar meningen om?']],
+    ['Handlar meningen om en sak eller en person?','Vad är det som är för salt?'],
+    'Meningen kritiserar maten, inte någon person. Det får man göra.'),
+  V('Vilken mening är ett personangrepp?', '”Du är så pinsam.”',
+    [['”Jag håller inte med dig.”','Här säger man bara att man tycker olika. Vilken mening går på vem någon är?'],['”Förslaget är inte bra.”','Den handlar om förslaget. Vilken mening går på vem någon är?']],
+    ['Vilken mening handlar om hur någon är?','Man kan tycka olika utan att gå på personen.'],
+    'Ett personangrepp handlar om vem någon är, inte om en sak eller en åsikt.'),
+  V('Vad betyder integritet här?', 'Rätten att ha sitt privatliv i fred',
+    [['Rätten att bestämma vad andra tycker','Kan man bestämma det? Vad vill man ha för sig själv?'],['Rätten att vara med på alla bilder','Får man säga nej till en bild? Vad vill man ha för sig själv?']],
+    ['Tänk på sådant som är privat.','Vem bestämmer vem som får veta det?'],
+    'Alla har rätt till ett privatliv. Därför behöver man tänka på vad man sprider om andra.'),
+  V('Du vill lägga ut en bild på en kompis. Vad gör du först?', 'Frågar kompisen',
+    [['Lägger ut den och frågar sedan','Kan man få tillbaka en bild som andra har sparat?'],['Frågar en annan kompis','Vem är med på bilden?']],
+    ['Vem är med på bilden?','När är det för sent att fråga?'],
+    'Fråga alltid den som är med på bilden, och fråga innan du lägger ut den.'),
+  V('Någon skickar en elak bild till dig om en person i klassen. Vad är bäst?', 'Inte skicka den vidare och berätta för en vuxen',
+    [['Skicka den till en enda person som du litar på','Då sprids den ändå. Vem kan hjälpa till?'],['Skratta med så att ingen blir sur','Vad händer med den som är på bilden? Vem kan hjälpa till?']],
+    ['Vad händer varje gång bilden skickas?','Vem kan göra något åt det?'],
+    'Även den som skickar vidare har ansvar. En vuxen kan hjälpa till att stoppa det.', { figure:HJALP }),
+  V('Någon har skrivit elakt om en person på nätet. Vems fel är det?', 'Den som skrev det',
+    [['Den som det handlar om','Har den personen valt att det skulle skrivas?'],['Den som gjorde appen','Vem valde orden?']],
+    ['Vem valde att skriva?','Den som blir utsatt har aldrig skulden.'],
+    'Ansvaret är hos den som skriver och den som sprider. Den som blir utsatt har aldrig skulden.'),
+  V('Vad är bra att göra innan ett elakt inlägg tas bort?', 'Ta en skärmbild och visa en vuxen',
+    [['Svara med något ännu elakare','Vad händer med bråket då? Vad kan behövas som bevis?'],['Radera sitt eget konto direkt','Finns beviset kvar då? Vad kan behövas?']],
+    ['Vad kan polisen eller skolan behöva se?','Vad försvinner när inlägget tas bort?'],
+    'Polisen råder oss att spara bevis. Gäller det en kränkande bild: prata med en vuxen först och skicka den inte vidare.', { figure:HJALP }),
+  V('Vilket nummer går till Bris, för alla under 18 år?', '116 111',
+    [['112','Det ringer man vid fara. Titta i rutan.'],['114 14','Det går till polisen när det inte är bråttom. Titta i rutan.']],
+    ['Titta i rutan.','Leta efter ordet Bris.'],
+    'Bris har nummer 116 111. Man kan prata om vad som helst.', { figure:HJALP })
+];
+
+const Y2 = [
+  V('Någon skriver: ”Robin i 9B snor saker ur skåpen.” Vad kan det vara enligt lagen?', 'Förtal',
+    [['Fri åsikt','Är det en åsikt eller en anklagelse mot en person?'],['Recension','En recension handlar om till exempel en film. Vad händer med Robin?']],
+    ['Vad tänker andra om Robin när de har läst det?','Det finns ett ord för att sprida något som får andra att se ner på en person.'],
+    'Att peka ut någon som brottslig kan vara förtal. Den som vet något ska i stället berätta för en vuxen eller polisen.'),
+  V('Kan det vara förtal även om det man skriver är sant?', 'Ja, det kan det.',
+    [['Nej, sanningen är alltid tillåten.','Tänk på att sprida något privat som är sant. Kan det skada?'],['Nej, det gäller bara i tidningar.','Gäller lagen inte på nätet?']],
+    ['Vad är det lagen vill skydda?','Kan en sann uppgift göra att andra ser ner på någon?'],
+    'Lagen skyddar människor mot att bli utpekade. Därför kan även en sann uppgift vara förtal.'),
+  V('Vilken omskrivning behåller kritiken men tar bort angreppet? ”Den som gjorde schemat är helt dum.”', '”Schemat ger oss en timme utan lektion. Det behöver ändras.”',
+    [['”Den som gjorde schemat är inte så smart.”','Handlar det fortfarande om personen?'],['”Schemat är säkert jättebra egentligen.”','Finns kritiken kvar?']],
+    ['Vad är problemet med schemat?','Skriv om saken, inte om personen.'],
+    'Nu handlar det om schemat och vad som är fel med det. Då går det också att göra något åt.'),
+  V('Vad gör orden ”alla vet ju att …” i ett inlägg?', 'De låtsas att det finns bevis.',
+    [['De visar att skribenten har frågat alla.','Har skribenten verkligen gjort det?'],['De gör texten mer saklig och tydlig.','Får vi veta vem som har sagt något?']],
+    ['Vilka är ”alla”?','Får läsaren någon källa?'],
+    'Orden får ett påstående att verka säkert, fast det inte finns någon källa.'),
+  V('Någon gör ett konto med Tildas namn och bild och skriver elaka saker från det. Vad stämmer?', 'Det kan vara ett brott.',
+    [['Det är tillåtet om det är på skoj.','Vem drabbas av det som skrivs?'],['Det är Tildas ansvar att bevisa det.','Vem har gjort något fel?']],
+    ['Vem tror andra att det är som skriver?','Kan Tilda få problem av det?'],
+    'Att låtsas vara någon annan så att det skadar kan vara ett brott. Det heter olovlig identitetsanvändning.'),
+  V('Du delar vidare en skärmbild om någons sjukdom. ”Jag skrev det ju inte.” Vad är fel med det?', 'Den som sprider har också ett ansvar.',
+    [['Det är bara fel om bilden är suddig.','Har kvaliteten med saken att göra? Vad händer när den delas?'],['Det är bara fel om man får gilla-markeringar.','Blir skadan mindre utan dem? Vad händer när den delas?']],
+    ['Vad händer med uppgiften varje gång någon delar?','Vem bestämmer över uppgifter om ens hälsa?'],
+    'Varje delning gör att fler ser. Enligt polisen kan också den som sprider begå ett brott.'),
+  V('Är allt som sårar olagligt?', 'Nej, men det kan vara fel ändå.',
+    [['Ja, allt som gör någon ledsen är brott.','Tänk på en ärlig recension. Kan den göra någon ledsen?'],['Nej, och därför är det helt okej.','Är lagen det enda som avgör vad som är schyst?']],
+    ['Vad skiljer lagligt från schyst?','Vem kan bli drabbad även om det inte är ett brott?'],
+    'Mycket är tillåtet men gör ont ändå. Skolan måste också stoppa kränkningar som inte är brott.'),
+  V('Vilken fråga är klokast innan man lägger ut något om en annan person?', 'Skulle jag säga det här till personen?',
+    [['Hur många kommer att gilla det?','Säger antalet något om hur personen mår?'],['Kan jag ta bort det om en vecka?','Vad har hänt med inlägget efter en vecka?']],
+    ['Vem är viktigast att tänka på?','Vad brukar ändras när man inte ser den andra?'],
+    'På nätet ser vi inte hur orden tas emot. Frågan hjälper oss att tänka på den som läser.'),
+  V('Vilket inlägg är skarpast utan att gå över gränsen?', '”Beslutet är orättvist. Det drabbar dem som inte har bil.”',
+    [['”Politikerna är idioter allihop, det vet alla.”','Handlar det om beslutet eller om personerna?'],['”Jag har kanske en liten åsikt om beslutet.”','Får vi veta vad skribenten tycker?']],
+    ['Skarp kritik har ett tydligt skäl.','Vilket inlägg säger vad som är fel?'],
+    'Kritiken är tydlig, har ett skäl och handlar om beslutet. Då är den stark på riktigt.')
+];
+
+const Y3 = [
+  V('Yttrandefriheten i grundlagen skyddar oss främst mot vem?', 'Staten och myndigheter',
+    [['Alla som inte håller med','Får andra säga emot dig? Vem är det som annars kan förbjuda dig?'],['Företag som äger appar','De kan ha egna regler. Vem är det grundlagen binder?']],
+    ['Vem har makt att förbjuda och straffa?','Grundlagen handlar om det allmänna.'],
+    'Grundlagen hindrar staten från att tysta oss. Andra människor får säga emot, och en app får ha egna regler.'),
+  V('”Du får inte säga emot mig, vi har yttrandefrihet!” Vad är fel i resonemanget?', 'Den andra har också yttrandefrihet.',
+    [['Yttrandefriheten gäller bara i skolan.','Gäller grundlagen bara på en plats?'],['Yttrandefriheten gäller bara vuxna.','Står det någon ålder? Vem får säga vad i samtalet?']],
+    ['Vem har rätt att säga vad?','Friheten gäller båda i samtalet.'],
+    'Att bli emotsagd är inte att bli tystad. Friheten gäller den som svarar också.'),
+  V('”Såna som Mika gör alltid så. Jag bara säger.” Hur påverkar orden läsaren?', 'De gör ett rykte till en regel och tar bort ansvaret.',
+    [['De visar att skribenten har undersökt saken noga.','Finns det något bevis i texten? Vad betyder ”jag bara säger”?'],['De gör att läsaren tycker synd om Mika.','Hur beskrivs Mika? Vad gör ”såna som”?']],
+    ['Vad gör ”såna som” och ”alltid” med en enda person?','Varför skriver man ”jag bara säger”?'],
+    '”Såna som” gör en person till en grupp, ”alltid” gör det till en regel, och ”jag bara säger” låtsas att ingen har ansvar.'),
+  V('Vilken gräns för yttrandefriheten kan försvaras bäst i en demokrati?', 'Den som skyddar människor mot hot',
+    [['Den som skyddar regeringen mot kritik','Vad händer med demokratin då?'],['Den som skyddar alla mot att bli irriterade','Hur mycket skulle man få säga då?']],
+    ['Vem behöver skydd, och mot vad?','I en demokrati måste makten kunna granskas.'],
+    'Hot kan tysta människor. Att förbjuda hot skyddar därför också friheten. Kritik av makten måste vara tillåten.'),
+  V('Någon föreslår att alla elaka kommentarer ska bli olagliga. Vilken invändning är starkast?', 'Det är oklart vem som avgör vad som är elakt.',
+    [['Det finns inga elaka kommentarer på nätet.','Stämmer det med det du vet?'],['Det skulle ta lång tid att läsa lagen.','Är det ett skäl mot själva förslaget?']],
+    ['Vad händer om lagen är otydlig?','Vem skulle kunna använda en sådan lag för att slippa kritik?'],
+    'En otydlig lag kan användas mot berättigad kritik. Därför är lagens gränser smalare än vad som är schyst.'),
+  V('Varför får man oftast granska en minister hårdare än en klasskamrat?', 'Ministern har makt som påverkar många.',
+    [['Ministern har inget privatliv alls.','Har inte alla rätt till ett privatliv?'],['Ministern läser aldrig det som skrivs.','Är det en ursäkt? Vad skiljer personerna åt?']],
+    ['Vad kan en minister bestämma?','Vad är det man granskar: arbetet eller privatlivet?'],
+    'Den som har makt måste tåla granskning av sitt arbete. Men även en minister har rätt till ett privatliv.'),
+  V('En sida pekar ut en person med namn och bild som ”den som slog en hund”. Många delar. Vad är största risken?', 'Fel person kan drabbas, och det går inte att ta tillbaka.',
+    [['Hunden kan bli igenkänd och få för mycket uppmärksamhet.','Vem är det som drabbas om uppgiften är fel?'],['Polisen får för många tips på en och samma gång.','Tips ska gå till polisen. Vad händer när de läggs ut öppet?']],
+    ['Vad händer om uppgiften är fel?','Hur fort sprids en bild?'],
+    'Ett utpekande kan vara förtal och kan förstöra livet för någon oskyldig. Tips ska till polisen.'),
+  V('Du blir arg på ett förslag om att stänga simhallen. Vilken början har störst chans att påverka?', '”300 barn lär sig simma här varje år. Var ska de öva nu?”',
+    [['”Ni som vill stänga har tydligen aldrig sett vatten.”','Vill den som läser lyssna efter det?'],['”Jag blir så trött på allting i den här kommunen.”','Vet läsaren vad du vill ändra?']],
+    ['Vem vill du övertyga?','Vad händer när någon blir hånad?'],
+    'En siffra och en fråga går att svara på. Hån får läsaren att försvara sig i stället för att lyssna.'),
+  V('Vilken slutsats stämmer bäst om språk och yttrandefrihet?', 'Hur man säger något påverkar om friheten används väl.',
+    [['Hur man säger något spelar ingen roll om man har rätt.','Vad händer med ett bra argument som läggs fram med hån?'],['Hur man säger något ska alltid godkännas av någon annan.','Finns friheten kvar då?']],
+    ['Lagen säger vad man får. Vad säger den inte?','Tänk på exemplen med schemat och simhallen.'],
+    'Lagen sätter de yttre gränserna. Inom dem väljer vi själva orden, och de avgör om någon lyssnar.')
+];
+
 omrade({
   arskurs:9, amne:'svenska', omrade:'sprakbruk', namn:'Språkbruk',
   vadKanDu:[
     { del:'svenska-ak9-spraket-forandras', spar:1, uppgift:S1[2] },
     { del:'svenska-ak9-sprak-och-identitet', spar:1, uppgift:I1[0] },
+    { del:'svenska-ak9-yttrandefrihet-pa-natet', spar:1, uppgift:Y1[2] },
     { del:'svenska-ak9-spraket-forandras', spar:2, uppgift:S2[2] },
     { del:'svenska-ak9-sprak-och-identitet', spar:2, uppgift:I2[2] },
+    { del:'svenska-ak9-yttrandefrihet-pa-natet', spar:2, uppgift:Y2[2] },
     { del:'svenska-ak9-spraket-forandras', spar:3, uppgift:S3[7] },
     { del:'svenska-ak9-sprak-och-identitet', spar:3, uppgift:I3[0] }
   ],
@@ -1928,7 +2053,42 @@ omrade({
           3:'När Amira ringer sin kusin i Skåne hörs skånskan direkt. Ordet ”påg” dyker upp, och melodin i rösten ändras. Amira bestämmer det inte, det bara händer. I skolan i Örebro låter Amira mer som klasskamraterna. På praktiken i en verkstad har Amira dessutom lärt sig fackspråk, till exempel ”momentnyckel”. Dialekten hör ihop med en plats och fackorden med en grupp. En gång sa någon att Amira borde bestämma sig för hur hen egentligen låter. Men kodväxling är inte att låtsas. Den visar att en person kan höra hemma på flera ställen. Den som bara har hört Amira i telefon har alltså hört en del av Amira, inte hela.'
         }
       }
+    },
+'svenska-ak9-yttrandefrihet-pa-natet': {
+  titel:'Yttrandefrihet och integritet på nätet',
+  forklaring:[
+    '[[Yttrandefrihet]] betyder att vi får säga och skriva vad vi tycker, också sådant som andra ogillar. Den står i grundlagen. Men den har gränser i lagen, och de gäller på nätet också.',
+    '[[Förtal]] är att sprida något om en person så att andra ser ner på den. Det kan vara förtal även om det är sant. Hot, falska konton i någon annans namn och att sprida kränkande bilder kan också vara brott. Den som delar vidare har också ett ansvar.',
+    '[[Integritet]] är rätten att ha sitt privatliv i fred. Fråga alltid innan du lägger ut något om någon annan.',
+    'Du får vara skarp. [[Kritik]] handlar om en sak eller ett beslut. Ett [[personangrepp]] handlar om vem någon är.',
+    'Den som blir utsatt har aldrig skulden. Spara en skärmbild och prata med en vuxen. Bris har nummer 116 111. Polisen har 114 14, och vid fara ringer man 112. Gäller det en kränkande bild: skicka den inte vidare, utan visa den för en vuxen.'
+  ],
+  exempel:{ titel:'Exempel: Från angrepp till kritik', steg:[
+    'Angreppet: ”Bara idioter vill flytta matchen.”',
+    'Fråga: Vad är jag egentligen emot? Att matchen flyttas till en måndag.',
+    'Fråga: Varför? Många tränar något annat på måndagar.',
+    'Ny text: ”Flytta inte matchen till måndag. Då missar halva laget den, eftersom många har annan träning.”',
+    'Kontrollera: Är kritiken kvar? Ja. Angrips någon? Nej.'] },
+  ord:{
+    'yttrandefrihet':'Rätten att säga och skriva vad man tycker.',
+    'förtal':'Att sprida något om en person så att andra ser ner på den.',
+    'integritet':'Rätten att ha sitt privatliv i fred.',
+    'kritik':'Att säga vad man tycker är dåligt med en sak.',
+    'personangrepp':'Att gå på vem någon är i stället för vad det handlar om.'
+  },
+  antal:8,
+  spar:{ 1:Y1, 2:Y2, 3:Y3 },
+  skriv:{
+    uppgift:'Kommunen i den påhittade staden Ekvik vill stänga simhallen. Skriv ett inlägg på 5–8 meningar där du säger vad du tycker. Du får vara skarp, men du får inte angripa någon person. Skriv inte om riktiga personer.',
+    checklista:['Är åsikten tydlig?','Har du minst två skäl?','Handlar kritiken om beslutet och inte om en person?','Har du med ett förslag?','Skulle du kunna säga det här till den som bestämmer?'],
+    exempel:'Stäng inte simhallen i Ekvik! …',
+    modell:{
+      1:'Stäng inte simhallen i Ekvik! Många barn lär sig simma där. Det finns ingen annan simhall i närheten. Därför tycker jag att beslutet är fel. Jag föreslår att simhallen har öppet färre dagar i stället.',
+      2:'Att stänga simhallen i Ekvik är ett dåligt beslut. För det första lär sig barnen i alla skolor simma där. För det andra är det den enda platsen där man kan träffas inomhus utan att köpa något. Kommunen säger att det är dyrt, och det förstår jag. Men då borde den först pröva kortare öppettider. Lyssna på oss som använder simhallen innan ni bestämmer er.',
+      3:'Kommunen i Ekvik vill spara pengar genom att stänga simhallen. Jag tycker att det är ett kortsiktigt beslut. Simkunnighet är inget nöje utan en trygghet i en stad vid vattnet. Den som har bil kan åka till nästa stad, men den som inte har det blir utan. Beslutet drabbar alltså människor olika hårt. Jag förstår att renoveringen är dyr, och jag begär inte att pengar ska dyka upp av sig själva. Men visa oss siffrorna och låt föreningarna vara med och räkna. Kanske räcker det att stänga två dagar i veckan. Ett beslut som gäller hela staden borde inte tas innan staden har fått svara.'
     }
+  }
+}
   }
 });
 

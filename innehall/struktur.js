@@ -3502,6 +3502,11 @@ const STRUKTUR = {
       "id": "svenska-ak9-sprak-och-identitet",
       "titel": "Språk och identitet",
       "mal": "Resonera om hur dialekter, sociolekter och ordval påverkar hur vi uppfattas."
+     },
+     {
+      "id": "svenska-ak9-yttrandefrihet-pa-natet",
+      "titel": "Yttrandefrihet och integritet på nätet",
+      "mal": "Var gränsen går för vad man får skriva om andra på nätet."
      }
     ]
    },

@@ -1,6 +1,6 @@
-# Läs och godkänn: Yttrandefrihet och integritet på nätet (åk 9)
+# Yttrandefrihet och integritet på nätet (åk 9)
 
-**Status:** färdigbyggd och kontrollerad 2026-12-29, men **inte publicerad**. Den väntar på att Mustafa läser den.
+**Status:** godkänd och publicerad 2026-12-29.
 
 Allt om personer och händelser i lektionen är påhittat.
 

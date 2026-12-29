@@ -1,6 +1,6 @@
 # Förslag: två små moment i svenska åk 7
 
-**Status:** väntar på Mustafas ja. Inget är ändrat i lektionerna.
+**Status:** godkänt och publicerat 2026-12-29. Fyra rader till i Referera en text har fått ordet nyckelord, så att allt stämmer: arbetsordningen, tipset om högläsning, stödet Fokus och bedömningen.
 
 Det nya står i **fet stil**. Texterna som eleverna läser, uppgifterna i nummerordning och tiderna är desamma.
 
