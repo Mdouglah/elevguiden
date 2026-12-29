@@ -1,6 +1,6 @@
 # Läs och godkänn: Inriktningar i kristendom, islam och judendom (religionskunskap åk 8)
 
-**Status:** färdigbyggd och kontrollerad 2026-12-29, men **inte publicerad**. Den väntar på att Mustafa läser den.
+**Status:** godkänd och publicerad 2026-12-29.
 
 Personerna i uppgifterna är påhittade. Beskrivningarna av inriktningarna bygger på källorna nedan.
 
