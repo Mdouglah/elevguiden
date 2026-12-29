@@ -1,6 +1,6 @@
 # Förslag: parallellhandling i Berättartekniker (åk 9)
 
-**Status:** förslag, väntar på Mustafas ja. Inget är ändrat i lektionen eller i Elevguiden.
+**Status:** godkänt och publicerat 2026-12-29. Två saker blev annorlunda än i tabellen, för att bladen ska rymmas på två sidor: orden i uppgift 4 står redan i tabellen (ingen tillbakablick, Yusuf berättade, ingen pelargon, parallellhandling med Yusuf), och cirkelbladets självbedömning slutar nu med ”en symbol” i stället för ”en symbol i en berättelse”.
 
 **Varför:** Lgr22 nämner parallellhandling bland berättarteknikerna i åk 7–9. Lektionen tar i dag upp tillbakablick, perspektiv och symbol, men inte parallellhandling.
 

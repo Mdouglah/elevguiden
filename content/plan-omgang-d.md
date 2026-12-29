@@ -1,6 +1,6 @@
 # Omgång D: upplägg (godkänt av Mustafa 2026-12-28)
 
-Tjugo ämnen i matematik, svenska och engelska åk 7–9. Varje ämne blir en lektion i Lektionsguiden (lärartext och elevmaterial i tre spår) och en del i Elevguiden med samma id. Samma mall och kvalitet som de befintliga. **D1, D2 och de fyra ämnena i D3 är byggda och publicerade 2026-12-28 och 2026-12-29. Momentet i Berättartekniker är ett förslag som väntar på ja. D4–D6 väntar på Mustafas ja, en omgång i taget.**
+Tjugo ämnen i matematik, svenska och engelska åk 7–9. Varje ämne blir en lektion i Lektionsguiden (lärartext och elevmaterial i tre spår) och en del i Elevguiden med samma id. Samma mall och kvalitet som de befintliga. **D1, D2 och D3 är byggda och publicerade 2026-12-28 och 2026-12-29. D4–D6 väntar på Mustafas ja, en omgång i taget.**
 Underlag: `kursplan-ma-sv-en.md` (jämförelsen med Lgr22). Efter omgång D finns 826 lektioner och 505 delar, om inget annat byggs emellan (i dag 806 och 485).
 
 ## Matematik (6)
@@ -55,7 +55,7 @@ Områdesnamnen i engelska är förkortade här. I apparna används de fulla namn
 |---|---|
 | D1 (klar) | Dividera bråk (8), Fart och kilopris (8), Pyramid, kon och klot (9) |
 | D2 (klar) | Gör en egen undersökning (8), Kongruens och konstruktion (8), Risk och chans (9), momentet i Vinkelsumman |
-| D3 (klar utom momentet) | Genrer (7), Dikter (8), Drama och teater (9), Författare och deras tid (9), momentet i Berättartekniker |
+| D3 (klar) | Genrer (7), Dikter (8), Drama och teater (9), Författare och deras tid (9), momentet i Berättartekniker |
 | D4 | Skriv en berättelse (7), Språken i Norden (8), Filmens språk (8), Yttrandefrihet och integritet (9), momenten i Referera en text och Nyhetsartikeln |
 | D5 | Friends and feelings (7), Right now or every day? (7), Say it clearly (8), momentet i Reading a short story |
 | D6 | Songs and poems (8), Many kinds of English (8), Find facts and improve your text (9) |

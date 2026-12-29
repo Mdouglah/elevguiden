@@ -853,7 +853,11 @@ const B1 = [
   V('Vad visar meningen ”Lägenheten var så tyst att kylskåpet hördes”?', 'Att Elin saknar sällskap',
     [['Att kylskåpet måste lagas','Säger texten att något är fel på det? När lägger man märke till ett sådant ljud?'],['Att grannarna har flyttat','Står det något om grannarna? Vem är det som är i lägenheten?']],
     ['När hör man ett kylskåp surra?','Tystnaden berättar om mer än ljud. Hur kan det kännas att bo där?'],
-    'Man hör kylskåpet när ingen pratar. Tystnaden visar att Elin är ensam, fast det inte står rakt ut.', { figure:LJUS })
+    'Man hör kylskåpet när ingen pratar. Tystnaden visar att Elin är ensam, fast det inte står rakt ut.', { figure:LJUS }),
+  V('”Nora letade efter mobilen i klassrummet. Samtidigt ringde den i en väska på bussen.” Vilken berättarteknik är det?', 'Parallellhandling',
+    [['Tillbakablick','Hoppar berättelsen bakåt i tiden? Titta på ordet ”samtidigt”.'],['Symbol','Står mobilen för något mer än en mobil? Titta på ordet ”samtidigt”.']],
+    ['Hur många händelser får vi följa?','Vilket ord visar när de två händelserna pågår?'],
+    'Vi får följa två händelser som pågår samtidigt: Nora i klassrummet och mobilen på bussen. Det kallas parallellhandling.')
 ];
 
 const B2 = [
@@ -892,7 +896,11 @@ const B2 = [
   V('Kylskåpet surrar även i slutet. Vad är det då som har förändrats?', 'Hur Elin upplever tystnaden',
     [['Hur starkt kylskåpet låter','Vad betyder ”som vanligt”? Vilket ord visar att det gäller en känsla?'],['Hur många som bor i lägenheten','Står det att någon har flyttat in? Vilket ord visar att det gäller en känsla?']],
     ['Har ljudet ändrats?','Vad är skillnaden mellan ”det var inte lika tyst” och ”det kändes inte lika tyst”?'],
-    'Ljudet är detsamma, men ordet ”kändes” visar att förändringen finns inne i Elin. Elin är inte lika ensam längre.', { figure:LJUS })
+    'Ljudet är detsamma, men ordet ”kändes” visar att förändringen finns inne i Elin. Elin är inte lika ensam längre.', { figure:LJUS }),
+  V('Nora letar efter sin mobil i klassrummet. Samtidigt ringer den i en väska på bussen. Varför blir det spännande när läsaren vet var mobilen är, men inte Nora?', 'Läsaren vet mer än Nora och undrar om hon hittar den.',
+    [['Läsaren vet mindre än Nora och måste gissa.','Vem vet att mobilen är på bussen: Nora eller läsaren?'],['Läsaren får veta vad som hände förra året.','Pågår händelserna samtidigt, eller har den ena hänt för länge sedan?']],
+    ['Vad vet läsaren som Nora inte vet?','Vad vill du veta när du har läst meningarna?'],
+    'I en parallellhandling kan läsaren veta mer än personerna. Då väntar man på att de också ska få veta.')
 ];
 
 const B3 = [
@@ -931,7 +939,11 @@ const B3 = [
   V('I början ser Elin lampan från sitt rum. I slutet sitter Elin i ljuset från den. Vad visar bytet av plats?', 'Elin har gått från att titta på till att vara med.',
     [['Elin har gått från att läsa mycket till att läsa lite.','Vad vet vi om hur mycket Elin läste förut? Vad har Elin i handen i slutet?'],['Elin har gått från att vara nyfiken till att vara nöjd.','Slutade nyfikenheten? Vilka finns runt Elin i slutet, jämfört med i början?']],
     ['Vilka finns runt Elin i början och i slutet?','Lampan är densamma. Vad betyder det att vara utanför ljuset och att vara inne i det?'],
-    'Platsen speglar förändringen: Elin var utanför gemenskapen och är nu en del av den. Så kan symbolen bära berättelsens tema.', { figure:LJUS })
+    'Platsen speglar förändringen: Elin var utanför gemenskapen och är nu en del av den. Så kan symbolen bära berättelsens tema.', { figure:LJUS }),
+  V('En författare växlar mellan Nora, som letar efter sin mobil, och väskan där den ringer. Växlingarna sker i allt kortare stycken. Vad blir effekten?', 'Tempot ökar, och det känns som att något snart ska hända.',
+    [['Tempot minskar, och läsaren får tid att vila.','Hur ofta byter berättelsen plats när styckena blir kortare?'],['Tempot är detsamma, för stycken påverkar inte läsaren.','Jämför med en film som klipper snabbare och snabbare. Vad händer med känslan?']],
+    ['Hur ofta byter vi plats när styckena är korta?','Tänk på en film som klipper fram och tillbaka allt snabbare.'],
+    'Korta stycken gör att berättelsen växlar oftare. Tempot ökar, och läsaren väntar sig att de två händelserna snart ska mötas.')
 ];
 
 /* ---------- Del 2: Litteratur förr och nu (svenska-ak9-litteratur-forr-och-nu) ---------- */
@@ -1366,7 +1378,8 @@ omrade({ arskurs:'9', amne:'svenska', omrade:'texter', namn:'Texter',
     'Berättartekniker är val som författaren gör för att styra vad läsaren vet, känner och förstår.',
     'En [[tillbakablick]] hoppar bakåt i tiden. Den förklarar ofta varför en person gör som den gör.',
     '[[Perspektivet|perspektiv]] avgör genom vems ögon vi ser. En [[jag-berättare]] vet bara det den själv ser och tänker, så läsaren kan tro fel tillsammans med berättaren.',
-    'En [[symbol]] är en sak som står för något mer. Ofta kommer saken tillbaka och förändras. När du [[tolkar|tolka]] en symbol behöver du ett [[belägg]] ur texten.'
+    'En [[symbol]] är en sak som står för något mer. Ofta kommer saken tillbaka och förändras. När du [[tolkar|tolka]] en symbol behöver du ett [[belägg]] ur texten.',
+    'I en [[parallellhandling]] växlar berättelsen mellan två händelser som pågår samtidigt. Då kan läsaren veta mer än personerna, och det blir ofta spännande.'
   ],
   exempel:{ titel:'Exempel: Tre tekniker i en mycket kort berättelse', steg:[
     'Berättelsen: ”Jag stannade vid bron. I trean hade jag vänt just här. Hiba stod på andra sidan med armarna i kors, säkert arg. – Jag väntar gärna, ropade Hiba. Jag gick över.”',
@@ -1379,7 +1392,8 @@ omrade({ arskurs:'9', amne:'svenska', omrade:'texter', namn:'Texter',
     'jag-berättare':'Den som berättar är med i berättelsen och säger jag.',
     'symbol':'En sak som står för något mer än sig själv.',
     'tolka':'Att fundera ut vad något betyder.',
-    'belägg':'Ett ställe i texten som visar att tolkningen stämmer.'
+    'belägg':'Ett ställe i texten som visar att tolkningen stämmer.',
+    'parallellhandling':'När berättelsen växlar mellan två händelser som pågår samtidigt.'
   },
   antal:8,
   spar:{ 1:B1, 2:B2, 3:B3 },

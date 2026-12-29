@@ -3455,7 +3455,7 @@ const STRUKTUR = {
      {
       "id": "svenska-ak9-berattartekniker",
       "titel": "Berättartekniker",
-      "mal": "Förklara hur tillbakablickar, perspektiv och symboler påverkar läsaren."
+      "mal": "Förklara hur tillbakablickar, parallellhandling, perspektiv och symboler påverkar läsaren."
      },
      {
       "id": "svenska-ak9-drama-och-teater",
