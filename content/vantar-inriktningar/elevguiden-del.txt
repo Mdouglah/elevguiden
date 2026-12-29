@@ -1,0 +1,28 @@
+    'religion-ak8-inriktningar': {
+      titel:'Inriktningar i kristendom, islam och judendom',
+      forklaring:[
+        'En [[inriktning]] är en grupp inom en religion. Inriktningarna delar det viktigaste, till exempel den heliga boken. De svarar ofta olika på tre frågor: Vem leder? Hur ska reglerna tolkas? Hur firar man?',
+        'I kristendomen är de [[katolska|katolsk]], [[ortodoxa|ortodox]] och [[protestantiska|protestantisk]] kyrkorna störst. [[Påven]] leder katolikerna. De ortodoxa kyrkorna är självständiga och har [[ikoner|ikon]]. De protestantiska växte fram under [[reformationen]].',
+        'I islam är [[sunni]] störst och [[shia]] näst störst. De blev oense om vem som skulle leda efter Muhammed. På [[ashura]] sörjer många shiamuslimer Husayn.',
+        'I judendomen skiljer sig synen på de religiösa lagarna. I ortodox judendom gäller de som förut. I [[konservativ]] judendom kan de tolkas på nytt. I [[reformjudendom]] väljer var och en mer själv. Ingen inriktning är mer rätt än en annan, och människor i samma inriktning lever på olika sätt.'
+      ],
+      exempel:{ titel:'Exempel: Jämför på ett rättvist sätt', steg:[
+        'Uppgiften är att jämföra en katolsk kyrka och en frikyrka i samma stad.',
+        'Börja med det gemensamma: båda är kristna, läser Bibeln och firar jul och påsk.',
+        'Välj sedan en fråga, till exempel vem som leder. Den katolska kyrkan hör till en världskyrka med påven. Frikyrkan bestämmer mycket själv.',
+        'Kontrollera orden: skriv ”många” och ”ofta”, och döm inte. Slutsats: samma religion, men olika sätt att organisera sig.'] },
+      ord:{ 'inriktning':'En grupp inom en religion som tolkar en del på sitt sätt.', 'katolsk':'Hör till den katolska kyrkan, som är störst i kristendomen.', 'ortodox':'Betyder ungefär ”rätt lära”. Används om en del kyrkor och om en inriktning i judendomen.', 'protestantisk':'Hör till de kyrkor som växte fram på 1500-talet, till exempel Svenska kyrkan.',
+        'påven':'Ledaren för den katolska kyrkan. Bor i Vatikanstaten i Rom.', 'ikon':'En målad helig bild i ortodoxa kyrkor.', 'reformationen':'Förändringarna i kyrkan på 1500-talet som ledde till de protestantiska kyrkorna.', 'sunni':'Den största inriktningen i islam.', 'shia':'Den näst största inriktningen i islam.',
+        'ashura':'En dag då många shiamuslimer sörjer Husayn. Många sunnimuslimer fastar då.', 'imam':'Den som leder bönen. I shia också en av ledarna efter Muhammed.', 'konservativ':'Vill bevara. En inriktning i judendomen som också kallas masorti.', 'reformjudendom':'En inriktning i judendomen där var och en väljer mer själv hur reglerna följs.', 'rabbin':'En lärare och ledare i judendomen.', 'sabbat':'Judendomens vilodag, från fredag kväll till lördag kväll.', 'frikyrka':'En protestantisk kyrka som är fristående från Svenska kyrkan.' },
+      antal:8, spar:{ 1:I1, 2:I2, 3:I3 },
+      skriv:{
+        uppgift:'Marek går i en katolsk kyrka och Signe i Svenska kyrkan. De ska berätta för en klass om vad som är lika och olika i deras kyrkor. Skriv vad de kan säga. Förklara också vad en av skillnaderna beror på. Skriv 6–8 meningar.',
+        checklista:['Jag skriver minst en likhet och en skillnad.','Jag förklarar vad en skillnad beror på.','Jag använder och förklarar ett ämnesord.','Jag skriver utan att döma.','Jag har skrivit 6–8 meningar.'],
+        exempel:'Båda kyrkorna …, men i den katolska kyrkan … Det beror på att …',
+        modell:{
+          1:'Marek och Signe är båda kristna. I båda kyrkorna läser man Bibeln och firar påsk. I den katolska kyrkan är påven ledare. Påven är den som leder katoliker i hela världen. Svenska kyrkan har inte påven som ledare. Det beror på att den skildes från den katolska kyrkan på 1500-talet.',
+          2:'Marek och Signe börjar med det som är lika. Båda kyrkorna tror på Jesus, läser Bibeln och döper barn. Sedan berättar Marek att prästen i den katolska kyrkan är en man som inte är gift. Signe berättar att prästen i Svenska kyrkan är en kvinna. Skillnaden beror på att kyrkorna tolkar traditionen olika. Svenska kyrkan är protestantisk, alltså en av kyrkorna som växte fram på 1500-talet. Den har kunnat fatta egna beslut sedan dess.',
+          3:'Marek och Signe hör till samma religion men till olika inriktningar, alltså grupper som tolkar en del på sitt sätt. Båda kyrkorna har Bibeln, dopet och nattvarden. Den tydligaste skillnaden är vem som leder. Marek berättar att påvens beslut gäller katoliker i hela världen. Signe berättar att Svenska kyrkan bestämmer själv genom ett kyrkomöte. Det beror på reformationen på 1500-talet, då kyrkan i Sverige bröt med påven. Därför kan Svenska kyrkan ha kvinnor som präster, medan den katolska kyrkan inte har det. Ingen av dem säger att den andra gör fel, och båda vet att medlemmarna i deras egen kyrka kan tycka olika.'
+        }
+      }
+    }

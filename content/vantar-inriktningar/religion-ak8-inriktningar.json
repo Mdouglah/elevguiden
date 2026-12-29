@@ -1,0 +1,694 @@
+{
+  "id": "religion-ak8-inriktningar",
+  "titel": "Inriktningar i kristendom, islam och judendom",
+  "version": "1.0",
+  "amne": "Religionskunskap",
+  "arskurs": 8,
+  "omrade": "Religioner och andra livsåskådningar",
+  "tid": 60,
+  "kortversion": {
+    "tid": 40,
+    "lektionsgang": [
+      {
+        "tid": "0–3",
+        "rubrik": "Start: vad står på skyltarna?",
+        "text": "Visa bilden före. ”Vad kan stå där det är frågetecken?”",
+        "andring": "kortad"
+      },
+      {
+        "tid": "3–11",
+        "rubrik": "Kort genomgång",
+        "text": "Visa bilden efter. Gå igenom det gemensamma och ordet inriktning.",
+        "andring": "kortad"
+      },
+      {
+        "tid": "11–20",
+        "rubrik": "Korten i par",
+        "text": "Dela ut bladen och korten. Paren gör uppgift 1.",
+        "andring": "kortad"
+      },
+      {
+        "tid": "20–33",
+        "rubrik": "Du gör",
+        "text": "Det räcker med Start 1–2, Fortsätt 1–2 och Fördjupa 1–2. Du börjar vid cirkelbladen.",
+        "andring": "kortad"
+      },
+      {
+        "tid": "33–36",
+        "rubrik": "Samling",
+        "text": "”Vad är gemensamt trots skillnaderna?”",
+        "andring": "kortad"
+      },
+      {
+        "tid": "36–40",
+        "rubrik": "Avslut",
+        "text": "”Vad har jag lärt mig idag?” Exit ticket.",
+        "andring": "kvar"
+      }
+    ],
+    "flyttas": "Start 3, Fortsätt 3 samt Fördjupa 3 och 4 görs i början av nästa lektion."
+  },
+  "lgr22": {
+    "centraltInnehall": "Religionskunskap åk 7–9, religioner och andra livsåskådningar: centrala tankegångar och utmärkande drag i kristendomens, islams och judendomens inriktningar (sammanfattat med egna ord).",
+    "formaga": "Jämföra inriktningar inom religioner och resonera om likheter och skillnader.",
+    "kursplanekod": "GRGRREL01",
+    "kommentar": "Kontrollera exakt formulering i kursplanen (GRGRREL01) på skolverket.se. Gäller Lgr22 till och med juni 2028."
+  },
+  "nyckelord": [
+    "inriktning",
+    "katolsk",
+    "ortodox",
+    "protestantisk",
+    "sunni",
+    "shia",
+    "reformjudendom"
+  ],
+  "arbetsform": "par",
+  "status": {
+    "faktakontroll": "kontrollerad",
+    "faktakallor": "Pew Research Center (kristna inriktningar 2011, sunni och shia 2009, judar i USA 2021), svenska Wikipedia (katolska, ortodoxa och protestantiska kyrkor, Svenska kyrkan, sunni, shia, ashura, ortodox, konservativ och reformjudendom), engelska Wikipedia (kvinnor som rabbiner, elektricitet på sabbaten, präster och äktenskap, dop av troende)",
+    "giltighet": "Lgr22 t.o.m. 2028-06-30"
+  },
+  "andringslogg": [
+    {
+      "version": "1.0",
+      "datum": "2026-12-29",
+      "vad": "Första versionen"
+    }
+  ],
+  "snabbvy": {
+    "mal": "Idag ska vi lära oss att beskriva några inriktningar och ge exempel på vad som är lika och olika inom samma religion.",
+    "karna": "Kristendomen, islam och judendomen har flera inriktningar. Inriktningarna i en religion delar det viktigaste, till exempel den heliga boken. De skiljer sig i frågor om vem som leder, hur reglerna tolkas och hur man firar. Ingen inriktning är mer rätt än en annan, och människor inom samma inriktning kan leva på olika sätt.",
+    "bild": {
+      "fil": "re8inr-trad.svg",
+      "alt": "Tre stolpar: Kristendom, Islam och Judendom. Nederst står det gemensamma. Kristendom: Jesus, Bibeln och dopet. Islam: en Gud, Koranen och Muhammed. Judendom: en Gud, Toran och sabbaten. Skyltarna ovanför har frågetecken.",
+      "altEfter": "Samma stolpar med inriktningar på skyltarna. Kristendom: katolska, ortodoxa, protestantiska. Islam: sunni, shia. Judendom: ortodox, konservativ, reform.",
+      "lagen": "fore-efter",
+      "knapp": {
+        "visa": "Visa inriktningarna",
+        "dolj": "Dölj inriktningarna"
+      },
+      "tips": "Börja nerifrån: ”Vad har alla kristna kyrkor gemensamt?” Dölj inriktningarna när paren börjar med korten, för uppgift 1 frågar efter religionen."
+    },
+    "forbered": [
+      "Skriv ut och klipp isär korten, ett set per par. Kort 9 används bara till bladet med triangeln",
+      "Läs avsnittet Känsligt i fördjupningen. Elever i klassen kan höra till inriktningarna",
+      "Bestäm samtalsregler: vi beskriver, vi dömer inte"
+    ],
+    "lektionsgang": [
+      {
+        "tid": "0–5",
+        "rubrik": "Start: vad står på skyltarna?",
+        "text": "Visa bilden före. ”Vad kan stå där det är frågetecken?” Eleverna pratar i par."
+      },
+      {
+        "tid": "5–16",
+        "rubrik": "Kort genomgång",
+        "text": "Visa bilden efter. Börja med det gemensamma. Förklara att en inriktning är en grupp inom en religion. Ge tre frågor som inriktningar ofta svarar olika på: Vem leder? Hur ska reglerna tolkas? Hur firar man? Säg att det finns fler inriktningar än de på bilden. Dölj inriktningarna."
+      },
+      {
+        "tid": "16–28",
+        "rubrik": "Korten i par",
+        "text": "Dela ut bladen och korten. Paren gör uppgift 1. ”Vilket ord visar vilken religion det är?”"
+      },
+      {
+        "tid": "28–48",
+        "rubrik": "Du gör",
+        "text": "Eleverna gör resten av sitt blad. Du börjar vid cirkelbladen. Uppgift 1 är samma på alla blad."
+      },
+      {
+        "tid": "48–56",
+        "rubrik": "Samling",
+        "text": "”Vad är gemensamt trots skillnaderna? Hittade ni något som är lika i två olika religioner?”"
+      },
+      {
+        "tid": "56–60",
+        "rubrik": "Avslut",
+        "text": "”Vad har jag lärt mig idag?” Exit ticket."
+      }
+    ],
+    "sparen": {
+      "start": "Läsa korten, jämföra två inriktningar och skriva klart meningar.",
+      "fortsatt": "Läsa korten, jämföra två inriktningar och rätta meningar som säger ”alla”.",
+      "fordjupa": "Läsa korten, jämföra, hitta mönster mellan religionerna och förklara vad delningarna handlade om."
+    },
+    "sparTips": "Uppgift 1 är samma på alla blad, och alla par använder kort 1–8.",
+    "lararensTid": "Under korten: lyssna efter ord som ”konstig” eller ”fel” och byt dem mot ”annorlunda tolkning”. Under Du gör: börja hos cirkelbladen och jämför två kort tillsammans, gå sedan till triangelbladen och fråga om samma mönster finns i flera religioner.",
+    "skrivUt": [
+      "Elevbladen, ungefär lika många av varje plus några extra",
+      "Korten, ett set per par",
+      "Stödbladen för de behov du valt",
+      "Exit tickets"
+    ]
+  },
+  "behov": {
+    "las": "Läs korten högt eller låt paret läsa ett kort var. Eleven kan lägga korten i tre högar efter religion innan den skriver.",
+    "fokus": "Börja med en religion i taget: kort 1–3, sedan 4–5 och sist 6–8.",
+    "forutsagbarhet": "Gör kort 1 tillsammans på tavlan. Säg att ingen behöver berätta om sin egen tro.",
+    "svenska": "Gå igenom inriktning, tolka och gemensam med bildordlistan. Öva meningen: ”Båda …, men i den ena … och i den andra …”.",
+    "utmaning": "Eleven går till triangelbladet. Extra uppgift: ”Ordet ortodox finns i två religioner. Ta reda på vad det betyder och varför det används i båda.”",
+    "sjalvtillit": "Det räcker att jämföra två kort ordentligt. Beröm när eleven skriver ”många” eller ”oftast”."
+  },
+  "fordjupning": {
+    "fakta": [
+      "En inriktning är en grupp inom en religion som delar det viktigaste med de andra men tolkar en del på sitt sätt.",
+      "Kristendomen: ungefär hälften av alla kristna är katoliker, 37 procent protestanter och 12 procent ortodoxa. År 1054 räknas ofta som året då kyrkorna i öst och väst skildes åt. Protestantiska kyrkor växte fram under reformationen på 1500-talet.",
+      "Islam: 85–90 procent av muslimerna är sunnimuslimer och 10–15 procent shiamuslimer. Efter Muhammeds död år 632 blev man oense om vem som skulle leda. Shiamuslimer menar att ledarskapet hörde till Ali och hans familj.",
+      "Judendomen: ortodox, konservativ och reformjudendom skiljer sig främst i hur de religiösa lagarna tolkas. Reformjudendomen växte fram i Tyskland på 1800-talet, och den konservativa kom som en reaktion på den.",
+      "Kvinnor kan bli präster i Svenska kyrkan sedan 1958 och rabbiner i reformjudendom sedan 1970-talet och i konservativ judendom sedan 1985. Katolska och ortodoxa kyrkor har bara män som präster.",
+      "Alla troende väljer inte en inriktning. I USA säger ungefär en tredjedel av judarna att de inte hör till någon."
+    ],
+    "faktaNotering": "Bilden och korten är förenklade. Det finns fler inriktningar, till exempel ibaditer i Oman, och sufism är en andlig väg som finns bland både sunni- och shiamuslimer. Några kristna grupper döper inte. Frikyrkor räknas till de protestantiska. Andelarna av kristna är från 2010 och kan ha ändrats. Siffrorna för sunni och shia är uppskattningar. En liten men växande grupp ortodoxa judar har kvinnor som rabbiner, och det är omdiskuterat. Första kända kvinnliga rabbinen var Regina Jonas i Tyskland på 1930-talet. ”Ortodox” betyder ungefär rätt lära, och de ortodoxa kristna och de ortodoxa judarna hör inte ihop.",
+    "facit": [
+      {
+        "var": "Uppgift 1 (alla blad)",
+        "svar": "1 Katolska kyrkan: kristendom, påven. 2 Ortodoxa kyrkor: kristendom, ikoner och ingen gemensam ledare. 3 Protestantiska kyrkor: kristendom, många olika kyrkor och Bibeln i centrum. 4 Sunni: islam, den största inriktningen. 5 Shia: islam, Ali och imamerna, ashura. 6 Ortodox judendom: judendom, lagarna gäller som de alltid har gjort. 7 Konservativ judendom: judendom, lagarna gäller men kan tolkas på nytt. 8 Reformjudendom: judendom, var och en väljer mer själv.",
+        "kommentar": "Godta andra saker som står på korten."
+      },
+      {
+        "var": "Start 2",
+        "svar": "Till exempel katolska och protestantiska kyrkor. Lika: Jesus och Bibeln. Olika: katoliker har påven som ledare, men protestantiska kyrkor har ingen gemensam ledare."
+      },
+      {
+        "var": "Start 3",
+        "svar": "En inriktning är en grupp inom en religion. Sunni och shia hör till islam. Alla tre judiska inriktningarna läser Toran."
+      },
+      {
+        "var": "Fortsätt 2 och Fördjupa 2",
+        "svar": "Till exempel sunni och shia. Lika: båda läser Koranen och ber. Olika: shiamuslimer ser Ali och imamerna som de rätta ledarna. Skillnaden handlar om vem som leder."
+      },
+      {
+        "var": "Fortsätt 3",
+        "svar": "a) Många kristna, katolikerna, har påven som ledare. b) En del judar låter bilen stå på sabbaten, särskilt ortodoxa. c) Ashura är en stor sorgedag för många shiamuslimer. Många sunnimuslimer fastar i stället den dagen."
+      },
+      {
+        "var": "Fördjupa 3",
+        "svar": "Till exempel: i både kristendom och judendom är man oense om kvinnor kan leda gudstjänsten. I både kristendom och islam har man varit oense om vem som ska leda. I flera religioner finns både de som vill bevara och de som vill tolka på nytt."
+      },
+      {
+        "var": "Fördjupa 4",
+        "svar": "632 och 1054 handlade mycket om ledarskap. På 1500-talet gällde det både ledarskap och hur Bibeln skulle tolkas. På 1800-talet gällde det hur reglerna skulle passa i ett nytt samhälle."
+      },
+      {
+        "var": "Mer utmaning (extrauppgift)",
+        "svar": "Ortodox kommer från grekiskan och betyder ungefär rätt lära. Båda använder ordet för att visa att de håller fast vid en gammal tradition, men de hör inte ihop."
+      },
+      {
+        "var": "Exit ticket 1",
+        "svar": "Till exempel sunni och shia i islam, eller katolska och ortodoxa i kristendomen."
+      },
+      {
+        "var": "Exit ticket 2",
+        "svar": "Till exempel: båda läser Koranen, men de ser olika på vem som skulle leda efter Muhammed."
+      }
+    ],
+    "bedomning": {
+      "kan": "Beskriver minst två inriktningar, ger en likhet och en skillnad och förklarar vad skillnaden handlar om, utan att döma.",
+      "nastan": "Nämner inriktningar och en skillnad men glömmer det gemensamma.",
+      "inteAn": "Ser inriktningarna som olika religioner. Börja nerifrån i bilden med det gemensamma."
+    },
+    "kanslighet": "Elever kan höra till inriktningarna, och en del har erfarenhet av konflikter mellan grupper. Fråga aldrig vilken inriktning någon hör till. Beskriv ingen inriktning som mer rätt, mer modern eller mer sträng. Konflikter mellan inriktningar har ofta också handlat om makt och politik, och troende i dag bär inte skulden för dem. Visa inga bilder av profeten Muhammed. Frågan om kvinnor som ledare väcker åsikter: låt eleverna beskriva vad olika grupper anser och varför, inte rösta om vem som har rätt. Judehat och muslimhat bemöts direkt enligt skolans värdegrund.",
+    "hinder": [
+      "Eleven tror att inriktningarna är olika religioner.",
+      "Eleven tror att sunni och shia alltid är fiender.",
+      "Eleven tror att ortodoxa kristna och ortodoxa judar hör ihop.",
+      "Eleven tror att alla i en inriktning lever likadant."
+    ],
+    "formuleringar": [
+      "”Vad har de gemensamt?”",
+      "”Vem leder, hur tolkar man, hur firar man?”",
+      "”Säg ’många’ eller ’oftast’ i den meningen.”"
+    ],
+    "omDa": [
+      {
+        "om": "någon frågar vilken inriktning som är den rätta",
+        "da": "svarar du att skolan beskriver och jämför men inte väljer."
+      },
+      {
+        "om": "en elev pekar ut en klasskamrats tro",
+        "da": "säger du att ingen behöver berätta, och går tillbaka till kortet."
+      },
+      {
+        "om": "samtalet börjar handla om krig",
+        "da": "säger du att konflikter har flera orsaker, och att många från olika inriktningar lever som grannar och familjer."
+      },
+      {
+        "om": "ett par blir klart tidigt",
+        "da": "hittar paret två kort från olika religioner som liknar varandra."
+      }
+    ],
+    "uppfoljning": "Sortera exit tickets: kan, nästan, inte än. Eleverna i högen ”inte än” sorterar kort 1–8 efter religion och säger en likhet i varje hög. Bygger vidare på Kristendomen (religion-ak4-kristendomen), Judendomen (religion-ak5-judendomen) och Islam (religion-ak6-islam). Jämför gärna med riktningarna i Buddhismen (religion-ak8-buddhismen)."
+  },
+  "elevmaterial": {
+    "tips": "Fråga dig: Vem leder? Hur tolkas reglerna? Hur firar man?",
+    "gemensamt": [
+      {
+        "typ": "arbetskort",
+        "titel": "Inriktningar",
+        "knapp": "Kort",
+        "instruktion": "Ett set per par. Korten beskriver vad som är vanligt, inte hur alla lever. Alla tre bladen använder kort 1–8. Kort 9 används bara till bladet med triangeln.",
+        "kort": [
+          {
+            "nr": 1,
+            "rubrik": "Katolska kyrkan",
+            "text": "Ungefär hälften av alla kristna är katoliker. Påven i Rom är ledare för katoliker i hela världen. Gudstjänsten kallas mässa. Prästerna är män och gifter sig oftast inte."
+          },
+          {
+            "nr": 2,
+            "rubrik": "Ortodoxa kyrkor",
+            "text": "De är vanliga i till exempel Grekland, Serbien och Ryssland. Länderna har egna kyrkor utan en gemensam ledare. I kyrkorna finns ikoner, målade heliga bilder av Jesus och helgon. Prästerna är män och kan vara gifta."
+          },
+          {
+            "nr": 3,
+            "rubrik": "Protestantiska kyrkor",
+            "text": "Här finns många olika kristna kyrkor, till exempel Svenska kyrkan och frikyrkor. De har ingen gemensam ledare. Bibeln står i centrum. I Svenska kyrkan kan både kvinnor och män vara präster. I en del frikyrkor döps man först när man själv väljer det."
+          },
+          {
+            "nr": 4,
+            "rubrik": "Sunni",
+            "text": "De flesta muslimer är sunnimuslimer. Ordet kommer av sunna, som är profeten Muhammeds föredöme. Efter Muhammeds död fick Abu Bakr leda muslimerna. En imam är den som leder bönen."
+          },
+          {
+            "nr": 5,
+            "rubrik": "Shia",
+            "text": "Den näst största inriktningen i islam. Shiamuslimer menar att Ali, som var gift med Muhammeds dotter, skulle ha lett muslimerna. Ali och hans efterföljare kallas imamer. På dagen ashura sörjer många Alis son Husayn."
+          },
+          {
+            "nr": 6,
+            "rubrik": "Ortodox judendom",
+            "text": "Ortodoxa judar menar att Toran och de religiösa lagarna kommer från Gud och gäller som förut. På sabbaten använder många inte bil eller strömbrytare. I synagogan sitter kvinnor och män ofta var för sig. Rabbinen är oftast en man."
+          },
+          {
+            "nr": 7,
+            "rubrik": "Konservativ judendom",
+            "text": "Här menar man att de religiösa lagarna gäller men kan tolkas på nytt när samhället förändras. I de flesta församlingar sitter kvinnor och män tillsammans, och kvinnor kan vara rabbiner. Utanför USA kallas inriktningen ofta masorti."
+          },
+          {
+            "nr": 8,
+            "rubrik": "Reformjudendom",
+            "text": "Var och en får fundera över hur de religiösa reglerna ska följas. Att handla rätt mot andra är viktigt. Bönerna läses ofta på landets eget språk. Kvinnor och män kan vara rabbiner."
+          },
+          {
+            "nr": 9,
+            "rubrik": "Så delades det",
+            "text": "År 632: Muhammed dör, och muslimerna blir oense om vem som ska leda. År 1054: kyrkorna i öst och väst skiljs åt, bland annat för att de är oense om påvens makt. 1500-talet: Martin Luther och andra kräver förändringar i kyrkan. 1800-talet: en del judar i Tyskland vill ändra gudstjänsten så att den passar en ny tid.",
+            "endastFordjupa": true
+          }
+        ]
+      }
+    ],
+    "blad": {
+      "start": {
+        "symbol": "cirkel",
+        "rubrik": "Inriktningar",
+        "ordlista": [
+          {
+            "ord": "inriktning",
+            "forklaring": "en grupp inom en religion som tolkar en del på sitt sätt"
+          },
+          {
+            "ord": "tolka",
+            "forklaring": "att förstå och förklara vad något betyder"
+          },
+          {
+            "ord": "rabbin",
+            "forklaring": "en lärare och ledare i judendomen"
+          }
+        ],
+        "steg": [
+          "Läs korten och fyll i tabellen.",
+          "Jämför två inriktningar i samma religion.",
+          "Skriv klart meningarna."
+        ],
+        "uppgift": [
+          {
+            "typ": "rubrik",
+            "text": "1. Åtta inriktningar"
+          },
+          {
+            "typ": "text",
+            "text": "Läs korten. Skriv religionen och en sak som är särskild för inriktningen."
+          },
+          {
+            "typ": "tabell",
+            "kolumner": [
+              "Kort",
+              "Religion",
+              "Det här är särskilt"
+            ],
+            "celler": [
+              [
+                "1",
+                "",
+                ""
+              ],
+              [
+                "2",
+                "",
+                ""
+              ],
+              [
+                "3",
+                "",
+                ""
+              ],
+              [
+                "4",
+                "",
+                ""
+              ],
+              [
+                "5",
+                "",
+                ""
+              ],
+              [
+                "6",
+                "",
+                ""
+              ],
+              [
+                "7",
+                "",
+                ""
+              ],
+              [
+                "8",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "typ": "rubrik",
+            "text": "2. Jämför två kort från samma religion"
+          },
+          {
+            "typ": "skrivrader",
+            "start": "Jag väljer:",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "Det här är lika:",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "Det här är olika:",
+            "antal": 1
+          },
+          {
+            "typ": "rubrik",
+            "text": "3. Skriv klart"
+          },
+          {
+            "typ": "ordbank",
+            "rubrik": "Välj bland:",
+            "text": "grupp – islam – Toran"
+          },
+          {
+            "typ": "skrivrader",
+            "start": "En inriktning är en … inom en religion:",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "Sunni och shia hör till",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "Alla tre judiska inriktningarna läser",
+            "antal": 1
+          }
+        ],
+        "narDuArKlar": "Rita ett eget märke för frågan ”Vem leder?” och ett för frågan ”Hur firar man?”.",
+        "sjalvbedomning": "Jag kan ge exempel på något som är lika och något som är olika inom en religion."
+      },
+      "fortsatt": {
+        "symbol": "fyrkant",
+        "rubrik": "Inriktningar",
+        "steg": [
+          "Läs korten och fyll i tabellen.",
+          "Jämför två inriktningar i samma religion.",
+          "Rätta meningarna."
+        ],
+        "uppgift": [
+          {
+            "typ": "rubrik",
+            "text": "1. Åtta inriktningar"
+          },
+          {
+            "typ": "text",
+            "text": "Läs korten. Skriv religionen och en sak som är särskild för inriktningen."
+          },
+          {
+            "typ": "tabell",
+            "kolumner": [
+              "Kort",
+              "Religion",
+              "Det här är särskilt"
+            ],
+            "celler": [
+              [
+                "1",
+                "",
+                ""
+              ],
+              [
+                "2",
+                "",
+                ""
+              ],
+              [
+                "3",
+                "",
+                ""
+              ],
+              [
+                "4",
+                "",
+                ""
+              ],
+              [
+                "5",
+                "",
+                ""
+              ],
+              [
+                "6",
+                "",
+                ""
+              ],
+              [
+                "7",
+                "",
+                ""
+              ],
+              [
+                "8",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "typ": "rubrik",
+            "text": "2. Jämför två kort från samma religion"
+          },
+          {
+            "typ": "text",
+            "text": "Vad är lika och vad är olika? Handlar skillnaden om vem som leder, hur man tolkar eller hur man firar?"
+          },
+          {
+            "typ": "skrivrader",
+            "antal": 3
+          },
+          {
+            "typ": "rubrik",
+            "text": "3. Rätta meningarna"
+          },
+          {
+            "typ": "skrivrader",
+            "start": "a) Alla kristna har påven som ledare.",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "b) Judar åker inte bil på sabbaten.",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "c) Muslimer sörjer på ashura.",
+            "antal": 1
+          }
+        ],
+        "narDuArKlar": "Skriv en egen mening med felet ”alla” och låt en kompis rätta den. Prova sedan bladet med triangeln om du vill.",
+        "sjalvbedomning": "Jag kan jämföra inriktningar och skriva så att det blir rättvist."
+      },
+      "fordjupa": {
+        "symbol": "triangel",
+        "rubrik": "Inriktningar",
+        "steg": [
+          "Läs korten och fyll i tabellen.",
+          "Jämför två inriktningar i samma religion.",
+          "Hitta samma mönster i två religioner.",
+          "Förklara vad delningarna handlade om."
+        ],
+        "uppgift": [
+          {
+            "typ": "rubrik",
+            "text": "1. Åtta inriktningar"
+          },
+          {
+            "typ": "text",
+            "text": "Läs korten. Skriv religionen och en sak som är särskild för inriktningen."
+          },
+          {
+            "typ": "tabell",
+            "kolumner": [
+              "Kort",
+              "Religion",
+              "Det här är särskilt"
+            ],
+            "celler": [
+              [
+                "1",
+                "",
+                ""
+              ],
+              [
+                "2",
+                "",
+                ""
+              ],
+              [
+                "3",
+                "",
+                ""
+              ],
+              [
+                "4",
+                "",
+                ""
+              ],
+              [
+                "5",
+                "",
+                ""
+              ],
+              [
+                "6",
+                "",
+                ""
+              ],
+              [
+                "7",
+                "",
+                ""
+              ],
+              [
+                "8",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "typ": "rubrik",
+            "text": "2. Jämför två kort från samma religion"
+          },
+          {
+            "typ": "text",
+            "text": "Vad är lika, vad är olika och vad handlar skillnaden om?"
+          },
+          {
+            "typ": "skrivrader",
+            "antal": 2
+          },
+          {
+            "typ": "rubrik",
+            "text": "3. Samma mönster"
+          },
+          {
+            "typ": "text",
+            "text": "Hitta en fråga som man är oense om i två olika religioner."
+          },
+          {
+            "typ": "skrivrader",
+            "antal": 2
+          },
+          {
+            "typ": "rubrik",
+            "text": "4. Vad handlade det om?"
+          },
+          {
+            "typ": "text",
+            "text": "Läs kort 9. Handlade delningarna om ledarskap, tolkning eller en ny tid? Ge två exempel."
+          },
+          {
+            "typ": "skrivrader",
+            "antal": 2
+          }
+        ],
+        "narDuArKlar": "Varför tror du att stora religioner nästan alltid får flera inriktningar? Skriv två orsaker.",
+        "sjalvbedomning": "Jag kan se mönster i hur inriktningar skiljer sig och förklara varför."
+      }
+    },
+    "bildordlista": [
+      {
+        "ord": "inriktning",
+        "forklaring": "en grupp inom en religion som tolkar en del på sitt sätt",
+        "bild": "re8inr-ord-inriktning.svg"
+      },
+      {
+        "ord": "påve",
+        "forklaring": "ledaren för den katolska kyrkan; nycklarna är påvens symbol",
+        "bild": "re8inr-ord-pave.svg"
+      },
+      {
+        "ord": "ikon",
+        "forklaring": "en målad helig bild i ortodoxa kyrkor",
+        "bild": "re8inr-ord-ikon.svg"
+      },
+      {
+        "ord": "reformationen",
+        "forklaring": "förändringarna i kyrkan på 1500-talet som ledde till protestantiska kyrkor",
+        "bild": "re8inr-ord-reformationen.svg"
+      },
+      {
+        "ord": "imam",
+        "forklaring": "den som leder bönen; i shia också en av ledarna efter Muhammed",
+        "bild": "re8inr-ord-imam.svg"
+      },
+      {
+        "ord": "sabbat",
+        "forklaring": "judendomens vilodag, från fredag kväll till lördag kväll",
+        "bild": "re8inr-ord-sabbat.svg"
+      },
+      {
+        "ord": "rabbin",
+        "forklaring": "en lärare och ledare i judendomen; bilden visar en Torarulle",
+        "bild": "re8inr-ord-rabbin.svg"
+      }
+    ],
+    "arbetsordning": {
+      "punkter": [
+        "Jag tittar på skyltarna och gissar.",
+        "Jag lyssnar när läraren berättar vad som är gemensamt.",
+        "Jag läser korten med en kompis och fyller i tabellen.",
+        "Jag arbetar på mitt blad.",
+        "Vi pratar om vad som är gemensamt trots skillnaderna.",
+        "Jag skriver min exit ticket. Sedan är lektionen slut."
+      ],
+      "omJagFastnar": "Jag väljer två kort från samma religion och frågar: Vem leder? Hur tolkar man? Hur firar man? Annars räcker jag upp handen."
+    },
+    "exitTicket": [
+      "Skriv namnet på två inriktningar i samma religion.",
+      "Vad är lika och vad är olika mellan dem?",
+      "Vad har jag lärt mig idag?"
+    ]
+  }
+}
