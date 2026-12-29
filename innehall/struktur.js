@@ -2893,6 +2893,16 @@ const STRUKTUR = {
       "id": "engelska-ak8-skim-and-scan",
       "titel": "Skim and scan",
       "mal": "Skumläsa och sökläsa för att hitta information snabbt i en text."
+     },
+     {
+      "id": "engelska-ak8-songs-and-poems",
+      "titel": "Songs and poems",
+      "mal": "Förstå en sång och en dikt på engelska och berätta vad de handlar om."
+     },
+     {
+      "id": "engelska-ak8-kinds-of-english",
+      "titel": "Many kinds of English",
+      "mal": "Engelska kan låta och skrivas olika i olika länder och hur man förstår ord man inte känner igen."
      }
     ]
    },
@@ -3588,6 +3598,11 @@ const STRUKTUR = {
       "id": "engelska-ak9-debate",
       "titel": "Debate",
       "mal": "Argumentera och bemöta andra i en debatt."
+     },
+     {
+      "id": "engelska-ak9-find-facts-improve-text",
+      "titel": "Find facts and improve your text",
+      "mal": "Välja bra källor på engelska och att göra vår egen text bättre."
      }
     ]
    }

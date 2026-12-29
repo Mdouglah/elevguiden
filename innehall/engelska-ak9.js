@@ -1069,13 +1069,141 @@ const D3 = [
     'Svaret tar kön på allvar, visar en annan lösning och ger ett eget skäl: skoldagen blir inte längre. Då behövs inte förslaget.', EN)
 ];
 
+/* ---------- Ny del: Find facts and improve your text (engelska-ak9-find-facts-improve-text) ---------- */
+/* Uppgifterna om guldfiskar är kontrollerade hos BBC Wildlife (discoverwildlife.com) och Live Science, december 2026.
+   Affären, tidningen och personerna är påhittade. */
+const KALLOR = TEXT('Do goldfish forget everything?', [
+  'A. Bubbles Pet Shop, website: Goldfish forget everything after three seconds, so they are never bored. A small bowl is all they need. Buy one today! (No name. No date.)',
+  'B. Young Science, magazine, May 2026, by Nora Field, science writer: Many people believe that goldfish only remember for three seconds. Scientists have shown that this is wrong. At the University of Plymouth, goldfish learned to push a lever to get food. When the lever only worked for one hour a day, the fish learned when to come. Goldfish can remember things for at least three months.',
+  'C. A comment online by fishfan09: my cousin’s goldfish swims into the same plant every day. so of course they have no memory!!']);
+const KL = 'Läs källorna och svara på frågan.', BRA = 'Välj det som gör texten bättre.';
+
+const FI1 = [
+  V(KL, 'Which source gives the name of the writer?', 'Source B',
+    [['Source A','Leta efter ett namn på en person. Vad står i parentesen sist?'],['Source C','Är ”fishfan09” ett riktigt namn?']],
+    ['Leta efter ordet ”by”.','Nora Field är ett namn. I vilken källa står det?'],
+    'I källa B står det att Nora Field har skrivit. Då går det att ta reda på mer om personen.', { ...EN, figure:KALLOR }),
+  V(KL, 'Why did the pet shop write its text?', 'To sell goldfish',
+    [['To explain an experiment','I vilken källa berättar någon om ett försök?'],['To ask a question','Finns det något frågetecken i källa A?']],
+    ['Läs sista meningen i källa A.','”Buy one today!” Vad vill affären?'],
+    'Affären vill sälja. Då kan det vara bra att kontrollera det som står.', { ...EN, figure:KALLOR }),
+  V('Välj det bästa sökordet.', 'You want to know how long goldfish remember. What do you search for?', 'goldfish memory',
+    [['nice small fish','Hur många sidor om fiskar finns det? Hur kan du göra sökningen smalare?'],['animals at home','Det är ännu bredare. Vilket djur och vad om det?']],
+    ['Ta med både djuret och det du undrar över.','Två viktiga ord räcker.'],
+    '”Goldfish memory” har med både djuret och det du undrar över.', EN),
+  T('Skriv ordet som saknas.', '___ to Nora Field, goldfish can remember for months.', 'According', ['according'],
+    [[['thanks'],'”Thanks to” betyder ”tack vare”. Vad säger man för ”enligt”?'],[['because'],'”Because” betyder ”eftersom”. Vad betyder ”enligt”?']],
+    ['På svenska: Enligt Nora Field …','Ordet börjar på A och följs av ”to”.'],
+    '”According to” betyder ”enligt”. Så visar du varifrån uppgiften kommer.'),
+  V('Välj rätt form av verbet.', 'Many people ___ that goldfish forget everything.', 'say',
+    [['says','”People” är många. Hur ser verbet ut efter ”they”?'],['saying','Då saknas ett hjälpverb. Pröva med ”they” i stället för ”people”.']],
+    ['Byt ut ”many people” mot ”they”.','They say eller they says?'],
+    '”People” är flera personer: ”many people say”.', EN),
+  V(BRA, 'The fish pushed a thing. Which word is more exact than ”thing”?', 'lever',
+    [['stuff','Blir det tydligare vad fisken tryckte på?'],['something','Vet läsaren mer nu? Titta i källa B.']],
+    ['Leta i källa B efter vad fisken tryckte på.','Ordet betyder spak.'],
+    '”Lever” betyder spak. Exakta ord gör texten tydligare.', { ...EN, figure:KALLOR }),
+  V('Välj det svar som passar bäst.', 'What is a draft?', 'A text that isn’t finished yet',
+    [['A text that somebody else has written','Vems text är ett utkast? Vad gör man med det sedan?'],['A list of sources','Det kan stå i slutet av en text. Vad heter den första versionen?']],
+    ['På svenska heter det utkast.','Vad gör man med ett utkast innan man lämnar in?'],
+    '”Draft” betyder utkast. Det ska ändras och bli bättre.', EN),
+  V(BRA, 'The story is wrong. Which sentence gives a reason?', 'The story is wrong because goldfish can remember for months.',
+    [['The story is wrong and I really don’t like it when I hear it.','Får läsaren veta varför den är fel?'],['The story is very, very wrong.','Blir det ett skäl om man säger det starkare?']],
+    ['Vilket ord visar ett skäl?','Leta efter ”because”.'],
+    'Efter ”because” kommer skälet. Då förstår läsaren varför.', EN),
+  V('Lyssna och svara på frågan.', 'Where did Kai find the facts?', 'In a science magazine',
+    [['On a pet shop website','Lyssna efter vad Kai säger om affären. Använde Kai den?'],['From a friend','Säger Kai något om en vän? Lyssna efter ”I found”.']],
+    ['Lyssna efter ”I found a better one”.','Det är något man läser.'],
+    'Kai säger: ”I found a better one in a science magazine.”', { ...EN, audio:'I’m writing about goldfish. First I looked at a pet shop website, but there was no name on it. Then I found a better one in a science magazine. It had a writer and a date.' })
+];
+
+const FI2 = [
+  V(KL, 'Why is source C not enough?', 'It is only about one single fish.',
+    [['It was written a long time ago.','Finns det något datum i källa C?'],['It is written in English.','Är språket problemet? Vad bygger påståendet på?']],
+    ['Hur många fiskar handlar det om?','Kan man veta något om alla guldfiskar av det?'],
+    'En fisk räcker inte för att säga något om alla. Personen berättar inte heller hur man kan veta det.', { ...EN, figure:KALLOR }),
+  V('Välj den mening som bäst använder källan.', 'Which sentence uses source B in your own words?', 'Nora Field writes that goldfish learned what time they could get food.',
+    [['When the lever only worked for one hour a day, the fish learned when to come.','Jämför med källa B ord för ord. Vems mening är det?'],['Goldfish are clever, everybody knows that.','Står det vem som säger det? Finns det i källan?']],
+    ['Egna ord och källans namn: båda ska finnas med.','Vilken mening är inte avskriven men berättar samma sak?'],
+    'Meningen säger samma sak med nya ord och berättar vem som har skrivit.', { ...EN, figure:KALLOR }),
+  V('Välj ordningen som brukar fungera bäst.', 'You have finished your first draft. What do you do first?', 'Check if anything is missing',
+    [['Correct the spelling','Kanske stryker du meningen sedan. Vad är bäst att börja med?'],['Choose a nice font','Hjälper det läsaren att förstå vad du menar?']],
+    ['Tänk på läsaren: Vad saknas? Vad är onödigt?','Stavningen kommer sist.'],
+    'Börja med innehållet och ordningen. Rätta stavningen sist, när du vet vilka meningar som blir kvar.', EN),
+  V(BRA, '”There was a test. The fish learned to push a thing.” What does the reader need most?', 'Who did the test, and where',
+    [['A longer word for ”fish”','Blir det tydligare vad som hände?'],['An exclamation mark','Får läsaren veta mer då?']],
+    ['Vad skulle du själv undra?','Vem? Var? Hur?'],
+    'Läsaren vill veta vem som gjorde försöket och var. Då går det också att kontrollera.', EN),
+  T('Skriv ett ord som binder ihop meningarna.', 'Many people believe the story, ___ it is wrong.', 'but', ['although','though','yet'],
+    [[['because'],'”Because” ger ett skäl. Här säger delarna emot varandra. Vilket ord passar då?'],[['and'],'Det går, men vilket ord visar att delarna säger emot varandra?'],[['so'],'”So” visar en följd. Vilket ord betyder ”men”?']],
+    ['De två delarna säger emot varandra.','Vilket litet ord betyder ”men”?'],
+    '”But” visar att delarna säger emot varandra.'),
+  V(BRA, 'Which sentence can you take away? 1) The story is wrong. 2) Goldfish can remember for months. 3) So it is wrong.', 'Sentence 3, because it repeats sentence 1',
+    [['Sentence 2, because it has a fact','Vad händer med texten om faktan försvinner?'],['Sentence 1, because it comes first','Vad skulle läsaren undra om den saknades?']],
+    ['Vilka två meningar säger samma sak?','Behåll den som gör mest nytta.'],
+    'Mening 3 upprepar mening 1. Mening 2 ger skälet och behövs.', EN),
+  V('Välj den bästa sökningen.', 'You want to check the experiment in source B. What do you search for?', 'goldfish lever experiment University of Plymouth',
+    [['are goldfish clever yes or no','Vilka svar får du då: fakta eller åsikter?'],['Plymouth city England map and hotels','Vad finns det mer i Plymouth? Vilka ord gör sökningen smalare?']],
+    ['Ta med det som är särskilt för försöket.','Djuret, spaken och platsen.'],
+    'Sökningen innehåller djuret, försöket och platsen. Då leder den dig fram till försöket.', EN),
+  V('Välj den mening som är rätt.', 'Which sentence is correct?', 'In my opinion, a bowl is too small.',
+    [['According to me, a bowl is too small.','”According to” använder man om andra. Hur säger man det om sig själv?'],['After my opinion, a bowl is too small.','Det låter som svenskans ”efter”. Vilket litet ord börjar uttrycket med?']],
+    ['Det är en egen åsikt. Hur börjar man då?','In my …'],
+    '”In my opinion” använder du om dina egna åsikter. ”According to” använder du om andra.', EN),
+  V('Lyssna och svara på frågan.', 'What did Robin change first?', 'The order of the text',
+    [['The spelling mistakes','Lyssna efter när Robin rättade stavningen.'],['The title','Säger Robin något om rubriken?']],
+    ['Lyssna efter ”First”.','Robin flyttade något till början.'],
+    'Robin säger: ”First I moved the most important paragraph to the beginning.”', { ...EN, audio:'My first draft was a bit confusing. First I moved the most important paragraph to the beginning. Then I added a source. At the very end I checked my spelling.' })
+];
+
+const FI3 = [
+  V(KL, 'Source B looks good. What is the best way to check it?', 'Look for the same facts in another independent source',
+    [['Count how many people have shared it','Blir något sant för att många delar det?'],['See if it is the first result in the search','Vad kan göra att en sida hamnar först?']],
+    ['Vad gör man om man vill vara helt säker?','En källa till som inte bygger på den första.'],
+    'När två källor som är oberoende av varandra säger samma sak blir uppgiften säkrare.', { ...EN, figure:KALLOR }),
+  V(KL, 'How does the story about three seconds help the pet shop?', 'It makes a small bowl seem good enough.',
+    [['It shows that the shop knows about science.','Berättar affären hur den vet?'],['It makes goldfish seem difficult to look after.','Vill affären att det ska verka svårt?']],
+    ['Vad säljer affären, och vad säger den om skålen?','Om fisken glömmer allt, blir den då uttråkad?'],
+    'Om fisken glömmer allt verkar en liten skål räcka. Affären tjänar på att folk tror det.', { ...EN, figure:KALLOR }),
+  V('Välj den försiktigaste och mest korrekta meningen.', 'Which sentence fits source B best?', 'Goldfish can remember things for three months or more.',
+    [['Goldfish remember everything for three months.','Står det ”everything” i källan?'],['Goldfish forget everything after three months.','Vad betyder ”at least”? Säger källan att minnet tar slut då?']],
+    ['Vad betyder ”at least”?','Se upp med ordet ”everything”.'],
+    '”At least” betyder ”minst”. Källan säger inte att de minns allt, eller att de glömmer efter tre månader.', { ...EN, figure:KALLOR }),
+  V('Välj det svar som passar bäst.', 'A pupil changes two words in a sentence from a magazine and doesn’t say where it comes from. What is the problem?', 'It is still the writer’s sentence.',
+    [['The sentence has too few words.','Handlar problemet om längden?'],['Magazines can never be used in school.','Får man använda en tidning om man säger det?']],
+    ['Vems tanke och meningsbyggnad är det?','Vad behöver man berätta för läsaren?'],
+    'Att byta två ord räcker inte. Skriv med egna ord och berätta vem som har skrivit. Annars är det plagiat, på engelska ”plagiarism”.', EN),
+  V('Välj ändringen som hjälper läsaren mest.', '”It was good.” The text is about the experiment. Which change is best?', 'The experiment showed that fish can learn a time.',
+    [['It was very good, and I mean really good.','Får läsaren veta vad som var bra?'],['It was good, great and fantastic.','Blir det tydligare med fler ord som betyder samma sak?']],
+    ['Vad är ”it”? Vad visade det?','Byt ut allmänna ord mot exakta.'],
+    'Nu får läsaren veta vad ”it” är och vad försöket visade.', EN),
+  T('Skriv ordet som saknas.', 'First you revise the content. At the end you ___ the text to find small spelling mistakes. (p…)', 'proofread', ['proof-read','proof read'],
+    [[['print'],'Det kan du göra sedan. Vad heter det att läsa för att hitta små fel?'],[['write'],'Texten är redan skriven. Vad gör du allra sist?']],
+    ['På svenska heter det korrekturläsa.','Ordet består av ”proof” och något du gör med en bok.'],
+    '”Proofread” betyder korrekturläsa, alltså att leta efter små fel sist.'),
+  V('Välj den mening som passar mottagaren.', 'You write for ten-year-olds. Which sentence is best?', 'The fish pushed a small stick, called a lever, to get food.',
+    [['The subjects operated a lever and received a food reward.','Vilka ord kan vara svåra för en tioåring?'],['The fish did stuff and got things.','Förstår en tioåring vad som hände?']],
+    ['Tioåringen ska förstå, och uppgiften ska vara exakt.','Leta efter meningen som förklarar ett svårt ord.'],
+    'Meningen är enkel, exakt och förklarar ordet ”lever”.', EN),
+  V('Välj den bästa förklaringen till en ändring.', 'Which comment shows that the writer thought about the reader?', 'I added an example to help the reader understand.',
+    [['I changed the text, because my teacher told me to.','Vad blev bättre för den som läser?'],['I made the text longer, because long texts are better.','Är en längre text alltid tydligare?']],
+    ['Vad blev bättre, och för vem?','Leta efter ”the reader”.'],
+    'En bra förklaring säger vad som ändrades och hur det hjälper läsaren.', EN),
+  V('Lyssna och svara på frågan.', 'What is the problem with Mira’s sources?', 'They all come from the same place.',
+    [['They are too old.','Säger Mira något om hur gamla de är?'],['They say completely different things.','Lyssna efter ”the same thing”. Sa sidorna olika saker?']],
+    ['Lyssna efter vad Mira upptäckte sist.','Tre sidor, men hur många källor egentligen?'],
+    'De tre sidorna hade kopierat samma text. Då är det egentligen bara en källa.', { ...EN, audio:'I found three websites, and they all said the same thing. Great, I thought. But then I looked more closely. All three had copied the text from one single blog. So I really had only one source.' })
+];
+
 omrade({
   arskurs:9, amne:'engelska', omrade:'tala-skriva-och-samtala-produktion-och-interaktion', namn:'Tala, skriva och samtala – produktion och interaktion',
   vadKanDu:[
     { del:'engelska-ak9-argumentative-writing', spar:1, uppgift:W1[1] },
     { del:'engelska-ak9-debate', spar:1, uppgift:D1[1] },
+    { del:'engelska-ak9-find-facts-improve-text', spar:1, uppgift:FI1[2] },
     { del:'engelska-ak9-argumentative-writing', spar:2, uppgift:W2[0] },
     { del:'engelska-ak9-debate', spar:2, uppgift:D2[1] },
+    { del:'engelska-ak9-find-facts-improve-text', spar:2, uppgift:FI2[7] },
     { del:'engelska-ak9-argumentative-writing', spar:3, uppgift:W3[6] },
     { del:'engelska-ak9-debate', spar:3, uppgift:D3[2] }
   ],
@@ -1145,7 +1273,40 @@ omrade({
           1:'Our team is for the motion. Our first argument is that pupils would learn a lot because they would have to solve real problems. If we ran the school for a week, we would plan the days ourselves. For example, one group could make the timetable. They said that nobody would work, but we would work harder with our own plan. To sum up, one week would teach us to take responsibility. Thank you for listening.',
           2:'Good morning, everyone. Our team is against the motion. Our first argument is that one week is too short, because it takes time to learn how a school works. If pupils ran the school, they would spend the first days just finding out who does what. For example, somebody has to order food for the canteen long before Monday. They said that pupils have fresh ideas, and that is true, but we can share our ideas in the pupil council all year. Furthermore, our teachers know how to plan lessons for everyone. To sum up, pupils should have a voice every week, not all the power for one week. Thank you for listening.',
           3:'Who knows best what a school day feels like? We believe that pupils do, and that is why our team is for the motion. Our first argument is that we would understand each other better, because pupils and teachers would change places. If I were the head teacher for a week, I would soon see how many decisions there are in one day. For example, I would have to choose between a new football goal and new books for the library. They said that the week would be chaos, but where is the evidence for that? Even if some things went wrong, we would learn from our mistakes. To sum up, one week is short enough to be safe and long enough to teach us something. Thank you for listening.' } }
+    },
+'engelska-ak9-find-facts-improve-text': {
+  titel:'Find facts and improve your text',
+  forklaring:[
+    'Sök med två till fyra viktiga ord: goldfish memory experiment. Den första träffen är inte alltid bäst. Ställ tre frågor till varje [[källa|source]]: Who wrote it? Why? How do they know?',
+    'Skriv med egna ord och berätta var uppgiften kommer ifrån: ”According to Nora Field …” ([[enligt|according to]]). Om dina egna åsikter skriver du In my opinion.',
+    'Det första [[utkastet|draft]] ska alltid ändras. Börja med innehållet: Vad saknas? Vad upprepas? Kommer allt i rätt ordning?',
+    'Arbeta sedan med meningarna: byt ut thing och good mot exakta ord och bind ihop med because, but och so. Rätta stavningen sist. Det kallas att [[proofread]].'
+  ],
+  exempel:{ titel:'Exempel: Från utkast till bättre text', steg:[
+    'Utkast: ”Octopuses are clever. They can do things. It is good.”',
+    'Innehåll: Vad kan de göra? Hur vet vi det? Läsaren behöver ett exempel och en källa.',
+    'Ett exempel från en källa: Bläckfiskar har öppnat burkar för att få mat.',
+    'Ny text: ”Octopuses are clever. According to an article about sea animals, they can open jars to get food.”',
+    'Sist: Stavning och verb. Octopuses är flera, så det heter they can och octopuses are.'] },
+  ord:{
+    'source':'Källa: platsen där du har hittat en uppgift.',
+    'according to':'Enligt. Används om andra, inte om dig själv.',
+    'draft':'Utkast: en text som inte är färdig än.',
+    'proofread':'Korrekturläsa: att leta efter små fel allra sist.'
+  },
+  antal:8,
+  spar:{ 1:FI1, 2:FI2, 3:FI3 },
+  skriv:{ lang:'en',
+    uppgift:'Förbättra utkastet. Använd uppgifterna under det och skriv 5–9 meningar på engelska.\n\nUtkast: Goldfish have good memory. Many people says that they only remember for three seconds. It is wrong. There was a test. The fish learned to push a thing. So it is wrong.\n\nUppgifter: Tidningen Young Science skriver att guldfiskar vid University of Plymouth lärde sig att trycka på en spak (lever) för att få mat. De kan minnas saker i minst tre månader. (Tidningen är påhittad, men uppgifterna stämmer.)',
+    checklista:['Har du skrivit 5–9 meningar?','Förstår läsaren vad som hände i försöket?','Står det var uppgifterna kommer ifrån?','Har du tagit bort det som upprepas?','Har du rättat verben och stavningen sist?'],
+    exempel:'Many people say that …',
+    modell:{
+      1:'Many people say that goldfish only remember for three seconds. That is wrong. According to Young Science, goldfish learned to push a lever. Then they got food. They can remember for three months or more.',
+      2:'Many people say that goldfish only remember for three seconds, but that is wrong. According to the magazine Young Science, goldfish at the University of Plymouth learned to push a lever to get food. A fish without a memory could not learn that. The magazine also writes that goldfish can remember things for at least three months. So your goldfish may know more than you think.',
+      3:'Have you heard that goldfish only remember for three seconds? The story is popular, but it isn’t true. According to the magazine Young Science, goldfish at the University of Plymouth learned to push a lever when they wanted food. To do that, they had to remember what the lever was for. The magazine adds that goldfish can remember things for at least three months. Why do so many people still believe the story? Perhaps because it is short, funny and easy to repeat. In my opinion, that is a good reason to check a fact before we share it.'
     }
+  }
+}
   }
 });
 })();

@@ -695,15 +695,282 @@ const K3 = [
     'I ett kemiförsök är varje steg viktigt, också för säkerheten. En nyhetssajt kan man skumläsa, och i en tidtabell sökläser man.', { instr:'Välj rätt text för strategin.' })
 ];
 
+/* ---------- Ny del: Songs and poems (engelska-ak8-songs-and-poems) ---------- */
+/* Sången är skriven för Norvay. Dikten är av Robert Louis Stevenson (1850–1894), ur A Child's Garden of Verses (1885),
+   kontrollerad mot Project Gutenberg. Den är fri att använda. */
+const VERS = (rubrik, strofer) => `<div class="lastext" lang="en"><h3>${esc(rubrik)}</h3>${strofer.map(r => `<p>${r.map(x => `<span style="display:block;padding-left:1.2em;text-indent:-1.2em">${esc(x)}</span>`).join('\n')}</p>`).join('')}</div>`;
+const SKRIV = (prompt, answer, accept, fel, hints, solution, mer = {}) => fast({ kind:'text', lang:'en', instr:'Skriv ordet som saknas.', prompt, answer, accept, hints, solution,
+  diagnose: raw => { const f = fel.find(x => norm(x[0]) === norm(raw)); return f ? f[1] : null; }, ...mer });
+const BUSS = VERS('Song: The Last Bus Home', [
+  ['I’m waiting at the station, my phone is nearly dead,','The rain is playing drums upon the roof above my head.','The board says seven minutes, it said the same before,','But music from the café comes dancing through the door.'],
+  ['So we’ll sing until the last bus home,','Sing until the last bus home.','Nobody here is on their own,','We’ll sing until the last bus home.'],
+  ['A stranger has a paper bag and offers me a bun,','A girl is humming with me now, two voices, not just one.','The board still says it’s seven, but no one seems to mind,','The rain can keep on drumming, we leave the day behind.']]);
+const SANG = VERS('Poem: Bed in Summer by Robert Louis Stevenson (1885)', [
+  ['In winter I get up at night','And dress by yellow candle-light.','In summer, quite the other way,','I have to go to bed by day.'],
+  ['I have to go to bed and see','The birds still hopping on the tree,','Or hear the grown-up people’s feet','Still going past me in the street.'],
+  ['And does it not seem hard to you,','When all the sky is clear and blue,','And I should like so much to play,','To have to go to bed by day?']]);
+const BU = { instr:'Läs sången och svara på frågan.', figure:BUSS }, BE = { instr:'Läs dikten och svara på frågan.', figure:SANG };
+
+const SP1 = [
+  V('Where is the person in the song?', 'At a bus station',
+    [['Inside a small café','Musiken kommer från kaféet. Men var väntar personen?'],['At home','Vad står på tavlan, och vad väntar personen på?']],
+    ['Läs den första raden.','Leta efter ordet ”station”.'],
+    'Personen väntar på den sista bussen: ”I’m waiting at the station.”', BU),
+  V('What is the weather like in the song?', 'It is raining.',
+    [['It is sunny.','Vad är det som låter på taket?'],['It is snowing.','Läs rad två. Vad är det som ”is playing drums”?']],
+    ['Något låter på taket.','Läs rad två.'],
+    '”The rain is playing drums upon the roof.” Det regnar.', BU),
+  V('What do you call the part of a song that comes back several times?', 'the chorus',
+    [['the verse','Den delen byter ord och berättar mer. Vilken del låter likadan varje gång?'],['the title','Det är sångens namn. Vad heter delen som man ofta sjunger med i?']],
+    ['På svenska heter det refräng.','Ordet börjar på ch.'],
+    '”Chorus” betyder refräng. ”Verse” är vers.'),
+  V('When does the child in the poem go to bed in summer?', 'When it is still light',
+    [['When it is dark','Så är det på vintern. Vad kan barnet se på himlen på sommaren?'],['In the middle of the night','Vad gör fåglarna och de vuxna när barnet ligger i sängen?']],
+    ['Vad betyder ”by day”?','Himlen är ”clear and blue”.'],
+    '”I have to go to bed by day” betyder att barnet måste lägga sig medan det är dag.', BE),
+  SKRIV('Find the word in the poem that rhymes with ”tree”: ”I have to go to bed and ___”', 'see', [],
+    [['bird','Säg orden högt. Låter ”bird” och ”tree” lika på slutet?'],['sleep','Det passar med sängen, men låter det som ”tree”? Titta i slutet av raden.']],
+    ['Titta på raden precis före ”the tree”.','Ordet betyder ”se”.'],
+    '”See” och ”tree” rimmar. De slutar på samma ljud.', { figure:SANG }),
+  V('Which word rhymes with ”day”?', 'play',
+    [['down','Säg orden högt. Slutar de på samma ljud?'],['dad','Orden börjar lika. Men vad händer i slutet?']],
+    ['Rim hörs i slutet av orden.','Säg ”day” och prova varje ord.'],
+    '”Day” och ”play” slutar på samma ljud.', { instr:'Säg orden tyst för dig själv och välj.' }),
+  V('What does the child want to do?', 'Play',
+    [['Read','Leta efter ”I should like so much to …”. Vad står sedan?'],['Sleep','Tycker barnet att det är roligt att gå och lägga sig?']],
+    ['Läs den sista strofen.','”I should like” betyder ”jag skulle vilja”.'],
+    'Barnet säger: ”I should like so much to play.”', BE),
+  V('What does ”on their own” mean?', 'ensam',
+    [['hemma','Det är ”at home”. Vad gör personerna på stationen: är de tillsammans?'],['trött','Det är ”tired”. Tänk på att de sjunger tillsammans. Vad är ingen då?']],
+    ['”Nobody here is on their own” är något som gör personerna glada.','De sjunger tillsammans.'],
+    '”On their own” betyder ensam. Ingen på stationen är ensam.', { ...BU, optLang:'sv' }),
+  V('What is Lo’s favourite part of the song?', 'The chorus',
+    [['The first verse','Lyssna efter ordet ”but”. Vad säger Lo sedan?'],['The end','Säger Lo något om slutet? Lyssna efter ”my favourite part”.']],
+    ['Lyssna efter ”my favourite part is …”.','Det är den del som alla kan sjunga med i.'],
+    'Lo säger: ”My favourite part is the chorus.”', { instr:'Lyssna och svara på frågan.', audio:'I like this song. The first verse is a bit sad, but my favourite part is the chorus, because everybody can sing it together.' })
+];
+
+const SP2 = [
+  V('What does the writer mean by ”The rain is playing drums”?', 'The rain is loud and has a rhythm.',
+    [['Somebody is playing real drums in the rain.','Vem är det som spelar enligt raden? Kan det hända på riktigt?'],['The rain has stopped.','Hur låter ett tak när det regnar?']],
+    ['Det är en bild. Hur låter trummor?','Tänk dig regn på ett plåttak.'],
+    'Regnet kan inte spela på riktigt. Bilden säger hur det låter: starkt och med rytm.', BU),
+  V('How does the feeling in the song change?', 'It becomes warmer when people do something together.',
+    [['It becomes more frightening.','Vad gör personen med påsen? Är det otäckt?'],['It stays the same from beginning to end.','Jämför första raden med ”no one seems to mind”.']],
+    ['Vad gör människorna i den andra versen?','Någon bjuder på en bulle, någon nynnar.'],
+    'Först väntar personen ensam med en telefon som nästan är urladdad. Sedan får personen sällskap.', BU),
+  V('What does ”quite the other way” mean in the poem?', 'precis tvärtom',
+    [['på andra sidan vägen','”Way” kan betyda väg. Men jämför vinter och sommar i strofen. Vad passar då?'],['på ett annat sätt än du','Jämför barnet med någon annan här, eller jämförs vinter och sommar?']],
+    ['Vad gör barnet på vintern? Vad gör barnet på sommaren?','På vintern är det mörkt på morgonen. På sommaren är det ljust på kvällen.'],
+    'På vintern stiger barnet upp när det är mörkt. På sommaren är det precis tvärtom: då är det ljust på kvällen.', { ...BE, optLang:'sv' }),
+  V('Which two words rhyme even though they are spelled differently?', 'bun – one',
+    [['board – before','Säg orden högt. Slutar de på samma ljud?'],['drums – dreams','De börjar lika. Hur låter vokalen i mitten?']],
+    ['Lyssna på orden i huvudet, inte på bokstäverna.','Ett av orden är en siffra.'],
+    '”One” låter som ”wun” och rimmar på ”bun”. Rim handlar om ljud, inte om stavning.', { instr:'Säg orden tyst för dig själv och välj.', figure:BUSS }),
+  V('Who or what does the child hear in the street?', 'Adults walking past',
+    [['Children playing','Vad står det före ”feet”?'],['Birds singing','Fåglarna hoppar i trädet. Vad hör barnet från gatan?']],
+    ['Leta efter ordet ”hear”.','”Grown-up people” betyder vuxna.'],
+    'Barnet hör ”the grown-up people’s feet still going past me in the street”.', BE),
+  SKRIV('”I should like to play” is old English. Today most people say: ”I ___ like to play.”', 'would', ['’d','I would',"'d"],
+    [['will','Nästan! Vilket ord betyder ”skulle”?'],['want','”I want to play” går att säga. Men här står ”like” efter luckan. Vad passar före ”like”?']],
+    ['Hur säger man ”jag skulle vilja”?','Det rimmar på ”could”.'],
+    '”I would like to play” betyder ”jag skulle vilja leka”.', { figure:SANG }),
+  V('Why does a song often have a chorus?', 'It brings back the main feeling or idea.',
+    [['It tells a completely new story.','Är orden nya varje gång refrängen kommer?'],['It explains difficult words.','Står det förklaringar i en refräng?']],
+    ['Vad händer när man hör samma rader flera gånger?','Tänk på vad man ofta minns av en sång.'],
+    'Refrängen kommer tillbaka. Därför bär den ofta den viktigaste tanken eller känslan.'),
+  V('What does the poet Ada say about rhymes?', 'A poem doesn’t need rhymes.',
+    [['Every poem must have rhymes.','Lyssna på vad Ada säger att många tror. Håller Ada med?'],['Rhymes are only for children.','Säger Ada något om barn? Lyssna efter ”but”.']],
+    ['Lyssna efter vad Ada säger efter ”but”.','Vad är viktigare än rim för Ada?'],
+    'Ada säger: ”Many people think that a poem must rhyme, but it doesn’t have to.”',
+    { instr:'Lyssna och svara på frågan.', audio:'My name is Ada and I write poems. Many people think that a poem must rhyme, but it doesn’t have to. For me, the pictures are more important.' }),
+  V('You don’t understand every word in a song. What is a good first step?', 'Ask: Who? Where? How does it feel?',
+    [['Look up every word before you go on.','Hur lång tid tar det? Vad händer med helheten?'],['Stop and choose another song.','Kan man förstå något även om några ord saknas?']],
+    ['Börja med helheten.','Tänk på frågorna vem, var och hur.'],
+    'Börja med helheten. Sedan hjälper den dig att gissa de ord som saknas.')
+];
+
+const SP3 = [
+  V('What do the child in the poem and the person in the song have in common?', 'They cannot change the situation.',
+    [['They are both alone all the time.','Vad händer i den andra versen av sången?'],['They both live in winter.','Vilken årstid klagar barnet på?']],
+    ['Kan barnet bestämma sin läggtid? Kan personen få bussen att komma?','Tänk på vad de väntar på och vad de vill.'],
+    'Barnet måste lägga sig och personen måste vänta på bussen. De reagerar på olika sätt.', { instr:'Läs dikten, tänk på sången och svara på frågan.', figure:SANG }),
+  V('Why does the poem end with a question?', 'It makes the reader feel with the child.',
+    [['The child doesn’t know what day it is.','Vad frågar barnet egentligen? Läs ”does it not seem hard to you”.'],['The poet forgot to write the answer.','Kan det vara med flit? Vem är ”you” i frågan?']],
+    ['Vem är ”you”?','Frågan vänder sig till dig som läser.'],
+    '”Does it not seem hard to you …?” Läsaren får svara själv och känna med barnet.', BE),
+  V('”Music from the café comes dancing through the door.” What is this an example of?', 'Giving a thing human actions',
+    [['Two words that rhyme','Då behövs två ord som låter lika. Vad gör musiken i raden?'],['Repeating the same line','Står raden flera gånger? Vem brukar kunna dansa?']],
+    ['Vem brukar dansa: musik eller människor?','Det kallas ”personification”.'],
+    'Musik kan inte dansa på riktigt. När saker gör sådant som människor gör kallas det personification, på svenska besjälning eller personifikation.', BU),
+  V('”Home” and ”own” almost rhyme. Why don’t they rhyme completely?', 'The last sound is different.',
+    [['The vowel sound is different.','Säg orden högt. Hur låter o i de två orden?'],['They have different numbers of letters.','Rim handlar om ljud. Vad gör munnen i slutet av orden?']],
+    ['Säg orden långsamt. Stängs läpparna i båda?','Det ena slutar på m, det andra på n.'],
+    'Vokalen låter likadant, men slutljuden är m och n. Det kallas ”near rhyme”.'),
+  V('The board says seven minutes in both verses. What does it show?', 'Waiting matters less in the end.',
+    [['The bus is leaving at seven o’clock.','Står det ett klockslag eller ett antal minuter?'],['The person can’t read the board.','Vad säger raden efter ”but”?']],
+    ['Jämför raderna om tavlan. Vad har ändrats runt omkring?','”No one seems to mind” betyder att ingen verkar bry sig.'],
+    'Tavlan är likadan, men människorna har fått sällskap. Därför gör väntan inte lika mycket.', BU),
+  SKRIV('A group of lines in a poem is called a ___. (It starts with ”st”.)', 'stanza', ['a stanza','stanzas'],
+    [['verse','Det går att säga, men här söker vi ordet som börjar på st.'],['strof','Det är det svenska ordet. Vad heter det på engelska?'],['story','Det betyder berättelse. Vad kallas en grupp rader?']],
+    ['På svenska heter det strof.','Det engelska ordet slutar på -anza.'],
+    '”Stanza” betyder strof. Bed in Summer har tre strofer med fyra rader i varje.'),
+  V('Which sentence is the strongest comment about the poem?', 'The birds are still hopping, so the child feels that the day isn’t over.',
+    [['The poem is really good, and I liked it more than other old poems.','Får man veta varför? Finns det något från dikten?'],['The poem has three stanzas with four lines each, and it also has a title.','Det är sant. Men säger det något om känslan?']],
+    ['En stark kommentar har stöd i texten.','Leta efter meningen som både ger ett exempel och förklarar det.'],
+    'Meningen tar ett exempel ur dikten och förklarar vad det säger om känslan.', BE),
+  V('How has Mio changed the song?', 'Mio’s version sounds sadder.',
+    [['Mio’s version is faster.','Lyssna efter ”slowly”. Vad betyder det?'],['Mio’s version has a new chorus.','Vad har Mio tagit bort?']],
+    ['Lyssna efter vad Mio har tagit bort.','Hur känns sången om ingen får sällskap?'],
+    'Mio har tagit bort versen om främlingen och sjunger långsamt. Då känns sången ensammare.',
+    { instr:'Lyssna och svara på frågan.', audio:'I made my own version of the bus song. I took away the verse about the stranger and the girl, and I sing very slowly. Now the person is alone until the end.' }),
+  V('You want to use song lyrics in your own video. What is true?', 'You often need permission to use them.',
+    [['All lyrics are free to use online.','Vem har skrivit texten? Får andra göra vad som helst med den?'],['It is always fine if you change one word.','Vems text är det fortfarande?']],
+    ['Den som skriver en text har rätt till den.','Dikten här är från 1885 och får användas fritt. Hur är det med nya låtar?'],
+    'Den som har skrivit en text har upphovsrätt till den. I Sverige gäller den i 70 år efter att personen har dött. Äldre texter, som Bed in Summer, är fria.')
+];
+
+/* ---------- Ny del: Many kinds of English (engelska-ak8-kinds-of-english) ---------- */
+/* Orden är kontrollerade i Cambridge Dictionary, där de är märkta med land eller område, december 2026. Personerna är påhittade. */
+const SMS = T('Six messages', [
+  'Isla, Glasgow, Scotland: Our flat is wee, but there is always room for friends. Are you coming on Saturday? Please say aye!',
+  'Cian, Cork, Ireland: The school trip was great craic. We laughed all day. I fell in a puddle and got very wet, but I’m grand now.',
+  'Priya, Mumbai, India: Our music exam has been preponed from Friday to Wednesday, so I must practise tonight.',
+  'Thabo, Durban, South Africa: Turn left at the robots. Wait for green! We’re having a braai in the garden, and the meat smells great.',
+  'Jack, Brisbane, Australia: Come over this arvo, around three. Dad is cooking on the barbie.',
+  'Emma, Chicago, USA: Walk along the sidewalk, not in the street. My apartment is on the second floor.']);
+const ME = { instr:'Läs meddelandena och svara på frågan.', figure:SMS };
+const SKO = (prompt, answer, accept, fel, hints, solution, mer = {}) => fast({ kind:'text', lang:'en', instr:'Skriv ordet som saknas.', prompt, answer, accept, hints, solution,
+  diagnose: raw => { const f = fel.find(x => norm(x[0]) === norm(raw)); return f ? f[1] : null; }, ...mer });
+
+const KE1 = [
+  V('What does Thabo mean by ”robots”?', 'Traffic lights',
+    [['Machines that can walk','Vad ska man vänta på vid ”the robots”? Läs nästa mening.'],['Tall houses','Vad är det som kan bli grönt?']],
+    ['Man ska svänga vid dem och vänta på grönt.','Vad finns i en korsning och byter färg?'],
+    'I Sydafrika heter trafikljus ”robot”. ”Wait for green!” hjälper dig att förstå.', ME),
+  V('Is Isla’s flat big or small?', 'Small',
+    [['Big','Läs ordet ”but”. Varför säger Isla att det ändå finns plats?'],['We can’t know.','Vad betyder ”wee”? Titta på resten av meningen.']],
+    ['”… but there is always room for friends.” Vad skulle passa före ”but”?','”Wee” är skotska för ett vanligt ord.'],
+    '”Wee” betyder liten i Skottland. Lägenheten är liten, men det finns ändå plats för vänner.', ME),
+  V('When does Jack want you to come?', 'In the afternoon',
+    [['In the morning','Vilken tid skriver Jack? Vilken del av dagen är det?'],['At night','Klockan tre på dagen lagar pappan mat. Vilket ord liknar ”arvo”?']],
+    ['Titta på tiden: ”around three”.','”Arvo” börjar på samma bokstav som det vanliga ordet.'],
+    '”Arvo” betyder eftermiddag i Australien.', ME),
+  V('You don’t understand a word. What can you say?', 'Sorry, what does that mean?',
+    [['Sorry, what is the time?','Då får du veta klockan. Vad vill du veta om ordet?'],['You are wrong.','Är ordet fel, eller är det bara nytt för dig?']],
+    ['Vilken fråga handlar om vad något betyder?','”Mean” betyder betyda.'],
+    '”What does that mean?” är en vanlig och artig fråga.'),
+  V('How is Cian now?', 'Fine',
+    [['Very ill','Cian ramlade i en pöl. Vad kommer efter ”but”?'],['Angry','Hur låter Cian: arg eller nöjd? Läs första meningen också.']],
+    ['Vad betyder ”I’m grand”? Tänk på att det kommer efter ”but”.','Cian blev blöt, men …'],
+    'På Irland betyder ”I’m grand” ofta ”det är bra med mig”.', ME),
+  V('Which word means the same as ”sidewalk”?', 'pavement',
+    [['motorway','Där kör bilar fort. Var går man?'],['bridge','En bro går över något. Vad heter kanten av gatan där man går?']],
+    ['Emma skriver: ”not in the street”.','Det brittiska ordet börjar på p.'],
+    '”Sidewalk” (USA) och ”pavement” (Storbritannien) betyder trottoar.', ME),
+  SKO('Traffic lights are called ___ in South Africa.', 'robots', ['robot'],
+    [['stoplights','Så säger man i USA. Vad skriver Thabo i Durban?'],['lights','Det förstår alla. Men vilket särskilt ord skriver Thabo?']],
+    ['Läs Thabos meddelande.','Ordet finns på svenska också, men där är det en maskin.'],
+    'I Sydafrika säger man ”robot” om trafikljus.', { figure:SMS }),
+  V('Which English is right?', 'More than one kind',
+    [['Only British English','Är Emmas ord i Chicago fel då?'],['Only American English','Är Islas ord i Glasgow fel då?']],
+    ['Engelska talas i många länder.','Finns det någon som bestämmer över alla?'],
+    'Engelska ser olika ut på olika platser. Inget sätt är finare än något annat.'),
+  V('Where is Sam going?', 'To a barbecue',
+    [['To a toy shop','Barbie är också en docka. Men vad säger Sam om mat?'],['To school','Lyssna efter vad Sam tar med sig.']],
+    ['Lyssna efter vad Sam tar med sig.','Mat som lagas utomhus.'],
+    '”Barbie” är kort för ”barbecue” i Australien. Sam tar med sig korv.', { instr:'Lyssna och svara på frågan.', audio:'Hi, it’s Sam. I’m going to a barbie at the beach this afternoon. I’m bringing some sausages. Do you want to come?' })
+];
+
+const KE2 = [
+  V('What has happened to Priya’s exam?', 'It is earlier than planned.',
+    [['It is later than planned.','Jämför dagarna. Vilken kommer först i veckan?'],['It is cancelled.','Varför måste Priya öva i kväll då?']],
+    ['Från fredag till onsdag. Åt vilket håll är det?','”Postpone” betyder skjuta upp. ”Prepone” är motsatsen.'],
+    '”Prepone” används i Indien och betyder att något flyttas till en tidigare tid.', ME),
+  V('Thabo writes to a pupil in London. Which message is easiest to understand there?', 'Turn left at the traffic lights. We’re having a barbecue.',
+    [['Turn left at the robots. We’re having a braai.','Så skriver Thabo hemma. Vilka ord kan vara nya i London?'],['Turn left at the robots. We’re having a barbecue.','Halvvägs! Vilket ord kan fortfarande missförstås?']],
+    ['Byt ut de ord som bara används på vissa platser.','Det är två ord som behöver bytas.'],
+    'Traffic lights och barbecue förstås i de flesta länder.', { instr:'Läs meddelandena och välj det svar som passar bäst.', figure:SMS }),
+  V('What helps you understand ”braai” in Thabo’s message?', '”garden” and ”meat smells great”',
+    [['”Turn left” and ”Wait for green”','De hjälper dig med ett annat ord. Vilket?'],['”Durban” and ”South Africa”','Det säger var ordet används. Vad säger vad det betyder?']],
+    ['Vad gör man i en trädgård så att kött luktar gott?','Leta efter ord om mat.'],
+    'Orden runt omkring är ledtrådar. Kött som luktar gott i trädgården betyder troligen att någon grillar.', ME),
+  V('What does ”craic” mean in ”The school trip was great craic”?', 'fun',
+    [['a loud noise','Ordet låter som ”crack”. Men vad gjorde de hela dagen?'],['bad weather','Pölen kan lura dig. Vad säger ”We laughed all day”?']],
+    ['Läs nästa mening. Vad gjorde alla hela dagen?','Man säger det om att ha roligt tillsammans.'],
+    '”Craic” används på Irland om att ha roligt tillsammans.', ME),
+  V('What is an accent?', 'How a person’s words sound',
+    [['A list of difficult words','Handlar det om vilka ord man kan, eller om hur de låter?'],['A mistake in grammar','Har bara några personer en accent, eller har alla det?']],
+    ['Det handlar om uttal.','Alla som pratar har en.'],
+    'Accent är hur orden låter. Alla har en accent. Dialect är också vilka ord och vilken grammatik man använder.'),
+  SKO('Britain: flat. USA: ___.', 'apartment', ['an apartment','apartments'],
+    [['house','Ett hus är inte samma sak som en lägenhet. Vad skriver Emma?'],['floor','Det betyder våning. Vilket ord står precis före ”is on the second floor”?']],
+    ['Leta i Emmas meddelande.','Ordet börjar på a.'],
+    '”Flat” och ”apartment” betyder båda lägenhet.', { figure:SMS }),
+  V('You think that your friend means ”traffic lights”, but you aren’t sure. What do you say?', 'Do you mean traffic lights?',
+    [['Why do you say that?','Den frågan kan låta som kritik. Hur kontrollerar du om du har förstått?'],['I don’t like that word.','Hjälper det dig att förstå?']],
+    ['Upprepa det du tror och fråga.','Börja med ”Do you mean …?”.'],
+    '”Do you mean …?” kontrollerar att du har förstått rätt.'),
+  V('What did the visitor from London think?', 'That a robot was a machine',
+    [['That the road was closed','Lyssna efter vad besökaren letade efter.'],['That the house was too far away','Säger Lebo något om hur långt det var?']],
+    ['Vad letade besökaren efter vid vägen?','Lyssna efter ”looking for”.'],
+    'Besökaren letade efter en maskin, men Lebo menade ett trafikljus.',
+    { instr:'Lyssna och svara på frågan.', audio:'I’m Lebo from Durban. My cousin from London came to visit. I said: Turn right at the robot. My cousin walked up and down the street, looking for a metal man with arms and legs. The traffic light was right there!' }),
+  V('Which sentence about language is most careful and correct?', 'Many people in Scotland use the word ”wee”.',
+    [['Everybody in Scotland says ”wee” all the time.','Stämmer ”everybody” och ”all the time” någonsin om språk?'],['Scottish people can’t say ”small”.','Kan man ordet ”small” även om man också säger ”wee”?']],
+    ['Se upp med ord som ”everybody” och ”all the time”.','Vilket ord lämnar plats för att människor är olika?'],
+    '”Many people” stämmer bättre än ”everybody”. Människor på samma plats talar också olika.')
+];
+
+const KE3 = [
+  V('A friend from London visits Emma and goes one floor too high. Why?', 'In Britain, the second floor is two levels above the street.',
+    [['In Britain, there is no second floor.','Det finns en. Men var börjar man räkna?'],['In America, the second floor is two levels above the street.','Byt plats på länderna i huvudet. Vem gick för högt upp?']],
+    ['I Storbritannien heter markplanet ”ground floor”. Vad heter nästa?','I USA är markplanet ”first floor”.'],
+    'I USA är markplanet ”first floor”, så ”second floor” är en trappa upp. I Storbritannien är ”second floor” två trappor upp.', ME),
+  V('How can Emma write so that everybody understands?', 'My apartment is one floor up from the street.',
+    [['My apartment is on the second floor, of course.','Blir det tydligare med ”of course”?'],['My apartment is on the first floor.','Då blir det rätt i London. Vad händer med en besökare från New York?']],
+    ['Undvik ordet som räknas på två sätt.','Beskriv i stället var det är från gatan.'],
+    'När ett ord kan betyda två saker är det bäst att beskriva: ”one floor up from the street”.'),
+  V('”Prepone” is made like ”postpone”. What does ”pre-” tell you?', 'before',
+    [['after','Det är ”post-”, som i ”postpone”. Vad betyder då ”pre-”?'],['again','Det är ”re-”, som i ”repeat”. Tänk på ”prehistoric”.']],
+    ['Tänk på ”prehistoric”: tiden före historien.','”Post-” betyder efter. ”Pre-” är motsatsen.'],
+    '”Pre-” betyder före. ”Prepone” betyder att flytta till en tidigare tid.'),
+  V('Which statement is an opinion, not a fact?', 'British English sounds better than other kinds.',
+    [['”Robot” can mean traffic light in South Africa.','Kan man kontrollera det i en ordbok?'],['English is spoken in many countries.','Kan man kontrollera det?']],
+    ['Vad går att kontrollera, och vad är tycke?','Ordet ”better” är en ledtråd.'],
+    '”Better” är en åsikt. Man kan tycka om hur något låter, men det gör inte andra sätt fel.'),
+  V('You write a school text in English. Which advice about spelling is best?', 'Choose British or American spelling and keep to it.',
+    [['Mix both, so that everybody is happy.','Hur blir det att läsa ”colour” och ”color” i samma text?'],['Use only American spelling, because it is newest.','Är något av sätten mer rätt än det andra?']],
+    ['Båda sätten är rätt. Vad är viktigt i en och samma text?','Tänk på läsaren.'],
+    'Båda är rätt, men läsaren får det bekvämare om stavningen är likadan hela vägen.'),
+  SKO('More than one lakh people came to the festival in Mumbai. ”Lakh” is the number ___. (Write it with digits.)', '100000', ['100,000','100 000','a hundred thousand','one hundred thousand'],
+    [['1000','Det är ”thousand”. En lakh är mycket större.'],['1000000','Det är ”million”. En lakh är en tiondel av det.'],['1,000,000','Det är ”million”. En lakh är en tiondel av det.']],
+    ['En lakh är hundra gånger tusen.','Skriv en etta och fem nollor.'],
+    'I Indien betyder lakh 100 000, hundra tusen.', { instr:'Skriv talet med siffror.' }),
+  V('Your friend laughs at somebody’s accent. What is a good thing to say?', 'Everybody has an accent. I think it’s fine.',
+    [['Don’t worry, the accent will disappear.','Då låter det som att accenten är ett problem. Är den det?'],['You sound funny too, so stop.','Blir det bättre om någon annan också blir utskrattad?']],
+    ['Säg något som inte gör någon ledsen.','Vem har en accent, egentligen?'],
+    'Alla har en accent. Den visar bara var man har lärt sig språket.'),
+  V('What is Noor’s main point?', 'The listener should understand you.',
+    [['You should sound like people in London.','Vad säger Noor om att försöka låta som i London?'],['Words from other countries are wrong.','Lyssna efter ”I use”. Vad gör Noor med orden?']],
+    ['Lyssna efter vad Noor säger sist.','Vem tänker Noor på när Noor väljer ord?'],
+    'Noor väljer ord efter vem som lyssnar. Det är viktigare än att låta som någon annan.',
+    { instr:'Lyssna och svara på frågan.', audio:'When I was younger, I tried to sound like people in London. Now I don’t. I have lived in three countries, and I use words from all of them. But I always think about who is listening. If they understand me, my English is good.' }),
+  V('A pupil writes: ”People in Australia say arvo, so we should never use it in school.” What is the problem?', 'The reason doesn’t support the conclusion.',
+    [['The word ”arvo” is not used in Australia.','Vad skrev Jack i Brisbane?'],['The sentence is too short.','Handlar problemet om längden, eller om hur eleven tänker?']],
+    ['Pröva: Följer den andra delen av den första?','Att ett ord används i Australien, gör det att det är förbjudet i skolan?'],
+    'Att ett ord används i ett land är inget skäl mot det. Ett bättre skäl vore till exempel att läsaren kanske inte känner till ordet.')
+];
+
 omrade({
   arskurs:8, amne:'engelska', omrade:'lyssna-och-lasa-reception', namn:'Lyssna och läsa – reception',
   vadKanDu:[
     { del:'engelska-ak8-understanding-news', spar:1, uppgift:U1[3] },
     { del:'engelska-ak8-skim-and-scan', spar:1, uppgift:K1[3] },
-    { del:'engelska-ak8-understanding-news', spar:1, uppgift:U1[6] },
-    { del:'engelska-ak8-skim-and-scan', spar:2, uppgift:K2[0] },
-    { del:'engelska-ak8-understanding-news', spar:2, uppgift:U2[1] },
-    { del:'engelska-ak8-skim-and-scan', spar:2, uppgift:K2[4] },
+    { del:'engelska-ak8-songs-and-poems', spar:1, uppgift:SP1[5] },
+    { del:'engelska-ak8-kinds-of-english', spar:1, uppgift:KE1[3] },
+    { del:'engelska-ak8-songs-and-poems', spar:2, uppgift:SP2[6] },
+    { del:'engelska-ak8-kinds-of-english', spar:2, uppgift:KE2[4] },
     { del:'engelska-ak8-understanding-news', spar:3, uppgift:U3[3] },
     { del:'engelska-ak8-skim-and-scan', spar:3, uppgift:K3[0] }
   ],
@@ -771,6 +1038,71 @@ omrade({
       1:'Sleep Well!\n\nWhy sleep is important\nYour brain stores memories while you sleep. Experts recommend eight to ten hours a night for teenagers.\n\nWhat you can do\nTry to go to bed at the same time every night. Put your phone in another room. Keep your bedroom dark and quiet.',
       2:'A Better Night’s Sleep\n\nWhat happens at night?\nYour brain is busy while you sleep, because it stores memories from the day. This is one reason why experts recommend eight to ten hours a night for teenagers. If you don’t feel tired until late, you are not alone. The body’s inner clock changes during the teenage years.\n\nThree things to try\nTry to go to bed at about the same time, even at weekends. You can put your phone away an hour before bedtime and listen to calm music instead. Open the window for a few minutes if your room is warm.',
       3:'Tired in the Morning?\n\nIt’s not just you\nDuring the teenage years, the body’s inner clock changes, so many teenagers don’t feel tired until late. School still starts early, and the night becomes short. Experts recommend eight to ten hours for teenagers, partly because the brain stores memories while we sleep.\n\nSmall changes that can help\nYou don’t have to change everything at once. Try to choose one thing, such as putting your phone away an hour before bedtime, and do it for a week. If it helps, you can add another, for example a darker or cooler room. What works for one person may not work for another, so find your own way.'
+    }
+  }
+},
+'engelska-ak8-songs-and-poems': {
+  titel:'Songs and poems',
+  forklaring:[
+    'Du behöver inte förstå varje ord i en sång eller dikt. Börja med tre frågor: Vem talar? Var är personen? Hur känns det?',
+    'En sång har ofta verser ([[verses|verse]]) som berättar och en refräng ([[chorus]]) som kommer tillbaka. I en dikt kallas en grupp rader strof ([[stanza]]).',
+    'Rim ([[rhymes|rhyme]]) hörs i slutet av orden. Lyssna på ljudet, inte på bokstäverna: bun och one rimmar.',
+    'Titta efter [[bilder|image]] i språket. ”The rain is playing drums” betyder inte att det finns trummor. Det säger hur regnet låter.'
+  ],
+  exempel:{ titel:'Exempel: Förstå två rader', steg:[
+    'Raderna: ”The moon is looking for its shoes, / the street is full of silver blues.”',
+    'Var och när? Moon och street: ute på en gata på natten.',
+    'Bilden: Månen kan inte leta efter skor. Det låter lite ensamt och drömmande.',
+    'Rimmen: shoes – blues. De stavas olika men låter lika.',
+    'Säg det med egna ord: ”It is about a quiet night in a town.”'] },
+  ord:{
+    'verse':'Vers: den del av en sång som berättar mer för varje gång.',
+    'chorus':'Refräng: den del av en sång som kommer tillbaka.',
+    'stanza':'Strof: en grupp rader i en dikt.',
+    'rhyme':'Rim: ord som låter lika på slutet.',
+    'image':'Bild i språket: orden får dig att se eller höra något framför dig.'
+  },
+  antal:8,
+  spar:{ 1:SP1, 2:SP2, 3:SP3 },
+  skriv:{ lang:'en',
+    uppgift:'Skriv en egen dikt eller en vers på engelska, 4–8 rader. Välj en plats, till exempel en station, en strand eller en trappa. Den behöver inte rimma.',
+    checklista:['Har du skrivit 4–8 rader?','Märks det var man är?','Finns det en bild i språket?','Märks det hur det känns?','Har du läst raderna högt för dig själv?'],
+    exempel:'The stairs are …',
+    modell:{
+      1:'The beach is quiet now.\nThe sea is blue and cold.\nI hear a bird.\nI feel calm.',
+      2:'The stairs are cold and grey today,\nThe lamp is blinking, half asleep.\nSomebody laughs two floors away,\nA little sound I want to keep.',
+      3:'The station holds its breath at night,\nOne clock is counting for us all.\nA paper cup rolls out of sight\nAnd talks a little to the wall.\nThen comes the train, a line of gold,\nIt opens doors and lets us in.\nThe dark outside is wide and old,\nBut here is where the songs begin.'
+    }
+  }
+},
+'engelska-ak8-kinds-of-english': {
+  titel:'Many kinds of English',
+  forklaring:[
+    'Engelska talas i många länder. Uttal och ord skiljer sig mellan platser. Hur det låter kallas [[accent]]. En dialekt ([[dialect]]) har också egna ord och ibland egen grammatik.',
+    'Samma sak kan ha olika namn. Trafikljus heter traffic lights i Storbritannien, stoplight i USA och robot i Sydafrika. Alla orden är rätt på sin plats.',
+    'När du möter ett nytt ord: läs orden runt omkring, gissa och fråga. ”Sorry, what does … mean?” eller ”Do you mean …?”',
+    'När du själv skriver kan du välja ord som läsaren förstår. Håll dig till brittisk eller amerikansk stavning i samma text.'
+  ],
+  exempel:{ titel:'Exempel: Förstå ett nytt ord', steg:[
+    'Meningen: ”Put your groceries in the boot and get in the car.”',
+    'Boot brukar betyda stövel. Passar det? Man lägger inte mat i en stövel.',
+    'Orden runt omkring: groceries (matvaror) och car (bil).',
+    'Gissning: Boot är platsen i bilen där man lägger saker.',
+    'Kontroll: ”Do you mean the back of the car?” Ja. I Storbritannien heter bagageluckan boot, i USA trunk.'] },
+  ord:{
+    'accent':'Hur orden låter när någon pratar. Alla har en accent.',
+    'dialect':'Ett sätt att tala på en plats eller i en grupp, med egna ord och ibland egen grammatik.'
+  },
+  antal:8,
+  spar:{ 1:KE1, 2:KE2, 3:KE3 },
+  skriv:{ lang:'en',
+    uppgift:'En elev i ett annat land ska hälsa på i din skola. Skriv ett meddelande på engelska med 5–8 meningar. Berätta hur man hittar från en busshållplats till skolan. Hitta på platsen om du vill. Välj ord som alla förstår, och förklara ett ord som är vanligt i Sverige, till exempel fika.',
+    checklista:['Har du skrivit 5–8 meningar?','Kan man följa vägen steg för steg?','Har du valt ord som förstås i många länder?','Har du förklarat ett svenskt ord?','Är stavningen brittisk eller amerikansk hela vägen?'],
+    exempel:'Hi! Get off the bus at …',
+    modell:{
+      1:'Hi! Get off the bus at the library. Turn left at the traffic lights. Walk for five minutes. The school is a big red house. We can have fika after school. Fika means coffee or juice and something sweet.',
+      2:'Hi! Get off the bus at the library and wait for the green light. Then turn left and walk along the river for about five minutes. The school is the red building with a clock. I will wait outside the main door. After school we usually have fika. It means that you sit down together with something to drink and something sweet. See you soon!',
+      3:'Hi! It is easy to find us. Take bus 4 and get off at the library. Cross the road at the traffic lights, turn left and follow the river until you see a red building with a clock. My classroom is one floor up from the street, so take the stairs once. If you get lost, just ask somebody for the school by the river. Afterwards we are going to have fika. You could translate it as a coffee break, but the important thing is really to sit down and talk. If I use a word that you don’t know, please ask!'
     }
   }
 }

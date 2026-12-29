@@ -2,7 +2,7 @@
 
 Läs tillsammans med `content/plan-hela-elevguiden.md` i början av varje arbetspass. **Pågående uppdrag:** `content/plan-resten.md` (omgång 23–40: NO, SO, teknik och moderna språk, från Mustafa 2026-12-24). Uppdateras efter varje omgång.
 
-**Senast uppdaterad:** 2026-12-29 (**omgång A5 klar och därmed hela omgång A, 485 delar. Jämförelsen av matematik, svenska och engelska åk 7–9 med Lgr22 är klar: `content/kursplan-ma-sv-en.md`. Upplägg för omgång D (20 ämnen) är godkänt: `content/plan-omgang-d.md`. D1–D5 är byggda och publicerade: 823 lektioner och 502 delar. STANNA före D6**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
+**Senast uppdaterad:** 2026-12-29 (**omgång A5 klar och därmed hela omgång A, 485 delar. Jämförelsen av matematik, svenska och engelska åk 7–9 med Lgr22 är klar: `content/kursplan-ma-sv-en.md`. Upplägg för omgång D (20 ämnen) är godkänt: `content/plan-omgang-d.md`. Hela omgång D (D1–D6) är byggd och publicerad: 826 lektioner och 505 delar**; omgång A2 klar; omgång A1 klar; engelska åk 4, 5 och 6 publicerade; NO åk 4–9, SO åk 4–9 och teknik åk 4–9 och spanska åk 6–9 publicerade; tyska åk 6–9 publicerade; franska åk 6–9 publicerade; omgång 40 klar och publicerad: uppdraget i plan-resten.md är genomfört)
 **Skillen:** norvay-pedagogik 1.17 (projektkopian i LektionsGuiden).
 
 ## Var arbetet står
@@ -455,6 +455,8 @@ Hela uppdraget står i `content/plan-fem-delar.md`. En del i taget. Vänta på M
 - **D5: engelska KLART** (publicerat 2026-12-29): `engelska-ak7-friends-and-feelings`, `engelska-ak7-right-now` och `engelska-ak8-say-it-clearly`, med 27 uppgifter och en skrivuppgift var. Frågorna med ljud fungerar också som text när enheten saknar engelsk röst.
   - Friends and feelings publicerades efter Mustafas ja. Läsversion: `content/forslag-friends-and-feelings.md`. Mappen `content/vantar-friends-and-feelings/` är kopior och behövs inte längre.
   - Momentet om film i Reading a short story är infört (version 1.3), och delen i Elevguiden har nu 30 frågor. Underlag: `content/forslag-short-story.md`.
+- **D6: engelska KLART** (publicerat 2026-12-29): `engelska-ak8-songs-and-poems`, `engelska-ak8-kinds-of-english` och `engelska-ak9-find-facts-improve-text`, med 27 uppgifter och en skrivuppgift var. Sången är egen, dikten är av R. L. Stevenson (död 1894). Affären, tidningen och personerna i källorna är påhittade.
+  - **Väntar på Mustafa:** i Lektionsguiden tappar korten i elevmaterialet sina radbrytningar. Det gäller sju publicerade lektioner i svenska: `ak7-genrer`, `ak8-dikter`, `ak9-citera-referera`, `ak9-forfattare-och-tid`, `ak9-kallkritik-digitalt`, `ak9-litteratur-forr-och-nu` och `ak9-spraket-forandras`. Förslag: en rad i `src/lg.css`, `.lg-kort-text { white-space: pre-line; }`, och sedan prova utskriften av korten.
 
 ### Jämförelse mellan Lektionsguiden och Elevguiden (2026-12-27)
 794 lektioner (256 i F–3, 90 praktiska i åk 4–9, 448 övriga i åk 4–9) och 473 delar (448 med samma id som en lektion, 25 egna). Ingen lektion i åk 4–9 utanför de praktiska ämnena saknar del. Luckorna mot Lgr22 är märkta "fyll nu" (30 delar, tre omgångar A–C; upplägget för omgång A är godkänt 2026-12-27, se `content/plan-omgang-a.md`) eller "vänta" i `content/plan-remiss-2028.md` avsnitt 6. **Bygg inget förrän Mustafa har svarat.**
