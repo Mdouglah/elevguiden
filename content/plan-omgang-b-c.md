@@ -54,7 +54,7 @@ Underlag: `kursplan-no.md`, `kursplan-so.md`, `kursplan-teknik.md` och `plan-rem
 ## Små omgångar
 | Omgång | Innehåll |
 |---|---|
-| B1 | Fast, flytande och gas (ke 5), Densitet och partiklar (fy 7), Kolhydrater, proteiner och fetter (ke 8) |
+| B1 (**klar och publicerad 2026-12-29**) | Fast, flytande och gas (ke 5), Densitet och partiklar (fy 7), Kolhydrater, proteiner och fetter (ke 8) |
 | B2 | El och magnetism (fy 9), Klimatzoner i världen (ge 6), Östersjöväldet (hi 6) |
 | B3 | Olika villkor i världen och FN (ge 6), Levnadsvillkor i världen (ge 9) |
 | B4 | Hinduism och buddhism (re 6), Inriktningar (re 8) |
