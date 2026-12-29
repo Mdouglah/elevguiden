@@ -1,0 +1,37 @@
+    'geografi-ak6-olika-villkor-fn':{
+      titel:'Olika villkor i världen och FN',
+      forklaring:[
+        'Människors [[levnadsvillkor]] är olika, både mellan länder och inom länder. [[Fattigdom|fattigdom]] är att inte ha det man behöver för att leva ett bra liv. [[Extrem fattigdom|extrem fattigdom]] är att leva på mindre än ungefär 3 dollar om dagen. Det gäller ungefär en av tio människor i världen.',
+        'Fattigdom och ohälsa har orsaker: krig, torka, sjukdomar, smutsigt vatten, brist på skolor och att pengar delas ojämnt. Orsakerna hänger ofta ihop i en kedja.',
+        '[[FN|fn]] är ett samarbete mellan 193 länder. UNICEF arbetar för barn, WHO för hälsa och WFP med mat. Länderna har också bestämt 17 [[globala mål|globala målen]].',
+        'En bra [[insats]] bryter kedjan. Den kan göras av FN, av landet, av en [[organisation]] eller av människorna på platsen. Mycket har blivit bättre sedan 1990, men mycket återstår.'
+      ],
+      exempel:{ titel:'Exempel: Var bryts kedjan?', steg:[
+        'I en fiskeby förstörs fisken av värmen innan den hinner säljas. Därför tjänar byborna lite pengar.',
+        'Då har de inte råd med avgiften till skolan, och barnen slutar tidigt.',
+        'Byborna och en organisation köper ett kylrum tillsammans. Nu håller sig fisken och kan säljas.',
+        'Slutsats: Kylrummet bryter kedjan i början. Därför blir också resten bättre: mer pengar och fler barn i skolan.'
+      ] },
+      ord:{
+        'levnadsvillkor':'Hur människor har det, till exempel med mat, bostad, skola och vård.',
+        'fattigdom':'Att inte ha det man behöver för att leva ett bra liv.',
+        'extrem fattigdom':'Att leva på mindre än ungefär 3 dollar om dagen.',
+        'fn':'Förenta nationerna. Ett samarbete mellan nästan alla länder i världen.',
+        'globala målen':'17 mål för en bättre värld som länderna i FN har bestämt.',
+        'insats':'Något man gör för att hjälpa eller förbättra.',
+        'organisation':'En grupp människor som arbetar tillsammans för ett mål.',
+        'torka':'När det regnar för lite under lång tid.'
+      },
+      antal:8,
+      spar:{ 1:W1, 2:W2, 3:W3 },
+      skriv:{
+        uppgift:'Klassen ska göra en podd som heter ”Så bryts kedjan”. Du skriver det som ska sägas.\n\nVälj en orsak till fattigdom eller ohälsa: smutsigt vatten, krig eller torka. Berätta vad den leder till och hur en insats kan hjälpa. Skriv 6–10 meningar.',
+        checklista:['Jag har skrivit vilken orsak jag har valt.','Jag har skrivit minst två saker som den leder till.','Jag har skrivit om en insats och vem som gör den.','Jag har förklarat hur insatsen bryter kedjan.','Jag har skrivit 6–10 meningar.'],
+        exempel:'Vi ska prata om torka. När det inte regnar …',
+        modell:{
+          1:'Vi ska prata om torka. När det inte regnar växer det för lite på åkrarna. Då får familjerna mindre mat och mindre pengar. Barnen kan bli hungriga och orkar inte lära sig i skolan. WFP hjälper skolor att servera mat. Då kommer barnen till skolan och orkar mer.',
+          2:'Vi ska prata om smutsigt vatten. I en by kommer dricksvattnet från en damm som också djuren använder. Därför blir många sjuka. Den som är sjuk kan inte arbeta eller gå i skolan. Då får familjen mindre pengar. Byborna och en organisation bygger en vattenkran med rent vatten. Kranen bryter kedjan i början. Färre blir sjuka, och därför kan fler arbeta och gå i skolan.',
+          3:'Vi ska prata om krig. När det blir krig förstörs vägar, skolor och sjukhus. Många måste flytta och förlorar sina jobb. Barnen kan missa flera år i skolan. Utan utbildning är det få jobb att välja på senare. UNICEF hjälper till med tillfälliga skolor och böcker, och lärare som själva har flytt undervisar. Skolan bryter kedjan eftersom barnen fortsätter att lära sig. Men insatsen tar inte bort själva kriget. Därför behövs också länder som arbetar för fred. En enda insats räcker sällan, men den kan betyda mycket för många.'
+        }
+      }
+    }

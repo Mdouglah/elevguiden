@@ -1,0 +1,639 @@
+{
+  "id": "geografi-ak6-olika-villkor-fn",
+  "titel": "Olika villkor i världen och FN",
+  "version": "1.0",
+  "amne": "Geografi",
+  "arskurs": 6,
+  "omrade": "Hållbar utveckling",
+  "tid": 60,
+  "kortversion": {
+    "tid": 40,
+    "lektionsgang": [
+      {
+        "tid": "0–3",
+        "rubrik": "Start: kedjan",
+        "text": "Visa bilden före. ”Hur kan smutsigt vatten göra att en by får ont om pengar?”",
+        "andring": "kortad"
+      },
+      {
+        "tid": "3–11",
+        "rubrik": "Kort genomgång",
+        "text": "Visa bilden efter. Berätta om orsaker, FN och de globala målen.",
+        "andring": "kortad"
+      },
+      {
+        "tid": "11–20",
+        "rubrik": "Korten i par",
+        "text": "Dela ut bladen och korten. Paren läser kort 1–8 och parar ihop.",
+        "andring": "kortad"
+      },
+      {
+        "tid": "20–33",
+        "rubrik": "Du gör",
+        "text": "Det räcker med Start 1–2, Fortsätt 1–2 och Fördjupa 1–2. Du börjar vid cirkelbladen.",
+        "andring": "kortad"
+      },
+      {
+        "tid": "33–36",
+        "rubrik": "Samling",
+        "text": "”Vilken insats kan bryta kedjan tidigast?”",
+        "andring": "kortad"
+      },
+      {
+        "tid": "36–40",
+        "rubrik": "Avslut",
+        "text": "”Vad har jag lärt mig idag?” Exit ticket.",
+        "andring": "kvar"
+      }
+    ],
+    "flyttas": "Start 3, Fortsätt 3 samt Fördjupa 3 och 4 görs i början av nästa lektion."
+  },
+  "lgr22": {
+    "centraltInnehall": "Geografi åk 4–6, hållbar utveckling: ojämlika levnadsvillkor i världen, till exempel olika tillgång till utbildning, hälsovård och naturresurser, några bakomliggande orsaker och enskilda människors och organisationers arbete för att förbättra villkoren (sammanfattat med egna ord).",
+    "formaga": "Resonera om orsaker till ojämlika levnadsvillkor och värdera förslag på lösningar.",
+    "kursplanekod": "GRGRGEO01",
+    "kommentar": "Kontrollera exakt formulering i kursplanen (GRGRGEO01) på skolverket.se. Gäller Lgr22 till och med juni 2028."
+  },
+  "nyckelord": [
+    "fattigdom",
+    "levnadsvillkor",
+    "FN",
+    "organisation",
+    "insats",
+    "globala målen"
+  ],
+  "arbetsform": "par",
+  "status": {
+    "faktakontroll": "kontrollerad",
+    "faktakallor": "Världsbanken (extrem fattigdom, september och oktober 2026), WHO (barnadödlighet, dricksvatten och malaria, 2026), UNESCO (barn utanför skolan, mars 2026), WFP (skolmat), UNICEF, FN:s regionala informationskontor UNRIC (globala målen), svenska Wikipedia (FN:s medlemsländer)",
+    "giltighet": "Lgr22 t.o.m. 2028-06-30"
+  },
+  "andringslogg": [
+    {
+      "version": "1.0",
+      "datum": "2026-12-29",
+      "vad": "Första versionen"
+    }
+  ],
+  "snabbvy": {
+    "mal": "Idag ska vi lära oss att ge exempel på orsaker till fattigdom och ohälsa och berätta hur FN och andra arbetar för bättre villkor.",
+    "karna": "Människors villkor är olika både mellan länder och inom länder. Fattigdom och ohälsa har orsaker, till exempel smutsigt vatten, krig, torka, sjukdomar och att barn inte får gå i skolan. Orsakerna hänger ofta ihop i en kedja. FN, länder, organisationer och människorna själva arbetar för att bryta den.",
+    "bild": {
+      "fil": "geo6fn-kedja.svg",
+      "alt": "Fem rutor med pilar i en ring: Smutsigt vatten, Många blir sjuka, Barn missar skolan, Få får jobb med bra lön, Byn har ont om pengar. Text: En sak leder till nästa. Hur kan kedjan brytas?",
+      "altEfter": "Samma ring med nya rutor: Brunn med rent vatten, Fler är friska, Barn går i skolan, Fler får jobb, Byn har råd att sköta om. Text: En insats kan vända hela kedjan.",
+      "lagen": "fore-efter",
+      "knapp": {
+        "visa": "Visa efter",
+        "dolj": "Visa före"
+      },
+      "tips": "Fråga först: ”Var i kedjan skulle ni börja?” Säg att kedjan är ett exempel. Alla byar med problem med vatten ser inte ut så här."
+    },
+    "forbered": [
+      "Skriv ut och klipp isär korten, ett set per par. Kort 9 används bara till bladet med triangeln",
+      "Läs avsnittet Känsligt i fördjupningen. Elever i klassen kan ha egna erfarenheter",
+      "En lista eller affisch med de 17 globala målen, om du har en"
+    ],
+    "lektionsgang": [
+      {
+        "tid": "0–5",
+        "rubrik": "Start: kedjan",
+        "text": "Visa bilden före. ”Hur kan smutsigt vatten göra att en by får ont om pengar?” Eleverna följer pilarna i par."
+      },
+      {
+        "tid": "5–16",
+        "rubrik": "Kort genomgång",
+        "text": "Visa bilden efter. Gå igenom några orsaker: smutsigt vatten, sjukdomar, krig, torka, ingen skola. Berätta om FN: 193 länder är med. År 2015 bestämde länderna 17 globala mål. Mål 1 är ingen fattigdom. Säg också att det går framåt på många platser."
+      },
+      {
+        "tid": "16–28",
+        "rubrik": "Korten i par",
+        "text": "Dela ut bladen och korten. Paren läser kort 1–8 och parar ihop platserna med insatserna i uppgift 1. ”Vilken orsak tar insatsen hand om?”"
+      },
+      {
+        "tid": "28–48",
+        "rubrik": "Du gör",
+        "text": "Eleverna gör resten av sitt blad. Du börjar vid cirkelbladen. Uppgift 1 är samma på alla blad."
+      },
+      {
+        "tid": "48–56",
+        "rubrik": "Samling",
+        "text": "”Vilken insats kan bryta kedjan tidigast? Vad gör människorna på platsen själva?”"
+      },
+      {
+        "tid": "56–60",
+        "rubrik": "Avslut",
+        "text": "”Vad har jag lärt mig idag?” Exit ticket."
+      }
+    ],
+    "sparen": {
+      "start": "Para ihop platser med insatser, följa kedjan och skriva klart meningar.",
+      "fortsatt": "Para ihop, förklara hur en insats bryter kedjan och berätta om en organisation.",
+      "fordjupa": "Para ihop, förklara kedjan, jämföra två insatser och dra slutsatser av siffror om fattigdom."
+    },
+    "sparTips": "Uppgift 1 är samma på alla blad, och alla par använder kort 1–8.",
+    "lararensTid": "Under korten: lyssna på hur paren pratar om människorna och fråga vad byborna gör själva. Under Du gör: börja hos cirkelbladen och följ kedjan med fingret, gå sedan till triangelbladen och fråga vad siffrorna inte visar.",
+    "skrivUt": [
+      "Elevbladen, ungefär lika många av varje plus några extra",
+      "Korten, ett set per par",
+      "Stödbladen för de behov du valt",
+      "Exit tickets"
+    ]
+  },
+  "behov": {
+    "las": "Läs korten högt eller låt paret läsa ett kort var. Eleven kan peka på kedjan och svara muntligt.",
+    "fokus": "Dela ut en plats i taget tillsammans med de fyra insatskorten. Då är det bara ett val att göra åt gången.",
+    "forutsagbarhet": "Skriv ordningen på tavlan: kedjan, korten, bladet, samling. Säg att inga elever behöver berätta om sig själva.",
+    "svenska": "Gå igenom fattigdom, insats och organisation med bildordlistan. Öva meningen: ”… leder till … därför att …”.",
+    "utmaning": "Eleven går till triangelbladet. Extra uppgift: ”Välj ett av de 17 globala målen. Vilka andra mål går framåt om det målet går framåt?”",
+    "sjalvtillit": "Det finns ofta mer än ett bra svar. Beröm när eleven förklarar varför, även om paret intill har valt annorlunda."
+  },
+  "fordjupning": {
+    "fakta": [
+      "Fattigdom betyder att sakna det man behöver för att leva ett bra liv. Extrem fattigdom är att leva på mindre än ungefär 3 dollar om dagen. År 2026 gäller det ungefär en av tio människor i världen, enligt Världsbanken. År 1990 var det mer än fyra av tio.",
+      "Orsakerna hänger ihop: krig, torka, sjukdomar, smutsigt vatten, brist på skolor och vård, orättvisa lagar och att pengar och makt är ojämnt fördelade. De finns i olika blandning på olika platser.",
+      "År 2024 dog ungefär 37 av 1 000 barn i världen före fem års ålder. År 1990 var det ungefär 93. Vaccin, rent vatten, bättre vård och utbildning är några skäl till förändringen.",
+      "FN bildades 1945 och har 193 medlemsländer. UNICEF arbetar för barns rättigheter, WHO med hälsa och WFP med mat. År 2015 antog länderna 17 globala mål som ska nås till 2030.",
+      "Mycket arbete görs av länderna själva, av lokala grupper och av organisationer som Röda Korset. FN bestämmer inte över länderna och får sina pengar från dem.",
+      "Skillnader finns också inom länder, även i Sverige."
+    ],
+    "faktaNotering": "Gränsen 3 dollar om dagen är räknad i 2021 års priser och tar hänsyn till att saker kostar olika mycket i olika länder. Världsbanken ändrade gränsen 2025, så äldre material kan ha andra siffror. Ungefär 273 miljoner barn och unga gick inte i skolan 2024, enligt UNESCO. Antalet har ökat några år, så allt går inte framåt. Platserna på kort 1–4 är påhittade. Insatserna på kort 5–8 är exempel på arbete som finns på riktigt. Att FN inte bestämmer över länderna är en förenkling: beslut i säkerhetsrådet ska länderna följa.",
+    "facit": [
+      {
+        "var": "Uppgift 1 (alla blad)",
+        "svar": "1 Byn vid floden: smutsigt vatten, kort 7 (brunn), byborna och en organisation. 2 Bergsbyn: torka och för lite mat, kort 5 (skolmat), WFP. 3 Staden: krig och skolor som är förstörda, kort 8 (skola i tält), UNICEF. 4 Byn vid sjön: malaria, kort 6 (myggnät), WHO och vårdpersonal från byn.",
+        "kommentar": "Godta andra par om eleven kan motivera."
+      },
+      {
+        "var": "Start 2",
+        "svar": "Till exempel: Smutsigt vatten gör att många blir sjuka. När barn är sjuka missar de skolan. En brunn bryter kedjan vid ruta 1."
+      },
+      {
+        "var": "Start 3",
+        "svar": "FN är ett samarbete mellan nästan alla länder i världen. UNICEF arbetar för barn. En orsak till fattigdom är till exempel krig, torka eller sjukdomar."
+      },
+      {
+        "var": "Fortsätt 2 och Fördjupa 2",
+        "svar": "Till exempel: En brunn bryter kedjan vid ruta 1. Med rent vatten blir färre sjuka, då kan fler barn gå i skolan och få jobb senare. Skolmat bryter kedjan vid ruta 3, för barnen kommer till skolan och orkar lära sig."
+      },
+      {
+        "var": "Fortsätt 3",
+        "svar": "Till exempel: WHO hjälper länder att stoppa sjukdomar som malaria. Det behövs för att sjuka människor inte kan arbeta eller gå i skolan."
+      },
+      {
+        "var": "Fördjupa 3",
+        "svar": "Till exempel: Mat hjälper direkt när någon är hungrig, men behövs igen nästa dag. En skola tar längre tid men kan ge jobb i många år. Båda kan behövas samtidigt."
+      },
+      {
+        "var": "Fördjupa 4",
+        "svar": "Andelen har minskat mycket, från 43 till 10 av 100. Men sedan 2020 går det långsamt, bara från 11 till 10. Siffran visar inte var människorna bor, hur de har det eller vad förändringen beror på."
+      },
+      {
+        "var": "Mer utmaning (extrauppgift)",
+        "svar": "Till exempel: rent vatten (mål 6) hjälper hälsan (mål 3) och utbildningen (mål 4)."
+      },
+      {
+        "var": "Exit ticket 1",
+        "svar": "Till exempel krig, torka, sjukdomar, smutsigt vatten eller att barn inte får gå i skolan. Två räcker."
+      },
+      {
+        "var": "Exit ticket 2",
+        "svar": "Till exempel: UNICEF hjälper barn att gå i skolan när det är krig."
+      }
+    ],
+    "bedomning": {
+      "kan": "Ger exempel på minst två orsaker, visar hur de hänger ihop och förklarar hur en insats från FN eller någon annan kan förändra.",
+      "nastan": "Nämner en orsak och en organisation men förklarar inte sambandet mellan dem.",
+      "inteAn": "Beskriver fattigdom som något som bara finns, utan orsak. Följ kedjan med fingret och fråga ”därför att …?” vid varje pil."
+    },
+    "kanslighet": "Elever kan ha egna erfarenheter av krig, flykt eller ont om pengar, både i Sverige och i andra länder. Fråga aldrig om elevens egen ekonomi eller ursprungsland. Säg ”människor som lever i fattigdom”, inte ”fattiga människor”. Visa inte bilder som gör någon till offer. Lyft fram vad människorna gör själva. Undvik att tala om Afrika som ett enda land. Blir någon ledsen: ta en paus och prata enskilt.",
+    "hinder": [
+      "Eleven tror att fattigdom beror på att människor är lata.",
+      "Eleven tror att alla i ett land har det likadant.",
+      "Eleven tror att FN är ett land eller kan bestämma över alla länder.",
+      "Eleven tror att allt bara blir sämre i världen."
+    ],
+    "formuleringar": [
+      "”Vad är orsaken till orsaken?”",
+      "”Vad gör människorna på platsen själva?”",
+      "”Gäller det alla i landet, eller några?”"
+    ],
+    "omDa": [
+      {
+        "om": "någon säger att fattiga får skylla sig själva",
+        "da": "går du tillbaka till kedjan och frågar vilken ruta personen själv kan styra över."
+      },
+      {
+        "om": "en elev berättar om egna upplevelser",
+        "da": "tackar du, lyssnar kort och följer upp enskilt efter lektionen."
+      },
+      {
+        "om": "eleverna blir nedstämda",
+        "da": "visar du siffran från 1990 och 2026 och pratar om vad som har fungerat."
+      },
+      {
+        "om": "ett par blir klart tidigt",
+        "da": "skriver paret ett eget insatskort till en av platserna."
+      }
+    ],
+    "uppfoljning": "Sortera exit tickets: kan, nästan, inte än. Eleverna i högen ”inte än” följer kedjan igen med dig och ett nytt första ord, till exempel torka. Koppla tillbaka till Varifrån kommer våra saker? (geografi-ak6-varifran-kommer-sakerna): vilka villkor har de som tillverkar sakerna? I åk 9 jämförs villkoren med statistik (geografi-ak9-levnadsvillkor)."
+  },
+  "elevmaterial": {
+    "tips": "Fråga dig vid varje kort: Vad är orsaken?",
+    "gemensamt": [
+      {
+        "typ": "arbetskort",
+        "titel": "Platser och insatser",
+        "knapp": "Kort",
+        "instruktion": "Ett set per par. Kort 1–4 är platser som är påhittade. Kort 5–8 är insatser som finns på riktigt. Alla tre bladen använder kort 1–8. Kort 9 används bara till bladet med triangeln.",
+        "kort": [
+          {
+            "nr": 1,
+            "rubrik": "Byn vid floden",
+            "text": "Byborna hämtar vatten i floden. Vattnet är smutsigt, och många barn får ont i magen och missar skolan. I byn finns folk som är bra på att gräva och bygga."
+          },
+          {
+            "nr": 2,
+            "rubrik": "Bergsbyn",
+            "text": "Det har varit torka i två år, och skörden blev liten. En del elever kommer till skolan utan frukost. Några har slutat för att hjälpa till hemma. Lärarna har skolan öppen varje dag."
+          },
+          {
+            "nr": 3,
+            "rubrik": "Staden",
+            "text": "Ett krig har förstört skolorna i en stad. Många familjer har flyttat till en säkrare plats. Där finns lärare och elever, men inget skolhus och inga böcker."
+          },
+          {
+            "nr": 4,
+            "rubrik": "Byn vid sjön",
+            "text": "Här finns myggor som sprider sjukdomen malaria. Vuxna som är sjuka kan inte arbeta, och det är långt till närmaste läkare. En sjuksköterska bor i byn."
+          },
+          {
+            "nr": 5,
+            "rubrik": "Skolmat",
+            "text": "WFP är FN:s livsmedelsprogram. I många länder hjälper WFP skolor att servera mat. Barn som får mat i skolan kommer dit oftare och orkar lära sig mer."
+          },
+          {
+            "nr": 6,
+            "rubrik": "Myggnät och medicin",
+            "text": "WHO är FN:s hälsoorganisation. WHO ger länder råd om hur sjukdomar kan stoppas. Myggnät över sängen och medicin skyddar mot malaria. Vårdpersonal på platsen delar ut dem."
+          },
+          {
+            "nr": 7,
+            "rubrik": "En brunn",
+            "text": "Byborna och en organisation bygger en brunn tillsammans. En grupp i byn lär sig att laga pumpen, så att den fungerar i många år."
+          },
+          {
+            "nr": 8,
+            "rubrik": "Skola i tält",
+            "text": "UNICEF är FN:s barnfond. När det är krig eller katastrof hjälper UNICEF till att öppna tillfälliga skolor, ibland i tält, med böcker och material."
+          },
+          {
+            "nr": 9,
+            "rubrik": "Siffror om fattigdom",
+            "text": "Så många av 100 människor i världen levde i extrem fattigdom: år 1990 ungefär 43, år 2020 ungefär 11, år 2026 ungefär 10. Källa: Världsbanken.",
+            "endastFordjupa": true
+          }
+        ]
+      }
+    ],
+    "blad": {
+      "start": {
+        "symbol": "cirkel",
+        "rubrik": "Olika villkor och FN",
+        "ordlista": [
+          {
+            "ord": "fattigdom",
+            "forklaring": "att inte ha det man behöver för att leva ett bra liv"
+          },
+          {
+            "ord": "insats",
+            "forklaring": "något man gör för att hjälpa eller förbättra"
+          },
+          {
+            "ord": "organisation",
+            "forklaring": "en grupp människor som arbetar tillsammans för ett mål"
+          }
+        ],
+        "steg": [
+          "Läs korten och fyll i tabellen.",
+          "Följ kedjan.",
+          "Skriv klart meningarna."
+        ],
+        "uppgift": [
+          {
+            "typ": "rubrik",
+            "text": "1. Para ihop plats och insats"
+          },
+          {
+            "typ": "tabell",
+            "kolumner": [
+              "Plats",
+              "Problem",
+              "Insats (kort nr)",
+              "Vem hjälper till?"
+            ],
+            "celler": [
+              [
+                "1 Byn vid floden",
+                "",
+                "",
+                ""
+              ],
+              [
+                "2 Bergsbyn",
+                "",
+                "",
+                ""
+              ],
+              [
+                "3 Staden",
+                "",
+                "",
+                ""
+              ],
+              [
+                "4 Byn vid sjön",
+                "",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "typ": "rubrik",
+            "text": "2. Kedjan"
+          },
+          {
+            "typ": "bild",
+            "fil": "geo6fn-kedja-blad.svg",
+            "alt": "En kedja med fem rutor och pilar. 1 Smutsigt vatten, 2 Många blir sjuka, 3 Barn missar skolan, 4 Få får jobb med bra lön, 5 Ont om pengar. En pil går från ruta 5 tillbaka till ruta 1."
+          },
+          {
+            "typ": "skrivrader",
+            "start": "Smutsigt vatten gör att",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "En brunn bryter kedjan vid ruta nummer",
+            "antal": 1
+          },
+          {
+            "typ": "rubrik",
+            "text": "3. Skriv klart"
+          },
+          {
+            "typ": "ordbank",
+            "rubrik": "Välj bland:",
+            "text": "barn – krig – länder – torka"
+          },
+          {
+            "typ": "skrivrader",
+            "start": "FN är ett samarbete mellan nästan alla",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "UNICEF arbetar för",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "En orsak till fattigdom är",
+            "antal": 1
+          }
+        ],
+        "narDuArKlar": "Rita en egen kedja med tre rutor som börjar med: ”Byn får en skola.”",
+        "sjalvbedomning": "Jag kan ge exempel på en orsak till fattigdom och en insats som hjälper."
+      },
+      "fortsatt": {
+        "symbol": "fyrkant",
+        "rubrik": "Olika villkor och FN",
+        "steg": [
+          "Läs korten och fyll i tabellen.",
+          "Förklara hur en insats bryter kedjan.",
+          "Berätta om en organisation."
+        ],
+        "uppgift": [
+          {
+            "typ": "rubrik",
+            "text": "1. Para ihop plats och insats"
+          },
+          {
+            "typ": "tabell",
+            "kolumner": [
+              "Plats",
+              "Problem",
+              "Insats (kort nr)",
+              "Vem hjälper till?"
+            ],
+            "celler": [
+              [
+                "1 Byn vid floden",
+                "",
+                "",
+                ""
+              ],
+              [
+                "2 Bergsbyn",
+                "",
+                "",
+                ""
+              ],
+              [
+                "3 Staden",
+                "",
+                "",
+                ""
+              ],
+              [
+                "4 Byn vid sjön",
+                "",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "typ": "rubrik",
+            "text": "2. Kedjan"
+          },
+          {
+            "typ": "bild",
+            "fil": "geo6fn-kedja-blad.svg",
+            "alt": "En kedja med fem rutor och pilar. 1 Smutsigt vatten, 2 Många blir sjuka, 3 Barn missar skolan, 4 Få får jobb med bra lön, 5 Ont om pengar. En pil går från ruta 5 tillbaka till ruta 1."
+          },
+          {
+            "typ": "text",
+            "text": "Välj en insats från korten. Var bryter den kedjan? Vad händer sedan med de andra rutorna?"
+          },
+          {
+            "typ": "skrivrader",
+            "antal": 3
+          },
+          {
+            "typ": "rubrik",
+            "text": "3. En organisation"
+          },
+          {
+            "typ": "text",
+            "text": "Välj WHO, UNICEF eller WFP. Vad gör organisationen, och varför behövs det?"
+          },
+          {
+            "typ": "skrivrader",
+            "antal": 2
+          }
+        ],
+        "narDuArKlar": "Vad gör människorna på plats 1–4 själva? Skriv två exempel. Prova sedan bladet med triangeln om du vill.",
+        "sjalvbedomning": "Jag kan förklara hur orsaker hänger ihop och hur en insats kan hjälpa."
+      },
+      "fordjupa": {
+        "symbol": "triangel",
+        "rubrik": "Olika villkor och FN",
+        "steg": [
+          "Läs korten och fyll i tabellen.",
+          "Förklara hur en insats bryter kedjan.",
+          "Jämför två insatser.",
+          "Dra slutsatser av siffrorna."
+        ],
+        "uppgift": [
+          {
+            "typ": "rubrik",
+            "text": "1. Para ihop plats och insats"
+          },
+          {
+            "typ": "tabell",
+            "kolumner": [
+              "Plats",
+              "Problem",
+              "Insats (kort nr)",
+              "Vem hjälper till?"
+            ],
+            "celler": [
+              [
+                "1 Byn vid floden",
+                "",
+                "",
+                ""
+              ],
+              [
+                "2 Bergsbyn",
+                "",
+                "",
+                ""
+              ],
+              [
+                "3 Staden",
+                "",
+                "",
+                ""
+              ],
+              [
+                "4 Byn vid sjön",
+                "",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "typ": "rubrik",
+            "text": "2. Kedjan"
+          },
+          {
+            "typ": "bild",
+            "fil": "geo6fn-kedja-blad.svg",
+            "alt": "En kedja med fem rutor och pilar. 1 Smutsigt vatten, 2 Många blir sjuka, 3 Barn missar skolan, 4 Få får jobb med bra lön, 5 Ont om pengar. En pil går från ruta 5 tillbaka till ruta 1."
+          },
+          {
+            "typ": "text",
+            "text": "Välj en insats. Var bryter den kedjan, och vad händer sedan?"
+          },
+          {
+            "typ": "skrivrader",
+            "antal": 2
+          },
+          {
+            "typ": "rubrik",
+            "text": "3. Snabb hjälp eller lång hjälp?"
+          },
+          {
+            "typ": "text",
+            "text": "Jämför skolmat med en ny skola. Vilken hjälper snabbast? Vilken hjälper längst?"
+          },
+          {
+            "typ": "skrivrader",
+            "antal": 2
+          },
+          {
+            "typ": "rubrik",
+            "text": "4. Siffrorna"
+          },
+          {
+            "typ": "text",
+            "text": "Läs kort 9. Vad har hänt sedan 1990? Vad visar siffrorna inte?"
+          },
+          {
+            "typ": "skrivrader",
+            "antal": 2
+          }
+        ],
+        "narDuArKlar": "Världen har bestämt att extrem fattigdom ska vara borta 2030. Tror du att det går? Använd kort 9.",
+        "sjalvbedomning": "Jag kan jämföra insatser och dra slutsatser av siffror om fattigdom."
+      }
+    },
+    "bildordlista": [
+      {
+        "ord": "fattigdom",
+        "forklaring": "att inte ha det man behöver för att leva ett bra liv",
+        "bild": "geo6fn-ord-fattigdom.svg"
+      },
+      {
+        "ord": "extrem fattigdom",
+        "forklaring": "att leva på mindre än ungefär 3 dollar om dagen",
+        "bild": "geo6fn-ord-extrem.svg"
+      },
+      {
+        "ord": "FN",
+        "forklaring": "Förenta nationerna, ett samarbete mellan nästan alla länder",
+        "bild": "geo6fn-ord-fn.svg"
+      },
+      {
+        "ord": "organisation",
+        "forklaring": "en grupp människor som arbetar tillsammans för ett mål",
+        "bild": "geo6fn-ord-organisation.svg"
+      },
+      {
+        "ord": "insats",
+        "forklaring": "något man gör för att hjälpa eller förbättra",
+        "bild": "geo6fn-ord-insats.svg"
+      },
+      {
+        "ord": "globala målen",
+        "forklaring": "17 mål som världens länder har bestämt tillsammans",
+        "bild": "geo6fn-ord-mal.svg"
+      },
+      {
+        "ord": "malaria",
+        "forklaring": "en sjukdom som sprids av myggor",
+        "bild": "geo6fn-ord-malaria.svg"
+      }
+    ],
+    "arbetsordning": {
+      "punkter": [
+        "Jag tittar på kedjan. Vad leder till vad?",
+        "Jag lyssnar när läraren berättar om orsaker och FN.",
+        "Jag läser korten och parar ihop med en kompis.",
+        "Jag arbetar på mitt blad.",
+        "Vi pratar om vilken insats som bryter kedjan.",
+        "Jag skriver min exit ticket. Sedan är lektionen slut."
+      ],
+      "omJagFastnar": "Jag frågar mig: Vad är problemet på platsen? Vilket kort tar hand om just det? Jag använder bildordlistan. Annars räcker jag upp handen."
+    },
+    "exitTicket": [
+      "Skriv två orsaker till fattigdom eller ohälsa.",
+      "Ge ett exempel på vad FN eller någon annan gör för bättre villkor.",
+      "Vad har jag lärt mig idag?"
+    ]
+  }
+}

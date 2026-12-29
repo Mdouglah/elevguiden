@@ -56,7 +56,7 @@ Underlag: `kursplan-no.md`, `kursplan-so.md`, `kursplan-teknik.md` och `plan-rem
 |---|---|
 | B1 (**klar och publicerad 2026-12-29**) | Fast, flytande och gas (ke 5), Densitet och partiklar (fy 7), Kolhydrater, proteiner och fetter (ke 8) |
 | B2 (**klar och publicerad 2026-12-29**) | El och magnetism (fy 9), Klimatzoner i världen (ge 6), Östersjöväldet (hi 6) |
-| B3 | Olika villkor i världen och FN (ge 6), Levnadsvillkor i världen (ge 9) |
+| B3 (**Levnadsvillkor klar och publicerad 2026-12-29; Olika villkor och FN väntar på att Mustafa läser**) | Olika villkor i världen och FN (ge 6), Levnadsvillkor i världen (ge 9) |
 | B4 | Hinduism och buddhism (re 6), Inriktningar (re 8) |
 | C1 | Varmt och kallt (fy 5), Var kommer energin ifrån? (fy 6), Skal och armering (tk 6) |
 | C2 | Sårbara platser (ge 8), Skriv en teknisk rapport (tk 8), Satelliter och navigering (tk 9) |
