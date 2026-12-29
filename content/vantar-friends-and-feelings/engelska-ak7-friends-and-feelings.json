@@ -1,0 +1,666 @@
+{
+  "id": "engelska-ak7-friends-and-feelings",
+  "titel": "Friends and feelings",
+  "version": "1.0",
+  "amne": "Engelska",
+  "arskurs": 7,
+  "omrade": "Kommunikationens innehåll",
+  "tid": 60,
+  "kortversion": {
+    "tid": 40,
+    "lektionsgang": [
+      {
+        "tid": "0–3",
+        "rubrik": "Start: What is happening?",
+        "text": "Visa bilden utan text, sedan med. Fråga vad som händer.",
+        "andring": "kortad"
+      },
+      {
+        "tid": "3–8",
+        "rubrik": "Kort genomgång",
+        "text": "Skriv de tre stegen på tavlan. Säg tre fraser i kör.",
+        "andring": "kortad"
+      },
+      {
+        "tid": "8–16",
+        "rubrik": "Listen: Dear Robin",
+        "text": "Läs breven en gång. Paren fyller i raden om brev 1.",
+        "andring": "kortad"
+      },
+      {
+        "tid": "16–22",
+        "rubrik": "Vi gör: Friendly advice",
+        "text": "Paren gör ett situationskort.",
+        "andring": "kortad"
+      },
+      {
+        "tid": "22–36",
+        "rubrik": "Du gör",
+        "text": "Det räcker med Start 1–2, Fortsätt 1–2 och Fördjupa 1–2. Du börjar vid cirkelbladen.",
+        "andring": "kortad"
+      },
+      {
+        "rubrik": "Dela",
+        "text": "Görs i början av nästa lektion.",
+        "andring": "struken"
+      },
+      {
+        "tid": "36–40",
+        "rubrik": "Avslut",
+        "text": "Stäng bilden. ”Vad har jag lärt mig idag?” Exit ticket.",
+        "andring": "kvar"
+      }
+    ],
+    "flyttas": "Uppgift 3 (svaret på brevet), raden om brev 2 och Dela görs i början av nästa lektion."
+  },
+  "lgr22": {
+    "centraltInnehall": "Engelska åk 7–9, kommunikationens innehåll: känslor, relationer och vardagliga situationer (sammanfattat med egna ord).",
+    "formaga": "Förstå och uttrycka sig på engelska i tal och skrift och anpassa språket till situationen.",
+    "kursplanekod": "GRGRENG01",
+    "kommentar": "Kontrollera exakt formulering i kursplanen (GRGRENG01) på skolverket.se. Gäller Lgr22 till och med juni 2028."
+  },
+  "nyckelord": [
+    "friendship",
+    "feelings",
+    "advice",
+    "you could",
+    "maybe you should"
+  ],
+  "arbetsform": "par",
+  "status": {
+    "faktakontroll": "kontrollerad",
+    "faktakallor": "Kursplanen i engelska, Lgr22, åk 7–9: känslor och relationer. Cambridge Dictionary, English Grammar Today: Should, Could och Suggestions. Kontrollerat 2026-12-29. Breven i Dear Robin är skrivna för lektionen och personerna är påhittade.",
+    "giltighet": "Lgr22 t.o.m. 2028-06-30"
+  },
+  "andringslogg": [
+    {
+      "version": "1.0",
+      "datum": "2026-12-29",
+      "vad": "Första versionen"
+    }
+  ],
+  "snabbvy": {
+    "mal": "Idag ska vi lära oss att prata och skriva om vänskap och känslor och ge ett vänligt råd.",
+    "karna": "När någon berättar om ett problem kan man göra tre saker: lyssna, visa att man förstår och sedan ge ett råd. På engelska kan man säga That sounds hard. I understand that you feel nervous. Sedan kommer rådet: You could …, Maybe you should … eller Why don't you …? Orden could och maybe gör rådet vänligare. Vi arbetar med påhittade personer.",
+    "bild": {
+      "fil": "en7fri-snabbvy.svg",
+      "alt": "Tre rutor med samma två personer på en bänk. I den första pratar den ena och ser ledsen ut. I den andra nickar kompisen. I den tredje pekar kompisen framåt och båda ler lite.",
+      "altEfter": "Samma bild med text. Första rutan: Listen. Andra rutan: Show you understand, That sounds hard. Tredje rutan: Give advice, You could talk to her.",
+      "tips": "Visa bilden utan text och fråga: ”What is happening in the pictures?” Fråga inte om elevernas egna vänner.",
+      "lagen": "etiketter",
+      "knapp": {
+        "visa": "Show the words",
+        "dolj": "Hide the words"
+      }
+    },
+    "forbered": [
+      "Texten Dear Robin, en per par (Lärarens text)",
+      "Skriv ut och klipp situationskorten, ett set per grupp om fyra",
+      "Läs igenom korten. Ta bort ett kort om det ligger nära något som har hänt i klassen"
+    ],
+    "lektionsgang": [
+      {
+        "tid": "0–5",
+        "rubrik": "Start: What is happening?",
+        "text": "Visa bilden utan text. Paren berättar vad som händer i de tre rutorna. Visa sedan texten."
+      },
+      {
+        "tid": "5–13",
+        "rubrik": "Kort genomgång",
+        "text": "Skriv de tre stegen på tavlan: listen, show you understand, give advice. Säg fraserna i kör. Jämför: ”Stop worrying!” och ”Maybe you could talk to him.” Vilken är vänligast?"
+      },
+      {
+        "tid": "13–23",
+        "rubrik": "Listen: Dear Robin",
+        "text": "Läs breven och svaren två gånger. Paren fyller i tabellen i uppgift 1, som är samma på alla blad."
+      },
+      {
+        "tid": "23–33",
+        "rubrik": "Vi gör: Friendly advice",
+        "text": "Paren drar två situationskort. En är personen på kortet, den andra lyssnar och ger ett råd med de tre stegen. Byt roll."
+      },
+      {
+        "tid": "33–52",
+        "rubrik": "Du gör",
+        "text": "Eleverna gör uppgift 2 och skriver sedan ett svar på ett brev i uppgift 3. Du börjar vid cirkelbladen."
+      },
+      {
+        "tid": "52–56",
+        "rubrik": "Dela",
+        "text": "Några som vill läser upp sitt vänligaste råd. Klassen säger vilka ord som gör det vänligt."
+      },
+      {
+        "tid": "56–60",
+        "rubrik": "Avslut",
+        "text": "Stäng bilden. ”Vad har jag lärt mig idag?” Exit ticket."
+      }
+    ],
+    "sparen": {
+      "start": "Para ihop känsloord med situationer och skriva ett kort svar med meningsram och svenska rader.",
+      "fortsatt": "Göra råd vänligare och skriva ett svar med de tre stegen.",
+      "fordjupa": "Jämföra två råd, förklara vad de kan leda till och skriva ett svar där det inte finns ett självklart råd."
+    },
+    "sparTips": "Uppgift 1 och brevet från Kim i uppgift 3 är samma på alla blad. Alla kan därför prata om samma problem.",
+    "lararensTid": "Börja hos cirkelbladen och fråga: ”How does Kim feel? Which word shows it?” Gå sedan till triangelbladen och fråga: ”What could happen if Kim follows your advice?”",
+    "skrivUt": [
+      "Texten Dear Robin, en per par (Lärarens text)",
+      "Situationskorten, ett set per grupp",
+      "Elevbladen, ungefär lika många av varje plus några till",
+      "Stödbladen för de behov du valt",
+      "Exit tickets"
+    ]
+  },
+  "behov": {
+    "las": "Läs breven högt två gånger. Cirkelbladet har svenska rader och meningsramar. Eleven kan säga sitt råd i stället för att skriva det.",
+    "fokus": "Ett brev i taget. Låt eleven stryka under känsloorden medan du läser. Situationskorten är korta och ger ett tydligt slut.",
+    "forutsagbarhet": "Säg att alla personer är påhittade och att ingen ska berätta om sig själv. Berätta vem eleven arbetar med. Den som vill kan alltid ha rollen som ger rådet.",
+    "svenska": "Känsloord är svåra att översätta exakt. Visa dem med ansiktet och en situation. Eleven kan vara starkare i engelska än i svenska och kan då förklara ord för andra.",
+    "utmaning": "Eleven går till triangelbladet. Extra uppgift: ”Write a new letter to Robin from an invented person. The problem should not have one simple answer.”",
+    "sjalvtillit": "Det finns flera bra råd. Säg: ”Börja med att visa att du förstår. Det är redan ett bra svar.”"
+  },
+  "fordjupning": {
+    "fakta": [
+      "Efter feel, look och sound står ett adjektiv: I feel lonely. That sounds hard. You look tired.",
+      "Råd kan sägas olika starkt: You must … är starkast, You should … är tydligt och You could … ger ett förslag.",
+      "Why don't you talk to him? är ett förslag, inte en fråga om varför. How about följs av -ing: How about talking to him?",
+      "Efter could och should står verbet utan to och utan -s: She should talk to him.",
+      "Lonely betyder att man känner sig ensam. Alone betyder att ingen annan är där. Man kan vara alone utan att vara lonely.",
+      "Advice har ingen pluralform på engelska: some advice, a piece of advice."
+    ],
+    "faktaNotering": "Hur rakt man ger råd skiljer sig mellan personer och platser. Det finns inget land där alla säger likadant.",
+    "facit": [
+      {
+        "var": "Uppgift 1 på alla blad",
+        "svar": "Letter 1: Sasha broke Tim's headphones and hasn't told him. Feels guilty and nervous. Advice: tell Tim today, say sorry and offer to help fix or pay for them. Letter 2: Alex's best friend is busy with drama club. Feels happy for her but also lonely. Advice: tell her, choose one day a week and maybe try something new. Talk to an adult if the feeling doesn't go away.",
+        "kommentar": "Stödord räcker."
+      },
+      {
+        "var": "Start 2",
+        "svar": "a) nervous b) proud c) disappointed d) lonely e) relieved"
+      },
+      {
+        "var": "Start 3",
+        "svar": "Till exempel: Dear Kim, That sounds hard. I understand that you feel sad. You could tell Jo how you feel. Maybe you could ask if you can plan the next film together."
+      },
+      {
+        "var": "Start, När du är klar",
+        "svar": "Till exempel: Maybe you could try again tomorrow."
+      },
+      {
+        "var": "Fortsätt 2",
+        "svar": "Till exempel: a) I understand that you are nervous. Maybe you could take a deep breath. b) You could say sorry. I think she would be happy. c) That sounds hard. Why don't you ask if you can join them?",
+        "kommentar": "Titta efter två saker: att eleven visar förståelse och att rådet är ett förslag."
+      },
+      {
+        "var": "Fortsätt 3",
+        "svar": "Eget svar med de tre stegen: förstår, råd, något uppmuntrande. Rådet passar Kims problem."
+      },
+      {
+        "var": "Fortsätt, När du är klar",
+        "svar": "Eget svar. Ett starkare ord är utbytt, till exempel must mot could."
+      },
+      {
+        "var": "Fördjupa 2",
+        "svar": "Till exempel: A är tydligt och får Kim att göra något, men det låter som en order och skyller på Jo. B visar förståelse och låter Kim välja, men det säger inte så mycket om vad Kim kan göra. En blandning fungerar ofta bäst."
+      },
+      {
+        "var": "Fördjupa 3",
+        "svar": "Eget svar med två förslag och vad de kan leda till. Kan: eleven visar att det finns fler sätt att se på saken, till exempel att Jo kanske inte visste."
+      },
+      {
+        "var": "Fördjupa, När du är klar",
+        "svar": "Till exempel: Lonely är en känsla. Alone betyder bara att ingen annan är där."
+      },
+      {
+        "var": "Mer utmaning (extrauppgift)",
+        "svar": "Eget brev från en påhittad person."
+      },
+      {
+        "var": "Exit ticket 1",
+        "svar": "Till exempel: You could talk to a teacher. / Maybe you should tell him."
+      },
+      {
+        "var": "Exit ticket 2",
+        "svar": "Till exempel: That sounds hard. / I understand that you feel sad."
+      }
+    ],
+    "bedomning": {
+      "kan": "Eleven beskriver en känsla, visar förståelse och ger ett vänligt råd som passar problemet.",
+      "nastan": "Eleven ger ett råd men glömmer att visa förståelse, eller skriver to efter could och should.",
+      "inteAn": "Eleven förstår problemet men hittar inte orden än. Använd fraserna på tavlan och byt ut ett ord i taget."
+    },
+    "kanslighet": "Arbeta bara med de påhittade personerna. Fråga inte elever om egna vänner, konflikter eller känslor, och låt ingen gissa vem ett kort ”egentligen” handlar om. Ta bort kort som ligger nära något i klassen. Om en elev berättar något som oroar dig: prata enskilt med eleven och följ skolans rutiner. Säg gärna att man alltid kan prata med en vuxen, och att en kompis inte ska behöva lösa allt själv.",
+    "hinder": [
+      "Eleven ger rådet direkt och hoppar över att visa att man förstår.",
+      "Eleven skriver ”You should to talk” eller ”an advice”.",
+      "Eleven tror att Why don't you …? är en fråga som ska besvaras.",
+      "Nya ord: guilty, lonely, relieved, lend."
+    ],
+    "formuleringar": [
+      "”How does the person in the letter feel? Which word shows it?”",
+      "”Hur låter det om du byter must mot could?”",
+      "”Vad kan man säga innan man ger rådet?”"
+    ],
+    "omDa": [
+      {
+        "om": "eleven börjar berätta om sig själv eller en klasskamrat",
+        "da": "säger du vänligt: ”Vi håller oss till personerna i breven. Jag vill gärna höra mer efter lektionen.”"
+      },
+      {
+        "om": "eleven skojar bort korten",
+        "da": "byter ni kort, till exempel till kortet om boken."
+      },
+      {
+        "om": "eleven inte kommer på något råd",
+        "da": "frågar du: ”What would be a small first step?”"
+      },
+      {
+        "om": "eleven är klar snabbt",
+        "da": "skriver eleven Kims svar tillbaka till Robin."
+      }
+    ],
+    "uppfoljning": "Sortera exit tickets: kan, nästan, inte än. Nästa lektion kan eleverna svara på varandras påhittade brev. Bygger på engelska-ak6-characters-feelings."
+  },
+  "elevmaterial": {
+    "ordSprak": "en",
+    "upplasningstext": {
+      "titel": "Dear Robin",
+      "sprak": "en",
+      "text": "Dear Robin,\n\nLast week my friend Tim lent me his headphones. I dropped them on the stairs, and now one side doesn't work. Tim doesn't know. Every time he smiles at me, I feel guilty. I'm nervous because he saved money for those headphones for months. What should I do?\n\nSasha\n\nDear Sasha,\n\nI understand that you feel nervous. It's hard to tell someone bad news. But it was an accident, and Tim will probably find out. You could tell him today. Say that you are sorry and ask how you can help. Maybe you could fix them together, or pay a little every week. I think you will feel relieved afterwards.\n\nRobin\n\nDear Robin,\n\nMy best friend has joined the drama club. She loves it, and I'm happy for her. But now she is busy three days a week, and she talks about people I don't know. We haven't had an argument. I just feel a bit lonely. Is that silly?\n\nAlex\n\nDear Alex,\n\nIt isn't silly at all. You can be happy for a friend and miss her at the same time. Why don't you tell her? She may not know how you feel. You could choose one day a week that is just for the two of you. Maybe you could also try something new yourself. And if the lonely feeling doesn't go away, talk to an adult you trust. You don't have to solve everything alone.\n\nRobin",
+      "lasGanger": 2,
+      "ordForst": [
+        "lend / lent",
+        "guilty",
+        "accident",
+        "relieved",
+        "lonely"
+      ],
+      "tips": "Läs breven och svaren med två olika röster. Gör en paus mellan de två breven."
+    },
+    "gemensamt": [
+      {
+        "titel": "Friendly advice",
+        "knapp": "Situationskort",
+        "instruktion": "Skriv ut och klipp isär, ett set per grupp. En läser kortet som om det var den påhittade personen. Den andra lyssnar, visar förståelse och ger ett råd. Alla personer är påhittade.",
+        "kort": [
+          {
+            "rubrik": "Mika",
+            "text": "I have to sing at the school concert tomorrow, and I am very nervous."
+          },
+          {
+            "rubrik": "Noor",
+            "text": "I forgot my cousin's birthday yesterday. I feel guilty."
+          },
+          {
+            "rubrik": "Elliot",
+            "text": "My friend borrowed my book two months ago. I want it back, but I don't want to sound angry."
+          },
+          {
+            "rubrik": "Tove",
+            "text": "My team lost the final, and I missed the last shot. I am so disappointed."
+          },
+          {
+            "rubrik": "Ravi",
+            "text": "I have started a new school, and everybody already knows each other."
+          },
+          {
+            "rubrik": "Billie",
+            "text": "My two best friends want me to come to different parties on the same evening."
+          }
+        ]
+      }
+    ],
+    "blad": {
+      "start": {
+        "symbol": "cirkel",
+        "sprak": "en",
+        "rubrik": "Friends and feelings",
+        "mal": "Today we learn to talk about friendship and feelings and give kind advice.",
+        "malSv": "Idag lär vi oss att prata om vänskap och känslor och ge ett vänligt råd.",
+        "ordlista": [
+          {
+            "ord": "feel",
+            "forklaring": "känna sig"
+          },
+          {
+            "ord": "lonely",
+            "forklaring": "ensam (en känsla)"
+          },
+          {
+            "ord": "advice",
+            "forklaring": "råd"
+          }
+        ],
+        "steg": [
+          {
+            "text": "Listen and fill in the table with a friend.",
+            "sv": "Lyssna och fyll i tabellen med en kompis."
+          },
+          {
+            "text": "Match the feeling and the situation.",
+            "sv": "Para ihop känslan och situationen."
+          },
+          {
+            "text": "Write to Kim.",
+            "sv": "Skriv till Kim."
+          }
+        ],
+        "uppgift": [
+          {
+            "typ": "rubrik",
+            "text": "1. Two letters",
+            "sv": "Vad är problemet? Hur känner sig personen? Vilket råd ger Robin? Skriv stödord."
+          },
+          {
+            "typ": "tabell",
+            "kolumner": [
+              "",
+              "What is the problem?",
+              "How does the writer feel?",
+              "What is the advice?"
+            ],
+            "celler": [
+              [
+                "Letter 1",
+                "",
+                "",
+                ""
+              ],
+              [
+                "Letter 2",
+                "",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "typ": "rubrik",
+            "text": "2. How do they feel?",
+            "sv": "Skriv ett ord från rutan."
+          },
+          {
+            "typ": "ordbank",
+            "rubrik": "Words:",
+            "text": "disappointed – lonely – nervous – proud – relieved"
+          },
+          {
+            "typ": "skrivrader",
+            "start": "a) Mika is going to sing for 200 people. Mika feels",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "b) Lo has finished a very long book. Lo feels",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "c) The trip to the zoo was cancelled. Ali feels",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "d) Ravi doesn't know anyone at the new school. Ravi feels",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "e) Eva found her lost keys. Eva feels",
+            "antal": 1
+          },
+          {
+            "typ": "rubrik",
+            "text": "3. A letter from Kim",
+            "sv": "Läs brevet och svara Kim."
+          },
+          {
+            "typ": "text",
+            "text": "Dear Robin, My friends went to the cinema on Saturday, and nobody asked me. I saw their photos. Jo says that they forgot. I feel sad. Kim"
+          },
+          {
+            "typ": "skrivrader",
+            "start": "Dear Kim, That sounds",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "I understand that you feel",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "You could",
+            "antal": 1
+          },
+          {
+            "typ": "skrivrader",
+            "start": "Maybe you could",
+            "antal": 1
+          }
+        ],
+        "narDuArKlar": "Write one kind sentence to Mika in task 2.",
+        "narDuArKlarSv": "Skriv en vänlig mening till Mika i uppgift 2.",
+        "sjalvbedomning": "I can say how someone feels and give kind advice.",
+        "sjalvbedomningSv": "Jag kan säga hur någon känner sig och ge ett vänligt råd."
+      },
+      "fortsatt": {
+        "symbol": "fyrkant",
+        "sprak": "en",
+        "rubrik": "Friends and feelings",
+        "mal": "Today we learn to talk about friendship and feelings and give kind advice.",
+        "steg": [
+          "Listen and fill in the table with a friend.",
+          "Make the advice kinder.",
+          "Answer the letter from Kim."
+        ],
+        "uppgift": [
+          {
+            "typ": "rubrik",
+            "text": "1. Two letters"
+          },
+          {
+            "typ": "tabell",
+            "kolumner": [
+              "",
+              "What is the problem?",
+              "How does the writer feel?",
+              "What is the advice?"
+            ],
+            "celler": [
+              [
+                "Letter 1",
+                "",
+                "",
+                ""
+              ],
+              [
+                "Letter 2",
+                "",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "typ": "rubrik",
+            "text": "2. Make it kinder"
+          },
+          {
+            "typ": "text",
+            "text": "Show that you understand. Then give a suggestion with could, maybe or Why don't you …?"
+          },
+          {
+            "typ": "skrivrader",
+            "start": "a) ”Stop being nervous!” →",
+            "antal": 2
+          },
+          {
+            "typ": "skrivrader",
+            "start": "b) ”You must say sorry to her.” →",
+            "antal": 2
+          },
+          {
+            "typ": "skrivrader",
+            "start": "c) ”Just find new friends.” →",
+            "antal": 2
+          },
+          {
+            "typ": "rubrik",
+            "text": "3. A letter from Kim"
+          },
+          {
+            "typ": "text",
+            "text": "Dear Robin, My friends went to the cinema on Saturday, and nobody asked me. I saw their photos. Jo says that they forgot. I feel sad. Kim"
+          },
+          {
+            "typ": "text",
+            "text": "Write 5–7 sentences. Show that you understand, give advice and end with something kind."
+          },
+          {
+            "typ": "skrivrader",
+            "start": "Dear Kim,",
+            "antal": 6
+          }
+        ],
+        "narDuArKlar": "Find the strongest word in your advice. Can you make it kinder? Then try the sheet with the triangle, if you want.",
+        "sjalvbedomning": "I can show that I understand and give advice that fits the problem."
+      },
+      "fordjupa": {
+        "symbol": "triangel",
+        "sprak": "en",
+        "rubrik": "Friends and feelings",
+        "mal": "Today we learn how advice can sound different and lead to different things.",
+        "steg": [
+          "Listen and fill in the table with a friend.",
+          "Compare two pieces of advice.",
+          "Answer Kim with two suggestions."
+        ],
+        "uppgift": [
+          {
+            "typ": "rubrik",
+            "text": "1. Two letters"
+          },
+          {
+            "typ": "tabell",
+            "kolumner": [
+              "",
+              "What is the problem?",
+              "How does the writer feel?",
+              "What is the advice?"
+            ],
+            "celler": [
+              [
+                "Letter 1",
+                "",
+                "",
+                ""
+              ],
+              [
+                "Letter 2",
+                "",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "typ": "rubrik",
+            "text": "2. Two answers to Kim"
+          },
+          {
+            "typ": "text",
+            "text": "Dear Robin, My friends went to the cinema on Saturday, and nobody asked me. I saw their photos. Jo says that they forgot. I feel sad. Kim"
+          },
+          {
+            "typ": "text",
+            "text": "A: You must tell Jo that it was wrong. Then they will never do it again."
+          },
+          {
+            "typ": "text",
+            "text": "B: That sounds sad. Maybe they really forgot. You could wait and see."
+          },
+          {
+            "typ": "skrivrader",
+            "start": "What is good and what is missing in A and B?",
+            "antal": 3
+          },
+          {
+            "typ": "rubrik",
+            "text": "3. Your answer"
+          },
+          {
+            "typ": "text",
+            "text": "Write 7–9 sentences to Kim. Give two suggestions. Explain what could happen if Kim follows them."
+          },
+          {
+            "typ": "skrivrader",
+            "start": "Dear Kim,",
+            "antal": 8
+          }
+        ],
+        "narDuArKlar": "What is the difference between lonely and alone? Write one sentence with each word.",
+        "sjalvbedomning": "I can compare advice and explain what it could lead to."
+      }
+    },
+    "bildordlista": [
+      {
+        "ord": "friendship",
+        "forklaring": "vänskap",
+        "bild": "en7fri-ord-friendship.svg"
+      },
+      {
+        "ord": "nervous",
+        "forklaring": "nervös",
+        "bild": "en-ord-nervous.svg"
+      },
+      {
+        "ord": "lonely",
+        "forklaring": "ensam (en känsla)",
+        "bild": "en7fri-ord-lonely.svg"
+      },
+      {
+        "ord": "guilty",
+        "forklaring": "ha dåligt samvete",
+        "bild": "en7fri-ord-guilty.svg"
+      },
+      {
+        "ord": "relieved",
+        "forklaring": "lättad",
+        "bild": "en7fri-ord-relieved.svg"
+      },
+      {
+        "ord": "disappointed",
+        "forklaring": "besviken",
+        "bild": "en-ord-disappointed.svg"
+      },
+      {
+        "ord": "lend",
+        "forklaring": "låna ut",
+        "bild": "en7fri-ord-lend.svg"
+      },
+      {
+        "ord": "advice",
+        "forklaring": "råd",
+        "bild": "en7fri-ord-advice.svg"
+      }
+    ],
+    "arbetsordning": {
+      "punkter": [
+        "Jag berättar vad som händer i bilden.",
+        "Jag lyssnar på genomgången och säger fraserna.",
+        "Jag lyssnar på Dear Robin och fyller i tabellen.",
+        "Jag gör två situationskort med min kompis.",
+        "Jag gör uppgift 2 och skriver till Kim.",
+        "Jag lyssnar när några läser upp ett råd.",
+        "Jag skriver min exit ticket. Sedan är lektionen slut."
+      ],
+      "omJagFastnar": "Jag tittar på fraserna på tavlan. Annars frågar jag min kompis eller räcker upp handen."
+    },
+    "exitTicket": [
+      "Finish the advice: ”You could …” (A friend is nervous about a test.)",
+      "What can you say to show that you understand?",
+      "Vad har jag lärt mig idag?"
+    ]
+  }
+}

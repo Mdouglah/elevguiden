@@ -1,0 +1,34 @@
+'engelska-ak7-friends-and-feelings': {
+  titel:'Friends and feelings',
+  forklaring:[
+    'När någon berättar om ett problem kan du göra tre saker: lyssna, visa att du förstår och ge ett [[råd|advice]].',
+    'Visa att du förstår: ”That sounds hard.” ”I understand that you feel sad.” Efter feel, look och sound står ett [[adjektiv]]: nervous, [[lonely]], [[guilty]], disappointed, [[relieved]].',
+    'Ge ett vänligt råd: ”You could talk to her.” ”Maybe you should tell him.” ”Why don’t you ask?” Efter could och should står verbet utan to och utan -s.',
+    'Must är starkare och kan låta som en order. Och en kompis behöver inte lösa allt. Om något är allvarligt är det bäst att prata med en vuxen.'
+  ],
+  exempel:{ titel:'Exempel: Svara på ett brev', steg:[
+    'Brevet: ”I forgot my friend’s concert. She looked sad. Milo”',
+    'Hur känner sig Milo? Troligen guilty.',
+    'Visa att du förstår: ”I understand that you feel guilty.”',
+    'Ge ett råd: ”You could say sorry and ask how it was.”',
+    'Avsluta vänligt: ”I’m sure she will be happy that you asked.”'] },
+  ord:{
+    'advice':'Råd. På engelska säger man some advice, inte an advice.',
+    'adjektiv':'Ord som beskriver, till exempel sad, happy och nervous.',
+    'lonely':'Ensam, som en känsla. Alone betyder bara att ingen annan är där.',
+    'guilty':'Att ha dåligt samvete.',
+    'relieved':'Lättad, alltså glad för att oron är över.'
+  },
+  antal:8,
+  spar:{ 1:FF1, 2:FF2, 3:FF3 },
+  skriv:{ lang:'en',
+    uppgift:'Svara på det här brevet på engelska med 5–8 meningar. Kim är en påhittad person.\n\nDear Robin, My friends went to the cinema on Saturday, and nobody asked me. I saw their photos. Jo says that they forgot. I feel sad. Kim',
+    checklista:['Har du skrivit 5–8 meningar?','Visar du först att du förstår hur Kim känner sig?','Ger du minst ett råd med could, should eller Why don’t you …?','Står verbet utan to och utan -s efter could och should?','Slutar brevet vänligt?'],
+    exempel:'Dear Kim, That sounds hard. I understand that …',
+    modell:{
+      1:'Dear Kim,\nThat sounds hard. I understand that you feel sad. You could talk to Jo. Maybe you could say that you want to come next time. I hope you feel better soon.\nRobin',
+      2:'Dear Kim,\nThat sounds sad. It hurts to see photos when you were not there. Maybe Jo really forgot, but you can still tell her how you feel. You could say: ‘I felt left out on Saturday.’ Why don’t you also ask them to do something next weekend? I think Jo will be glad that you told her.\nRobin',
+      3:'Dear Kim,\nI’m sorry that you had to find out from a photo. It is easy to understand that you feel sad. There are two things you could do. You could talk to Jo alone, because it is often easier than talking to a whole group. She may not know how much it hurt. You could also plan something yourself and ask them to join you. If it happens again and again, talk to an adult you trust. You haven’t done anything wrong, and you don’t have to solve this alone.\nRobin'
+    }
+  }
+}
