@@ -1956,6 +1956,11 @@ const STRUKTUR = {
       "id": "geografi-ak6-varifran-kommer-sakerna",
       "titel": "Varifrån kommer våra saker?",
       "mal": "Följa en vara från naturresurs till affär och fundera på hur det påverkar miljö och människor."
+     },
+     {
+      "id": "geografi-ak6-olika-villkor-fn",
+      "titel": "Olika villkor i världen och FN",
+      "mal": "Ge exempel på orsaker till fattigdom och ohälsa och berätta hur FN och andra arbetar för bättre villkor."
      }
     ]
    },

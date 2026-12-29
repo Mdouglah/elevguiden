@@ -518,14 +518,128 @@ const S3 = [
     'Företaget vill sälja choklad. Därför behövs röster från andra. Flera bönder från olika byar visar mer än en person som någon har valt ut.')
 ];
 
+/* ---------- Olika villkor i världen och FN (geografi-ak6-olika-villkor-fn) ---------- */
+const W1 = [
+  V('I en by saknar några elever glasögon och ser inte tavlan. Vad kan det leda till?', 'De lär sig mindre i skolan',
+    [['De ser bättre efter ett tag','Blir ögonen bättre av att man inte har glasögon?'],['De får högre lön som vuxna','Är det bra eller dåligt för framtiden att missa det som står på tavlan?']],
+    ['Vad gör läraren vid tavlan?','Tänk ett steg i taget: eleven ser inte, och då missar eleven …'],
+    'Den som inte ser tavlan missar en del av undervisningen. Något som verkar litet kan alltså påverka skolan och framtiden.'),
+  V('Vad är FN?', 'Ett samarbete mellan länder',
+    [['Ett land i Europa','Finns FN på kartan som ett eget land?'],['Ett parti i riksdagen','Arbetar FN bara i Sverige eller i hela världen?']],
+    ['Vad betyder ordet förenta i Förenta nationerna?','Nationer är ett annat ord för länder. Förenta betyder att de hör ihop.'],
+    'FN betyder Förenta nationerna. Nästan alla länder i världen är med och samarbetar om fred, rättigheter och bättre villkor.'),
+  V('Många i en by får ont i magen. Vad kan vara en orsak?', 'Det saknas toaletter',
+    [['Det finns tvål hemma','Hjälper tvål till att sprida eller stoppa smitta?'],['Det finns en läkare','Gör en läkare fler sjuka eller fler friska?']],
+    ['Vad kan göra att smitta kommer i vattnet?','Fundera på vart smutsen tar vägen om den inte tas om hand.'],
+    'Utan toaletter kan bajs hamna i vattnet. Då sprids sjukdomar som ger ont i magen. Tvål och läkare hjälper mot det.'),
+  T('En del av FN arbetar för barns rättigheter i hela världen. Vad heter den? Namnet börjar på U.', 'UNICEF', ['unicef','fn:s barnfond','barnfonden'],
+    [['WHO','WHO arbetar med hälsa. Vilken del arbetar bara för barn?'],['WFP','WFP arbetar med mat. Vilken del arbetar bara för barn?']],
+    ['Vilka delar av FN står det om i förklaringen?','Den kallas också FN:s barnfond. Namnet har sex bokstäver.'],
+    'UNICEF är FN:s barnfond. Den arbetar för att barn ska få skola, vård och skydd.', 'Leta i förklaringen efter namnet på den del av FN som arbetar för barn.'),
+  O('En by får elljus från solceller. Ordna vad som sedan kan hända.', ['Fler elever klarar skolan','Det blir ljust hemma på kvällen','Barnen kan läsa läxor efter middagen','Fler får utbildning till ett yrke'], 'BCAD',
+    ['Vad är det första som ändras när byn får el?','Börja med ljuset. Sluta med det som händer när barnen har blivit stora.'],
+    'Det blir ljust på kvällen (B). Då kan barnen läsa läxor (C), fler klarar skolan (A), och fler får utbildning till ett yrke (D).', 'Vad måste hända innan barnen kan läsa läxor på kvällen?'),
+  V('Var finns det människor som har för lite pengar till mat och hyra?', 'I alla länder',
+    [['I varma länder','Har klimatet något att göra med om alla har råd med hyran?'],['I små länder','Har alla det lika bra i ett stort land?']],
+    ['Har alla det likadant i ett rikt land?','Tänk på att det finns skillnader både mellan länder och inom länder.'],
+    'Fattigdom finns i alla länder, men hur vanligt det är skiljer sig mycket. Också i rika länder finns familjer som har för lite.'),
+  V('En stor storm har förstört hus och vägar på en ö. Vad behöver människorna allra först?', 'Vatten, mat och tak',
+    [['Datorer till skolan','Kan datorer användas om det inte finns hus och el?'],['En ny idrottshall','Är det något man behöver för att klara de första dagarna?']],
+    ['Vad behöver en människa för att klara de närmaste dagarna?','Ordna sakerna efter hur länge man klarar sig utan dem.'],
+    'Först behövs det som räddar liv: vatten, mat och någonstans att bo. Sedan kan man bygga upp skolor och vägar.'),
+  V('FN hjälper länder att vaccinera barn. Vad är det bra för?', 'Det skyddar mot sjukdomar',
+    [['Det gör dricksvattnet rent','Får man ett vaccin i vattnet eller i kroppen?'],['Det ger barnen mer mat','Vad är det kroppen lär sig av ett vaccin?']],
+    ['Vad händer i kroppen när man får ett vaccin?','Kroppen lär sig att känna igen något farligt. Vad då?'],
+    'Ett vaccin lär kroppen att skydda sig mot en viss sjukdom, till exempel mässling. Då blir färre barn sjuka.'),
+  N('Världens länder bestämde de globala målen år 2015. De ska nås år 2030. Hur många år fick länderna på sig?', 15, [[30,'2030 är årtalet. Hur långt är det dit från 2015?'],[45,'Du har lagt ihop. Hur räknar man ut hur lång tid det är mellan två år?']],
+    ['Hur långt är det från 2015 till 2020?','Räkna i steg: till 2020, till 2025 och till 2030.'],
+    '2030 − 2015 = 15. Länderna fick 15 år på sig.')
+];
+
+const W2 = [
+  V('En bonde får frön som klarar sig med lite regn. Vilken orsak till fattigdom kan det minska?', 'Dåliga skördar',
+    [['Krig i landet','Har fröna något att göra med om det är fred?'],['Brist på läkare','Vad växer på åkern: mat eller läkare?']],
+    ['Vad händer med vanliga växter när det blir torka?','Fröna klarar torka. Tänk på vad bonden då kan få ut av åkern.'],
+    'Med frön som tål torka växer det något även under torra år. Då har familjen mat och kanske något att sälja.'),
+  V('I en by hämtar flickorna vatten tre timmar varje dag. Sedan får byn en vattenkran. Vad kan det betyda för flickorna?', 'De får tid till skolan',
+    [['De måste gå längre','Är kranen nära eller långt bort från byn?'],['De får mindre vatten','Ger en kran i byn mer eller mindre vatten?']],
+    ['Vad gjorde flickorna förut under de tre timmarna?','Räkna ut hur mycket tid som blir över varje dag. Vad kan den användas till?'],
+    'När vattnet finns i byn sparas tre timmar om dagen. Den tiden kan användas till skola, läxor och lek.'),
+  V('En väg byggs till en by som ligger långt från sjukhuset. Hur kan vägen ge bättre hälsa?', 'Sjuka når vården snabbare',
+    [['Alla sjukdomar försvinner','Kan en väg bota en sjukdom?'],['Trafiken ger renare luft','Blir luften renare eller smutsigare av bilar?']],
+    ['Vad är problemet när någon i byn blir sjuk?','En väg botar ingen, men den ändrar hur lång tid något tar.'],
+    'Vägen gör att sjuka kommer till sjukhuset i tid och att vårdpersonal kan resa till byn.'),
+  N('År 2026 levde ungefär 10 av 100 människor i världen i extrem fattigdom. Tänk dig en grupp på 600 människor som är som hela världen. Hur många av dem är det?', 60, [[10,'Det är antalet i varje grupp på 100. Hur många sådana grupper finns i 600?'],[6000,'Kan det vara fler än alla i gruppen? Hur många hundra är 600?']],
+    ['Hur många hundra finns det i 600?','I varje hundra är det 10 människor. Räkna hur många det blir med alla hundra.'],
+    '600 är 6 hundra. 6 · 10 = 60 människor.'),
+  T('Röda Korset är inget land och hör inte till FN. Det är många människor som arbetar tillsammans för ett mål. Vilket ord passar? Röda Korset är en …', 'organisation', ['organisationen','en organisation','hjälporganisation','frivilligorganisation'],
+    [['myndighet','En myndighet styrs av staten. Gör staten det med Röda Korset?'],['förening','Det är nära. Vilket ord i ordlistan betyder nästan samma sak men används om större grupper?']],
+    ['Vilket ord i ordlistan handlar om människor som arbetar tillsammans?','Ordet börjar på o.'],
+    'Röda Korset är en organisation. Många som arbetar där är frivilliga och får ingen lön.', 'Titta i ordlistan. Vilket ord passar på en grupp med ett gemensamt mål?'),
+  V('En skola utan lärare får tusen böcker. Varför räcker det inte?', 'Någon måste undervisa',
+    [['Böcker går inte att läsa','Vad är det eleverna behöver hjälp med?'],['Tusen är för få','Skulle tvåtusen böcker lösa problemet utan lärare?']],
+    ['Vad saknas fortfarande på skolan?','Tänk på hur du själv lärde dig läsa. Räckte boken?'],
+    'Böcker hjälper, men eleverna behöver också en lärare. En insats måste passa ihop med problemet, och ofta behövs flera saker samtidigt.'),
+  V('En tidning skriver: ”Hjälpen kom utifrån och räddade byn.” Men byborna hade själva byggt vägen och samlat in hälften av pengarna. Vad saknas i tidningen?', 'Det byborna gjorde själva',
+    [['Hur vädret var den dagen','Skulle vädret ge en sannare bild av vad som hände?'],['Vad byn heter på engelska','Skulle namnet ändra hur läsaren ser på byborna?']],
+    ['Vilka var med och gjorde arbetet?','Jämför tidningens mening med det som står efter ordet ”men”.'],
+    'Tidningen berättar bara om hjälpen utifrån. Då tror läsaren att byborna inte gjorde något, fast de gjorde en stor del av arbetet.'),
+  O('Ordna händelserna så att de blir en kedja av orsaker.', ['Föräldrarna får ingen lön','Fabriken i staden stänger','Det blir krig i landet','Familjerna har inte råd med medicin'], 'CBAD',
+    ['Vilken händelse är början på allt?','Pröva med ordet ”därför” mellan händelserna.'],
+    'Det blir krig (C). Därför stänger fabriken (B). Därför får föräldrarna ingen lön (A). Därför har familjerna inte råd med medicin (D).', 'Vad måste hända innan fabriken stänger? Vad är det sista som händer?'),
+  V('I ett rikt land har en del familjer inte råd med vinterkläder. Vad visar det?', 'Det är olika inom länder',
+    [['Landet är inte rikt längre','Kan ett land vara rikt även om alla inte har det bra?'],['Kläder är gratis där','Skulle familjerna sakna kläder om de var gratis?']],
+    ['Har alla i ett land lika mycket pengar?','Ordet ”rikt” handlar om hela landet. Fundera på vad det inte berättar.'],
+    'Att ett land är rikt betyder inte att alla som bor där har det bra. Skillnader finns både mellan länder och inom länder.')
+];
+
+const W3 = [
+  V('En stad drabbas av översvämning. A: Man delar ut filtar. B: Man bygger en vall mot nästa översvämning. Hur skiljer sig insatserna?', 'A hjälper nu, B längre fram',
+    [['A är alltid bättre än B','Vad händer nästa gång vattnet stiger om man bara har A?'],['B hjälper bara de rika','Vilka skyddas när vattnet hålls ute från staden?']],
+    ['När gör varje insats nytta?','Tänk dig två dagar: dagen efter översvämningen och samma dag om fem år.'],
+    'Filtar behövs direkt när människor fryser. En vall tar tid att bygga men kan skydda många gånger. Ofta behövs båda.'),
+  V('Ett land har stora gruvor med diamanter. Ändå är många som bor där fattiga. Vilken förklaring är rimligast?', 'Pengarna går till några få',
+    [['Diamanter är värdelösa','Skulle någon köpa diamanter om de inte var värda något?'],['Gruvor finns bara i rika länder','Vad står det i frågan om landet?']],
+    ['Vem får pengarna när diamanterna säljs?','Landet tjänar pengar. Fundera på hur de delas.'],
+    'Naturresurser kan ge ett land mycket pengar. Men om de går till några få ägare eller till krig märker de flesta inget av dem.'),
+  N('År 1990 dog ungefär 93 av 1 000 barn i världen före fem års ålder. År 2024 var det ungefär 37. Hur många färre av 1 000 är det?', 56, [[130,'Du har lagt ihop talen. Hur räknar man ut hur mycket något har minskat?'],[64,'Kontrollera ental och tiotal. Hur långt är det från 37 till 93?']],
+    ['Hur långt är det från 37 till 93?','Gå först från 37 till 40 och sedan från 40 till 93.'],
+    '93 − 37 = 56. Det är 56 färre av 1 000 barn. Vaccin, vatten och bättre vård har hjälpt till.'),
+  V('Tabellen visar hur många av 100 barn som går i skolan i två områden, påhittade för övningen. Vilken slutsats stämmer?', 'Norra har ökat mest',
+    [['Södra har minskat','Jämför 80 och 82. Är det mer eller mindre?'],['Båda har ökat lika mycket','Räkna ut skillnaden för varje område.']],
+    ['Hur mycket har varje område ändrats?','Räkna ut skillnaden mellan 2015 och 2025 på varje rad.'],
+    'Norra har ökat från 60 till 85, alltså med 25. Södra har ökat från 80 till 82, alltså med 2.', TABELL('Barn i skolan, av 100', ['Område','2015','2025'], [['Norra','60','85'],['Södra','80','82']])),
+  V('Någon säger: ”Allt blir bara sämre i världen.” Vilken uppgift talar emot det?', 'Extrem fattigdom har minskat',
+    [['Flera länder har krig','Är det något som har blivit bättre?'],['En del barn går inte i skolan','Visar det att något har blivit bättre, eller att något återstår?']],
+    ['Vilken av uppgifterna handlar om en förbättring?','Leta efter ordet som visar en ändring åt rätt håll.'],
+    'Sedan 1990 har andelen som lever i extrem fattigdom minskat mycket. Det betyder inte att allt är bra, men det är fel att allt bara blir sämre.'),
+  V('En organisation vill hjälpa en by. Den börjar med att fråga dem som bor där. Varför är det klokt?', 'De vet vad som behövs',
+    [['De ska betala allt','Är det pengar eller kunskap man får genom att fråga?'],['De har skapat problemet','Hjälper det att leta efter någon att skylla på?']],
+    ['Vem vet mest om hur livet i byn fungerar?','Tänk dig att någon byggde något på din skola utan att fråga elever och lärare.'],
+    'De som bor på platsen vet vad som är viktigast och vad som fungerar där. Då används insatsen också längre.'),
+  O('Ett land vill ge fler människor vård. Ordna insatserna efter hur snabbt de kan göra nytta. Börja med den snabbaste.', ['Utbilda nya läkare','Skicka en buss med sjuksköterskor','Bygga ett nytt sjukhus'], 'BCA',
+    ['Vad kan göra nytta redan i morgon?','En läkare läser på universitetet i flera år. Ett hus kan byggas på kortare tid.'],
+    'Bussen kan vara framme på en dag (B). Ett sjukhus tar kanske två eller tre år att bygga (C). Att utbilda läkare tar ännu längre tid (A), men behövs för att sjukhuset ska fungera.', 'Hur lång tid tar varje sak: dagar, några år eller många år?'),
+  V('En film som ska samla in pengar visar bara ledsna barn som väntar på hjälp. Vad är problemet?', 'Den visar bara en sida',
+    [['Den kan inte samla in något','Kan sådana filmer få människor att skänka pengar?'],['Barn får aldrig vara på film','Är det barnen eller sättet de visas på som är problemet?']],
+    ['Vad får vi inte veta om barnen?','Tänk på allt annat som finns i deras liv: vänner, skola, lek och saker de är bra på.'],
+    'Filmen gör att människorna verkar hjälplösa. Den visar inte vad de själva gör eller hur vardagen annars ser ut. Då blir bilden inte rättvis.'),
+  T('FN tar inte ut skatt av människor. Vilka är det som betalar det mesta av FN:s arbete?', 'länderna', ['länder','medlemsländerna','medlemsländer','länderna som är med','medlemmarna','världens länder','medlemsstaterna'],
+    [['fn','FN behöver få pengarna av någon annan. Vilka är med i FN?'],['kungen','En kung styr inte FN. Vilka är med i FN?']],
+    ['Vilka är med i FN?','Det finns 193 medlemmar. Vad är de för något?'],
+    'Länderna som är med betalar det mesta. Därför kan FN bara göra så mycket som länderna vill och har råd med.', 'Tänk på vilka som är medlemmar i FN. Det är de som betalar.')
+];
+
 omrade({ arskurs:'6', amne:'geografi', omrade:'hallbar-utveckling', namn:'Hållbar utveckling',
   vadKanDu:[
     { del:'geografi-ak6-varifran-kommer-sakerna', spar:1, uppgift:S1[0] },
     { del:'geografi-ak6-varifran-kommer-sakerna', spar:1, uppgift:S1[8] },
+    { del:'geografi-ak6-olika-villkor-fn', spar:1, uppgift:W1[2] },
     { del:'geografi-ak6-varifran-kommer-sakerna', spar:2, uppgift:S2[2] },
+    { del:'geografi-ak6-olika-villkor-fn', spar:2, uppgift:W2[1] },
     { del:'geografi-ak6-varifran-kommer-sakerna', spar:2, uppgift:S2[6] },
     { del:'geografi-ak6-varifran-kommer-sakerna', spar:3, uppgift:S3[0] },
-    { del:'geografi-ak6-varifran-kommer-sakerna', spar:3, uppgift:S3[6] }
+    { del:'geografi-ak6-olika-villkor-fn', spar:3, uppgift:W3[1] }
   ],
   delar:{
     'geografi-ak6-varifran-kommer-sakerna':{
@@ -566,6 +680,43 @@ omrade({ arskurs:'6', amne:'geografi', omrade:'hallbar-utveckling', namn:'Hållb
           1:'I en mobil finns metaller från gruvor. Gruvan kan skada naturen. Sedan sätts mobilen ihop i en fabrik. Många får arbete där, men de behöver bra lön och raster. Mitt förslag är att fler lagar sin mobil. Då behövs färre nya.',
           2:'En mobil börjar som malm i en gruva. När man bryter malm blir det stora hål och mycket avfall, och vattnet kan bli smutsigt. Metallerna fraktas sedan till fabriker. Där arbetar många människor, och det ger familjer en inkomst. Men en del har långa arbetsdagar och låg lön. Ett förslag är att göra mobiler som är enkla att laga. Då kan man använda dem längre, och färre nya behöver tillverkas.',
           3:'Mobilens varukedja går ofta genom många länder. I gruvor bryts malm, och det kan förstöra mark och vatten. Samtidigt ger gruvan arbete åt dem som bor nära. I fabriken sätts delarna ihop. Där är det viktigt med rimliga arbetstider och skydd mot farliga ämnen. Jag tycker att länder ska ha en regel om att det alltid ska finnas reservdelar. Då kan både köpare och verkstäder välja att laga. En nackdel är att fabrikerna kanske säljer färre mobiler, men fler kan få jobb med att laga dem.'
+        }
+      }
+    },
+    'geografi-ak6-olika-villkor-fn':{
+      titel:'Olika villkor i världen och FN',
+      forklaring:[
+        'Människors [[levnadsvillkor]] är olika, både mellan länder och inom länder. [[Fattigdom|fattigdom]] är att inte ha det man behöver för att leva ett bra liv. [[Extrem fattigdom|extrem fattigdom]] är att leva på mindre än ungefär 3 dollar om dagen. Det gäller ungefär en av tio människor i världen.',
+        'Fattigdom och ohälsa har orsaker: krig, torka, sjukdomar, smutsigt vatten, brist på skolor och att pengar delas ojämnt. Orsakerna hänger ofta ihop i en kedja.',
+        '[[FN|fn]] är ett samarbete mellan 193 länder. UNICEF arbetar för barn, WHO för hälsa och WFP med mat. Länderna har också bestämt 17 [[globala mål|globala målen]].',
+        'En bra [[insats]] bryter kedjan. Den kan göras av FN, av landet, av en [[organisation]] eller av människorna på platsen. Mycket har blivit bättre sedan 1990, men mycket återstår.'
+      ],
+      exempel:{ titel:'Exempel: Var bryts kedjan?', steg:[
+        'I en fiskeby förstörs fisken av värmen innan den hinner säljas. Därför tjänar byborna lite pengar.',
+        'Då har de inte råd med avgiften till skolan, och barnen slutar tidigt.',
+        'Byborna och en organisation köper ett kylrum tillsammans. Nu håller sig fisken och kan säljas.',
+        'Slutsats: Kylrummet bryter kedjan i början. Därför blir också resten bättre: mer pengar och fler barn i skolan.'
+      ] },
+      ord:{
+        'levnadsvillkor':'Hur människor har det, till exempel med mat, bostad, skola och vård.',
+        'fattigdom':'Att inte ha det man behöver för att leva ett bra liv.',
+        'extrem fattigdom':'Att leva på mindre än ungefär 3 dollar om dagen.',
+        'fn':'Förenta nationerna. Ett samarbete mellan nästan alla länder i världen.',
+        'globala målen':'17 mål för en bättre värld som länderna i FN har bestämt.',
+        'insats':'Något man gör för att hjälpa eller förbättra.',
+        'organisation':'En grupp människor som arbetar tillsammans för ett mål.',
+        'torka':'När det regnar för lite under lång tid.'
+      },
+      antal:8,
+      spar:{ 1:W1, 2:W2, 3:W3 },
+      skriv:{
+        uppgift:'Klassen ska göra en podd som heter ”Så bryts kedjan”. Du skriver det som ska sägas.\n\nVälj en orsak till fattigdom eller ohälsa: smutsigt vatten, krig eller torka. Berätta vad den leder till och hur en insats kan hjälpa. Skriv 6–10 meningar.',
+        checklista:['Jag har skrivit vilken orsak jag har valt.','Jag har skrivit minst två saker som den leder till.','Jag har skrivit om en insats och vem som gör den.','Jag har förklarat hur insatsen bryter kedjan.','Jag har skrivit 6–10 meningar.'],
+        exempel:'Vi ska prata om torka. När det inte regnar …',
+        modell:{
+          1:'Vi ska prata om torka. När det inte regnar växer det för lite på åkrarna. Då får familjerna mindre mat och mindre pengar. Barnen kan bli hungriga och orkar inte lära sig i skolan. WFP hjälper skolor att servera mat. Då kommer barnen till skolan och orkar mer.',
+          2:'Vi ska prata om smutsigt vatten. I en by kommer dricksvattnet från en damm som också djuren använder. Därför blir många sjuka. Den som är sjuk kan inte arbeta eller gå i skolan. Då får familjen mindre pengar. Byborna och en organisation bygger en vattenkran med rent vatten. Kranen bryter kedjan i början. Färre blir sjuka, och därför kan fler arbeta och gå i skolan.',
+          3:'Vi ska prata om krig. När det blir krig förstörs vägar, skolor och sjukhus. Många måste flytta och förlorar sina jobb. Barnen kan missa flera år i skolan. Utan utbildning är det få jobb att välja på senare. UNICEF hjälper till med tillfälliga skolor och böcker, och lärare som själva har flytt undervisar. Skolan bryter kedjan eftersom barnen fortsätter att lära sig. Men insatsen tar inte bort själva kriget. Därför behövs också länder som arbetar för fred. En enda insats räcker sällan, men den kan betyda mycket för många.'
         }
       }
     }
