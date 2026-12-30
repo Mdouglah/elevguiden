@@ -1,6 +1,6 @@
 # Omgång B och C: upplägg (godkänt av Mustafa 2026-12-29)
 
-Arton ämnen: tio i omgång B och åtta i omgång C. Varje ämne blir en lektion i Lektionsguiden (lärartext och elevmaterial i tre spår) och en del i Elevguiden med samma id. Samma mall och kvalitet som de befintliga. **Inget är byggt.**
+Arton ämnen: tio i omgång B och åtta i omgång C. Varje ämne blir en lektion i Lektionsguiden (lärartext och elevmaterial i tre spår) och en del i Elevguiden med samma id. Samma mall och kvalitet som de befintliga. **Alla arton är byggda och publicerade 2026-12-30.**
 
 Underlag: `kursplan-no.md`, `kursplan-so.md`, `kursplan-teknik.md` och `plan-remiss-2028.md` avsnitt 6. Lgr22 är läst igen i Skolverkets öppna API 2026-12-29: alla arton finns i det centrala innehållet. Efter B och C finns 844 lektioner och 523 delar, om inget annat byggs emellan (i dag 826 och 505).
 
@@ -60,7 +60,7 @@ Underlag: `kursplan-no.md`, `kursplan-so.md`, `kursplan-teknik.md` och `plan-rem
 | B4 (**klar och publicerad 2026-12-29**) | Hinduism och buddhism (re 6), Inriktningar (re 8) |
 | C1 (**klar och publicerad 2026-12-29**) | Varmt och kallt (fy 5), Var kommer energin ifrån? (fy 6), Skal och armering (tk 6) |
 | C2 (**klar och publicerad 2026-12-30**) | Sårbara platser (ge 8), Skriv en teknisk rapport (tk 8), Satelliter och navigering (tk 9) |
-| C3 | Religion i medier (re 6), Från en kyrka till många (re 9) |
+| C3 (**klar och publicerad 2026-12-30**) | Religion i medier (re 6), Från en kyrka till många (re 9) |
 
 ## Att vara försiktig med
 - **Religion:** saklig och respektfull ton. "Många troende" i stället för "alla". Ingen inriktning beskrivs som mer rätt. Konflikter mellan inriktningar beskrivs kort och utan att skylla på troende i dag. Inga frågor om elevens egen tro. Profeten Muhammed avbildas inte.
