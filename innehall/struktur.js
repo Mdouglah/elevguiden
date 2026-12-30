@@ -3323,6 +3323,11 @@ const STRUKTUR = {
       "id": "geografi-ak8-jordbavningar-vulkaner",
       "titel": "Jordbävningar och vulkaner",
       "mal": "Hur jordens plattor orsakar jordbävningar och vulkanutbrott och hur samhällen skyddar sig."
+     },
+     {
+      "id": "geografi-ak8-sarbara-platser",
+      "titel": "Sårbara platser",
+      "mal": "Varför vissa platser är sårbara för översvämning och torka och hur riskerna kan minskas."
      }
     ]
    },
@@ -3488,6 +3493,11 @@ const STRUKTUR = {
       "id": "teknik-ak8-programmera-villkor",
       "titel": "Program med villkor",
       "mal": "Programmera med villkor och upprepning för att lösa ett problem."
+     },
+     {
+      "id": "teknik-ak8-teknisk-rapport",
+      "titel": "Skriv en teknisk rapport",
+      "mal": "Skriva en rapport som visar behov, lösning, test och förbättring."
      }
     ]
    },
@@ -4189,6 +4199,11 @@ const STRUKTUR = {
       "id": "teknik-ak9-teknik-och-vetenskap",
       "titel": "Teknik och vetenskap",
       "mal": "Hur tekniken har gjort vetenskapliga upptäckter möjliga och hur vetenskapen har gjort tekniska innovationer möjliga."
+     },
+     {
+      "id": "teknik-ak9-satelliter-navigering",
+      "titel": "Satelliter och navigering",
+      "mal": "Hur satellitnavigering fungerar och vilka fördelar, risker och begränsningar den har."
      }
     ]
    }

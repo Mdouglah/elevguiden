@@ -169,14 +169,130 @@ const S3 = [
     'Det är tre steg: 10 · 10 · 10 = 1 000. Skillnaden mellan 4 och 7 är alltså enorm, fast talen ser ut att ligga nära varandra. Därför behöver man veta hur skalan fungerar.')
 ];
 
+/* ---------- Sårbara platser (geografi-ak8-sarbara-platser). Åby, Norrvik, Sela, Dal och Maro är påhittade. ---------- */
+/* Tvärsnitt med tre hus: A på kullen, B lågt vid ån, C bakom en vall. */
+const ADAL = { figure:`<svg viewBox="0 0 300 150" role="img" aria-label="En dal i genomskärning. Hus A står högt på en kulle. Hus B står lågt, precis bredvid ån. Hus C står halvvägs upp på andra sidan ån." style="font-size:14px"><path d="M4 40 L70 44 L112 104 L142 106 L156 124 L190 124 L204 106 L236 76 L296 72 V146 H4z" style="fill:var(--n-terracotta-soft);fill-opacity:.35" stroke="currentColor" stroke-width="2"/><path d="M149 115 H197" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/>${[[36,41,'A'],[127,105,'B'],[266,73,'C']].map(([x,y,n]) => `<path d="M${x-11} ${y} v-15 h22 v15 M${x-15} ${y-15} L${x} ${y-28} L${x+15} ${y-15}" fill="none" stroke="currentColor" stroke-width="2"/><text x="${x}" y="${y+18}" text-anchor="middle">${n}</text>`).join('')}<text x="173" y="142" text-anchor="middle">å</text></svg>` };
+const SP1 = [
+  V('Bilden visar en dal i genomskärning. Det regnar i flera dagar och ån stiger. Vilket hus får vatten i sig först?', 'Hus B, för det står lägst.',
+    [['Hus A, för det står högst upp i dalen.','Rinner vatten uppåt eller nedåt?'],['Hus C, för det ligger på andra sidan ån.','Vad betyder mest: vilken sida huset står på eller hur högt det står?']],
+    ['Vart rinner vatten när det får välja?','Jämför hur långt det är från ån upp till varje hus.'],
+    'Vatten samlas på den lägsta marken. Hus B står lågt och nära ån. Därför är det mest sårbart för översvämning.', ADAL),
+  T('Under en hel vår regnar det nästan ingenting i Sela. Bäcken är tom och växterna vissnar. Vad kallas en sådan lång period med mycket mindre vatten än vanligt?', 'torka', ['torkan','en torka'],
+    [['värme','Det kan vara torrt även när det är svalt. Vilket ord handlar om brist på vatten?'],['öken','En öken är en plats. Vilket ord gäller en tid då vattnet saknas?']],
+    ['Vad är det som saknas i Sela?','Ordet liknar det man gör med blöta kläder på en tvättlina.'],
+    'Det kallas torka. Torka betyder att det finns mycket mindre vatten än vad som är vanligt på platsen.', 'Tänk på brist på vatten under lång tid. Vilket ord passar?'),
+  V('Vad används en vall till?', 'Att stänga ute vatten från låg mark',
+    [['Att samla regnvatten för att dricka','Var samlas dricksvatten: bakom en vall eller i en damm?'],['Att visa var kommunens gräns går','Vad är det för fara på platser där man bygger vallar?']],
+    ['Var brukar vallar byggas?','Tänk dig en lång, hög kant av jord mellan ån och husen.'],
+    'En vall är en lång, hög kant av till exempel jord. Den hindrar vattnet i ån eller havet från att rinna in.'),
+  N('I Åby brukar det regna 60 millimeter i juli. I år kom bara 15 millimeter. Hur många millimeter mindre är det än vanligt?', 45, [[75,'Du har lagt ihop talen. Vad frågas det efter när det står ”mindre än”?'],[4,'Du har räknat hur många gånger mindre det är. Hur stor är skillnaden i millimeter?']],
+    ['Vilket är det vanliga, och vilket är årets regn?','Hur långt är det från 15 upp till 60?'],
+    '60 − 15 = 45 millimeter mindre än vanligt.'),
+  V('Regn faller på en stor parkering av asfalt. Vart tar det mesta av vattnet vägen?', 'Det rinner snabbt av mot lägre mark.',
+    [['Det sjunker ner genom asfalten och når trädens rötter.','Vad händer med vattnet om du häller ut ett glas på asfalt?'],['Det stannar i luften ovanför.','Kan regn som redan har fallit bli kvar i luften?']],
+    ['Kan vatten komma igenom asfalt?','Jämför med en gräsmatta. Var blir det pölar och rännilar?'],
+    'Asfalt släpper inte igenom vatten. Därför rinner regnet av snabbt och samlas där marken är som lägst.'),
+  O('Ordna händelserna i en översvämning vid en å.', ['Vattnet rinner in över låg mark.','Det regnar kraftigt i flera dagar.','Ån stiger tills den är full.'], 'BCA',
+    ['Vad startar det hela?','Vad måste hända med ån innan vattnet kan rinna över?'],
+    'Först regnar det (B). Sedan fylls ån (C). När den är full rinner vattnet ut över den låga marken (A).', 'Börja med vädret. Vad händer sedan med ån, och sist med marken?'),
+  V('Många människor bor på låg mark nära stora floder. Vad är en vanlig orsak?', 'Jorden där är bra att odla i.',
+    [['Där är det aldrig någon översvämning.','Vad händer med låg mark när floden stiger?'],['Folk vet inte om floden.','Kan man missa en stor flod där man bor?']],
+    ['Vad behöver människor för att få mat?','Floder lämnar fin jord efter sig. Vad kan den användas till?'],
+    'Floder lämnar bördig jord och ger vatten, fisk och vägar för båtar. Därför har människor länge bott där, trots risken.'),
+  V('En storm är på väg mot kusten. Vad gör en varning för nytta?', 'Människor hinner till en säker plats.',
+    [['Stormen byter riktning.','Kan ett meddelande flytta en storm?'],['Stormen blir svagare innan den når fram till land.','Lyssnar vinden på en varning? Vem är det som får veta något?']],
+    ['Vem är det varningen är till för?','Stormen är likadan. Vad är det som ändras?'],
+    'Varningen ändrar inte stormen. Den ändrar vad människor hinner göra. Därför räddar varningar liv.'),
+  V('Torka och översvämning kan drabba samma land. Vad har de gemensamt?', 'Båda handlar om vatten och kan skada skördar.',
+    [['Båda beror på att marken skakar när plattor rör sig.','Vad heter det när marken skakar? Har det med vatten att göra?'],['Båda är över på några minuter.','Hur lång tid kan en torka hålla på?']],
+    ['Vad finns det för mycket av i det ena fallet och för lite av i det andra?','Vad händer med växterna i båda fallen?'],
+    'Vid översvämning finns det för mycket vatten och vid torka för lite. Växter kan dö av båda.')
+];
+
+const SP2 = [
+  V('Norrvik bygger ett köpcentrum på en våtmark intill ån. Några år senare översvämmas staden oftare, fast det regnar lika mycket som förut. Vad är den troligaste förklaringen?', 'Våtmarken kan inte längre ta emot vatten.',
+    [['Köpcentret drar till sig moln.','Regnar det mer än förut enligt texten?'],['Människorna som handlar använder mycket vatten.','Skulle det ge mer eller mindre vatten i ån?']],
+    ['Vad gjorde våtmarken när det regnade mycket?','Regnet är lika stort. Vad är det då som har ändrats?'],
+    'En våtmark fungerar som en svamp: den tar emot vatten och släpper det långsamt. När den byggs över rinner vattnet direkt till ån.'),
+  V('Diagrammet visar hur högt vattnet stod i Dal under fyra år. Husen vid ån står 3 meter över den vanliga vattenytan. Vilket år fick husen vatten i sig?', 'År 3',
+    [['År 2','Hur hög är stapeln för år 2? Är den över 3 meter?'],['Alla fyra åren','Vilka staplar når förbi strecket för 3 meter?']],
+    ['Vilken höjd måste vattnet nå för att komma in i husen?','Leta efter staplar som är längre än 3 meter.'],
+    'Bara år 3 är stapeln längre än 3 meter. Då stod vattnet 4 meter över det vanliga.', STAPLAR('Högsta vattnet i Dal', 'meter över vanlig yta', 5, 1, [['År 1',1],['År 2',2.5],['År 3',4],['År 4',2]])),
+  T('Kommuner bestämmer var man får bygga bostäder, vägar och skolor. Vad kallas arbetet med att bestämma hur marken ska användas? Samhälls…', 'planering', ['samhällsplanering','planeringen','samhällsplaneringen'],
+    [['bygge','Bygget kommer senare. Vad gör man innan man börjar bygga?'],['kunskap','Samhällskunskap är ett skolämne. Vad gör man när man bestämmer något i förväg?']],
+    ['Vad gör du innan du åker på en resa, så att allt ska fungera?','Ordet börjar på plan.'],
+    'Det heter samhällsplanering. Genom att planera kan man undvika att bygga där risken är stor.', 'Tänk på vad man gör i förväg. Vilket ord passar efter Samhälls?'),
+  V('År 1970 drabbades Bangladesh av en mycket stark storm, och minst 300 000 människor dog. År 2020 kom en annan mycket stark storm. Då dog långt färre. Vilken förklaring passar bäst?', 'Människor varnades och kunde ta sig till skyddsrum.',
+    [['Ingen bodde längre kvar vid kusten när stormen kom 2020.','Har landet blivit tomt på människor, eller bor många kvar?'],['Stormar har slutat att vara farliga.','Vad står det om hur stark stormen 2020 var?']],
+    ['Båda stormarna var starka. Vad var då olika?','Vad kan ett land hinna bygga upp på femtio år?'],
+    'Bangladesh har byggt ut varningar, skyddsrum och vallar. Frivilliga hjälper människor att ta sig till säkra platser.'),
+  V('I Niger gräver bönder halvmånar i den hårda marken. De är öppna åt det håll som vattnet kommer ifrån. Varför hjälper det mot torka?', 'Regnvattnet samlas och hinner sjunka ner.',
+    [['Det börjar regna oftare där man har grävt.','Kan en grop i marken bestämma över molnen?'],['Vattnet rinner bort snabbare från åkern.','Vill bonden att vattnet stannar eller rinner bort?']],
+    ['Vad händer med regn som faller på hård mark?','Vad gör en grop med vattnet som rinner förbi?'],
+    'Regnet rinner annars bort på den hårda ytan. Halvmånen fångar vattnet, som sjunker ner till rötterna. Då kan gräs och träd växa.'),
+  N('Staden Maro använder 800 miljoner liter vatten per dag. Dammarna håller på att bli tomma. Invånarna minskar användningen med 60 procent. Hur många miljoner liter använder de då per dag?', 320, [[480,'Så mycket sparar de. Hur mycket är kvar?'],[740,'Du har dragit bort 60 liter, men det står procent. Hur mycket är 10 procent av 800?']],
+    ['Hur mycket är 10 procent av 800?','60 procent sparas. Hur många procent är kvar?'],
+    '40 procent är kvar. 10 procent av 800 är 80, och 4 · 80 = 320 miljoner liter.'),
+  V('Delar av Kristianstad ligger under havets yta. Där har man både vallar och pumpar. Vad behövs pumparna till?', 'Att få bort vattnet som hamnar innanför vallen.',
+    [['Att fylla ån så att den blir djup nog för stora båtar.','Vill staden ha mer eller mindre vatten nära husen?'],['Att göra vallen högre när det blåser.','Kan en pump bygga på en vall av jord?']],
+    ['Vallen stänger ute vattnet från ån. Men var hamnar regnet som faller över staden?','Kan vatten rinna uppför av sig självt?'],
+    'Regn faller också innanför vallen. Eftersom marken ligger så lågt kan vattnet inte rinna ut av sig självt. Därför pumpas det upp och ut.'),
+  O('En kommun vill skydda en ny skola mot översvämning. Ordna arbetet.', ['Bygg skolan på den valda platsen.','Ta reda på hur högt ån har stigit förut.','Välj en plats som ligger högre än så.','Öva med alla vad man gör vid en varning.'], 'BCAD',
+    ['Vad måste man veta innan man väljer plats?','Vem kan öva innan skolan är byggd?'],
+    'Först tar man reda på risken (B). Sedan väljer man plats (C), bygger (A) och övar (D).', 'Börja med kunskap om platsen. Vad kommer sist, när skolan används?'),
+  V('Läs texten. Vilken del av problemet har människor skapat?', 'Marken har blivit hård av asfalt.',
+    [['Det regnar mycket i oktober.','Är vädret i texten något som staden har bestämt?'],['Staden ligger i en dal.','Var det människor eller naturen som formade dalen?']],
+    ['Gå igenom texten. Vad fanns där redan innan staden byggdes?','Vad har ändrats de senaste tio åren?'],
+    'Dalen och regnet är natur. Asfalten är människors val, och den gör att vattnet rinner snabbare till ån.', TEXT('Hösten i Dal (skriven för övningen)', 'Dal ligger i en djup dal med en å i mitten. I oktober brukar det regna mycket.', 'De senaste tio åren har staden lagt asfalt på tre stora ängar för att få plats med bilar. Nu stiger ån fortare än förut.'))
+];
+
+const SP3 = [
+  V('Två städer får lika mycket regn på ett dygn. Vilken slutsats kan man dra av tabellen?', 'Mer grön mark verkar ge mindre skador.',
+    [['Regnet bestämmer hur stora skadorna blir.','Regnade det olika mycket i städerna?'],['Stora städer klarar sig alltid bäst mot regn.','Vilken av städerna är störst, och hur gick det där?']],
+    ['Vad är lika för städerna, och vad skiljer dem åt?','Regn och antal invånare är lika. Vilken rad är kvar att förklara skillnaden med?'],
+    'Regnet och antalet invånare är lika. Det som skiljer är grön mark, som släpper ner vattnet. Man skriver ”verkar”, för två städer räcker inte som bevis.', TABELL('Skyfall i två städer (skrivet för övningen)', ['Fråga','Åby','Norrvik'], [['Regn','70 mm','70 mm'],['Invånare','40 000','40 000'],['Grön mark','60 %','20 %'],['Skadade hus','30','410']])),
+  V('Nederländerna har byggt höga vallar längs floderna. Vid några floder har man i stället flyttat vallarna längre från vattnet. Vad är tanken?', 'Floden får svämma över där det gör liten skada.',
+    [['Floden ska försvinna så att marken kan bebyggas.','Får floden mer eller mindre plats när vallarna flyttas ut?'],['Vattnet ska rinna fortare genom städerna.','Vad händer med vattnet när det får breda ut sig?']],
+    ['Vad händer med vattnets höjd när det får breda ut sig?','Tänk dig samma mängd vatten i ett smalt glas och på en bricka.'],
+    'När floden får mer plats stiger vattnet inte lika högt. Översvämningen hamnar på ängar där ingen bor.'),
+  N('En vall kostar 12 miljoner kronor. Utan vall räknar kommunen med översvämning en gång vart tionde år, och varje gång kostar skadorna 5 miljoner. Hur många miljoner sparar kommunen på 50 år om vallen stoppar alla?', 13, [[25,'Så mycket kostar skadorna. Vad måste kommunen betala för att slippa dem?'],[238,'Du har räknat med en översvämning varje år. Hur ofta kommer den enligt texten?']],
+    ['Hur många översvämningar blir det på 50 år?','Räkna ut vad skadorna skulle kosta. Vad ska sedan dras bort?'],
+    '50 : 10 = 5 översvämningar. 5 · 5 = 25 miljoner i skador. 25 − 12 = 13 miljoner sparas.'),
+  V('En vall byggs runt en stad vid en flod. Staden blir torr, men byn längre ner längs floden får mer vatten än förut. Varför?', 'Vattnet som förut stannade vid staden rinner vidare.',
+    [['Byn har fått mycket mer regn än vad staden har fått i år.','Står det något om att vädret har ändrats?'],['Vallen gör nytt vatten av jorden.','Var kommer vattnet i floden ifrån?']],
+    ['Vart tog vattnet vägen när det fick rinna in i staden?','Samma mängd vatten kommer. Var kan det ta vägen nu?'],
+    'Vallen gör inte att vattnet försvinner. Det pressas vidare. Därför måste man planera för hela floden och inte bara för en plats.'),
+  V('En politiker säger: ”Folk som bor på farliga platser får skylla sig själva. De kan ju flytta.” Vad är den bästa invändningen?', 'Många har inte råd eller någon annanstans att bo.',
+    [['Farliga platser finns bara i andra länder.','Finns det platser i Sverige som kan översvämmas?'],['Människor som bor där tycker om faran.','Vad kan det finnas för andra skäl till att bo kvar?']],
+    ['Vad krävs för att kunna flytta?','Tänk på arbete, pengar, mark och familj.'],
+    'Att flytta kräver pengar, arbete och en ny plats. De med minst resurser har ofta minst att välja på, och därför är de mest sårbara.'),
+  O('Fyra länder drabbas av en lika stark storm. Ordna dem efter hur stora skadorna troligen blir. Börja med de minsta.', ['Varningar, skyddsrum och starka hus.','Varningar men inga skyddsrum och svaga hus.','Inga varningar, inga skyddsrum och svaga hus.','Varningar och skyddsrum men svaga hus.'], 'ADBC',
+    ['Hur många av de tre skydden finns i varje land?','Börja med landet som har alla tre. Vilket land har inget?'],
+    'A har alla tre skydden. D har två, B har ett och C har inget. Stormen är lika stark, men skadorna blir olika.', 'Räkna skydden i varje land. Flest skydd ger minst skador.'),
+  T('Forskare säger att risken beror på två saker: hur stark naturhändelsen är och hur sårbart samhället är. En stark storm drar fram över en ö där ingen bor och inget är byggt. Hur stor blir risken för människor: stor eller ingen?', 'ingen', ['ingen alls','ingen risk','inga'],
+    [['stor','Stormen är stark. Men vem eller vad kan skadas på ön?'],['liten','Nästan. Hur många människor finns på ön?']],
+    ['Vad behövs för att någon ska kunna skadas?','Läs igen vem som bor på ön.'],
+    'Ingen risk för människor. En naturhändelse blir en katastrof först när människor eller det de behöver finns i vägen.', 'Svara med ett av de två orden i frågan. Finns det någon på ön som kan skadas?'),
+  V('En damm byggs så att en stad får vatten under torra år. Vem kan samtidigt bli mer sårbar?', 'Bönder längre ner som får mindre vatten',
+    [['Invånarna i staden som får vatten','Får de mer eller mindre vatten än förut?'],['Människor i ett annat land på en annan kontinent, långt från floden','Påverkas de av vattnet i just den här floden?']],
+    ['Vart skulle vattnet ha runnit om dammen inte fanns?','Följ floden från dammen och neråt.'],
+    'Vattnet som sparas i dammen rinner inte vidare. De som bor och odlar längre ner kan få för lite. Lösningar för några kan bli problem för andra.'),
+  V('En tidning skriver: ”Översvämningen i Åby beror på klimatförändringen.” En forskare vill formulera det mer exakt. Vad passar bäst?', '”Ett varmare klimat ökar risken för skyfall, men även asfalten spelade in.”',
+    [['”Klimatet har ingenting med regn att göra, så orsaken är bara asfalten.”','Vad händer med mängden vatten i luften när den blir varmare?'],['”Det var otur.”','Hjälper det svaret staden att förbereda sig?']],
+    ['Brukar en enskild översvämning ha en eller flera orsaker?','Leta efter ett svar som nämner risk och mer än en orsak.'],
+    'Varmare luft kan innehålla mer vatten, så risken för skyfall ökar. Men en enskild översvämning har ofta flera orsaker, till exempel hur staden är byggd.')
+];
+
 omrade({ arskurs:'8', amne:'geografi', omrade:'geografiska-forhallanden-monster-och-processer', namn:'Geografiska förhållanden, mönster och processer',
   vadKanDu:[
     { del:'geografi-ak8-jordbavningar-vulkaner', spar:1, uppgift:S1[0] },
     { del:'geografi-ak8-jordbavningar-vulkaner', spar:1, uppgift:S1[3] },
+    { del:'geografi-ak8-sarbara-platser', spar:1, uppgift:SP1[0] },
     { del:'geografi-ak8-jordbavningar-vulkaner', spar:2, uppgift:S2[1] },
-    { del:'geografi-ak8-jordbavningar-vulkaner', spar:2, uppgift:S2[2] },
+    { del:'geografi-ak8-sarbara-platser', spar:2, uppgift:SP2[0] },
     { del:'geografi-ak8-jordbavningar-vulkaner', spar:3, uppgift:S3[0] },
-    { del:'geografi-ak8-jordbavningar-vulkaner', spar:3, uppgift:S3[3] }
+    { del:'geografi-ak8-jordbavningar-vulkaner', spar:3, uppgift:S3[3] },
+    { del:'geografi-ak8-sarbara-platser', spar:3, uppgift:SP3[0] }
   ],
   delar:{
     'geografi-ak8-jordbavningar-vulkaner':{
@@ -216,6 +332,47 @@ omrade({ arskurs:'8', amne:'geografi', omrade:'geografiska-forhallanden-monster-
           1:'Det är rätt att människor inte kan stoppa jordbävningar. De flesta börjar vid en plattgräns, där två plattor rör sig. Men tidningen glömmer att skadorna kan bli mindre. Ett samhälle kan bygga hus som svajar utan att falla. Det kan också ha övningar i skolor. Då vet alla vad de ska göra när marken skakar.',
           2:'Tidningen har rätt i en sak. Jordbävningar beror på att plattor rör sig, och ingen kan stoppa rörelsen vid en plattgräns. Men det saknas något viktigt i påståendet. Hur stora skadorna blir beror också på samhället. Med bra byggregler kan husen tåla starka skakningar. Med ett varningssystem kan människor vid kusten hinna upp på en höjd före en tsunami. Därför kan två städer få olika stora skador av samma skalv.',
           3:'Påståendet blandar ihop två saker: skalvet och skadorna. Skalvet är naturens verk. Plattor fastnar i varandra vid en plattgräns, och till slut släpper spänningen. Skadorna beror däremot också på vad människor har gjort i förväg. Säkra hus skyddar även när ingen hinner varna, så de är kanske det viktigaste skyddet. Riskkartor hjälper dessutom kommuner att placera sjukhus och skolor på säkrare platser. Allt detta kostar pengar, och därför har länder olika möjligheter. Det är alltså inte bara naturen som avgör vad som händer efter ett skalv.'
+        }
+      }
+    },
+    'geografi-ak8-sarbara-platser':{
+      titel:'Sårbara platser',
+      forklaring:[
+        'En plats är [[sårbar]] när naturen kan ställa till skada och när människorna där inte är tillräckligt skyddade. Den här delen handlar om [[översvämning]] och [[torka]].',
+        'Naturen spelar roll: låg mark nära vatten översvämmas oftare, och platser med lite regn drabbas av torka. Men människors val spelar också roll. [[Asfalt]] gör att regn rinner av snabbt. En [[våtmark]] som byggs över kan inte längre ta emot vatten.',
+        'Risker kan minskas. Man kan bygga [[vallar|vall]], bygga högre upp, spara våtmarker, spara vatten och varna människor i tid. Att bestämma hur marken ska användas kallas [[samhällsplanering]].',
+        'Samma storm kan ge olika skador i två länder. Det beror på hus, varningar, pengar och var människor bor. Därför räcker det inte att bara titta på vädret.',
+        'Har du själv varit med om en översvämning eller torka, och känns ämnet jobbigt? Prata med en vuxen du litar på.'
+      ],
+      exempel:{ titel:'Exempel: varför är Nederländerna sårbart?', steg:[
+        'Läge: ungefär en fjärdedel av landet ligger under havets yta, och stora floder rinner ut där.',
+        'Människors val: marken har torrlagts för att få plats med åkrar och städer.',
+        'Skydd: efter en stor översvämning 1953 byggdes höga vallar och barriärer mot havet. Några floder har senare fått mer plats att svämma över.',
+        'Slutsats: läget gör landet sårbart, men planeringen gör att miljontals människor kan bo där.'
+      ] },
+      ord:{
+        'sårbar':'Kan ta skada utan starkt skydd.',
+        'översvämning':'När vatten täcker mark som brukar vara torr.',
+        'torka':'En lång period med mycket mindre vatten än vanligt.',
+        'vall':'En lång, hög kant som stänger ute vatten.',
+        'våtmark':'Blöt mark som kan ta emot mycket vatten, till exempel ett kärr.',
+        'asfalt':'Hårt material på vägar. Regn kan inte sjunka ner genom det.',
+        'samhällsplanering':'Att bestämma var man bygger och vad marken används till.',
+        'skyfall':'Mycket kraftigt regn på kort tid.',
+        'bördig':'Bra att odla i.',
+        'damm':'En vägg tvärs över en flod som samlar vatten.',
+        'skyddsrum':'En stark byggnad där människor kan vara säkra.'
+      },
+      antal:8,
+      spar:{ 1:SP1, 2:SP2, 3:SP3 },
+      skriv:{
+        uppgift:'Staden Åby (påhittad) ligger lågt vid en å och har fått vatten i husen två gånger på tio år. Skriv ett förslag till kommunen. Förklara varför staden är sårbar. Ge två förslag som minskar risken och skriv en nackdel med ett av dem. Skriv 6–8 meningar.',
+        checklista:['Jag förklarar varför staden är sårbar.','Jag ger två förslag och förklarar hur de hjälper.','Jag skriver en nackdel med ett av förslagen.','Jag har skrivit 6–8 meningar.'],
+        exempel:'Åby är sårbart eftersom … Jag föreslår att … En nackdel är …',
+        modell:{
+          1:'Åby är sårbart eftersom staden ligger lågt vid en å. När det regnar mycket stiger ån och vattnet rinner in i husen. Jag föreslår att kommunen bygger en vall. Den stänger ute vattnet från ån. Jag föreslår också att alla får en varning i mobilen när ån stiger. Då hinner människor flytta sina saker och ta sig till en säker plats. En nackdel med vallen är att den kostar mycket pengar.',
+          2:'Åby är sårbart av två skäl. Staden ligger lågt vid ån, och mycket av marken är täckt av asfalt. Regnet kan inte sjunka ner utan rinner snabbt till ån. Mitt första förslag är att göra om en parkering till en våtmark som kan ta emot vatten. Mitt andra förslag är att nya hus bara får byggas högre upp. Då står färre hus i vägen om ån stiger. En nackdel med våtmarken är att det blir färre platser för bilar.',
+          3:'Att Åby har översvämmats två gånger på tio år beror både på läget och på hur staden är byggd. Ån går inte att flytta, men sårbarheten går att minska. Jag föreslår att kommunen sparar ängarna längs ån, så att vattnet kan breda ut sig där ingen bor. Jag föreslår också en låg vall runt de hus som redan finns. Vallen har en nackdel, för vattnet som stängs ute rinner vidare och kan drabba byar längre ner. Därför måste kommunen planera tillsammans med dem. Varningar och övningar behövs också, för inget skydd håller mot allt. Det blir dyrt, men två översvämningar på tio år har också kostat mycket.'
         }
       }
     }

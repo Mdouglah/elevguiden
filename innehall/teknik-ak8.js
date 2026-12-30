@@ -603,14 +603,128 @@ const P3 = [
     'Dörren ska bara stängas när båda sakerna är sanna. Då behövs ”och”. Står någon i öppningen blir svaret nej, även om knappen är tryckt.'),
 ];
 
+/* ---------- Skriv en teknisk rapport (teknik-ak8-teknisk-rapport). Alla grupper, saker och mätvärden är påhittade. ---------- */
+const TR1 = [
+  V('En grupp har byggt en hållare för blöta paraplyer. I rapporten står: ”I regn blir golvet i hallen blött och halt.” Vilken del av rapporten är det?', 'Behovet',
+    [['Testet','Berättar meningen vad som hände när hållaren provades?'],['Lösningen','Står det något om hur hållaren är byggd?']],
+    ['Berättar meningen varför något behövs eller hur det är byggt?','Vilket problem beskrivs?'],
+    'Meningen berättar om problemet. Det är behovet, alltså varför saken behövs.'),
+  V('Vilken mening är saklig?', 'Hyllan höll för 12 kilo böcker.',
+    [['Hyllan blev superbra och stark.','Hur stark? Kan läsaren mäta ”superbra”?'],['Alla i gruppen älskar hyllan.','Berättar det något om hyllan eller om gruppen?']],
+    ['Vilken mening går att kontrollera?','Leta efter en siffra i stället för en åsikt.'],
+    'En saklig mening berättar hur det är. Siffran 12 kilo går att kontrollera. Åsikter hör inte hemma i rapporten.'),
+  T('”Lampan ska lysa i minst fem timmar.” Meningen berättar vad lampan måste klara. Vad kallas en sådan regel för en teknisk lösning?', 'krav', ['kravet','ett krav','kraven'],
+    [['behov','Behovet är problemet. Vilket ord gäller det som lösningen måste klara?'],['önskemål','Ett önskemål är något som vore bra. Vad heter det när det är ett måste?']],
+    ['Är det något lampan får göra eller måste göra?','Ordet har fyra bokstäver och börjar på kr.'],
+    'Det är ett krav. Krav ska gå att testa. Fem timmar går att mäta med en klocka.', 'Tänk på något som måste uppfyllas. Vilket ord börjar på kr?'),
+  O('Ordna rapportens delar så att läsaren kan följa arbetet från början.', ['Test: den höll för 3 kilo men inte för 5.','Behov: krokarna i hallen räcker inte.','Lösning: en list av trä med sex krokar.'], 'BCA',
+    ['Vad måste läsaren veta först: varför, hur eller vad som hände?','Kan man testa något innan man har byggt det?'],
+    'Först varför saken behövs (B), sedan hur den är byggd (C) och sist vad testet visade (A).', 'Börja med problemet. Vad måste vara byggt innan det kan testas?'),
+  V('Varför ska rapporten innehålla en skiss?', 'Läsaren ser hur delarna sitter ihop.',
+    [['Rapporten ska bli längre och finare.','Vem har nytta av att rapporten är lång?'],['Läsaren slipper läsa om testet.','Kan en skiss visa hur många dagar något höll?']],
+    ['Vad är enklare att visa med en bild än med ord?','Tänk på någon som vill bygga en likadan.'],
+    'En skiss med mått och ord visar form och delar snabbt. Texten behövs ändå för att berätta varför och hur det gick.'),
+  N('En grupp testade en flotte av kork tre gånger. Den bar 200 gram, 240 gram och 220 gram. Vad är medelvärdet i gram?', 220, [[660,'Det är alla tre tillsammans. Vad ska du göra sedan för att få ett medelvärde?'],[240,'Det är det största värdet. Hur räknar man ut ett medelvärde?']],
+    ['Vad blir de tre talen tillsammans?','Dela summan med antalet tester.'],
+    '200 + 240 + 220 = 660. 660 : 3 = 220 gram. Ett medelvärde visar resultatet av flera tester med ett tal.'),
+  V('Första testet gick dåligt: lådan läckte. Vad ska gruppen göra med det i rapporten?', 'Berätta om det och vad som ändrades.',
+    [['Hoppa över det så att lådan ser bättre ut.','Kan läsaren då förstå varför lådan ser ut som den gör?'],['Skriva att lådan var tät.','Är det sant?']],
+    ['Vad kan någon annan lära sig av ett test som gick fel?','Hur ska läsaren annars förstå förbättringen?'],
+    'Ett test som går fel visar vad som behöver ändras. Det gör rapporten ärlig och hjälper den som vill bygga vidare.'),
+  V('Vem ska kunna förstå en teknisk rapport?', 'Någon som inte var med och byggde',
+    [['Bara de som byggde saken','Behöver de en rapport för att veta vad de själva gjorde?'],['Bara den som är ingenjör och har arbetat länge med teknik','Hur ska du då förklara ord som inte alla kan?']],
+    ['Vem har mest nytta av att läsa den?','Tänk på någon som vill bygga en likadan nästa år.'],
+    'Rapporten är till för dem som inte var med. Därför måste den vara tydlig och förklara ord som kan vara nya.'),
+  V('I vilken del av rapporten hör den här meningen hemma? ”Efter testet bytte vi pappret mot plast, för pappret blev blött.”', 'Förbättring',
+    [['Krav','Berättar meningen vad saken måste klara, eller vad som ändrades?'],['Behov','Behovet finns innan man börjar bygga. När händer det här?']],
+    ['Vad var det som ändrades?','Kommer meningen före eller efter testet?'],
+    'Meningen berättar vad som ändrades efter testet och varför. Det är förbättringen.')
+];
+
+const TR2 = [
+  V('Läs utdraget ur en rapport. Vilken uppgift saknas för att någon annan ska kunna bygga en likadan ramp?', 'Rampens längd och höjd',
+    [['Vem i gruppen som sågade','Behöver man veta det för att bygga?'],['Vad gruppen tyckte om arbetet','Påverkar det hur rampen ska se ut?']],
+    ['Tänk dig att du står med en bräda i handen. Vad behöver du veta?','Materialet står i texten. Vad står inte?'],
+    'Utan mått går det inte att bygga en likadan. Namn och tyckande påverkar inte konstruktionen.', TEXT('Lösning (skriven för övningen)', 'Rampen är gjord av en bräda av furu. Undersidan har två stöd av trä. Ovanpå sitter sandpapper så att hjulen får bra grepp.')),
+  V('Tabellen visar ett test av tre lock till en termos. Kravet är minst 60 grader efter fyra timmar. Vad ska stå i rapporten?', 'Lock B klarade kravet, men inte A och C.',
+    [['Alla tre locken höll vattnet varmt.','Vad säger kravet? Jämför varje rad med 60.'],['Lock A var bäst, för det var billigast.','Står det något om pris i tabellen eller i kravet?']],
+    ['Vilken siffra ska du jämföra med?','Gå igenom raderna. Vilka är 60 eller mer?'],
+    'Bara lock B var över 60 grader. I rapporten jämför man varje resultat med kravet.', TABELL('Efter fyra timmar', ['Lock','Temperatur'], [['A','52 grader'],['B','64 grader'],['C','58 grader']])),
+  V('Vilket krav är skrivet så att det går att testa?', 'Bron ska hålla för 5 kilo i en minut.',
+    [['Bron ska vara stark och hållbar.','Hur vet du när den är tillräckligt stark?'],['Bron ska se modern ut i den stad där den står.','Kan två personer mäta samma sak och få samma svar?']],
+    ['Vilket krav kan två personer testa och få samma svar?','Leta efter något som går att mäta.'],
+    'Vikt och tid går att mäta. Då kan alla vara överens om bron klarade kravet.'),
+  T('I rapporten står: ”Vi mätte hur länge batteriet räckte. Det räckte i 6 timmar.” Vad kallas den del av rapporten som berättar vad man provade och mätte?', 'test', ['testet','testdelen','testning','resultat','resultatet'],
+    [['lösning','Lösningen berättar hur saken är byggd. Vad heter det när man provar den?'],['krav','Kravet bestäms före. Vad gör man för att se om det är uppfyllt?']],
+    ['Vad gjorde gruppen med batteriet?','Ordet har fyra bokstäver och används också om ett prov.'],
+    'Det är testet. Där står vad man gjorde, vad man mätte och vad resultatet blev.', 'Gruppen provade och mätte. Vilket kort ord passar?'),
+  O('Fyra anteckningar från ett bygge. Ordna dem som i en rapport.', ['Vi satte dit en tyngre fot. Då stod den kvar.','Lampan föll när vinden var 5 meter per sekund.','Lampan ska stå stadigt utomhus.','Lampan har en stång av bambu och en fot av trä.'], 'CDBA',
+    ['Vilken anteckning är ett krav? Vilken beskriver bygget?','Ändringen kommer efter testet. Vad kommer före testet?'],
+    'Krav (C), lösning (D), test (B) och förbättring (A).', 'Tänk krav, lösning, test, förbättring. Vilken anteckning hör till vilken del?'),
+  V('En grupp skriver: ”Hjulen gnisslade. Vi tror att det beror på att axeln är sned.” Varför är det bra att skriva ”vi tror”?', 'Läsaren ser vad som är mätt och vad som är en gissning.',
+    [['Gruppen slipper ta ansvar om någon del av vagnen går sönder.','Handlar rapporten om skuld eller om kunskap?'],['Rapporten blir roligare att läsa.','Är målet med en rapport att roa?']],
+    ['Hörde gruppen gnisslet? Har de mätt axeln?','Vad är säkert, och vad är inte undersökt?'],
+    'Gnisslet är något de såg och hörde. Orsaken är en tolkning. Läsaren måste kunna skilja dem åt.'),
+  N('Kravet är att en vagn ska rulla minst 4 meter. Fem tester gav 3,5 m, 4,2 m, 4,0 m, 4,6 m och 3,8 m. Hur många av testerna klarade kravet?', 3, [[2,'Räcker det att rulla precis 4 meter? Läs ordet ”minst” igen.'],[5,'Jämför varje tal med 4. Är 3,5 tillräckligt?']],
+    ['Vad betyder ”minst 4 meter”?','Gå igenom talen ett i taget. Är det 4 eller mer?'],
+    '4,2, 4,0 och 4,6 är minst 4 meter. Det är tre av fem tester. Så kan det också stå i rapporten.'),
+  V('Yasmin läser gruppens rapport och frågar: ”Vad är en list?” Hur bör gruppen ändra rapporten?', 'Förklara ordet första gången det används',
+    [['Ta bort hela stycket där ordet finns','Vad händer med det som läsaren behövde veta?'],['Skriva ordet med större bokstäver','Förstår Yasmin ordet bättre om det syns mer?']],
+    ['Kan det finnas fler läsare som undrar samma sak?','Vad gör en ordlista för nytta?'],
+    'Fackord får vara med, men de ska förklaras. En kort förklaring inom parentes räcker ofta.'),
+  V('Diagrammet visar hur många dagar växterna fick vatten med tre olika snören. Vilken mening beskriver diagrammet sakligt?', 'Tunt snöre räckte längst, i 8 dagar.',
+    [['Tunt snöre är alltid bäst för alla växter.','Har gruppen testat alla växter? Vad visar diagrammet egentligen?'],['Tjockt snöre räckte nästan lika länge som tunt.','Läs av de två staplarna. Hur många dagar skiljer?']],
+    ['Vilken mening säger bara det som går att läsa av?','Läs av längden på varje stapel.'],
+    'Diagrammet visar dagar för just de här tre snörena. Ordet ”alltid” påstår mer än testet visar.', STAPLAR('Så länge räckte vattnet', 'dagar', 10, 2, [['Tjockt',4],['Mellan',6],['Tunt',8]]))
+];
+
+const TR3 = [
+  V('Mellan två tester bytte gruppen både batteri och lampa. Nu lyser ficklampan dubbelt så länge. Vad kan de skriva i rapporten?', 'Ändringarna hjälpte tillsammans, men vi vet inte hur mycket var och en gjorde.',
+    [['Det nya batteriet gjorde hela skillnaden.','Hur vet de att det inte var lampan?'],['Den nya lampan drar mindre ström än den gamla, så det var bara den som gjorde att det gick bättre.','Har de testat lampan med det gamla batteriet?']],
+    ['Hur många saker ändrades samtidigt?','Vad skulle de ha behövt testa för att veta säkert?'],
+    'När två saker ändras på en gång går det inte att säga vilken som hjälpte. Ett bättre test ändrar en sak i taget.'),
+  V('Läs avsnittet. Vad är det största problemet med det som en testdel i en rapport?', 'Det går inte att veta hur testet gjordes.',
+    [['Det är för kort för att vara med i en rapport.','Kan en kort testdel vara bra om rätt saker står där?'],['Det nämner inte vem som har skrivit texten.','Skulle ett namn göra att du kan göra om testet?']],
+    ['Försök göra om testet utifrån texten. Vad behöver du veta?','Hur tung last? Hur många gånger? Hur mätte de?'],
+    'Det saknas last, antal försök och mått. Utan det kan ingen kontrollera resultatet eller göra om testet.', TEXT('Test (skriven för övningen)', 'Vi testade stolen och den höll. Sedan testade vi den igen och då höll den också. Alla blev nöjda.')),
+  V('Två grupper har löst samma behov: att bära fyra muggar på en gång. Kravet är att inget spills på 20 meter. Vilken slutsats stämmer med tabellen?', 'Bricka 2 är säkrare, men den väger mer.',
+    [['Bricka 1 är bäst i alla avseenden.','Jämför raden om spill. Vilken bricka klarade kravet flest gånger?'],['Brickorna är lika bra, för båda väger under ett kilo.','Är vikten ett krav i uppgiften?']],
+    ['Vilken rad hör ihop med kravet?','Vad är en fördel och vad är en nackdel med varje bricka?'],
+    'Bricka 2 klarade kravet 9 gånger av 10. Den är tyngre, och det bör också stå i rapporten.', TABELL('Tio försök var', ['Fråga','Bricka 1','Bricka 2'], [['Utan spill','4 av 10','9 av 10'],['Vikt','300 gram','650 gram']])),
+  T('Slutet av en rapport berättar om lösningen klarade kraven och vad nästa steg är. Vad kallas det man kommer fram till sist? Slut…', 'sats', ['slutsats','slutsatsen','satsen','slutsatser'],
+    [['resultat','Resultatet är det man mätte. Vad heter det man kommer fram till av resultatet?'],['ord','Ett slutord är mer en hälsning. Vad heter det man drar av ett resultat?']],
+    ['Man ”drar” den när man har alla fakta.','Ordet slutar på samma ord som en grammatisk mening, till exempel huvud…'],
+    'Det kallas slutsats. Den bygger på testerna och svarar på om lösningen uppfyllde behovet.', 'Man drar en slut… Vilken ändelse passar?'),
+  N('En grupp vill förbättra en isolerad låda. I test 1 sjönk temperaturen 24 grader på två timmar. Efter förbättringen sjönk den 18 grader. Med hur många procent minskade temperaturfallet?', 25, [[6,'Det är skillnaden i grader. Hur stor del är den av 24?'],[75,'Så stor del är kvar. Hur stor del har försvunnit?'],[33,'Du har jämfört med 18. Vilket värde gällde före förbättringen?']],
+    ['Hur många grader bättre blev det?','Jämför skillnaden med värdet från början.'],
+    '24 − 18 = 6 grader. 6 : 24 = 0,25 = 25 procent. Procent gör det enklare att jämföra olika förbättringar.'),
+  V('En grupp testade sin cykelhållare på en enda cykel. I rapporten står: ”Hållaren passar alla cyklar.” Hur bör meningen ändras?', '”Hållaren passade cykeln vi testade. Fler cyklar behöver provas.”',
+    [['”Hållaren passar säkert nästan alla cyklar i hela världen.”','Hur många cyklar har de provat?'],['”Hållaren passar.”','Vad är det som den passar? Får läsaren veta hur mycket som är testat?']],
+    ['Vad vet gruppen säkert?','Leta efter meningen som säger precis så mycket som testet visar.'],
+    'En rapport ska inte påstå mer än testerna visar. Då vet läsaren också vad som är kvar att undersöka.'),
+  O('En ingenjör läser en rapport om en stol som gick sönder i ett test. Ordna hur rapporten används.', ['Gör ett nytt test på samma sätt som förut.','Läser vilken del som gick sönder och vid vilken last.','Ändrar bara den delen.','Jämför det nya resultatet med det gamla.'], 'BCAD',
+    ['Vad måste ingenjören veta innan något kan ändras?','Kan man jämföra resultat innan det finns två?'],
+    'Först läser ingenjören vad som hände (B), ändrar delen (C), testar likadant (A) och jämför (D). Det fungerar bara om rapporten är noggrann.', 'Börja med att läsa. Vad behövs innan man kan jämföra?'),
+  V('Företag skriver ofta rapporter om olyckor och fel, också när det är pinsamt för företaget. Vad är det bästa skälet?', 'Andra kan undvika samma fel.',
+    [['Det ger företaget bättre reklam.','Är det god reklam att något gick fel?'],['Felet försvinner när man skriver ner det.','Kan en text laga en maskin?']],
+    ['Vem kan ha nytta av att läsa om ett fel?','Tänk på flygplan. Varför utreder man varje olycka så noga?'],
+    'När fel beskrivs öppet kan andra lära av dem. Så har till exempel flyget blivit säkrare.'),
+  V('Du ska korta en rapport till två meningar åt någon som snabbt ska välja en lösning. Vad är viktigast att ha med?', 'Behovet och om lösningen klarade kraven',
+    [['Alla mått och en lista över allt material som användes','Hinner någon läsa det på två meningar?'],['Vilka dagar gruppen arbetade','Hjälper datumen läsaren att välja?']],
+    ['Vad måste läsaren veta för att kunna välja?','Vad är frågan, och vad är svaret?'],
+    'En sammanfattning ger det viktigaste: varför saken behövs och hur bra den fungerade. Detaljerna finns i rapporten.')
+];
+
 omrade({ arskurs:8, amne:'teknik', omrade:'arbetsmetoder-for-utveckling-av-tekniska-losningar', namn:'Arbetsmetoder för utveckling av tekniska lösningar',
   vadKanDu: [
     { del:'teknik-ak8-programmera-villkor', spar:1, uppgift:P1[0] },
     { del:'teknik-ak8-programmera-villkor', spar:1, uppgift:P1[2] },
+    { del:'teknik-ak8-teknisk-rapport', spar:1, uppgift:TR1[1] },
     { del:'teknik-ak8-programmera-villkor', spar:2, uppgift:P2[7] },
+    { del:'teknik-ak8-teknisk-rapport', spar:2, uppgift:TR2[2] },
     { del:'teknik-ak8-programmera-villkor', spar:2, uppgift:P2[2] },
     { del:'teknik-ak8-programmera-villkor', spar:3, uppgift:P3[1] },
-    { del:'teknik-ak8-programmera-villkor', spar:3, uppgift:P3[5] },
+    { del:'teknik-ak8-teknisk-rapport', spar:3, uppgift:TR3[0] }
   ],
   delar: {
     'teknik-ak8-programmera-villkor': {
@@ -649,6 +763,32 @@ omrade({ arskurs:8, amne:'teknik', omrade:'arbetsmetoder-for-utveckling-av-tekni
         },
       },
     },
+    'teknik-ak8-teknisk-rapport': {
+      titel:'Skriv en teknisk rapport',
+      forklaring:[
+        'En [[teknisk rapport|rapport]] berättar för någon som inte var med vad ni byggde, varför och hur bra det fungerade.',
+        'Rapporten har fasta delar. [[Behov]]: vilket problem finns? [[Krav]]: vad måste lösningen klara? Lösning: hur är den byggd? Test: vad gjorde ni och vad visade mätningen? [[Förbättring]]: vad ändrades och varför?',
+        'Språket ska vara [[sakligt|saklig]]. Skriv ”hyllan höll för 12 kilo” i stället för ”hyllan blev jättebra”. Siffror går att kontrollera.',
+        'Skilj på det ni såg och det ni tror. Ta också med det som gick fel, för det förklarar varför ni ändrade något. Påstå inte mer än testerna visar.'
+      ],
+      exempel:{ titel:'Exempel: från anteckning till rapport', steg:[
+        'Anteckningen är: ”Kartonghyllan rasade direkt haha, vi tejpade mer och då gick det.”',
+        'Fråga vad som hände: hur mycket last låg det på hyllan? Gruppen minns: 2 kilo.',
+        'Fråga vad som ändrades: de satte dubbel kartong under hyllan. Sedan höll den för 2 kilo i en timme.',
+        'Rapporttexten blir: ”I test 1 rasade hyllan med 2 kilo last. Vi förstärkte undersidan med dubbel kartong. I test 2 höll hyllan för 2 kilo i en timme.”'] },
+      ord:{ 'rapport':'En text med fasta delar som berättar vad man har gjort och kommit fram till.', 'behov':'Problemet, alltså varför saken behövs.', 'krav':'Något som lösningen måste klara. Ska gå att testa.', 'saklig':'Berättar hur det är, inte vad man tycker.', 'förbättring':'En ändring som gör lösningen bättre.', 'skiss':'En enkel teckning som visar hur något ser ut.', 'medelvärde':'Summan av alla värden delad med antalet värden.', 'slutsats':'Det man kommer fram till med hjälp av resultatet.', 'isolerad':'Skyddad så att värme inte kommer ut eller in så snabbt.' },
+      antal:8, spar:{ 1:TR1, 2:TR2, 3:TR3 },
+      skriv:{
+        uppgift:'Skriv en kort teknisk rapport om mobilstället i anteckningarna. Använd rubrikerna Behov, Krav, Lösning, Test och Förbättring. Anteckningar: Mobilen ramlar när man lagar mat efter recept. Ska stå stadigt och tåla vatten. Vikt kartong, 12 cm bred. Test: stod i en timme men blev mjukt av vatten. Bytte till plast från en förpackning. Nytt test: stod i en timme och tålde vatten. Skriv 6–10 meningar.',
+        checklista:['Alla fem delarna finns med.','Jag använder siffror från anteckningarna.','Jag skriver sakligt, utan att tycka.','Jag förklarar varför materialet byttes.','Jag har skrivit 6–10 meningar.'],
+        exempel:'Behov: När man lagar mat efter recept … Krav: Stället ska …',
+        modell:{
+          1:'Behov: Mobilen ramlar när man lagar mat efter recept. Krav: Stället ska stå stadigt och tåla vatten. Lösning: Stället är gjort av vikt kartong. Det är 12 cm brett. Test: Stället stod i en timme. Men kartongen blev mjuk av vatten. Förbättring: Vi bytte till plast. Då tålde stället vatten.',
+          2:'Behov: När man lagar mat efter ett recept i mobilen ramlar den ofta. Krav: Stället ska stå stadigt i minst en timme och tåla vatten. Lösning: Den första modellen var av vikt kartong och 12 cm bred. Test 1: Mobilen stod kvar i en timme, men kartongen blev mjuk när den blev blöt. Förbättring: Vi bytte kartongen mot plast från en förpackning, eftersom plast inte suger upp vatten. Test 2: Mobilen stod kvar i en timme och stället tålde vatten. Båda kraven var då uppfyllda.',
+          3:'Behov: Den som lagar mat efter ett recept i mobilen behöver ha den stående, men den ramlar ofta. Krav: Stället ska hålla mobilen stadigt i minst en timme och tåla vatten. Lösning: Stället viks av ett enda stycke och är 12 cm brett. Den första modellen gjordes av kartong. Test 1: Mobilen stod kvar i en timme, men kartongen blev mjuk av vatten. Bara ett av kraven var alltså uppfyllt. Förbättring: Vi behöll formen och bytte bara materialet, till plast från en förpackning. Test 2: Stället klarade båda kraven. Vi har testat med en enda mobil, så vi vet inte om stället klarar en som är tyngre.'
+        }
+      }
+    }
   },
 });
 })();

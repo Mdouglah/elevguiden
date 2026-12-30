@@ -910,17 +910,132 @@ const S3 = [
     ['Vad är programmet bra på, och vad kräver en förklaring?','Tänk på alla möjliga orsaker till en konstig signal: en stjärna, ett fel eller en störning från jorden.'],
     'Ett program kan hitta mönster, men någon måste fråga vad de betyder och pröva andra förklaringar. När tekniken ändras får forskarna nya uppgifter, men de blir inte onödiga.'),
 ];
+/* ---------- Satelliter och navigering (teknik-ak9-satelliter-navigering). Alla personer och händelser är påhittade om inget annat står. ---------- */
+/* Två cirklar runt sändarna 1 och 2 möts i P och Q. */
+const TVACIRKLAR = SVG(172, 'Två cirklar runt sändare 1 och sändare 2. Cirklarna möts på två ställen: P högst upp och Q längst ner.',
+  '<circle cx="110" cy="86" r="68" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="195" cy="86" r="62" fill="none" stroke="currentColor" stroke-width="2"/>' + [[110,86,'1',-12,5],[195,86,'2',12,5],[157.2,36.7,'P',0,-12],[157.2,135.3,'Q',0,24]].map(([x,y,n,dx,dy]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="currentColor"/>` + TXT(x + dx, y + dy, n)).join(''));
+const SN1 = [
+  V('En mobil visar var den är på kartan. Vad får den från satelliterna?', 'Radiosignaler med tid och plats',
+    [['Foton av marken där mobilen är','Skulle det fungera en natt med tjocka moln?'],['Ett sms med gatans namn och nummer','Vet satelliten vad gatorna heter? Vad kan den berätta om sig själv?']],
+    ['Vad behöver mobilen veta för att räkna ut ett avstånd?','Satelliten säger: ”Klockan är … och jag är här.”'],
+    'Satelliten sänder ut exakt tid och var den själv är. Mobilen tar emot signalen och räknar ut resten.'),
+  V('Vem är det som räknar ut platsen?', 'Mottagaren, till exempel mobilen',
+    [['Satelliten som är närmast','Vet satelliten att mobilen finns? Sänder mobilen något till den?'],['En person på en markstation som följer alla mobiler i världen','Hur många mobiler skulle den personen få följa?']],
+    ['Vem tar emot signalerna?','Satelliten pratar. Vem lyssnar och räknar?'],
+    'Mottagaren lyssnar och räknar själv. Satelliterna vet inte vilka som lyssnar.'),
+  T('GPS byggdes av USA. EU har ett eget system med samma namn som en italiensk astronom, som riktade ett teleskop mot Jupiter. Vad heter systemet?', 'Galileo', ['galilei','galileosystemet','galileo galilei'],
+    [['glonass','Glonass är det ryska systemet. Vad hette astronomen?'],['beidou','Beidou är det kinesiska systemet. Vad hette astronomen?']],
+    ['Vem såg Jupiters månar år 1610?','Förnamnet börjar på Gal.'],
+    'Systemet heter Galileo. Många mobiler använder flera system samtidigt, till exempel GPS och Galileo.', 'Tänk på astronomen som upptäckte Jupiters månar. Vad hette han?'),
+  O('Hur hittar mobilen sin plats? Ordna det som händer.', ['Mobilen räknar ut avståndet till varje satellit.','Satelliterna sänder ut tid och plats.','Mobilen visar en punkt på kartan.','Mobilen tar emot signalerna.'], 'BDAC',
+    ['Vem börjar: satelliten eller mobilen?','Vad måste mobilen ha innan den kan räkna?'],
+    'Satelliterna sänder (B), mobilen tar emot (D), räknar ut avstånd (A) och visar platsen (C).', 'Börja med den som sänder. Vad är det sista du ser på skärmen?'),
+  N('En radiosignal går 300 000 kilometer på en sekund. Hur många kilometer hinner den på en tiondels sekund?', 30000, [[3000000,'Då har du räknat för tio sekunder. Är en tiondel mer eller mindre än en hel sekund?'],[3000,'Det är en hundradel. Hur delar man i tio delar?']],
+    ['Är en tiondels sekund längre eller kortare än en sekund?','Dela 300 000 i tio lika delar.'],
+    '300 000 : 10 = 30 000 kilometer. Satelliterna är ungefär 20 000 kilometer bort, så signalen är framme på mindre än en tiondels sekund.'),
+  V('Mira åker tåg genom en lång tunnel. Punkten på kartan slutar att röra sig. Varför?', 'Signalen når inte in i berget.',
+    [['Satelliterna stänger av när det är mörkt.','Fungerar navigering på natten utomhus?'],['Tåget åker fortare än signalen.','Hur fort går en radiosignal jämfört med ett tåg?']],
+    ['Vad finns mellan mobilen och himlen just nu?','Signalen från rymden är mycket svag. Vad kan stoppa den?'],
+    'Signalen är svag och kommer inte igenom berg. Det är en begränsning med tekniken.'),
+  V('Vilket av de här är en fördel med satellitnavigering?', 'Den fungerar över hela jorden.',
+    [['Den fungerar utan ström i mobilen.','Vad händer med mobilen när batteriet är slut?'],['Den fungerar lika bra under tak som under öppen himmel.','Vad behöver signalen för att komma fram?']],
+    ['Tänk på en båt mitt på ett hav. Vad har den för nytta av systemet?','Två av svaren stämmer inte med hur tekniken fungerar. Vilka?'],
+    'Satelliterna går i banor runt hela jorden. Därför kan man använda dem även mitt på havet eller i en öken.'),
+  V('Vad betyder det att någon stör signalen?', 'Någon sänder så att den riktiga signalen inte går fram.',
+    [['Någon åker upp och flyttar satelliten.','Behöver man åka till rymden för att överrösta en svag signal?'],['Någon pratar för högt i närheten av mobilen.','Är det ljud eller radio som mobilen tar emot?']],
+    ['Vad händer om två pratar samtidigt och den ena är mycket starkare?','Signalen är radio. Vad kan dränka en svag radiosignal?'],
+    'En stark radiosändare kan dränka den svaga signalen från rymden. Då vet mottagaren inte var den är.'),
+  V('En familj ska vandra i fjällen i fyra dagar och använder mobilen som karta. Vad är den bästa reserven?', 'En papperskarta och en kompass',
+    [['En till app i samma mobil','Vad händer med båda apparna om batteriet tar slut?'],['Ett foto av kartan i mobilen','Kan man se fotot om mobilen har slutat fungera?']],
+    ['Vad kan gå fel med mobilen på fyra dagar?','En bra reserv ska inte bero på samma sak.'],
+    'Papperskartan behöver ingen ström och ingen signal. En reserv ska fungera även när det första slutar fungera.')
+];
+
+const SN2 = [
+  V('Bilden visar två sändare och två cirklar. Mobilen vet hur långt det är till båda. Var kan den vara?', 'Vid P eller vid Q',
+    [['Var som helst inne i cirklarna','Avståndet är exakt. Ligger mobilen då inne i cirkeln eller på linjen?'],['Mitt emellan sändarna','Är det rätt avstånd till båda där? Var är linjerna?']],
+    ['På vilka ställen är avståndet rätt till båda sändarna?','Leta efter punkter som ligger på båda linjerna.'],
+    'Cirklarna möts på två ställen. Därför behövs ett avstånd till för att veta vilken av punkterna det är.', TVACIRKLAR),
+  V('Varför behövs signaler från minst fyra satelliter, när tre avstånd räcker för platsen?', 'Mobilens egen klocka är inte tillräckligt exakt.',
+    [['En av satelliterna är alltid trasig.','Skulle man bygga ett system som räknar med det? Vad finns i mobilen men är mindre exakt än i satelliten?'],['Den fjärde ser till att kartan laddas ner.','Kommer kartan från satelliterna eller från internet?']],
+    ['Avståndet räknas ut av tiden. Vad händer om mobilens klocka går lite fel?','Satelliterna har atomur. Har mobilen det?'],
+    'Den fjärde signalen används för att räkna ut hur fel mobilens klocka går. Sedan blir alla avstånden rätt.'),
+  N('En signal från en satellit är framme efter 0,07 sekunder. Den går 300 000 kilometer per sekund. Hur många kilometer bort är satelliten?', 21000, [[210000,'Kontrollera decimalerna: 0,07 är sju hundradelar. Vad är en hundradel av 300 000?'],[2100,'Vad är en hundradel av 300 000? Ta sedan sju sådana.']],
+    ['Sträcka = fart · tid. Vilka tal ska in?','En hundradel av 300 000 är 3 000. Hur många hundradelar är det?'],
+    '300 000 · 0,07 = 21 000 kilometer. Så räknar mottagaren ut avståndet till varje satellit.'),
+  T('I varje satellit sitter en mycket exakt klocka som använder svängningar hos atomer. Vad kallas den?', 'atomur', ['atomuret','atomklocka','ett atomur','atomklockan'],
+    [['kvartsur','Kvartsur finns i vanliga armbandsur. Vad heter klockan som använder atomer?'],['stoppur','Ett stoppur mäter en tid mellan två tryck. Vad är det som svänger i den här klockan?']],
+    ['Vad är det som svänger i klockan?','Sätt ihop det ordet med ett kort ord för klocka.'],
+    'Den kallas atomur. Ett fel på en miljondels sekund ger 300 meters fel i avståndet, så klockan måste vara mycket exakt.', 'Klockan har fått sitt namn av det som svänger. Vad är det?'),
+  V('Mellan höga hus visar mobilen att Elis står på fel sida av gatan. Vilken förklaring är troligast?', 'Signalen har studsat mot en vägg och tagit en omväg.',
+    [['Satelliten har åkt åt fel håll i sin bana runt hela jorden.','Skulle det bara märkas på en gata mellan höga hus?'],['Husen drar till sig mobilen.','Är det mobilen som flyttar sig eller signalen som påverkas?']],
+    ['Vad händer med tiden om signalen går en längre väg?','Om signalen är sen tror mobilen att satelliten är längre bort.'],
+    'En signal som studsar kommer fram lite senare. Mobilen räknar då ut ett för långt avstånd, och platsen blir fel.'),
+  V('Vilken händelse är en risk för hela samhället, och inte bara ett problem för en enda person?', 'Signalen störs över ett stort havsområde.',
+    [['En cyklist glömmer att ladda mobilen.','Hur många påverkas av det?'],['En vandrare tappar mobilen i en bäck i fjällen.','Vem mer än vandraren drabbas?']],
+    ['Vilka använder signalen samtidigt på ett hav?','Tänk på fartyg och flygplan. Hur många påverkas i varje fall?'],
+    'När många använder samma system påverkas alla samtidigt. I Östersjöområdet rapporterar flygplan störningar nästan varje dag, enligt Transportstyrelsen år 2025.'),
+  V('Diagrammet visar ett påhittat test av en mobil på fyra platser. Vad visar det?', 'Felet blir större när himlen är skymd.',
+    [['Felet är lika stort på alla fyra platserna.','Jämför stapeln för äng med stapeln för gata. Är de lika långa?'],['Felet är minst inne i ett hus.','Vilken stapel är kortast?']],
+    ['Var ser mobilen mest av himlen?','Ordna platserna från minst fel till störst. Vad har de sista gemensamt?'],
+    'På ängen är himlen öppen och felet litet. Hus och träd skymmer eller studsar signalen, så felet växer.', STAPLAR('Fel i position', 'meter', 40, 10, [['Äng',5],['Skog',12],['Smal gata',20],['Inne i hus',35]])),
+  O('En kapten märker att fartygets position plötsligt hoppar till en plats på land. Ordna vad som bör göras.', ['Jämför med radar, fyrar och sjökort.','Lägg märke till att något inte stämmer.','Rapportera störningen så att andra får veta.','Styr efter det som stämmer med omgivningen.'], 'BADC',
+    ['Vad är det första som händer?','Vad behöver kaptenen veta innan fartyget styrs vidare?'],
+    'Upptäck felet (B), jämför med annat (A), styr efter det som stämmer (D) och rapportera (C).', 'Börja med misstanken. Säkerheten kommer före rapporten.'),
+  V('Isa säger: ”Satelliterna vet var alla mobiler är.” Vad är mest rätt?', 'Mobilen vet sin plats, och en app kan skicka den vidare via internet.',
+    [['Isa har rätt, för mobilen svarar satelliten flera gånger i sekunden hela dagen.','Sänder mobilen något till navigeringssatelliten, eller lyssnar den?'],['Ingen kan någonsin få veta var en mobil är.','Kan en app dela platsen om den har fått tillåtelse?']],
+    ['Åt vilket håll går signalen: från satelliten, till satelliten eller båda?','Två olika tekniker blandas ihop. Vilken av dem kan skicka vidare platsen?'],
+    'Navigeringssatelliterna tar inte emot något från mobilen. Om platsen delas är det en app som gör det, via internet. Därför får man välja i mobilen vilka appar som får se platsen.')
+];
+
+const SN3 = [
+  V('Satelliternas klockor går lite fortare än klockor på jorden, precis som Einsteins teori säger. Vad skulle hända om ingen rättade det?', 'Felet i position skulle växa varje dag.',
+    [['Felet skulle vara lika stort hela tiden.','Går klockan mer och mer fel, eller stannar felet?'],['Inget, för skillnaden är för liten för att märkas.','Hur långt hinner signalen på en miljondels sekund?']],
+    ['Tidsfelet samlas på hög. Vad händer då med avståndet?','Signalen går 300 meter på en miljondels sekund.'],
+    'Klockorna går ungefär 38 miljondels sekunder för fort per dygn. Utan rättning skulle avståndsfelet växa med flera kilometer om dagen.'),
+  N('En mottagares klocka går 0,000 002 sekunder fel. Signalen går 300 000 000 meter per sekund. Hur många meter fel blir avståndet?', 600, [[300,'Det är för en miljondels sekund. Hur många miljondelar är det här?'],[6000,'Räkna nollorna igen. Vad är en miljondel av 300 000 000?']],
+    ['Vad är en miljondel av 300 000 000?','0,000 002 är två miljondelar.'],
+    '300 000 000 · 0,000 002 = 600 meter. Därför måste klockan rättas med hjälp av en fjärde satellit.'),
+  V('EU har byggt Galileo trots att GPS är gratis att använda. Vilket skäl väger tyngst?', 'EU vill inte vara beroende av ett annat lands system.',
+    [['GPS fungerar inte i Europa, för satelliterna går bara över USA.','Användes GPS i Sverige innan Galileo fanns?'],['Galileo är enklare att uttala.','Kan namnet vara ett skäl att betala flera miljarder euro?']],
+    ['Vem bestämmer över GPS?','Vad händer med flyg, båtar och elnät om ägaren begränsar systemet?'],
+    'GPS drivs av USA:s militär. Med ett eget system bestämmer EU själv, och två system kan också komplettera varandra.'),
+  V('Tabellen visar tre sätt för en färja att veta var den är. Vilka två ger bäst säkerhet tillsammans om satellitsignalen störs?', 'Radar och fyrar',
+    [['GPS och Galileo','Vad händer med båda när satellitsignalen störs?'],['GPS och radar','En av dem försvinner vid störning. Vilka två är kvar?']],
+    ['Vilka rader i tabellen påverkas av störningen?','Stryk det som behöver satelliter. Vad har du kvar?'],
+    'GPS och Galileo använder båda svaga signaler från rymden, så de kan störas samtidigt. Radar och fyrar fungerar på andra sätt.', TABELL('Hur vet färjan var den är?', ['Sätt','Behöver satelliter?'], [['GPS och Galileo','ja'],['Radar','nej, sänder själv'],['Fyrar och sjökort','nej, man tittar']])),
+  T('Signaler kan störas på två sätt. Det ena är att dränka dem med brus. Det andra är att sända signaler som ser riktiga ut men visar fel plats. Vad är signalerna i det andra fallet: svaga eller falska?', 'falska', ['falsk','falskt','de är falska'],
+    [['svaga','De riktiga signalerna är svaga. Vad är de som någon har hittat på?'],['starka','De kan vara starka. Men vad är det som gör att de lurar mottagaren?']],
+    ['Vad kallar man något som låtsas vara äkta?','Tänk på sedlar som inte är riktiga.'],
+    'De är falska. Det kan vara farligare än brus, för mottagaren visar en plats som verkar rätt men inte är det.', 'Signalerna låtsas vara riktiga. Vilket av de två orden passar?'),
+  V('Elnät, banker och mobilnät använder satellitsignalerna, fast de inte ska någonstans. Vad använder de?', 'Den exakta tiden',
+    [['Kartan över gatorna','Finns gatorna i signalen från satelliten?'],['Farten','Rör sig ett elnät?']],
+    ['Vad innehåller signalen, förutom satellitens plats?','Varför måste datorer på olika platser vara överens?'],
+    'Signalen innehåller mycket exakt tid. Med den kan system på olika platser arbeta i takt. Därför kan en störning påverka mer än navigering.'),
+  V('En kommun vill ta bort alla vägskyltar, för ”alla har ju navigering”. Vilken invändning är starkast?', 'Då finns ingen reserv om systemet slutar fungera.',
+    [['Skyltarna är vackra att titta på när man åker förbi.','Är utseendet det viktigaste för den som ska hitta till sjukhuset?'],['Ingen använder navigering i bilen.','Stämmer det med hur många kör i dag?']],
+    ['Vad gör en ambulans om signalen störs?','Fundera på vad som händer när alla är beroende av en enda teknik.'],
+    'När samhället bara har ett sätt blir det sårbart. Skyltarna behöver ingen signal och hjälper också den som saknar mobil.'),
+  O('En forskare vill undersöka hur träd påverkar noggrannheten. Ordna undersökningen.', ['Räkna ut medelvärdet av felet på varje plats.','Välj två platser med känd position: en äng och en skog.','Dra en slutsats och skriv vad som är osäkert.','Mät positionen tjugo gånger på varje plats.'], 'BDAC',
+    ['Vad måste väljas innan man kan mäta?','Man behöver mätvärden för att räkna ut ett medelvärde. Vad kommer sist?'],
+    'Välj platser (B), mät många gånger (D), räkna medelvärde (A) och dra en slutsats (C). Positionen måste vara känd, annars vet man inte hur stort felet är.', 'Vad behöver finnas innan man kan räkna? Vad är det allra sista?'),
+  V('Läs texten. Vilken slutsats har stöd i den?', 'Tekniken sparar bränsle, men gården behöver en plan för avbrott.',
+    [['Gården borde sälja traktorn och gå tillbaka till hästar.','Finns det fördelar i texten som skulle försvinna?'],['Avbrottet visar att satellitnavigering aldrig går att lita på.','Hur många dagar av säsongen fungerade den?']],
+    ['Vilken fördel nämns, och vilket problem?','Leta efter ett svar som tar med båda sidorna.'],
+    'Texten visar både nytta och sårbarhet. En bra slutsats väger båda och överdriver inte ett enstaka avbrott.', TEXT('Raka rader (skriven för övningen)', 'På Lindgården styrs traktorn med hjälp av satelliter. Raderna blir raka, och gården använder 8 procent mindre bränsle än förut.', 'En dag i maj stördes signalen i sex timmar. Ingen på gården hade kört utan hjälp på flera år, så arbetet stod still. Resten av säsongen fungerade allt.'))
+];
+
 omrade({
   arskurs: 9, amne: 'teknik', omrade: 'teknik-manniska-samhalle-och-miljo', namn: 'Teknik, människa, samhälle och miljö',
   vadKanDu: [
-    { del:'teknik-ak9-ai-och-overvakning', spar:1, uppgift: A1[1] },
-    { del:'teknik-ak9-teknik-och-vetenskap', spar:1, uppgift: S1[0] },
-    { del:'teknik-ak9-ai-och-overvakning', spar:1, uppgift: A1[8] },
-    { del:'teknik-ak9-teknik-och-vetenskap', spar:2, uppgift: S2[0] },
-    { del:'teknik-ak9-ai-och-overvakning', spar:2, uppgift: A2[2] },
-    { del:'teknik-ak9-teknik-och-vetenskap', spar:2, uppgift: S2[2] },
-    { del:'teknik-ak9-ai-och-overvakning', spar:3, uppgift: A3[3] },
-    { del:'teknik-ak9-teknik-och-vetenskap', spar:3, uppgift: S3[2] },
+    { del:'teknik-ak9-ai-och-overvakning', spar:1, uppgift:A1[1] },
+    { del:'teknik-ak9-teknik-och-vetenskap', spar:1, uppgift:S1[0] },
+    { del:'teknik-ak9-satelliter-navigering', spar:1, uppgift:SN1[1] },
+    { del:'teknik-ak9-ai-och-overvakning', spar:2, uppgift:A2[2] },
+    { del:'teknik-ak9-teknik-och-vetenskap', spar:2, uppgift:S2[0] },
+    { del:'teknik-ak9-satelliter-navigering', spar:2, uppgift:SN2[0] },
+    { del:'teknik-ak9-ai-och-overvakning', spar:3, uppgift:A3[3] },
+    { del:'teknik-ak9-teknik-och-vetenskap', spar:3, uppgift:S3[2] }
   ],
   delar: {
     'teknik-ak9-ai-och-overvakning': {
@@ -990,6 +1105,33 @@ omrade({
           1: 'En satellit är ett instrument i rymden. Den tar bilder av moln över hela jorden. Med bilderna kan forskarna se hur stormar rör sig. Det är teknik som ger ny kunskap. Kunskapen används sedan i datorer. Datorerna räknar ut hur vädret blir i morgon. Då blir prognosen bättre.',
           2: 'Före satelliterna kunde man bara mäta vädret där det fanns människor eller fartyg. Satelliten är ett instrument som visar moln också över öppet hav. Då kunde forskarna följa en storm från början till slut och lära sig mer om hur den växer. Så gav tekniken ny kunskap. Kunskapen skrevs in i datorprogram som räknar på vind, tryck och temperatur. Programmen blev bättre teknik tack vare forskningen. När en prognos blir fel får forskarna dessutom en ny fråga att undersöka.',
           3: 'Väderprognosen visar att teknik och vetenskap är beroende av varandra. Kunskap om rörelse och raketer behövdes för att alls få upp en satellit. Väl i rymden blev den ett instrument som visade molnens mönster över hela hav. Mönstren gav forskarna nya förklaringar till hur stormar bildas. Förklaringarna blev till beräkningar, men de var så många att det krävdes snabbare datorer. Behovet i forskningen drev alltså på tekniken. Samtidigt räcker inte bilder och datorer ensamma, för någon måste avgöra varför en prognos blev fel. Det svaret kan leda till en ny sorts mätare på nästa satellit, och då börjar det om.'
+        }
+      }
+    },
+    'teknik-ak9-satelliter-navigering': {
+      titel:'Satelliter och navigering',
+      forklaring:[
+        'Navigeringssatelliter går i banor ungefär 20 000 kilometer över jorden. De sänder hela tiden ut [[radiosignaler|radiosignal]] med exakt tid och var de själva är.',
+        'En [[mottagare]], till exempel en mobil, lyssnar. Den mäter hur lång tid signalen har tagit och räknar ut avståndet till varje [[satellit]]. Tre avstånd ger platsen. En fjärde satellit behövs för att rätta mottagarens klocka.',
+        'Systemet är globalt. Det finns fyra: GPS (USA), Galileo (EU), Glonass (Ryssland) och Beidou (Kina). Flyg, båtar, ambulanser och lantbruk har stor nytta av dem.',
+        'Det finns [[begränsningar|begränsning]]: signalen är svag och når inte in i tunnlar. Höga hus kan ge fel plats. Det finns också risker: signalen kan [[störas|störning]], och då påverkas många på en gång. Därför behövs [[reserver|reserv]] som fungerar utan satelliter.',
+        'Satelliten vet inte vem som lyssnar. Om din plats delas är det en app som gör det, via internet. Du kan själv välja i mobilen vilka appar som får se platsen.'
+      ],
+      exempel:{ titel:'Exempel: Hur långt bort är satelliten?', steg:[
+        'Satelliten sänder: ”Klockan är exakt 12.00.” Mobilen tar emot signalen 0,08 sekunder senare.',
+        'Signalen går 300 000 kilometer på en sekund.',
+        'Avståndet är 300 000 · 0,08 = 24 000 kilometer. Mobilen finns alltså någonstans på det avståndet från satelliten.',
+        'Slutsats: ett avstånd räcker inte. Med fler satelliter blir det bara en plats kvar som stämmer med alla.'] },
+      ord:{ 'satellit':'En maskin som går i en bana runt jorden.', 'mottagare':'En apparat som tar emot signaler, till exempel en mobil.', 'radiosignal':'Ett meddelande som skickas med radiovågor. Går med ljusets hastighet.', 'position':'Platsen där något är.', 'atomur':'En mycket exakt klocka.', 'störning':'När något hindrar signalen eller gör den fel.', 'begränsning':'Något som tekniken inte klarar.', 'reserv':'Något man kan använda när det vanliga slutar fungera.', 'radar':'En apparat som sänder radiovågor och ser var de studsar.', 'brus':'Oordnade signaler som dränker det man vill höra.', 'sjökort':'En karta över havet för båtar.' },
+      antal:8, spar:{ 1:SN1, 2:SN2, 3:SN3 },
+      skriv:{
+        uppgift:'Ett rederi vill att deras färjor bara ska använda satellitnavigering och ta bort sjökort och radar. Skriv ett svar till rederiet. Förklara kort hur satellitnavigering fungerar. Ge en fördel och en risk eller begränsning. Avsluta med ditt råd. Skriv 6–10 meningar.',
+        checklista:['Jag förklarar hur mottagaren räknar ut platsen.','Jag ger en fördel.','Jag ger en risk eller en begränsning.','Jag avslutar med ett råd och ett skäl.','Jag har skrivit 6–10 meningar.'],
+        exempel:'Satellitnavigering fungerar så att … En fördel är … Men …',
+        modell:{
+          1:'Satellitnavigering fungerar så att satelliter sänder ut tid och plats. Färjan tar emot signalerna och räknar ut hur långt bort satelliterna är. Då vet den var den är. En fördel är att det fungerar mitt på havet. Men signalen kan störas, och då vet färjan inte var den är. Mitt råd är att behålla sjökort och radar. Då finns det en reserv.',
+          2:'Färjan tar emot radiosignaler från minst fyra satelliter. Den mäter hur lång tid signalerna har tagit och räknar ut avståndet till varje satellit. En fördel är att färjan får veta sin plats på några meter när, även på natten. En risk är att någon stör signalen. Då kan alla färjor i området tappa sin position samtidigt. Radar påverkas inte på samma sätt, för den sänder sina egna radiovågor. Mitt råd är därför att behålla radar och sjökort. Besättningen bör också öva på att använda dem.',
+          3:'Satellitnavigering bygger på tid. Varje satellit sänder ut vad klockan är och var satelliten finns, och mottagaren räknar om tiden till ett avstånd. Med minst fyra satelliter går det att bestämma platsen och samtidigt rätta mottagarens klocka. Fördelen är att systemet fungerar på alla hav och i mörker. Signalen är dock svag när den når jorden, så den går att dränka med brus. Den går också att förfalska, och då visar skärmen en plats som verkar rätt men är fel. Det kan vara farligare än att signalen försvinner. Att byta till ett annat satellitsystem hjälper inte alltid, eftersom flera kan störas på en gång. Jag råder er att behålla radar och sjökort och att öva med dem ofta. En reserv är bara värd något om den fungerar på ett annat sätt och om någon kan använda den.'
         }
       }
     }
