@@ -493,11 +493,134 @@ const K3 = [
     'Lagen skyddar platserna, men ingen kan vakta dem alla. Slitage och stölder går inte att göra ogjorda. Därför berättar man ofta om platserna utan att säga var de är.')
 ];
 
+/* ---------- Hur visas religion i film och nyheter? (religion-ak6-religion-i-medier). Alla filmer, nyheter och personer är påhittade. ---------- */
+const STAPLAR = (titel, enhet, max, steg, rader) => { const x0 = 100, b = 180, X = v => x0 + v / max * b, h = 30 + rader.length * 32; let s = '';
+  for (let v = 0; v <= max; v += steg) s += `<line x1="${X(v)}" y1="24" x2="${X(v)}" y2="${h}" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 3"/><text x="${X(v)}" y="${h + 17}" text-anchor="middle">${fmt(v)}</text>`;
+  rader.forEach(([n, v], i) => { const y = 30 + i * 32; s += `<text x="${x0 - 6}" y="${y + 16}" text-anchor="end">${esc(n)}</text><rect x="${x0}" y="${y}" width="${X(v) - x0}" height="22" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="1.5"/>`; });
+  return { figure:`<svg viewBox="0 0 300 ${h + 40}" role="img" aria-label="Stapeldiagram: ${esc(titel)}, i ${esc(enhet)}. ${rader.map(([n, v]) => `${esc(n)} ${fmt(v)}`).join(', ')}."><text x="0" y="13">${esc(titel)}</text>${s}<text x="${x0 + b / 2}" y="${h + 35}" text-anchor="middle">${esc(enhet)}</text></svg>` }; };
+
+const MD1 = [
+  V('Vad är medier?', 'Till exempel nyheter, film och spel',
+    [['Bara tidningar som är tryckta på papper','Var ser människor nyheter och filmer i dag?'],['Alla som har samma religion','Handlar ordet om människor eller om sätt att berätta för många?']],
+    ['Var får du veta vad som händer i världen?','Ordet passar på allt som når många: tv, webben, bio.'],
+    'Medier når många människor. Nyheter, filmer, serier, spel, reklam och sociala medier är medier.'),
+  V('En tv-kamera filmar två personer som grälar. Bakom kameran dansar 200 glada personer. Vad visar inslaget?', 'En liten bit av det som hände',
+    [['Allt som hände på platsen','Får de 200 personerna vara med i bilden?'],['Något som aldrig har hänt','Grälade de två, eller hittade någon på det?']],
+    ['Vad finns utanför bilden?','Grälet är sant. Är det också allt?'],
+    'Grälet hände, men det mesta syntes inte. En bild kan vara sann och ändå visa bara en bit.'),
+  T('Överst i en nyhet står en kort text med stora bokstäver. Den ska få dig att läsa vidare. Vad kallas den?', 'rubrik', ['rubriken','en rubrik','rubriker'],
+    [['ingress','Ingressen är den korta texten under. Vad heter den allra största texten?'],['titel','En bok har en titel. Vad säger man om en nyhet?']],
+    ['Ordet börjar på r.','r u b …'],
+    'Den kallas rubrik. En rubrik är kort, så den kan inte berätta allt.', 'Tänk på den största texten i en tidning. Vad kallas den?'),
+  V('Vad är en stereotyp?', 'En förenklad bild av en grupp',
+    [['En maskin som spelar upp gamla skivor','Du tänker på ordet stereo. Vad handlar det om när man beskriver människor?'],['En känd skådespelare','Handlar ordet om en enda person eller om hur man beskriver flera?']],
+    ['Tänk på meningen ”alla i den gruppen är likadana”.','Är en sådan bild noggrann eller förenklad?'],
+    'En stereotyp gör som om alla i en grupp vore likadana. I verkligheten är människor olika.'),
+  V('I filmen Bergets väktare är den buddhistiska munken alltid lugn och kan trolla. Vad kan man tro om man bara ser den filmen?', 'Att alla munkar är så',
+    [['Att munkar kan vara olika','Visar filmen flera olika munkar eller bara en sort?'],['Att filmen är sann','Kan munkar trolla på riktigt? Vad tror man då om andra munkar?']],
+    ['Hur många munkar har den som tittar sett?','Om man bara har sett en sort, vad tror man då om de andra?'],
+    'Den som bara har sett en sorts munk kan tro att alla är likadana. Riktiga munkar är olika, precis som andra människor.'),
+  V('Vilken mening är försiktig och rättvis?', 'Många hinduer firar diwali.',
+    [['Alla hinduer firar diwali på samma sätt.','Vet vi hur varje hindu gör? Vilket ord är för stort?'],['Hinduer gillar bara fest.','Vad annat kan vara viktigt för en människa?']],
+    ['Leta efter ord som alla och bara.','Vilket ord lämnar plats för att människor är olika?'],
+    'Ordet många lämnar plats för olikheter. Orden alla och bara gör ofta en mening orättvis.'),
+  O('Ett tv-inslag om en högtid blir till. Ordna det som händer.', ['Tittarna ser inslaget på kvällen.','Reportern väljer vad kameran ska filma.','Någon klipper bort det mesta av filmen.','Redaktionen bestämmer att högtiden ska bli en nyhet.'], 'DBCA',
+    ['Vad måste man bestämma innan någon åker dit?','Man kan inte klippa innan man har filmat.'],
+    'Först väljer redaktionen nyheten (D), sedan väljer reportern vad som filmas (B), mycket klipps bort (C) och till sist ser vi resultatet (A). Någon väljer i varje steg.', 'Vem väljer först? Vem ser det sist?'),
+  V('En nyhet har rubriken ”Moskén bjöd på soppa när strömmen gick”. Vad visar nyheten?', 'Människor som hjälper andra',
+    [['Att moskén tjänade pengar på soppa','Vad betyder det att bjuda på något?'],['Att soppa är billigt','Handlar nyheten om priset eller om vad människorna gjorde?']],
+    ['Vad gjorde människorna i moskén?','Vad behöver man när strömmen är borta?'],
+    'Nyheten visar hur människor i en moské hjälper till. Den säger inget om vilka som är troende.'),
+  V('Vilka två frågor är bra att ställa till en bild i en nyhet?', 'Vad visas? Vad saknas?',
+    [['Vad kostar kameran? Vem har den?','Hjälper det dig att förstå vad som hände?'],['Är bilden fin? Är den i färg?','Kan en ful bild vara sann?']],
+    ['En fråga handlar om det som syns.','Den andra frågan handlar om det som är utanför bilden.'],
+    'Fråga först vad som visas. Fråga sedan vad som saknas. Då kommer du närmare helheten.')
+];
+
+const MD2 = [
+  V('Läs om marknaden. Vilken rubrik visar mest av det som hände?', 'Hundratals kom till kyrkans marknad',
+    [['Ilskan växer efter kyrkans marknad i lördags','Hur många var arga, och hur många var där?'],['Kaos: lampa sönder i kyrkan','Vad hände med marknaden när lampan gick sönder?']],
+    ['Vad gjorde de flesta på marknaden?','Jämför hur många som handlade med hur många som klagade.'],
+    'De flesta kom, handlade och hade trevligt. Klagomålet och lampan är sanna men små delar.', TEXT('Lördag i Lund (skriven för övningen)', 'Kyrkan ordnade marknad. 400 personer kom. Barnen sålde bullar och en kör sjöng.', 'En person klagade på att det var trångt. En lampa gick sönder och byttes efter tio minuter.')),
+  V('Diagrammet visar vad 20 påhittade nyheter om religion handlade om. Vad visar det?', 'Vardag syns minst.',
+    [['Vardag syns mest.','Vilken stapel är kortast?'],['Bråk och högtider syns lika ofta.','Jämför de två staplarna. Är de lika långa?']],
+    ['Vilken stapel är längst? Vilken är kortast?','Hitta stapeln för vardag och läs talet.'],
+    'Bara 2 av 20 nyheter handlade om vardag. Det är inte konstigt att vi då vet lite om människors vanliga liv.', STAPLAR('20 nyheter (skrivet för övningen)', 'antal nyheter', 15, 5, [['bråk',12],['högtider',6],['vardag',2]])),
+  N('En tidning skrev 40 nyheter om religion på ett år. En fjärdedel handlade om människors vardag. Hur många nyheter var det?', 10, [[4,'Du har tänkt på en tiondel. Hur många delar är det i fjärdedelar?'],[36,'Du tog bort 4. Vad ska du göra med 4 i stället?'],[30,'Det är de andra tre fjärdedelarna. Vad är en fjärdedel?']],
+    ['Dela 40 i fyra lika delar.','Hälften av 40 är 20. Vad är hälften av det?'],
+    '40 delat i 4 är 10. De andra 30 handlade om något annat, så vardagen fick liten plats.'),
+  V('Varför blir bråk oftare en nyhet än en vanlig fredagskväll i en familj?', 'Nyheter handlar ofta om det som är ovanligt.',
+    [['Familjer får inte visas på tv.','Har du sett en familj i en nyhet någon gång?'],['Det händer mycket fler bråk än vanliga fredagskvällar.','Hur många familjer äter middag på en fredag, tror du?']],
+    ['Skulle du läsa en nyhet som heter ”Allt var som vanligt”?','Vad har många nyheter gemensamt?'],
+    'Det ovanliga blir nyhet. Därför kan vi glömma allt det vanliga, trots att det händer mycket oftare.'),
+  V('Någon säger: ”Alla judar är så kloka.” Det låter snällt. Varför kan det ändå vara ett problem?', 'Det gör som om alla vore likadana.',
+    [['Det är förbjudet att säga snälla saker om en religion.','Får man säga något vänligt? Vad är det i meningen som inte stämmer?'],['Det är aldrig bra att vara klok.','Är det klokheten som är problemet, eller ett annat ord i meningen?']],
+    ['Titta på ordet alla.','Hur känns det för den som inte passar in i bilden?'],
+    'Också en snäll stereotyp gör människor till kopior. Den som inte stämmer med bilden kan känna sig fel.'),
+  T('Ali vill göra en egen nyhet om en högtid och väljer att bara filma maten. Att välja vad man visar har ett namn, samma ord som i matten när två linjer möts. Vilket?', 'vinkel', ['vinkeln','en vinkel','vinklar'],
+    [['hörn','Två linjer möts i ett hörn. Vad mäter man där med gradskiva?'],['linje','Linjerna möts. Vad bildas mellan dem?']],
+    ['Man mäter den i grader.','Den kan vara rät, spetsig eller trubbig.'],
+    'Det kallas vinkel. Alis vinkel är maten. Någon annan kunde ha valt musiken eller bönen.', 'Tänk på matten. Vad bildas där två linjer möts?'),
+  V('Elsa ser många filmer där skurken alltid har samma religion som Elsa. Vad är mest troligt?', 'Elsa kan känna sig ledsen eller missförstådd.',
+    [['Elsa blir en skurk, eftersom filmer alltid bestämmer hur vi blir.','Bestämmer en film vem du är? Vad kan den göra i stället?'],['Elsa märker ingenting alls.','Har du blivit glad eller ledsen av en film?']],
+    ['Hur är det att alltid se sin grupp som den onda?','Filmer kan påverka känslor. Vilken känsla passar här?'],
+    'Filmer bestämmer inte vilka vi är, men de påverkar hur vi känner. De kan också påverka vad andra tror om oss.'),
+  O('Du ser en bild i en nyhet: arga människor utanför ett tempel. Ordna det du gör för att förstå mer.', ['Berätta för en kompis vad du har kommit fram till.','Läs texten och leta efter det som saknas i bilden.','Titta på bilden och tänk: Vad visas?','Jämför med en annan nyhet om samma sak.'], 'CBDA',
+    ['Vad är det allra första du ser?','Berätta först när du har läst och jämfört.'],
+    'Titta (C), läs och leta efter det som saknas (B), jämför med en annan nyhet (D) och berätta sedan (A). Vänta med att berätta tills du vet mer.', 'Börja med bilden. Vad behöver du veta innan du berättar för andra?'),
+  V('En serie visar en sikhisk familj. Pappan är brandman, dottern hatar läxor och farmor spelar kort. Vad är bra med serien?', 'Personerna är olika och har ett vanligt liv.',
+    [['Alla sikher är brandmän.','Hur många i familjen är brandmän?'],['Serien berättar allt som finns att veta om sikhismen.','Kan en enda serie visa allt om en religion?']],
+    ['Vad har de tre i familjen gemensamt, och vad skiljer dem åt?','Är religionen det enda vi får veta om dem?'],
+    'Serien visar människor med jobb, läxor och intressen. Då blir religionen en del av livet och inte det enda.')
+];
+
+const MD3 = [
+  V('Läs de två texterna om samma kväll. Vad skiljer dem mest?', 'Vilka saker de har valt att ta med',
+    [['Vilken stad de handlar om','Läs första meningen i båda. Är platsen samma?'],['Den ena är sann och den andra är helt påhittad','Kan båda sakerna ha hänt samma kväll?']],
+    ['Vad nämner bara den första texten? Vad nämner bara den andra?','Båda kan vara sanna. Vad är det då som är olika?'],
+    'Båda texterna kan vara sanna. De har olika vinkel: den ena väljer trafiken, den andra väljer festen.', TEXT('Två texter om samma kväll (skrivna för övningen)', 'Text 1: I går firades holi i Björkby. Bilar stod stilla i 20 minuter. ”Jag blev sen till jobbet”, säger en förare.', 'Text 2: I går firades holi i Björkby. 500 personer kastade färg och dansade. ”Jag skrattade hela kvällen”, säger en besökare.')),
+  V('En klass ser bara Text 1, om bilarna som stod stilla. Vad kan hända med klassens bild av högtiden?', 'De tror att den mest är till besvär.',
+    [['De förstår precis hur roligt alla på festen hade det.','Står det något om dansen eller skratten i Text 1?'],['De får veta varför holi firas och vad färgerna betyder.','Förklarar Text 1 varför man firar?']],
+    ['Vilka ord och känslor finns i Text 1?','Vem får prata i texten, och hur mår den personen?'],
+    'Den som bara får en vinkel fyller i resten själv. Därför är det bra att läsa mer än en text.', TEXT('Text 1 (skriven för övningen)', 'I går firades holi i Björkby. Bilar stod stilla i 20 minuter. ”Jag blev sen till jobbet”, säger en förare.')),
+  V('I ett dataspel är alla tempel fulla av fällor. Spelskaparen säger: ”Det är ju bara ett spel.” Vilket svar är bäst?', 'Ett spel är påhittat, men det kan ändå påverka vad vi tror.',
+    [['Då måste spelet förbjudas direkt.','Får man hitta på i spel och filmer? Vad är det egentligen som är problemet?'],['Det stämmer, för det som är påhittat kan aldrig påverka vad en människa tror.','Har en saga eller en film någon gång fått dig att tänka på ett nytt sätt?']],
+    ['Vad vet en spelare som aldrig har varit i ett riktigt tempel?','Leta efter ett svar som håller med om en sak men lägger till något.'],
+    'Spelet är tillåtet och påhittat. Men om det är det enda man har sett kan man tro att tempel är farliga. Riktiga tempel är platser för bön och gemenskap.'),
+  T('Någon tror att en ny klasskompis är tråkig, bara för att klasskompisen är troende. De har aldrig pratat med varandra. Vad kallas det att döma någon innan man vet? Ordet slutar på -dom.', 'fördom', ['fördomar','en fördom','fördomen'],
+    [['ungdom','En ungdom är en ung person. Vad kallas det att döma i förväg?'],['sjukdom','Det handlar inte om att vara sjuk. När dömer man här, före eller efter?']],
+    ['Man dömer före.','Ordet börjar på för-.'],
+    'Det är en fördom. Man dömer före, innan man vet. Att lära känna någon är ett bra sätt att bli av med fördomar.', 'Personen dömer före, innan de har pratat. Sätt ihop de två orden.'),
+  N('En film har 12 personer med samma religion. 9 av dem är skurkar. Hur många av personerna är inte skurkar?', 3, [[21,'Du har lagt ihop talen. Vad händer om du tar bort skurkarna?'],[9,'Det är skurkarna. Hur många blir över?']],
+    ['Börja med alla 12 och ta bort skurkarna.','Vad är 12 minus 9?'],
+    '12 – 9 = 3. Bara 3 av 12 får vara något annat än skurk. Då är det en skev bild av gruppen.'),
+  V('En reporter ska berätta om fastan i en buddhistisk grupp. Vem är viktigast att fråga?', 'Någon i gruppen som själv fastar',
+    [['En granne som har hört om det','Vet grannen hur det är, eller har grannen bara hört om det?'],['En skådespelare som har varit munk i en äventyrsfilm','Är en roll i en film samma sak som att fasta på riktigt?']],
+    ['Vem har egen erfarenhet?','Vem kan svara på frågan ”Varför gör du det?”'],
+    'Den som själv fastar kan berätta varför och hur det är. Det är bra att fråga fler än en, för människor gör på olika sätt.'),
+  V('Tidningen har skrivit bara om bråk i en församling. Läsare klagar. Vad gör bilden mer rättvis?', 'Att också skriva om det som händer andra dagar',
+    [['Att sluta skriva om församlingen och låtsas att den inte finns','Får läsarna veta mer eller mindre då?'],['Att skriva att alla i församlingen alltid är snälla mot varandra','Är det mer sant, eller är det en ny stereotyp?']],
+    ['Bråken hände. Vad saknades?','En snäll stereotyp är också en stereotyp.'],
+    'Att byta en skev bild mot en annan hjälper inte. Det rättvisa är att visa mer av helheten: både problem och vardag.'),
+  O('En filmskapare vill göra en rättvis film om en familj som firar påsk. Ordna arbetet.', ['Filma scenerna med familjen.','Fråga flera familjer hur de firar.','Låt en familj som firar påsk se filmen och säga vad som känns fel.','Skriv en berättelse där personerna är olika.'], 'BDAC',
+    ['Vad behöver man veta innan man skriver?','Man kan inte visa en film som inte är filmad.'],
+    'Fråga först (B), skriv sedan (D), filma (A) och låt någon som vet titta och tycka till (C).', 'Vad måste filmskaparen veta innan berättelsen skrivs?'),
+  V('Läs dialogen. Vem har det bästa argumentet?', 'Sana, för ett exempel kan inte visa hur alla är.',
+    [['Vidar, för en nyhet med en bild är alltid bevis för hur alla är.','Hur många personer syns på bilden, och hur många finns det i gruppen?'],['Ingen, för allt är bara åsikter.','Kan man läsa mer, fråga eller hälsa på?']],
+    ['Vad bygger Vidar sin åsikt på?','Hur många exempel behövs för att säga något om alla?'],
+    'Ett exempel visar att något har hänt, inte hur alla är. Sana föreslår dessutom hur man kan få veta mer.', TEXT('På rasten (skriven för övningen)', '– Jag såg en nyhet om en präst som stal pengar. Präster går inte att lita på, säger Vidar.', '– Den prästen stal. Men det finns tusentals präster, säger Sana. Vi kan väl läsa om fler innan vi bestämmer oss.'))
+];
+
 omrade({ arskurs:6, amne:'religionskunskap', omrade:'religion-och-samhalle', namn:'Religion och samhälle',
   vadKanDu:[
-    { del:'religion-ak6-samernas-religion', spar:1, uppgift:K1[0] }, { del:'religion-ak6-samernas-religion', spar:1, uppgift:K1[2] },
-    { del:'religion-ak6-samernas-religion', spar:2, uppgift:K2[4] }, { del:'religion-ak6-samernas-religion', spar:2, uppgift:K2[7] },
-    { del:'religion-ak6-samernas-religion', spar:3, uppgift:K3[2] }, { del:'religion-ak6-samernas-religion', spar:3, uppgift:K3[6] }
+    { del:'religion-ak6-samernas-religion', spar:1, uppgift:K1[0] },
+    { del:'religion-ak6-samernas-religion', spar:1, uppgift:K1[2] },
+    { del:'religion-ak6-religion-i-medier', spar:1, uppgift:MD1[1] },
+    { del:'religion-ak6-samernas-religion', spar:2, uppgift:K2[4] },
+    { del:'religion-ak6-religion-i-medier', spar:2, uppgift:MD2[1] },
+    { del:'religion-ak6-samernas-religion', spar:2, uppgift:K2[7] },
+    { del:'religion-ak6-samernas-religion', spar:3, uppgift:K3[2] },
+    { del:'religion-ak6-religion-i-medier', spar:3, uppgift:MD3[0] }
   ],
   delar:{
     'religion-ak6-samernas-religion': {
@@ -526,6 +649,32 @@ omrade({ arskurs:6, amne:'religionskunskap', omrade:'religion-och-samhalle', nam
           1:'På 1600-talet ville kyrkan och staten att samerna skulle bli kristna. De förbjöd samernas religion. Då försvann mycket kunskap. Men jojken levde kvar. Många berättelser fördes också vidare. I dag är många samer kristna, och en del har ingen religion.',
           2:'Före kristendomen hade samerna en egen religion. På 1600- och 1700-talen förbjöd kyrkan och staten den. De tog också heliga trummor. Därför gick mycket kunskap förlorad. En del familjer höll ändå fast vid sina traditioner hemma. Berättelser och ortnamn finns kvar än i dag. Nu tror samer på olika sätt, och alla har religionsfrihet.',
           3:'Den samiska religionen såg olika ut i olika delar av Sápmi. På 1600- och 1700-talen tvingade kyrkan och staten samer att bli kristna. Följden blev att mycket kunskap försvann. Det vi vet kommer ofta från präster, som ville få bort religionen. Därför måste vi läsa deras texter med försiktighet. Annat har samer själva fört vidare, till exempel jojk och berättelser. I dag är många samer kristna, medan en del tar vara på äldre traditioner. Svenska kyrkan bad om ursäkt år 2021, men för en del räcker inte bara ord.'
+        }
+      }
+    },
+    'religion-ak6-religion-i-medier': {
+      titel:'Hur visas religion i film och nyheter?',
+      forklaring:[
+        '[[Medier]] är till exempel nyheter, filmer, serier, spel och sociala medier. De visar alltid en bit av verkligheten. Ingen kan visa allt.',
+        'Den som gör en film eller en nyhet väljer vad som ska vara med. Valet kallas [[vinkel]]. Nyheter handlar ofta om något ovanligt, till exempel ett bråk. Det vanliga livet syns mindre.',
+        'Om vi ser samma sorts bild många gånger kan vi tro att alla i en religion är likadana. En sådan förenklad bild kallas [[stereotyp]]. Den kan leda till [[fördomar|fördom]].',
+        'Bilder påverkar också den som själv har religionen. Man kan bli stolt av en rättvis bild och ledsen av en skev bild. Fråga därför alltid: Vad visas? Vad saknas?'
+      ],
+      exempel:{ titel:'Exempel: Vad finns utanför bilden?', steg:[
+        'En nyhet har rubriken ”Kaos vid synagogan”. På bilden syns en lång kö.',
+        'Vad visas? Många människor som väntar utanför en dörr.',
+        'Vad saknas? I texten står det att synagogan hade öppet hus och att 300 personer ville se den. Alla fick komma in.',
+        'Slutsats: kön var sann, men ordet kaos gav fel känsla. ”300 kom till öppet hus” visar mer av helheten.'] },
+      ord:{ 'medier':'Nyheter, filmer, serier, spel och annat som når många människor.', 'vinkel':'Det man väljer att visa.', 'stereotyp':'En förenklad bild av en grupp, som om alla vore likadana.', 'fördom':'Att döma någon innan man vet.', 'rubrik':'Den stora texten överst i en nyhet.', 'helhet':'Allt, inte bara en bit.', 'redaktion':'De som arbetar med en tidning eller ett nyhetsprogram.', 'reporter':'En person som tar reda på saker och gör nyheter.', 'församling':'En grupp människor som har samma religion och möts ofta.', 'holi':'En hinduisk högtid på våren då många kastar färg.', 'diwali':'En hinduisk högtid med många ljus.', 'sikhisk':'Som hör till religionen sikhism.', 'synagoga':'En judisk plats för bön och möten.', 'skev':'Sned. En skev bild visar inte helheten.' },
+      antal:8, spar:{ 1:MD1, 2:MD2, 3:MD3 },
+      skriv:{
+        uppgift:'Ge ett påhittat exempel på en film eller en nyhet som visar en religion. Berätta vad som visas och vad som saknas. Förklara hur det kan påverka vad människor tror om andra. Skriv 6–10 meningar.',
+        checklista:['Jag berättar vad filmen eller nyheten visar.','Jag skriver vad som saknas.','Jag förklarar vad någon kan tro.','Jag skriver ”många” eller ”en del” i stället för ”alla”.','Jag har skrivit 6–10 meningar.'],
+        exempel:'I en påhittad film visas … Det som saknas är … Då kan någon tro att …',
+        modell:{
+          1:'I en påhittad film bor en munk på ett berg. Munken är alltid tyst. Det som saknas är andra munkar. En del munkar skrattar och pratar mycket. Den som bara ser filmen kan tro att alla munkar är tysta. Filmen borde visa fler personer.',
+          2:'En påhittad nyhet har rubriken ”Bråk vid kyrkan”. På bilden syns två arga personer. I texten står det att 100 personer var där och sjöng. De syns inte på bilden. Någon som bara läser rubriken kan tro att det ofta är bråk i kyrkan. Den som brukar gå dit kan bli ledsen. En bättre rubrik är ”100 sjöng i kyrkan”.',
+          3:'I en påhittad serie är skurken alltid från samma religion. Skurken får aldrig ha en familj eller ett vanligt jobb. Det gör att tittarna bara ser en enda sida. Den som aldrig har träffat någon med religionen kan börja tro att många är farliga. Det är en fördom, för serien är påhittad. Den som själv har religionen kan känna sig missförstådd. En del kanske vill dölja vad de tror på. Serien skulle bli mer rättvis med flera personer som är olika. Då blir religionen en del av dem och inte det enda.'
         }
       }
     }

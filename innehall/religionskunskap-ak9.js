@@ -357,11 +357,134 @@ const R3 = [
     'Religionsfrihet är att ha, utöva, byta eller låta bli religion. När ett byte straffas är friheten bara ord. Därför räcker det inte att läsa lagen, man måste också se vad som händer.')
 ];
 
+/* ---------- Från en kyrka till många (religion-ak9-fran-enhetskyrka). Personer och brev är påhittade. Fakta kontrollerade 2026-12-30. ---------- */
+const STAPLAR = (titel, enhet, max, steg, rader) => { const x0 = 100, b = 180, X = v => x0 + v / max * b, h = 30 + rader.length * 32; let s = '';
+  for (let v = 0; v <= max; v += steg) s += `<line x1="${X(v)}" y1="24" x2="${X(v)}" y2="${h}" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 3"/><text x="${X(v)}" y="${h + 17}" text-anchor="middle">${fmt(v)}</text>`;
+  rader.forEach(([n, v], i) => { const y = 30 + i * 32; s += `<text x="${x0 - 6}" y="${y + 16}" text-anchor="end">${esc(n)}</text><rect x="${x0}" y="${y}" width="${X(v) - x0}" height="22" style="fill:var(--n-terracotta-soft)" stroke="currentColor" stroke-width="1.5"/>`; });
+  return { figure:`<svg viewBox="0 0 300 ${h + 40}" role="img" aria-label="Stapeldiagram: ${esc(titel)}, i ${esc(enhet)}. ${rader.map(([n, v]) => `${esc(n)} ${fmt(v)}`).join(', ')}."><text x="0" y="13">${esc(titel)}</text>${s}<text x="${x0 + b / 2}" y="${h + 35}" text-anchor="middle">${esc(enhet)}</text></svg>` }; };
+
+const EK1 = [
+  V('På 1600-talet hade Sverige en enhetskyrka. Vad betyder det?', 'Alla i landet skulle tillhöra samma kyrka.',
+    [['Det fanns bara en enda kyrkobyggnad i hela Sverige.','Handlar ordet om en byggnad eller om vad alla skulle tro?'],['Alla kyrkor i landet skulle se likadana ut utanpå.','Är det husen eller människorna som ska vara eniga?']],
+    ['Ordet enhet betyder att något hör ihop som ett.','Vad hände med den som ville tillhöra något annat?'],
+    'I en enhetskyrka har alla samma tro och samma kyrka. I Sverige var det den lutherska kyrkan.'),
+  V('År 1726 förbjöds religiösa möten utanför kyrkan. Vad kunde man bli straffad för?', 'Att ordna ett bönemöte i sitt hem',
+    [['Att be en bön tillsammans med sin egen familj','Familjen hade ett undantag i lagen. Vilka fick man inte bjuda in?'],['Att gå till kyrkan på en vanlig söndag','Var det kyrkan eller mötena på andra ställen som staten ville stoppa?']],
+    ['Var fick man inte samlas?','Lagen gällde möten som prästen inte ledde.'],
+    'Lagen heter konventikelplakatet. Den som ordnade möten kunde få böter, fängelse och till sist förvisas från landet.'),
+  O('Hur gick det till när Sverige fick religionsfrihet? Ordna från äldst till yngst.', ['Man får lämna kyrkan utan att gå med i något annat.','Bara den lutherska läran är tillåten.','Svenska kyrkan skiljs från staten.','Man får byta till ett annat godkänt kristet samfund.'], 'BDAC',
+    ['Börja med den tid då det fanns minst frihet.','Först fick man byta, sedan fick man välja att inte vara med alls.'],
+    '1593 (B), 1860 (D), 1952 (A) och 2000 (C). Friheten kom i små steg under fyrahundra år.', 'När fanns minst frihet? Vad kom först: att byta eller att slippa helt?'),
+  T('När religion får mindre betydelse i samhället kallas det med ett långt ord som börjar på seku-. Vilket?', 'sekularisering', ['sekulariseringen','sekularisera','sekulariserat'],
+    [['sekund','En sekund är en tid. Ordet är längre och slutar på -isering.'],['mångfald','Mångfald betyder att det finns många olika. Vad heter det när religion styr mindre?']],
+    ['Ordet slutar på -isering.','seku + lar + isering'],
+    'Det kallas sekularisering. Det betyder inte att religion är förbjuden, utan att den styr mindre över samhället och vardagen.', 'Sätt ihop början seku- med slutet -larisering.'),
+  V('Religionsfrihetslagen började gälla 1952. Vad var det nya för den som inte trodde på någon gud?', 'Man fick stå utanför alla trossamfund.',
+    [['Man måste gå med i en frikyrka.','Så liknade det tidigare. Vad slapp man från 1952?'],['Man fick bestämma vad grannarna skulle tro på.','Gäller friheten en själv eller andra?']],
+    ['Före 1952 måste den som lämnade gå med i något annat.','Vad kunde man välja nu, som inte gick förut?'],
+    'Från 1952 kunde man lämna Svenska kyrkan utan att gå med i något annat. Friheten gäller alltså både att tro och att låta bli.'),
+  V('Vad hände med Svenska kyrkan år 2000?', 'Den slutade att vara en statskyrka.',
+    [['Den blev förbjuden i hela landet.','Finns Svenska kyrkan kvar i dag?'],['Den gick ihop med katolska kyrkan.','Är Svenska kyrkan luthersk eller katolsk i dag?']],
+    ['Vilka två delades på?','Tänk på banden mellan kyrkan och staten.'],
+    'Banden mellan staten och kyrkan löstes till stor del upp. Svenska kyrkan blev ett eget trossamfund, men en särskild lag om den finns kvar.'),
+  N('År 1972 var 95 procent av befolkningen medlemmar i Svenska kyrkan. År 2025 var det 51 procent. Hur många procentenheter har andelen sjunkit?', 44, [[146,'Du har lagt ihop talen. Hur stor är skillnaden mellan dem?'],[54,'Kontrollera tiotalen: 95 – 51. Vad är 90 – 50?'],[46,'Räkna entalen igen: 5 – 1.']],
+    ['Skillnaden får du med subtraktion.','Räkna 95 – 51.'],
+    '95 – 51 = 44 procentenheter. Diagram över medlemskap visar vilka som är med, inte vad de tror.'),
+  V('Vilken mening beskriver religiös mångfald?', 'I samma stad finns en kyrka, en moské och ett tempel.',
+    [['Alla i staden går till samma kyrka på söndagen.','Hur många olika religioner finns med i den meningen?'],['Det finns många präster i den enda kyrkan i staden.','Är det många präster eller många religioner som ordet handlar om?']],
+    ['Mång- betyder många.','Hitta meningen med flera olika religioner.'],
+    'Mångfald betyder att det finns många olika samtidigt. I Sverige finns i dag många religioner, och många människor har ingen religion.'),
+  V('Varför ville staten på 1600-talet att alla skulle ha samma tro?', 'Man trodde att det höll ihop landet.',
+    [['Man ville spara pengar på att trycka färre böcker.','Handlade det om böcker eller om makt och ordning?'],['Folket hade röstat för det.','Fanns det fria val för alla på den tiden?']],
+    ['Vad är staten rädd för om människor är oense?','Tänk på ordet enhet.'],
+    'En gemensam tro skulle skapa ordning och lojalitet mot kungen. Den som tänkte annorlunda sågs som ett hot.')
+];
+
+const EK2 = [
+  V('År 1781 fick kristna som flyttade till Sverige behålla sin tro. Vad fick en svensk bonde i statskyrkan för ny frihet det året?', 'Ingen alls, lagen gällde inte svenskar.',
+    [['Rätten att ordna egna bönemöten hemma i stugan.','När togs förbudet mot sådana möten bort: 1781 eller 1858?'],['Rätten att byta till katolska kyrkan.','Vilka gällde lagen för: de som flyttade hit eller alla?']],
+    ['Läs frågan igen: vem gällde lagen?','Svenskar fick vänta till 1800-talet.'],
+    'Friheten kom inte till alla på en gång. Staten ville locka hit människor med kunskaper och pengar, och därför fick de frihet först.'),
+  V('Diagrammet visar andelen medlemmar i Svenska kyrkan. Mellan vilka år sjönk den mest?', 'Mellan 2010 och 2025',
+    [['Mellan 1972 och 1990','Räkna skillnaden: 95 – 89. Är den störst?'],['Mellan 1990 och 2000','Räkna skillnaden: 89 – 83. Finns det en större?']],
+    ['Räkna skillnaden mellan två staplar i taget.','Jämför 95–89, 89–83 och 70–51.'],
+    'Mellan 2010 och 2025 sjönk andelen från 70 till 51 procent, alltså 19 procentenheter. Tidigare gick det långsammare.', STAPLAR('Medlemmar i Svenska kyrkan', 'procent', 100, 25, [['1972',95],['1990',89],['2000',83],['2010',70],['2025',51]])),
+  V('Maj är medlem i Svenska kyrkan men tror inte på Gud. Ibrahim tror på Gud men är inte med i något samfund. Vad visar exemplet?', 'Medlemskap och tro är två olika saker.',
+    [['Maj måste enligt lagen lämna kyrkan.','Finns det någon lag om vad en medlem ska tro?'],['Ibrahim räknas inte som troende förrän samfundet har godkänt det.','Vem bestämmer vad Ibrahim tror på?']],
+    ['Vad har Maj som Ibrahim saknar? Och tvärtom?','Kan man se i en medlemslista vad någon tror?'],
+    'En del är medlemmar av tradition. Andra tror utan att vara med någonstans. Därför säger statistik om medlemmar inte allt om tro.'),
+  T('På 1800-talet växte kristna samfund som var fria från staten, till exempel baptister och metodister. Vad kallas en sådan kyrka?', 'frikyrka', ['frikyrkan','frikyrkor','en frikyrka'],
+    [['statskyrka','Statskyrkan hörde ihop med staten. Vad heter den som är fri?'],['domkyrka','Domkyrkan är biskopens kyrka. Vilket ord visar att kyrkan är fri från staten?']],
+    ['Kyrkan är fri från staten.','Sätt ihop orden fri och kyrka.'],
+    'Den kallas frikyrka. Frikyrkorna växte när förbudet mot egna möten hade tagits bort 1858.', 'Kyrkan var inte statens. Vad var den i stället? Sätt ihop två korta ord.'),
+  O('Läs vad fyra påhittade personer säger. Ordna dem från äldst tid till yngst.', ['Karl: ”Jag lämnade kyrkan i våras. Jag är inte med i något annat.” Lagen är helt ny.','Brita: ”Länsmannen kom. Vi får böta för att vi bad i vårt kök.”','Noor: ”Vår moské och kyrkan har samma sorts ställning: vi är båda trossamfund.”','Alfred: ”Nu får jag bli baptist. Men jag måste visa att de tar emot mig.”'], 'BDAC',
+    ['Vem lever när bönemöten är förbjudna?','Noor lever när kyrkan inte längre är statens.'],
+    'Brita (B) lever före 1858, Alfred (D) efter 1860, Karl (A) kring 1952 och Noor (C) efter 2000.', 'Koppla varje person till en lag: 1726, 1860, 1951 och 2000. Vem passar var?'),
+  V('Vilken händelse ledde mest till att islam och buddhism växte i Sverige från 1960-talet och framåt?', 'Människor flyttade hit från andra länder.',
+    [['Staten bestämde att skolorna skulle byta religion.','Får staten bestämma vad någon ska tro?'],['Kyrkor gjordes om till tempel.','Finns Svenska kyrkan kvar?']],
+    ['I folkräkningen 1930 uppgav 15 personer att de var muslimer. Vad har ändrats sedan dess?','Hur kan en religion komma till ett nytt land?'],
+    'Människor som flyttade hit tog med sig sin religion. Religionsfriheten gjorde att de kunde utöva den öppet.'),
+  V('Läs korten om två länder. Vad har Norge och Sverige gemensamt?', 'Båda hade en luthersk statskyrka som skildes från staten.',
+    [['Båda skilde kyrkan från staten på samma dag.','Jämför årtalen. Är de lika?'],['Båda har förbjudit andra religioner i dag.','Vilken frihet finns i båda länderna nu?']],
+    ['Vilken sorts kyrka fanns i båda länderna?','Vad hände 2000 och 2017?'],
+    'Länderna liknar varandra, men Sverige skilde kyrkan från staten tidigare. Norge gjorde det i flera steg, och det sista kom 2017.', TABELL('Två grannländer', ['','Sverige','Norge'], [['Statskyrka','luthersk','luthersk'],['Andra kristna samfund tillåts','1860','1845'],['Skild från staten','2000','2017']])),
+  V('Frankrike skilde kyrkorna från staten 1905. Vad betyder det att staten ska vara neutral?', 'Den ska inte gynna någon religion.',
+    [['Den ska förbjuda all religion.','Är det neutralt att vara emot alla religioner?'],['Den ska betala lika mycket till alla präster.','Ska staten styra och betala religionen, eller hålla sig utanför?']],
+    ['Neutral betyder att inte ta ställning.','Tänk på en domare i en match.'],
+    'En neutral stat tar inte ställning för eller emot någon religion. Människor får själva välja vad de tror.'),
+  V('Varför säger man att friheten 1860 var begränsad?', 'Man var tvungen att gå med i ett annat godkänt samfund.',
+    [['Man fick lämna kyrkan bara om man flyttade till Norge.','Handlade kravet om var man bodde eller vad man gick med i?'],['Man fick byta, men bara på julafton och bara en enda gång.','Vad krävde staten av den som ville lämna?']],
+    ['Kunde man lämna och stå helt utanför?','Vem bestämde vilka samfund som var tillåtna?'],
+    'Man fick byta men inte stå utanför. Staten bestämde dessutom vilka samfund som var godkända. Först 1952 försvann kravet.')
+];
+
+const EK3 = [
+  V('En person säger: ”Sverige blir mindre religiöst.” En annan säger: ”Sverige har fler religioner än någonsin.” Vad är mest rätt?', 'Båda kan ha rätt, för de talar om olika saker.',
+    [['Bara den första, för fler religioner gör alltid ett land mer religiöst.','Kan antalet religioner öka samtidigt som många slutar att vara med?'],['Ingen av dem, för allt är som förr.','Jämför med 1600-talet, då alla skulle tillhöra samma kyrka. Har inget ändrats?']],
+    ['Den ena talar om hur viktig religion är. Vad talar den andra om?','Kan två förändringar pågå samtidigt?'],
+    'Sekularisering och mångfald är två olika förändringar. Religion styr mindre i samhället, men de religioner som finns är fler.'),
+  V('Konventikelplakatet skulle skapa enighet, men en del av dem som drabbades flyttade till Amerika. Vilken slutsats har mest stöd?', 'Tvång kan driva bort människor i stället för att ena dem.',
+    [['Alla utvandrade för sin tros skull.','Vad mer kan få någon att flytta, till exempel om skörden är dålig?'],['Förbudet fungerade precis så som staten hade tänkt sig från början.','Vad ville staten uppnå, och vad hände med dem som gav sig av?']],
+    ['Vad var målet, och vad blev följden?','Akta dig för ordet alla.'],
+    'Förbudet skulle hålla ihop landet, men en del valde att lämna det. Tron var ett av flera skäl att utvandra. Fattigdom var ett annat.'),
+  N('En stad har 20 000 invånare. 51 procent är medlemmar i Svenska kyrkan. Hur många invånare är inte medlemmar?', 9800, [[10200,'Det är medlemmarna. Hur många är det som inte är med?'],[980,'Kontrollera antalet nollor. Vad är 1 procent av 20 000?'],[4900,'Vad är 1 procent av 20 000: 100 eller 200?']],
+    ['Hur många procent är inte medlemmar?','1 procent av 20 000 är 200. Räkna 49 · 200.'],
+    '100 – 51 = 49 procent. 49 · 200 = 9 800 invånare. En del av dem har en annan religion, och en del har ingen.'),
+  V('Läs källan. Vad är det viktigaste att tänka på när man använder den?', 'Prästen ville försvara kyrkans regler och beskriver inte mötet neutralt.',
+    [['Källan är för gammal för att användas.','Kan en gammal källa berätta om hur man tänkte då?'],['Prästen var på plats, och därför måste allt som står i brevet vara helt sant.','Kan man vara på plats och ändå beskriva något på sitt eget sätt?']],
+    ['Vem skriver, och vad vill personen uppnå?','Hur skulle Brita ha beskrivit samma kväll?'],
+    'Källan visar hur en präst kunde se på mötena. Ord som villfarelse är värderande. För att förstå mer behövs också deltagarnas berättelser.', TEXT('Ur ett brev från 1740 (skrivet för övningen)', 'Till biskopen. I Britas stuga samlades i går elva personer för att be och sjunga utan präst.', 'Sådan villfarelse sprider sig som eld. Om var och en får tolka Bibeln själv faller all ordning. Jag ber att de straffas.')),
+  T('Religionsfrihet har två sidor. Den ena är friheten att ha en religion. Den andra är friheten att slippa. Vilken av dem saknades helt för svenskar före 1952: att ha eller att slippa?', 'att slippa', ['slippa','friheten att slippa','slippa religion'],
+    [['att ha','Den som var luthersk kunde utöva sin tro. Vad kunde man inte göra?'],['ha','Vad måste man gå med i om man lämnade Svenska kyrkan 1900?']],
+    ['Vad krävdes av den som lämnade kyrkan år 1900?','Kunde någon stå helt utanför?'],
+    'Friheten att slippa saknades. Den kallas också negativ religionsfrihet. Före 1952 måste alla tillhöra något samfund.', 'Tänk på en person år 1900 som inte tror på någon gud. Vad kunde den personen inte göra?'),
+  V('Jämför Indonesien med Frankrike i tabellen. Vad skiljer statens roll?', 'Indonesiens stat erkänner vissa religioner, Frankrikes stat håller sig utanför.',
+    [['Indonesien har en statskyrka, Frankrike har däremot en statlig moské.','Står det i tabellen att något av länderna har en statsreligion?'],['Indonesiens stat förbjuder religion, Frankrikes stat kräver att alla har en.','Läs raden om statens roll igen. Vilket land godkänner religioner?']],
+    ['Läs en rad i taget och jämför länderna.','Vilket land har en lista över religioner?'],
+    'Länder kan ordna religionens plats på olika sätt. Inget av de två länderna har en statsreligion, men Indonesiens stat är mer inblandad.', TABELL('Två länder', ['','Indonesien','Frankrike'], [['Statsreligion','nej','nej'],['Statens roll','godkänner sex religioner','ska vara neutral'],['Vanligast','islam','kristendom']])),
+  V('Någon påstår: ”År 2025 trodde 51 procent av svenskarna på Gud, för så många var med i Svenska kyrkan.” Vad är fel?', 'Siffran mäter medlemskap, inte tro.',
+    [['Siffran är för låg, för 95 procent är medlemmar.','Vilket år gällde 95 procent?'],['Siffran är hemlig och får inte användas.','Är statistiken öppen? Vad är det i så fall som är fel?']],
+    ['Vad har man räknat?','Kan en medlem låta bli att tro? Kan någon annan tro?'],
+    'Man har räknat medlemmar. En del medlemmar tror inte, och många som tror tillhör andra religioner eller inget samfund.'),
+  O('Du ska undersöka frågan: Varför sjönk antalet medlemmar i Svenska kyrkan? Ordna arbetet.', ['Dra en slutsats och skriv vad som är osäkert.','Formulera möjliga förklaringar: fler lämnar, färre döps.','Hitta statistik som kan pröva förklaringarna.','Jämför statistiken med dina förklaringar.'], 'BCDA',
+    ['Vad behöver du ha innan du vet vilken statistik du ska leta efter?','Slutsatsen kommer när du har jämfört.'],
+    'Förklaringar (B), statistik (C), jämförelse (D) och slutsats (A). En förändring har ofta flera orsaker samtidigt.', 'Börja med dina idéer. Hur kan du pröva dem?'),
+  V('Vilket påstående går att pröva med fakta och är inte en åsikt?', 'Från 1952 behövde ingen i Sverige tillhöra ett trossamfund.',
+    [['Det var bättre förr, när alla i Sverige hade samma tro och samma kyrka.','Går det att mäta om något är bättre? För vem i så fall?'],['Staten borde ha skilts från kyrkan redan under Gustav Vasas tid.','Vilket ord visar att någon tycker något?']],
+    ['Leta efter värdeord som bättre och borde.','Vilken mening kan du kontrollera i en lagtext?'],
+    'Lagen från 1951 går att läsa och kontrollera. Orden bättre och borde visar att någon värderar. Åsikter får man ha, men de behöver skäl.')
+];
+
 omrade({ arskurs:9, amne:'religionskunskap', omrade:'religion-och-samhalle', namn:'Religion och samhälle',
   vadKanDu:[
-    { del:'religion-ak9-religionsfrihet', spar:1, uppgift:R1[0] }, { del:'religion-ak9-religionsfrihet', spar:1, uppgift:R1[2] },
-    { del:'religion-ak9-religionsfrihet', spar:2, uppgift:R2[2] }, { del:'religion-ak9-religionsfrihet', spar:2, uppgift:R2[5] },
-    { del:'religion-ak9-religionsfrihet', spar:3, uppgift:R3[3] }, { del:'religion-ak9-religionsfrihet', spar:3, uppgift:R3[8] }
+    { del:'religion-ak9-religionsfrihet', spar:1, uppgift:R1[0] },
+    { del:'religion-ak9-religionsfrihet', spar:1, uppgift:R1[2] },
+    { del:'religion-ak9-fran-enhetskyrka', spar:1, uppgift:EK1[0] },
+    { del:'religion-ak9-religionsfrihet', spar:2, uppgift:R2[2] },
+    { del:'religion-ak9-fran-enhetskyrka', spar:2, uppgift:EK2[1] },
+    { del:'religion-ak9-religionsfrihet', spar:2, uppgift:R2[5] },
+    { del:'religion-ak9-religionsfrihet', spar:3, uppgift:R3[3] },
+    { del:'religion-ak9-fran-enhetskyrka', spar:3, uppgift:EK3[0] }
   ],
   delar:{
     'religion-ak9-religionsfrihet': {
@@ -390,6 +513,34 @@ omrade({ arskurs:9, amne:'religionskunskap', omrade:'religion-och-samhalle', nam
           1:'Religionskritik riktas mot idéer och regler. Ett exempel är en person som skriver att en regel om fasta är för sträng. Det är tillåtet, även om någon blir ledsen. Hets mot folkgrupp riktas mot människor. Det är ett brott att sprida hot mot en grupp för dess tro. Kritiken behövs så att alla får tänka fritt, och skyddet behövs så att alla är trygga.',
           2:'Religionskritik är att granska religiösa idéer, regler och makt. Till exempel kan någon skriva att ett tempel borde berätta hur ledarna väljs. Det skyddas av yttrandefriheten. Hets mot folkgrupp är att sprida hot eller förakt mot en grupp människor för deras tro. Det är ett brott, oavsett vilken religion det gäller. Kritiken måste vara fri, för annars kan den som har makt slippa frågor. Skyddet måste finnas, för annars vågar en del människor inte visa sin tro.',
           3:'Skillnaden handlar om vad orden riktas mot. Religionskritik riktas mot en idé, en regel eller någons makt. En humanist kan till exempel skriva att en berättelse om skapelsen inte stämmer med vetenskapen. En troende kan svara att berättelsen har en annan sorts sanning. Båda använder sin yttrandefrihet. Hets mot folkgrupp är i stället att sprida hot eller förakt mot människor för deras tro. Utan fri kritik kan orättvisa regler leva kvar, men utan skydd kan hela grupper skrämmas till tystnad. Därför behövs båda reglerna, och en domstol får avgöra de fall som ligger nära gränsen.' } }
+    },
+    'religion-ak9-fran-enhetskyrka': {
+      titel:'Från en kyrka till många',
+      forklaring:[
+        'På 1600-talet var Sverige en [[enhetskyrka]]. Alla skulle tillhöra den lutherska kyrkan, som hörde ihop med staten. En gemensam tro skulle hålla ihop landet. År 1726 förbjöds till och med bönemöten i hemmet.',
+        'Friheten kom i steg. 1781 fick kristna invandrare behålla sin tro, och 1782 fick judar bosätta sig här, men med många begränsningar. 1860 fick svenskar byta till ett annat godkänt kristet [[samfund]]. Först 1952 fick man stå helt utanför.',
+        'År 2000 slutade Svenska kyrkan att vara [[statskyrka]]. Andelen medlemmar har sjunkit från 95 procent 1972 till 51 procent 2025. Religion får mindre betydelse i samhället. Det kallas [[sekularisering]].',
+        'Samtidigt har Sverige fått fler religioner, främst genom invandring. Det kallas religiös [[mångfald]]. De två förändringarna sker på samma gång.',
+        'Andra länder har gjort på andra sätt. I Frankrike skildes kyrkorna från staten redan 1905. I Norge blev kyrkan självständig 2017. I Indonesien finns ingen statsreligion, men staten godkänner sex religioner.'
+      ],
+      exempel:{ titel:'Exempel: Vad kunde en person göra?', steg:[
+        'Johanna vill lämna Svenska kyrkan och inte vara med i något annat. Går det?',
+        'År 1800: Nej. Den som lämnade den lutherska läran kunde förvisas ur landet.',
+        'År 1900: Inte så som Johanna vill. Det gick att byta till ett annat godkänt samfund, men inte att stå utanför.',
+        'År 1960: Ja. Religionsfrihetslagen gäller, och ingen måste tillhöra ett samfund.',
+        'Slutsats: fråga alltid vad en lag gjorde möjligt, och för vem.'] },
+      ord:{ 'enhetskyrka':'När alla i ett land ska tillhöra samma kyrka.', 'statskyrka':'En kyrka som hör ihop med staten.', 'samfund':'En organisation för människor med samma tro.', 'sekularisering':'När religion får mindre betydelse i samhället.', 'mångfald':'Att det finns många olika samtidigt.', 'konventikelplakatet':'Lagen från 1726 som förbjöd religiösa möten utanför kyrkan.', 'luthersk':'Kristen inriktning som följer Martin Luthers lära.', 'förvisa':'Att tvinga någon att lämna landet.', 'frikyrka':'En kristen kyrka som är fri från staten.', 'baptist':'En kristen som tillhör en frikyrka där man döps när man själv kan välja.', 'procentenhet':'Skillnaden mellan två procenttal.', 'neutral':'Som inte tar ställning.', 'länsman':'En person som såg till att lagen följdes på landet förr.', 'villfarelse':'Ett gammalt ord för en felaktig tro. Ordet är värderande.', 'folkräkning':'När staten räknar alla som bor i landet.' },
+      antal:8, spar:{ 1:EK1, 2:EK2, 3:EK3 },
+      skriv:{
+        uppgift:'Beskriv hur Sverige gick från en enda tillåten kyrka till många religioner och livsåskådningar. Ta med minst tre årtal och förklara vad de betydde för människor. Använd orden sekularisering och mångfald. Skriv 7–10 meningar.',
+        checklista:['Jag börjar med tiden då alla skulle ha samma tro.','Jag tar med minst tre årtal och förklarar vad som ändrades.','Jag förklarar sekularisering och mångfald.','Jag skiljer på medlemskap och tro.','Jag har skrivit 7–10 meningar.'],
+        exempel:'På 1600-talet skulle alla i Sverige … År … ändrades det så att … I dag …',
+        modell:{
+          1:'På 1600-talet skulle alla i Sverige tillhöra samma kyrka. År 1726 blev det förbjudet att ha bönemöten hemma. År 1860 fick man byta till ett annat kristet samfund. Från 1952 fick man lämna kyrkan och stå utanför. I dag är ungefär hälften medlemmar i Svenska kyrkan. Religion får mindre betydelse, och det kallas sekularisering. Det finns också fler religioner än förr, och det kallas mångfald. Att vara medlem är inte samma sak som att tro.',
+          2:'Från 1593 var bara den lutherska läran tillåten i Sverige. Staten trodde att en gemensam tro höll ihop landet. Den som ordnade egna bönemöten efter 1726 kunde få böter eller fängelse. År 1860 fick svenskar lämna Svenska kyrkan, men bara om de gick med i ett annat godkänt samfund. Religionsfrihetslagen från 1952 betydde att man också fick låta bli. Sedan dess har andelen medlemmar i kyrkan sjunkit, och religion styr mindre i samhället. Det är sekularisering. Samtidigt har invandring gett landet fler religioner, alltså mångfald. Medlemskap säger ändå inte allt, för en del tror utan att vara med någonstans.',
+          3:'Sveriges väg till religionsfrihet var lång och gällde inte alla samtidigt. Från 1593 skulle alla vara lutheraner, och enheten i tron sågs som ett skydd för riket. När staten 1781 gav frihet åt kristna invandrare fick svenskarna i statskyrkan ingen ny rätt. De fick vänta till 1860, och då bara byta till ett godkänt samfund. Först 1952 fanns friheten att slippa religion helt. År 2000 skildes kyrkan från staten, ungefär som Norge gjorde 2017 och Frankrike redan 1905. I dag pågår två förändringar på en gång. Sekularisering betyder att religion får mindre plats i samhället, och mångfald betyder att de religioner som finns är fler. Statistik över medlemmar visar en del av detta, men den mäter inte vad människor tror.'
+        }
+      }
     }
   }
 });

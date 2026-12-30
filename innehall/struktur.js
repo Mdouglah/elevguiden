@@ -2045,6 +2045,11 @@ const STRUKTUR = {
       "id": "religion-ak6-samernas-religion",
       "titel": "Samisk religion förr och nu",
       "mal": "Beskriva drag i samisk religion och hur den påverkades av kristnandet."
+     },
+     {
+      "id": "religion-ak6-religion-i-medier",
+      "titel": "Hur visas religion i film och nyheter?",
+      "mal": "Hur religioner visas i medier och hur det påverkar vår bild av andra."
      }
     ]
    },
@@ -4092,6 +4097,11 @@ const STRUKTUR = {
       "id": "religion-ak9-religionsfrihet",
       "titel": "Religionsfrihet och religionskritik",
       "mal": "Förklara religionsfrihet och resonera om religionskritik."
+     },
+     {
+      "id": "religion-ak9-fran-enhetskyrka",
+      "titel": "Från en kyrka till många",
+      "mal": "Hur Sverige gick från en enda tillåten kyrka till många religioner och livsåskådningar."
      }
     ]
    },
