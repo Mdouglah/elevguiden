@@ -59,7 +59,7 @@ Underlag: `kursplan-no.md`, `kursplan-so.md`, `kursplan-teknik.md` och `plan-rem
 | B3 (**klar och publicerad 2026-12-29**) | Olika villkor i världen och FN (ge 6), Levnadsvillkor i världen (ge 9) |
 | B4 (**klar och publicerad 2026-12-29**) | Hinduism och buddhism (re 6), Inriktningar (re 8) |
 | C1 (**klar och publicerad 2026-12-29**) | Varmt och kallt (fy 5), Var kommer energin ifrån? (fy 6), Skal och armering (tk 6) |
-| C2 | Sårbara platser (ge 8), Skriv en teknisk rapport (tk 8), Satelliter och navigering (tk 9) |
+| C2 (**klar och publicerad 2026-12-30**) | Sårbara platser (ge 8), Skriv en teknisk rapport (tk 8), Satelliter och navigering (tk 9) |
 | C3 | Religion i medier (re 6), Från en kyrka till många (re 9) |
 
 ## Att vara försiktig med
